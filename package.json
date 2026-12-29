@@ -1,0 +1,14 @@
+{
+  "name": "skills-collection",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A flat collection of agent skills (SKILL.md). Maintainer scripts only.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "validate": "node scripts/validate.mjs"
+  }
+}
