@@ -22,6 +22,7 @@ Skills/
     ├── figure-studio/
     ├── frontend-design/
     ├── gpt-image-2/
+    ├── internal-comms/
     ├── kb-retriever/
     ├── motion-showreel/
     ├── skill-creator/
@@ -48,6 +49,7 @@ its root, so any agent that scans a skills directory can pick it up directly.
 | `figure-studio` | One structure file, three deliverables: interactive HTML, publication figures (SVG/PDF/PNG), and editable PPTX / draw.io / Excalidraw diagrams. | `garden-skills` |
 | `frontend-design` | Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one: aesthetic direction, typography, and non-template choices. | `anthropics/skills` |
 | `gpt-image-2` | Image generation and editing with GPT Image 2 / OpenAI-compatible endpoints. Three runtime modes (local API, host-native delegation, prompt-only advisor) and 80+ structured prompt templates across 18 visual categories. | `garden-skills` |
+| `internal-comms` | Write internal communications in company style: status reports, leadership updates, newsletters, FAQs, incident reports, and project updates. | `anthropics/skills` |
 | `kb-retriever` | Progressive retrieval and Q&A over a local knowledge-base directory (layered index, grep / pdfplumber / pandas). | `garden-skills` |
 | `motion-showreel` | Code-rendered motion graphics and text/UI animation videos (MP4 + editable source), up to 20 minutes. | `garden-skills` |
 | `skill-creator` | Create new skills, modify and improve existing ones, run evals, benchmark performance, and optimize skill descriptions for better triggering. | `anthropics/skills` |

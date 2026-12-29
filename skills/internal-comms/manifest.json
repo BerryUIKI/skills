@@ -1,0 +1,15 @@
+{
+  "name": "internal-comms",
+  "version": "0.1.0",
+  "category": "Communication / Enterprise",
+  "description": "Write internal communications in company style: status reports, leadership updates, newsletters, FAQs, incident reports, and project updates.",
+  "homepage": "https://github.com/anthropics/skills/tree/main/skills/internal-comms",
+  "compat": [
+    "claude-code",
+    "claude-ai",
+    "cursor",
+    "codex-cli",
+    "gemini-cli",
+    "opencode"
+  ]
+}
