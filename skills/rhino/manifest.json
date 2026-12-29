@@ -1,0 +1,13 @@
+{
+  "name": "rhino",
+  "version": "0.1.0",
+  "category": "CAD / Rhino",
+  "description": "Automate Rhino modeling through RhinoCommon, work with Grasshopper data trees, and configure Rhino.Compute workflows.",
+  "homepage": "https://github.com/Major-AI-Skills/tree/master/skills/rhino",
+  "compat": [
+    "claude-code",
+    "cursor",
+    "codex-cli",
+    "gemini-cli"
+  ]
+}
