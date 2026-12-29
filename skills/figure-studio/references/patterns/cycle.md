@@ -1,51 +1,51 @@
-# cycle：首尾相接
+# cycle: closed loop
 
-飞轮、迭代闭环、生命周期用它。节点从顶上开始顺时针排成一圈，相邻节点之间是沿着圆走的弧线。
+Use it for flywheels, iteration loops, lifecycles. Nodes start at the top and circle clockwise; between adjacent nodes the edge follows the circle as an arc.
 
-## 最小写法
+## Minimal example
 
 ```json
 {
   "schema": 1,
-  "title": "数据飞轮",
+  "title": "Data Flywheel",
   "pattern": "cycle",
   "nodes": [
-    { "id": "use",   "label": "用户使用" },
-    { "id": "log",   "kind": "data", "label": "行为日志" },
-    { "id": "label", "label": "自动标注" },
-    { "id": "train", "label": "模型训练", "focal": true },
-    { "id": "ship",  "label": "上线发布" },
-    { "id": "hub",   "kind": "store", "label": "数据湖" }
+    { "id": "use",   "label": "User use" },
+    { "id": "log",   "kind": "data", "label": "Behavior log" },
+    { "id": "label", "label": "Auto-label" },
+    { "id": "train", "label": "Model training", "focal": true },
+    { "id": "ship",  "label": "Release" },
+    { "id": "hub",   "kind": "store", "label": "Data Lake" }
   ],
   "edges": [
     ["use", "log"], ["log", "label"], ["label", "train"], ["train", "ship"], ["ship", "use"],
-    ["log", "hub", "沉淀"]
+    ["log", "hub", "Persisted"]
   ],
   "mainPath": ["use", "log", "label", "train", "ship"]
 }
 ```
 
-## 引擎怎么排
+## How the engine lays out
 
-- `mainPath` 上的节点排成一圈，第一个在正上方，顺时针往下排。没写 `mainPath` 时，所有节点都在圈上。
-- 不在圈上的节点放在圆心，当作枢纽。枢纽最好只有一个。
-- 圈上相邻两个节点之间的边画成弧线，包括从最后一个回到第一个的那条。别忘了写这条收尾的边，少了它圈就不闭合。
-- 其余的边画成直线：枢纽到圈上节点的辐条、圈上不相邻节点之间的弦。
-- 圆会按去处压成椭圆。宽幅的去处上是扁的，竖幅上接近正圆。
-- 分组在这个版式里不画。
+- Nodes on `mainPath` form a circle, the first straight up, progressing clockwise. Without `mainPath`, every node sits on the circle.
+- Nodes off the circle go in the center as a hub. Prefer one hub only.
+- Edges between two adjacent circle nodes draw as arcs, including the one from the last back to the first. Do not forget this closing edge; without it the loop does not close.
+- Other edges draw straight: spokes from the hub to circle nodes, chords between non-adjacent circle nodes.
+- The circle compresses to an ellipse for the destination: flat on wide destinations, near round on tall ones.
+- Groups are not drawn in this layout.
 
-## 写好一张 cycle 的要点
+## Points for a good cycle
 
-- 圈上放三到六个节点。两个节点成不了圈，八个以上弧线太短，箭头挤在一起。
-- 每个节点是循环里的一步，用动宾短语：`用户使用`、`自动标注`。
-- 弧线上尽量不写标签。圈本身已经说明了「下一步」。要强调某一步的产出，把它写进节点的 `note`。
-- 辐条可以带标签，引擎会给它留出地方。
-- 整圈都重要，就不必标重点；有一步是关键，才给它 `focal`。
+- Three to six nodes on the circle. Two nodes cannot form a loop; beyond eight, arcs are short and arrows crowd together.
+- Each node is one step in the loop, as a verb-object phrase: `User use`, `Auto-label`.
+- Keep labels off arcs whenever possible; the circle already says "next step". To emphasize one step's output, put it in the node's `note`.
+- Spokes may carry labels; the engine makes room for them.
+- If the whole loop matters, no emphasis is needed; give `focal` only to the key step.
 
-## 常见回执
+## Common receipts
 
-| 规则码 | 多半是因为 | 先试 |
+| Code | Most likely because | Try first |
 |---|---|---|
-| `geom/label-clearance` | 辐条或弦上的标签没地方放 | 缩短标签，或者去掉它 |
-| `medium/overflow` | 圈上节点太多或标签太长 | 减少节点；缩短标签 |
-| `struct/isolated-node` | 枢纽没有连线 | 补一条辐条，或者去掉枢纽 |
+| `geom/label-clearance` | A spoke or chord label has no room | Shorten or remove it |
+| `medium/overflow` | Too many circle nodes or over-long labels | Reduce nodes; shorten labels |
+| `struct/isolated-node` | The hub has no edges | Add a spoke or remove the hub |

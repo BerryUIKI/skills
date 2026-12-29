@@ -73,24 +73,24 @@ const SEC = 1000, MIN = 60 * SEC, HOUR = 60 * MIN, DAY = 24 * HOUR;
 const NICE_STEPS = [SEC, 2 * SEC, 5 * SEC, 10 * SEC, 15 * SEC, 30 * SEC, MIN, 2 * MIN, 5 * MIN, 10 * MIN, 15 * MIN, 30 * MIN,
   HOUR, 2 * HOUR, 3 * HOUR, 6 * HOUR, 12 * HOUR, DAY, 2 * DAY, 7 * DAY, 14 * DAY, 30 * DAY, 91 * DAY, 182 * DAY, 365 * DAY];
 
-// "≈ 50 分钟" for the length of a cut in the axis.
+// "≈ 50 min" for the length of a cut in the axis.
 export function humanDuration(ms, lang = 'en') {
   const zh = lang === 'zh';
   const r = (v) => (v >= 10 ? Math.round(v) : Math.round(v * 10) / 10);
-  if (ms >= 2 * DAY) return zh ? `${r(ms / DAY)} 天` : `${r(ms / DAY)} d`;
-  if (ms >= 90 * MIN) return zh ? `${r(ms / HOUR)} 小时` : `${r(ms / HOUR)} h`;
-  if (ms >= 90 * SEC) return zh ? `${Math.round(ms / MIN)} 分钟` : `${Math.round(ms / MIN)} min`;
-  return zh ? `${Math.round(ms / SEC)} 秒` : `${Math.round(ms / SEC)} s`;
+  if (ms >= 2 * DAY) return zh ? `${r(ms / DAY)} \u5929` : `${r(ms / DAY)} d`;
+  if (ms >= 90 * MIN) return zh ? `${r(ms / HOUR)} \u5c0f\u65f6` : `${r(ms / HOUR)} h`;
+  if (ms >= 90 * SEC) return zh ? `${Math.round(ms / MIN)} \u5206\u949f` : `${Math.round(ms / MIN)} min`;
+  return zh ? `${Math.round(ms / SEC)} \u79d2` : `${Math.round(ms / SEC)} s`;
 }
 
-// "20 分 20 秒" / "20 min 20 s": an exact span between two events.
+// "20 min 20 s": an exact span between two events.
 export function exactDuration(ms, lang = 'en') {
   const zh = lang === 'zh';
   const d = Math.floor(ms / DAY), h = Math.floor((ms % DAY) / HOUR), m = Math.floor((ms % HOUR) / MIN), sec = Math.round((ms % MIN) / SEC);
   const bits = zh
-    ? [d && `${d} 天`, h && `${h} 小时`, m && `${m} 分`, sec && `${sec} 秒`]
+    ? [d && `${d} \u5929`, h && `${h} \u5c0f\u65f6`, m && `${m} \u5206`, sec && `${sec} \u79d2`]
     : [d && `${d} d`, h && `${h} h`, m && `${m} min`, sec && `${sec} s`];
-  return bits.filter(Boolean).join(' ') || (zh ? '0 秒' : '0 s');
+  return bits.filter(Boolean).join(' ') || (zh ? '0 \u79d2' : '0 s');
 }
 
 // The time axis as pieces: real time, with long quiet stretches between events
@@ -501,7 +501,7 @@ export function compileTimelineScene(fig, theme, medium, room = { w: Infinity, h
     const back = first && sortedEvents.find((ev) => cls(ev) === 'r' && ev.epochMs >= first.epochMs);
     if (first && back) {
       const clock = (ev) => formatClockTick(ev.epochMs, fig.timezone, fig.offsetMin, fig.withSeconds);
-      insights.push({ label: lang === 'zh' ? '影响时长' : 'Impact', value: `${exactDuration(back.epochMs - first.epochMs, lang)}（${clock(first)} → ${clock(back)}）`.replace(/（/, lang === 'zh' ? '（' : ' (').replace(/）$/, lang === 'zh' ? '）' : ')') });
+      insights.push({ label: lang === 'zh' ? '\u5f71\u54cd\u65f6\u957f' : 'Impact', value: `${exactDuration(back.epochMs - first.epochMs, lang)}（${clock(first)} → ${clock(back)}）`.replace(/（/, lang === 'zh' ? '（' : ' (').replace(/）$/, lang === 'zh' ? '）' : ')') });
     }
   }
 
@@ -538,7 +538,7 @@ export function compileTimelineScene(fig, theme, medium, room = { w: Infinity, h
   return scene;
 }
 
-const STATUS_WORDS = { error: ['出错', 'error'], timeout: ['超时', 'timeout'], retry: ['重试', 'retry'], cancelled: ['已取消', 'cancelled'] };
+const STATUS_WORDS = { error: ['\u51fa\u9519', 'error'], timeout: ['\u8d85\u65f6', 'timeout'], retry: ['\u91cd\u8bd5', 'retry'], cancelled: ['\u5df2\u53d6\u6d88', 'cancelled'] };
 
 // ==================== WATERFALL (TRACE FLAME / SPAN TIMING) ====================
 
@@ -843,8 +843,8 @@ export function compileWaterfallScene(fig, theme, medium, room = { w: Infinity, 
   const path = fig.spans.filter((s) => s.onPath ?? s.critical);
   const top = path.filter((s) => total > 0 && s.self / total >= 0.05).sort((a, b) => b.self - a.self).slice(0, 3);
   const num = (v) => `${round(v, v < 10 ? 2 : 0)}`;
-  const insights = total > 0 ? [{ label: lang === 'zh' ? '总耗时' : 'Total', value: `${num(total)} ${fig.unitName}` }] : [];
-  if (top.length) insights.push({ label: lang === 'zh' ? '时间去向' : 'Where the time went', value: top.map((s) => `${s.name} ${num(s.self)} ${fig.unitName}（${Math.round((100 * s.self) / total)}%）`).join(lang === 'zh' ? '；' : '; ').replace(/（/g, lang === 'zh' ? '（' : ' (').replace(/）/g, lang === 'zh' ? '）' : ')') });
+  const insights = total > 0 ? [{ label: lang === 'zh' ? '\u603b\u8017\u65f6' : 'Total', value: `${num(total)} ${fig.unitName}` }] : [];
+  if (top.length) insights.push({ label: lang === 'zh' ? '\u65f6\u95f4\u53bb\u5411' : 'Where the time went', value: top.map((s) => `${s.name} ${num(s.self)} ${fig.unitName}（${Math.round((100 * s.self) / total)}%）`).join(lang === 'zh' ? '；' : '; ').replace(/（/g, lang === 'zh' ? '（' : ' (').replace(/）/g, lang === 'zh' ? '）' : ')') });
 
   return {
     insights,

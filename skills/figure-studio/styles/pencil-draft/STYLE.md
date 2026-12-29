@@ -1,47 +1,47 @@
-# 铅笔草稿（pencil-draft）
+# Pencil draft (pencil-draft)
 
-> 米白纸、石墨铅笔线、灰色排线，重点用红铅笔圈出来。像设计师的草图本。
-> 参照（只学语法）：建筑师和工业设计师的草图、方案讨论时的手稿。
+> Cream paper, graphite pencil lines, gray hatching, focal circled in red pencil. Looks like a designer's sketchbook.
+> Reference (grammar only): architects' and industrial designers' sketches, drafts from solution discussions.
 
-## 本质 / 不是什么
+## What it is / what it is not
 
-- 本质：只有石墨灰。线是细铅笔叠了三遍，转角处线头出头，像起稿的辅助线。数据、存储用斜向灰色排线，模块留白。唯一的颜色是红铅笔，只给重点。
-- 不是 `notebook`：没有方格纸，没有荧光笔，填充是排线而不是涂色。也不是 `sketch-marker`：没有彩色，没有粗马克笔。
+- Essence: graphite gray only. Lines are thin pencil layered three passes, with overshoot at corners, like rough guide lines. Data and storage use diagonal gray hatching; modules left white. The only color is red pencil, reserved for the focal.
+- Not `notebook`: no grid paper, no highlighter, the fill is hatching not coloring. Not `sketch-marker`: no color, no thick marker.
 
-## 辨识信号
+## Recognition signals
 
-| 信号 | 长什么样 |
+| Signal | What it looks like |
 |---|---|
-| 米白纸 | 底色 `#faf8f2`，不铺格子 |
-| 石墨线 | 三遍细线叠出深浅，转角出头 3 个单位 |
-| 灰色排线 | 数据、存储等有灰色斜排线，深浅按类别不同 |
-| 模块留白 | `module` 和 `external` 不填 |
-| 红铅笔 | 重点节点红色描边加红色排线 |
-| 手写字 | 标签是手写体 |
+| Cream paper | Background `#faf8f2`, no grid |
+| Graphite lines | Three thin passes build depth, 3-unit overshoot at corners |
+| Gray hatching | Data, storage and such carry diagonal gray hatching, depth varying by category |
+| Module white | `module` and `external` unfilled |
+| Red pencil | Focal node red outline with red hatching |
+| Hand lettering | Labels are handwritten |
 
-## 最俗的版本
+## Tasteless version
 
-铅笔素描风滤镜加纸张纹理图片、咖啡渍、回形针。草稿的魅力是线本身，不是贴图。
+A pencil-sketch filter over a paper-texture image, coffee stains, paper clips. Draft charm comes from the lines themselves, not decals.
 
-## 适配
+## Fit
 
-- 去处：文档、博客、`social.xhs`、`social.wechat`、方案评审的幻灯片。
-- 内容：方案构思、早期架构草图、讨论稿、「还没定」的设计。
-- 不适合期刊（文字是轮廓），也不适合需要用颜色区分很多类别的图。
+- Destinations: docs, blogs, `social.xhs`, `social.wechat`, solution-review slides.
+- Content: idea generation, early architecture sketches, discussion drafts, designs "not yet settled".
+- Not for journals (lettering is an outline), and not for figures needing many categories distinguished by color.
 
-## 规则
+## Rules
 
-- 笔：`pencil`，三遍，位移上限 3 个单位。
-- 颜色：灰阶加一种红，一张图最多两种色相。
-- 排线角度 -50°，间距 4.2 个单位。
+- Pen: `pencil`, three passes, displacement capped at 3 units.
+- Colors: grayscale plus one red; at most two hues per figure.
+- Hatch angle -50°, spacing 4.2 units.
 
-## 可以改的
+## What you may change
 
-- 红铅笔的颜色（`color.focal`），换成蓝铅笔是另一种批注感。
-- 各 `kind` 的灰度在 `color.roles` 里，设成 `none` 就不排线。
-- 转角出头的长度（`pen.overshoot`）。
+- Red pencil color (`color.focal`); switching to a blue pencil gives a different annotation feel.
+- Grayscale for each `kind` lives in `color.roles`; set to `none` to skip hatching.
+- Corner overshoot length (`pen.overshoot`).
 
-## 坑
+## Pitfalls
 
-- 灰色排线在色盲模拟下彼此接近，回执会提醒；类别主要靠形状。
-- 图很小的时候三遍细线会糊成一条粗线，小尺寸去处换 `sketch-marker`。
+- Gray hatching pairs are close under color-blind simulation; the receipt reminds you, and categories rely mainly on shape.
+- When the figure is small, three thin passes blur into one thick line; switch to `sketch-marker` for small destinations.

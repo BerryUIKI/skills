@@ -1,6 +1,6 @@
 {
   "id": "blueprint",
-  "name": "工程蓝图",
+  "name": "Blueprint",
   "nameEn": "Blueprint",
   "extends": "_base",
   "family": "engineering",

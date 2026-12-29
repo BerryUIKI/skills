@@ -1,63 +1,63 @@
-# 从参考图取画风
+# Extracting a style from a reference figure
 
-用户给一张喜欢的图，说「照这个风格来」。做法是在最接近的内置画风上派生一个新画风包，只覆盖从参考图里读出来的那几项。
+The user gives a figure they like and says "follow this style". The approach is to derive a new style pack on top of the closest built-in style, overriding only the items read from the reference.
 
-取的是通用特征：配色、线条粗细、圆角、填充方式、字体类别、连线形态、留白松紧。**不复制参考图的内容、构图和品牌标识。**
+What you take are general traits: palette, line weight, corner radius, fill method, font category, edge shape, spacing rhythm. **Do not copy the reference's content, composition, or brand marks.**
 
-## 步骤
+## Steps
 
-**1. 量颜色**
+**1. Measure the colors**
 
 ```bash
 fig style extract ref.png --name my-lab --out styles
 ```
 
-脚本读 PNG 的像素，量出底色、墨色和用到的几个色相，在 `styles/my-lab/` 下写出 `style.json`、`STYLE.md` 和 `extract.json`，并打印一份待读清单。参考图是 JPG 或网页截图时先转成 PNG（macOS 上 `sips -s format png in.jpg --out ref.png`）。
+The script reads PNG pixels, measures the background, ink, and the few hues used, and writes `style.json`, `STYLE.md`, and `extract.json` under `styles/my-lab/`, printing a checklist to read. If the reference is a JPG or web screenshot, convert to PNG first (on macOS: `sips -s format png in.jpg --out ref.png`).
 
-底色深就以 `console-dark` 为底，否则以 `ml-paper-pastel` 为底。想换别的底，加 `--base editorial-hairline`。
+If the background is dark, base it on `console-dark`; otherwise on `ml-paper-pastel`. To use another base, add `--base editorial-hairline`.
 
-**2. 看图，填清单**
+**2. Look at the figure and fill the checklist**
 
-像素量不出来的要靠你看。对照参考图，逐项判断，然后只把和底画风不同的键写进 `styles/my-lab/style.json`：
+What pixels cannot measure, you judge by eye. Against the reference, decide item by item, and write into `styles/my-lab/style.json` only the keys that differ from the base style:
 
-| 特征 | 看什么 | 改哪个键 |
+| Trait | What to look at | Key to change |
 |---|---|---|
-| 线条粗细 | 细线、常规还是粗线 | `pen.width`、`edge.width` |
-| 圆角 | 直角、小圆角还是胶囊形 | `metrics.node.radius` |
-| 填充 | 浅色实底、无填充还是排线 | `fill.mode`；`color.node.fill` 的明度 |
-| 字体类别 | 无衬线、衬线、等宽还是手写 | `type.label.font` 等各文字角色 |
-| 连线 | 直角、曲线还是直线；箭头实心还是开口 | `edge.geometry`、`edge.radius`、`edge.head` |
-| 分组 | 浅色分区、虚线框、一条横线还是没有 | `group.fill`、`group.stroke` |
-| 留白 | 松还是紧 | `metrics.gap`、`metrics.rowGap`、`metrics.node.padX`、`padY` |
+| Line weight | Thin, regular, or bold | `pen.width`, `edge.width` |
+| Corner radius | Square, small round, or capsule | `metrics.node.radius` |
+| Fill | Light solid, none, or hatching | `fill.mode`; lightness of `color.node.fill` |
+| Font category | Sans, serif, monospace, or handwriting | Text roles such as `type.label.font` |
+| Edges | Right-angle, curve, or straight; filled or open arrow | `edge.geometry`, `edge.radius`, `edge.head` |
+| Grouping | Light zone, dashed box, one horizontal rule, or none | `group.fill`, `group.stroke` |
+| Spacing | Loose or tight | `metrics.gap`, `metrics.rowGap`, `metrics.node.padX`, `padY` |
 
-键的含义可以对照底画风的 `style.json`。派生包用 `extends` 继承，没写的键都沿用底画风。
+Key meanings can be checked against the base style's `style.json`. A derived pack inherits via `extends`; keys not written follow the base style.
 
-**3. 并排对照**
+**3. Compare side by side**
 
 ```bash
 fig sheet method.fig.json --styles my-lab,ml-paper-pastel --styles-dir styles --medium doc.wide
 ```
 
-把对照图和参考图放在一起看。差别明显的地方回到第 2 步改，**最多改两轮**。目标是一眼看上去是一家的，不是逐像素一样。
+Put the comparison figure and the reference side by side. Where the difference is clear, go back to step 2 and adjust; **at most two rounds**. The goal is to look like the same family at a glance, not to match pixel by pixel.
 
-**4. 写清楚取了什么**
+**4. Write down what was taken**
 
-在 `styles/my-lab/STYLE.md` 里列出哪些特征取到了、哪些用了近似值，再把这份说明给用户。
+In `styles/my-lab/STYLE.md`, list which traits were taken and which use approximations, then hand this note to the user.
 
-## 之后怎么用
+## How to use it afterward
 
-派生包放在结构文件旁边的 `styles/` 目录下时会被自动找到：
+A derived pack is found automatically when it sits in the `styles/` directory next to the structure file:
 
 ```bash
 fig finalize method.fig.json --style my-lab --medium paper.neurips
 ```
 
-放在别处用 `--styles-dir <目录>`。
+From elsewhere, use `--styles-dir <directory>`.
 
-派生画风和内置画风过同样的质量门。配色读出来以后对比度不够、色盲下分不开，回执会照常报错，这时调 `style.json` 里的颜色，不要绕过门禁。
+Derived styles pass the same quality gates as built-in ones. If the extracted palette lacks contrast or fails colorblind separation, the receipt errors out as usual; adjust the colors in `style.json` then, and do not bypass the gate.
 
-## 分寸
+## Moderation
 
-- 参考图是别人的论文图或品牌图时，只学它的视觉语言。把别人的图原样重画一遍不在这个流程里。
-- 参考图用了收费字体，换成同类别的常见字体，并在说明里写明。
-- 一张参考图只够定一个大致方向。用户有两三张时，以共同的特征为准。
+- When the reference is someone else's paper or brand figure, learn only its visual language. Redrawing someone else's figure as-is is outside this flow.
+- If the reference uses a paid font, replace it with a common font of the same category and say so in the note.
+- One reference figure sets only a rough direction. When the user has two or three, follow the traits they share.

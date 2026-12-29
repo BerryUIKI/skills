@@ -1,10 +1,10 @@
 {
-  "schema": 1, "title": "数据飞轮", "pattern": "cycle",
+  "schema": 1, "title": "Data flywheel", "pattern": "cycle",
   "nodes": [
-    { "id": "use", "label": "用户使用" }, { "id": "log", "kind": "data", "label": "行为日志" },
-    { "id": "label", "label": "自动标注" }, { "id": "train", "label": "模型训练", "focal": true },
-    { "id": "ship", "label": "上线发布" }, { "id": "hub", "kind": "store", "label": "数据湖" }
+    { "id": "use", "label": "User usage" }, { "id": "log", "kind": "data", "label": "Behavior logs" },
+    { "id": "label", "label": "Auto-labeling" }, { "id": "train", "label": "Model training", "focal": true },
+    { "id": "ship", "label": "Release to users" }, { "id": "hub", "kind": "store", "label": "Data lake" }
   ],
-  "edges": [["use", "log"], ["log", "label"], ["label", "train"], ["train", "ship"], ["ship", "use"], ["log", "hub", "沉淀"]],
+  "edges": [["use", "log"], ["log", "label"], ["label", "train"], ["train", "ship"], ["ship", "use"], ["log", "hub", "accumulate"]],
   "mainPath": ["use", "log", "label", "train", "ship"]
 }

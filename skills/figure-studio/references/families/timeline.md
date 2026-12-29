@@ -1,73 +1,73 @@
-# timeline：时间线
+# timeline: timeline
 
-事件按真实时间排在一条按比例缩放的时间轴上：线上故障复盘、版本演进、项目里程碑。不同来源（系统、团队、客户）各占一条泳道，共用同一条轴，谁先谁后、间隔多久一眼能看出来。
+Events sit on a proportionally scaled axis by real time: incident review, release evolution, project milestones. Different sources (system, team, customer) each occupy a lane sharing one axis, so who came first and how long the gap is show at a glance.
 
-## 最小写法
+## Minimal example
 
 ```json
 {
   "schema": 2,
   "kind": "timeline",
-  "title": "支付故障复盘",
+  "title": "Payment Incident Review",
   "timezone": "Asia/Shanghai",
   "lanes": [
-    { "id": "sys",  "label": "系统" },
-    { "id": "team", "label": "值班" }
+    { "id": "sys",  "label": "System" },
+    { "id": "team", "label": "On-call" }
   ],
   "events": [
-    { "id": "deploy",   "at": "2024-03-04T09:00:00+08:00", "title": "发布 v42", "lane": "sys", "kind": "deploy" },
-    { "id": "alert",    "at": "2024-03-04T09:12:00+08:00", "title": "错误率告警", "lane": "sys", "kind": "alert", "detail": "5xx 升到 8%" },
-    { "id": "page",     "at": "2024-03-04T09:15:00+08:00", "title": "呼叫值班", "lane": "team", "kind": "action" },
-    { "id": "rollback", "at": "2024-03-04T09:31:00+08:00", "title": "回滚", "lane": "team", "kind": "mitigation" },
-    { "id": "ok",       "at": "2024-03-04T09:40:00+08:00", "title": "恢复", "lane": "sys", "kind": "recovery" }
+    { "id": "deploy",   "at": "2024-03-04T09:00:00+08:00", "title": "Release v42", "lane": "sys", "kind": "deploy" },
+    { "id": "alert",    "at": "2024-03-04T09:12:00+08:00", "title": "Error-rate alert", "lane": "sys", "kind": "alert", "detail": "5xx rose to 8%" },
+    { "id": "page",     "at": "2024-03-04T09:15:00+08:00", "title": "Page on-call", "lane": "team", "kind": "action" },
+    { "id": "rollback", "at": "2024-03-04T09:31:00+08:00", "title": "Rollback", "lane": "team", "kind": "mitigation" },
+    { "id": "ok",       "at": "2024-03-04T09:40:00+08:00", "title": "Recovered", "lane": "sys", "kind": "recovery" }
   ],
-  "links": [["deploy", "alert", "引入"], ["rollback", "ok"]]
+  "links": [["deploy", "alert", "introduced"], ["rollback", "ok"]]
 }
 ```
 
-## 字段
+## Fields
 
-| 字段 | 取值 | 说明 |
+| Field | Values | Description |
 |---|---|---|
-| `lanes` | 数组，元素是字符串或 `{ id, label }` | 泳道，从上到下。不写时一条泳道 |
-| `events` | 数组 | 事件。必填 |
-| `events[].at`（或 `time`） | ISO 8601 时间戳或日期 | 发生时间。所有事件都是合法时间且不少于两个时，轴按真实间隔缩放 |
-| `events[].title`（或 `label`） | 文本 | 事件名 |
-| `events[].detail`（或 `note`） | 文本 | 补充说明 |
-| `events[].lane` | 泳道 id | 不写放第一条 |
-| `events[].kind` | 见下表 | 事件种类，决定颜色和标记 |
-| `events[].focal` `sources` | | 同 `README.md` |
-| `links` | 数组，元素是 `[from, to]`、`[from, to, "标签"]` 或 `{ from, to, label, kind }` | 事件之间的因果关系，比如「发布 → 告警」。两张卡片之间放不下标签时，后一张会移到下一行，给标签让出位置。`kind` 可选 `flow`（默认）`async` `feedback`。只连真有因果的事件，不要把所有相邻事件串起来，时间顺序轴已经表达了 |
-| `timezone` | IANA 时区，如 `Asia/Shanghai` `America/New_York` | 刻度按这个时区打印，含夏令时 |
-| `mode` | `"illustrative"` | 示意轴：事件等距排开，不按真实间隔 |
-| `axis.breaks` | `"auto"`（默认）`"none"`，或 `[["起", "止"], …]` | 截掉轴上长段的空闲：事件之间的间隔比别处大得多时，那一段画成折断记号，标出省掉了多久。不会截掉任何事件 |
-| `events[].assumed` | `true` | 推测补全的事件，虚线卡片 |
+| `lanes` | Array; items are strings or `{ id, label }` | Lanes, top to bottom. One lane when omitted. |
+| `events` | Array | Events. Required. |
+| `events[].at` (or `time`) | ISO 8601 timestamp or date | When it happened. When every event is a valid time and there are at least two, the axis scales by real interval. |
+| `events[].title` (or `label`) | Text | Event name |
+| `events[].detail` (or `note`) | Text | Supplementary note |
+| `events[].lane` | Lane id | Falls into the first lane when omitted |
+| `events[].kind` | See below | Event kind; determines color and marker |
+| `events[].focal` `sources` | | As in `README.md` |
+| `links` | Array; items are `[from, to]`, `[from, to, "label"]`, or `{ from, to, label, kind }` | Causality between events, for example "release → alert". When a label does not fit between two cards, the later one moves to the next row to make room. `kind` is one of `flow` (default) `async` `feedback`. Connect only events with real causality; do not chain every adjacent event — the time-ordered axis already expresses order. |
+| `timezone` | IANA zone such as `Asia/Shanghai` `America/New_York` | Ticks print in this zone, including DST |
+| `mode` | `"illustrative"` | Illustrative axis: events are evenly spaced, not by real interval |
+| `axis.breaks` | `"auto"` (default) `"none"`, or `[["start", "end"], …]` | Cut long idle stretches from the axis: when an interval between events is much wider than elsewhere, that segment draws a break mark showing how long was omitted. No event is ever cut. |
+| `events[].assumed` | `true` | Inferred event, dashed card |
 
-## 事件种类 `kind`
+## Event kinds `kind`
 
-| `kind` | 含义 |
+| `kind` | Meaning |
 |---|---|
-| `change`（默认）`deploy` `release` | 变更、发布 |
-| `alert` `incident` `error` | 告警、故障。`alert` 和 `error` 带错误标记，`alert` 自动标重点 |
-| `action` `mitigation` | 人的处置 |
-| `recovery` `resolved` | 恢复。`recovery` 带恢复标记 |
-| `milestone` | 里程碑 |
+| `change` (default) `deploy` `release` | Change, release |
+| `alert` `incident` `error` | Alert, incident. `alert` and `error` carry an error marker; `alert` is emphasized automatically. |
+| `action` `mitigation` | Human action |
+| `recovery` `resolved` | Recovery. `recovery` carries a recovery marker. |
+| `milestone` | Milestone |
 
-颜色按含义走：变更一色、告警和故障一色、人的处置一色、恢复一色、里程碑一色，图例里按这几类列出。按类着色的画风（`product-light` 等）把事件统一画成卡片，只靠颜色和标记区分；其余画风仍保留形状差异，作为颜色之外的第二个线索。
+Colors follow meaning: change one color, alert/incident one, human action one, recovery one, milestone one; the legend lists them by these categories. Category-colored styles (`product-light`, etc.) draw events uniformly as cards, separated only by color and marker; other styles keep shape differences as a second cue beyond color.
 
-图里有告警（或故障）又有之后的恢复时，图例下方自动印一行「影响时长：20 分 20 秒（14:02 → 14:22）」，从第一个告警算到它之后的第一个恢复。
+When the figure has an alert (or incident) and a later recovery, a line prints under the legend automatically: "Impact duration: 20m 20s (14:02 → 14:22)", measured from the first alert to the first recovery after it.
 
-## 时间和时区
+## Time and timezone
 
-- 刻度按作者的时区印，不按看图那台机器的时区：先看 `timezone`；没写就按时间戳自带的偏移（`Z`、`+08:00`）；纯日期（`2024-03-04`）当 UTC；没有偏移的时间戳按本地墙钟原样印。
-- 同一张图里的时间戳用同一种写法，最好都带偏移。
-- 去处窄时时间轴会压缩：靠得近的事件分上下两行错开，刻度变稀，泳道名移到泳道上方。
-- 有一个 `at` 不是合法时间（比如写了「第 3 天」），整条轴自动变成示意轴，事件等距排开。示意性的时间线就直接写 `"mode": "illustrative"`，读者不会误以为间隔有意义。
-- 时间戳带秒（`14:02:37`）时，刻度和影响时长也印到秒；都是整分时只印到分。
-- 刻度取读者数得过来的步长：整秒、整分、5 分、15 分、整点、整天。
+- Ticks print in the author's timezone, not the machine's: first check `timezone`; without it, use the offset carried in the timestamp (`Z`, `+08:00`); a bare date (`2024-03-04`) counts as UTC; a timestamp with no offset prints as the local wall-clock value as given.
+- Use one timestamp format in a figure, preferably all with offsets.
+- When the destination is narrow, the axis compresses: close events stagger into two rows, ticks thin out, and lane names move above the lane.
+- If one `at` is not a valid time (for example "day 3"), the whole axis becomes illustrative and events space evenly. For an illustrative timeline, write `"mode": "illustrative"` directly so readers do not mistake intervals for meaningful.
+- When timestamps carry seconds (`14:02:37`), ticks and impact duration print to the second; when all are whole minutes, they print to the minute only.
+- Ticks use a step the reader can count: whole seconds, whole minutes, 5 minutes, 15 minutes, hour, whole day.
 
-## 怎么写更清楚
+## How to write it clearly
 
-- `alert` 会自动标重点。一张图最多两个重点，告警多时只留最关键的那个是 `alert`，其余写 `incident`。
-- 复盘图把「谁做了什么」和「系统发生了什么」分两条泳道。因果关系用 `links` 连起来，只连真有因果的那几对。
-- 夜里没人值班、几十分钟没动静的复盘，不要删事件凑紧凑：`axis.breaks` 默认会把那段空闲折断。
+- `alert` is emphasized automatically. Keep to at most two emphasized per figure; with many alerts, keep the most critical as `alert` and write the rest as `incident`.
+- In a review figure, split "who did what" and "what the system did" into two lanes. Connect causality with `links`, only the pairs that truly cause one another.
+- For a review with nobody on call at night and a quiet stretch of dozens of minutes, do not delete events to tighten it: `axis.breaks` breaks that idle segment by default.

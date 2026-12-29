@@ -17,18 +17,18 @@ import { roleClassOf } from '../core/roles.mjs';
 
 const ORDER = {
   schema: 2, kind: 'architecture', title: 'Order', lang: 'zh', flow: 'right',
-  boundaries: [{ id: 'vpc', type: 'vpc', label: '生产 VPC', members: ['gw', 'order', 'stock', 'pay', 'db', 'idem'] }],
+  boundaries: [{ id: 'vpc', type: 'vpc', label: '\u751f\u4ea7 VPC', members: ['gw', 'order', 'stock', 'pay', 'db', 'idem'] }],
   components: [
-    { id: 'app', label: 'App', role: 'client' }, { id: 'gw', label: 'API 网关', role: 'gateway' },
-    { id: 'order', label: '订单服务', role: 'service', focal: true }, { id: 'stock', label: '库存服务', role: 'service' },
-    { id: 'pay', label: '支付服务', role: 'service' }, { id: 'db', label: '订单库', role: 'database' },
-    { id: 'idem', label: '幂等键', role: 'cache' }, { id: 'psp', label: '第三方支付', role: 'external' },
+    { id: 'app', label: 'App', role: 'client' }, { id: 'gw', label: 'API \u7f51\u5173', role: 'gateway' },
+    { id: 'order', label: '\u8ba2\u5355\u670d\u52a1', role: 'service', focal: true }, { id: 'stock', label: '\u5e93\u5b58\u670d\u52a1', role: 'service' },
+    { id: 'pay', label: '\u652f\u4ed8\u670d\u52a1', role: 'service' }, { id: 'db', label: '\u8ba2\u5355\u5e93', role: 'database' },
+    { id: 'idem', label: '\u5e42\u7b49\u952e', role: 'cache' }, { id: 'psp', label: '\u7b2c\u4e09\u65b9\u652f\u4ed8', role: 'external' },
   ],
   connections: [
-    { from: 'app', to: 'gw', label: 'HTTPS' }, { from: 'gw', to: 'order', label: '下单' },
-    { from: 'order', to: 'stock', label: '扣库存' }, { from: 'order', to: 'pay', label: '支付' },
-    { from: 'order', to: 'db', label: '写订单' }, { from: 'order', to: 'idem', label: '幂等键' },
-    { from: 'pay', to: 'psp', label: '渠道支付' },
+    { from: 'app', to: 'gw', label: 'HTTPS' }, { from: 'gw', to: 'order', label: '\u4e0b\u5355' },
+    { from: 'order', to: 'stock', label: '\u6263\u5e93\u5b58' }, { from: 'order', to: 'pay', label: '\u652f\u4ed8' },
+    { from: 'order', to: 'db', label: '\u5199\u8ba2\u5355' }, { from: 'order', to: 'idem', label: '\u5e42\u7b49\u952e' },
+    { from: 'pay', to: 'psp', label: '\u6e20\u9053\u652f\u4ed8' },
   ],
   mainPath: ['app', 'gw', 'order', 'pay', 'psp'],
 };
@@ -114,7 +114,7 @@ test('"near" puts a box beside the boundary that holds its partner', () => {
 });
 
 test('the requirements ledger names what fell off the figure', () => {
-  const raw = { ...ORDER, requirements: [{ need: '幂等键', by: ['idem'] }, { need: '回调', by: ['callback'] }, '灰度', { need: '审计', dropped: '另一张图' }, { need: '下单', by: ['gw->order'] }] };
+  const raw = { ...ORDER, requirements: [{ need: '\u5e42\u7b49\u952e', by: ['idem'] }, { need: '\u56de\u8c03', by: ['callback'] }, '\u7070\u5ea6', { need: '\u5ba1\u8ba1', dropped: '\u53e6\u4e00\u5f20\u56fe' }, { need: '\u4e0b\u5355', by: ['gw->order'] }] };
   const { ledger, diagnostics } = requirementsLedger(raw);
   assert.deepEqual(ledger.map((r) => r.status), ['shown', 'missing', 'missing', 'dropped', 'shown']);
   assert.equal(diagnostics.filter((d) => d.code === 'struct/dropped-requirement').length, 2);

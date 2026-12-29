@@ -1,48 +1,48 @@
-# 黑白印刷（print-grayscale）
+# Print grayscale (print-grayscale)
 
-> 只有黑、白和两档灰。类别靠形状、线型和填充图案区分，复印三遍也不会糊。
-> 参照（只学语法）：GB/T 1526 流程图符号；学位论文和基金申请书的常见图样。
+> Only black, white, and two gray steps. Categories are distinguished by shape, line style, and fill pattern; they survive three photocopies without smudging.
+> Reference (grammar only): GB/T 1526 flowchart symbols; the common diagrams in thesis and grant proposals.
 
-## 本质 / 不是什么
+## What it is / what it is not
 
-- 本质：假定这张图会被黑白激光打印机打出来，再被复印。所以不依赖任何颜色。
-- 不是把彩色图转成灰度。彩色图转灰度后，各类别往往是同一种灰。
+- Essence: assume the figure will be printed on a black-and-white laser printer and then photocopied. It therefore does not rely on any color.
+- Not a color figure converted to grayscale. After color-to-gray conversion, categories often collapse to the same gray.
 
-## 辨识信号
+## Recognition signals
 
-| 信号 | 长什么样 |
+| Signal | What it looks like |
 |---|---|
-| 衬线字 | 中文宋体，西文 Times New Roman，和正文一致 |
-| 直角方框 | 节点没有圆角，线没有圆角 |
-| 国标符号 | `data` 平行四边形，`decision` 菱形，`event` 圆角端点，`artifact` 是下沿波浪的文档 |
-| 图案填充 | `store` 斜线，`artifact` 反斜线，`actor` 网点，`data` 浅灰 |
-| 文字垫白 | 有图案的节点，文字下面垫一块白底 |
-| 粗框重点 | 重点节点只加粗边框 |
-| 虚线分组 | 分组是黑色虚线框 |
+| Serif lettering | Chinese Song, Western Times New Roman, matching the body text |
+| Right-angle boxes | Nodes have no radius, lines have no radius |
+| Standard symbols | `data` parallelogram, `decision` diamond, `event` rounded endpoint, `artifact` a document with a wavy bottom edge |
+| Pattern fill | `store` diagonal lines, `artifact` anti-diagonal, `actor` dots, `data` light gray |
+| White text pad | For patterned nodes, a white pad sits under the text |
+| Thick-border focal | Focal node only thickens its border |
+| Dashed group | Groups are black dashed frames |
 
-## 最俗的版本
+## Tasteless version
 
-所有方块都是一样的白底黑框，靠标签文字区分一切。读者要逐个读字才能分出类别。
+Every box is the same white fill with a black border, and labels carry everything. The reader must read each word to tell categories apart.
 
-## 适配
+## Fit
 
-- 去处：`thesis.cn`、`grant.nsfc`，以及任何说了「黑白打印要能看清」的场合。期刊也可以用。
-- 内容：技术路线图、流程图、系统框图。
-- 屏幕上看会觉得素，那不是它的用途。
+- Destinations: `thesis.cn`, `grant.nsfc`, and any setting that says "must be readable in black-and-white print". Also works in journals.
+- Content: technical roadmap, flowcharts, system block diagrams.
+- On screen it looks plain; that is not its purpose.
 
-## 规则
+## Rules
 
-- 颜色只有黑、白、`#ececec`、`#d4d4d4`。
-- 状态只用角标表示，不改填充。
-- 批注用黑色。
-- 节点数没有硬上限；版心放不下时回执报 `medium/physical-capacity`，按建议拆图。
+- Colors are only black, white, `#ececec`, `#d4d4d4`.
+- States are shown by corner badges only; the fill is unchanged.
+- Notes are black.
+- No hard node limit; when the text body cannot fit, the receipt reports `medium/physical-capacity`, and split the figure as suggested.
 
-## 可以改的
+## What you may change
 
-- 学校模板要求黑体时，把各文字角色的 `font` 换成 `sans`。
-- 各 `kind` 用哪种图案在 `color.patterns` 里：`none`、`tone-1`、`tone-2`、`diag`、`anti`、`dots`、`grid`。
+- If the school template requires Hei, swap the `font` of each text role to `sans`.
+- Which pattern each `kind` uses lives in `color.patterns`: `none`, `tone-1`, `tone-2`, `diag`, `anti`, `dots`, `grid`.
 
-## 坑
+## Pitfalls
 
-- 图案只适合面积不太小的节点。标签很短的小节点上，斜线会和文字抢。
-- 一张图里用到的图案不要超过三种，再多就花了。
+- Patterns suit nodes that are not too small. On tiny nodes with short labels, diagonal lines compete with the text.
+- Use no more than three patterns in one figure; more gets busy.

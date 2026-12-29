@@ -166,7 +166,7 @@ For edit-and-see, use `fig preview arch.fig.json`: listens only on `127.0.0.1`, 
 
 ```json
 { "code": "medium/physical-capacity", "subject": "fig",
-  "message": "Natural layout needs 970.7 × 587.6 pt at 18 pt minimum font floor, exceeding 幻灯片 16:9's physical width (864 pt).",
+  "message": "Natural layout needs 970.7 × 587.6 pt at 18 pt minimum font floor, exceeding the slides 16:9 physical width (864 pt).",
   "fixes": [{ "op": "flow", "value": "down" }, { "op": "shorten", "maxUnits": 6 }, { "op": "move-to-caption" }, { "op": "split-figure" }, { "op": "medium", "value": "web.interactive" }] }
 ```
 
@@ -273,7 +273,7 @@ Elements align by `id`, so don't change ids between versions. Base what you say 
 
 ## Chinese and handwritten fonts
 
-- Chinese line breaking follows kinsoku rules; spacing between Chinese and Latin text is automatic — `模型 A` and `模型A` render the same.
+- Chinese line breaking follows kinsoku rules; spacing between Chinese and Latin text is automatic — a CJK term beside a Latin letter (`[CJK] A` vs `[CJK]A`) renders the same either way.
 - The hand-drawn style uses the bundled Patrick Hand for Latin letters. The Chinese handwriting font "Xiaolai" is 22 MB and not bundled; when missing, Chinese falls back to a system Kai-style font output as real text, and the receipt raises `type/font-fallback`.
 - If the user wants genuinely handwritten Chinese, get consent before downloading (OFL license, hash-verified, stored in the user cache): `fig fonts install xiaolai` shows instructions; add `--yes` after the user agrees.
 

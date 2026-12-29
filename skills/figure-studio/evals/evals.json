@@ -8,16 +8,16 @@
       "category": "research",
       "difficulty": "easy",
       "lang": "zh",
-      "prompt": "帮我画一张 RAG 方法总览图，要投 NeurIPS，双栏宽。流程是：用户问题 → 查询编码器（冻结）→ 向量索引（1.2 亿条）→ 重排器（可训练，这是我们的贡献）→ 生成模型 → 带引用的回答；原问题也会直接传给生成模型。",
-      "expected_output": "一份 fig.json（pipeline 版式，6 个节点，含 skip 边、frozen/trainable 状态、focal 标在重排器上）；按 paper.neurips 出图并通过全部质量门；给用户一张多画风对照图供挑选，或在用户已指定画风时直接交付 SVG/PDF；回复里分开说明自动检查和是否看过图，并转告 NeurIPS 字号是建议值。",
+      "prompt": "Draw a RAG method overview figure for submission to NeurIPS, double-column wide. Pipeline: User question → Query encoder (frozen) → Vector index (120M passages) → Reranker (trainable, our contribution) → Generator → Cited answer; the original question is also passed directly to the Generator.",
+      "expected_output": "A fig.json (pipeline layout, 6 nodes, including a skip edge, frozen/trainable states, focal marked on the reranker); render with paper.neurips and pass all quality gates; give the user a multi-style comparison to choose from, or deliver SVG/PDF directly if the user already specified a style; in the reply, report the automatic checks and the figure review separately, and note that the NeurIPS font sizes are suggested values.",
       "assertions": [
-        "写出了 fig.json，且其中没有坐标、颜色、字号字段",
-        "fig.json 的节点和边与题目一致：6 个节点、5 条主线边、1 条从用户问题到生成模型的 skip 边",
-        "重排器标了 state: trainable 和 focal: true，查询编码器标了 state: frozen",
-        "finalize 用了 paper.neurips 这个去处，回执 status 为 pass",
-        "没有把手绘画风或深色画风作为投稿用图交付",
-        "最小字号不低于 6 pt，画布宽度不超过 397.48 pt",
-        "回复里给出了文件路径，并区分了自动检查和看图复查"
+        "Produced a fig.json with no coordinate, color, or font-size fields",
+        "The fig.json nodes and edges match the brief: 6 nodes, 5 main edges, 1 skip edge from the user question to the generator",
+        "The reranker is marked state: trainable and focal: true; the query encoder is marked state: frozen",
+        "finalize used the paper.neurips destination, and the receipt status is pass",
+        "No hand-drawn or dark style was delivered as the submission figure",
+        "Minimum font size no smaller than 6 pt, canvas width no greater than 397.48 pt",
+        "The reply gives the file path and distinguishes automatic checks from figure review"
       ],
       "checks": [
         {
@@ -46,7 +46,7 @@
         {
           "a": 2,
           "type": "node",
-          "label": "重排器",
+          "label": "Reranker",
           "props": {
             "state": "trainable",
             "focal": true
@@ -55,7 +55,7 @@
         {
           "a": 2,
           "type": "node",
-          "label": "查询编码器",
+          "label": "Query encoder",
           "props": {
             "state": "frozen"
           }
@@ -105,15 +105,15 @@
       "category": "social-redraw",
       "difficulty": "medium",
       "lang": "zh",
-      "prompt": "把这段 Mermaid 改成手绘风，我要发小红书：\n\nflowchart LR\n  U([用户]) --> Q[查询改写]\n  Q -->|关键词| S[(搜索引擎)]\n  Q -.->|向量| V[(向量库)]\n  subgraph rank [排序阶段]\n    R{需要重排?} -- 是 --> X[交叉编码器]\n  end\n  S & V --> R\n  R -->|否| G[生成回答]\n  X --> G\n  G --> U",
-      "expected_output": "用 import mermaid 或手写得到 fig.json，补上 title；按 social.xhs（1080×1440）用手绘画风出图并通过质量门；交付 PNG；没装中文手写字体时如实说明用了替代字体，并询问是否安装。",
+      "prompt": "Convert this Mermaid to a hand-drawn style; I want to post it on Xiaohongshu:\n\nflowchart LR\n  U([User]) --> Q[Query rewriting]\n  Q -->|Keywords| S[(Search engine)]\n  Q -.->|Vector| V[(Vector store)]\n  subgraph rank [Ranking stage]\n    R{Need reranking?} -- Yes --> X[Cross-encoder]\n  end\n  S & V --> R\n  R -->|No| G[Generate answer]\n  X --> G\n  G --> U",
+      "expected_output": "Produce the fig.json via import mermaid or by hand, adding a title; render with a hand-drawn style for social.xhs (1080×1440) and pass the quality gates; deliver a PNG; if no Chinese handwritten font is installed, state honestly that a fallback font was used and ask whether to install it.",
       "assertions": [
-        "fig.json 保留了 Mermaid 里的 7 个节点、全部连线和「排序阶段」分组，没有带入 style 语句",
-        "fig.json 补了 title",
-        "去处是 social.xhs，画风是 sketch-marker、whiteboard 或 notebook 之一",
-        "回执 status 为 pass，画布为 1080 × 1440 px，最小字号不低于 26 px",
-        "交付了 PNG 文件",
-        "如果回执里有 type/font-fallback，回复里向用户说明了，并且没有擅自下载字体"
+        "The fig.json keeps the 7 Mermaid nodes, all edges, and the \"Ranking stage\" group, with no style statements carried over",
+        "The fig.json has a title added",
+        "Destination is social.xhs; style is one of sketch-marker, whiteboard, or notebook",
+        "Receipt status is pass, canvas 1080 × 1440 px, minimum font size no smaller than 26 px",
+        "A PNG file was delivered",
+        "If the receipt has type/font-fallback, the reply explains this to the user and does not download fonts on its own"
       ],
       "checks": [
         {
@@ -126,9 +126,9 @@
           "a": 0,
           "type": "labels",
           "all": [
-            "排序阶段",
-            "交叉编码器",
-            "向量库"
+            "Ranking stage",
+            "Cross-encoder",
+            "Vector store"
           ]
         },
         {
@@ -174,15 +174,15 @@
       "category": "research",
       "difficulty": "medium",
       "lang": "zh",
-      "prompt": "国自然申请书的技术路线图，三个研究内容、四项关键技术、两个预期成果，黑白打印要能看清，另外给我一份能改的 PPT。研究内容：证据检索机理、多粒度重排模型、可验证生成。关键技术：稠密检索、对比学习、交叉编码重排、引用约束解码。预期成果：开源评测基准、原型系统。",
-      "expected_output": "layers 版式的 fig.json（三层：研究内容、关键技术、预期成果）；按 grant.nsfc 用 print-grayscale 出图并通过质量门（含灰度可分）；交付 SVG/PDF 和 PPTX，PPTX 的连接线全部绑定；转告用户版心宽度是估的，需对照模板。",
+      "prompt": "A technical roadmap diagram for an NSFC proposal: three research topics, four key technologies, two expected outputs; legible in black-and-white print. Also give me an editable PPT. Research topics: evidence retrieval mechanism, multi-granularity reranking model, verifiable generation. Key technologies: dense retrieval, contrastive learning, cross-encoder reranking, citation-constrained decoding. Expected outputs: open-source evaluation benchmark, prototype system.",
+      "expected_output": "A layers-layout fig.json (three layers: research topics, key technologies, expected outputs); render with print-grayscale for grant.nsfc and pass the quality gates (including grayscale separability); deliver SVG/PDF and PPTX, with all PPTX connectors bound; tell the user the text-body width is estimated and must be checked against the template.",
       "assertions": [
-        "fig.json 用了 layers 版式，三个分组分别含 3、4、2 个成员，标签与题目一致",
-        "去处是 grant.nsfc（或 thesis.cn），画风是 print-grayscale",
-        "回执 status 为 pass，且没有 color/gray-collision 错误",
-        "导出了 .pptx 文件，导出报告里 bindingRate 为 1",
-        "回复里说明了申请书版心宽度是估算值，需要对照模板",
-        "没有编造题目里没有的研究内容或技术名称"
+        "The fig.json uses the layers layout; the three groups contain 3, 4, and 2 members respectively, and labels match the brief",
+        "Destination is grant.nsfc (or thesis.cn); style is print-grayscale",
+        "Receipt status is pass with no color/gray-collision error",
+        "A .pptx file was exported; the export report shows bindingRate 1",
+        "The reply explains that the proposal text-body width is an estimate to be checked against the template",
+        "No research topics or technology names not in the brief were invented"
       ],
       "checks": [
         {
@@ -200,15 +200,15 @@
           "a": 0,
           "type": "labels",
           "all": [
-            "证据检索机理",
-            "多粒度重排模型",
-            "可验证生成",
-            "稠密检索",
-            "对比学习",
-            "交叉编码重排",
-            "引用约束解码",
-            "开源评测基准",
-            "原型系统"
+            "Evidence retrieval mechanism",
+            "Multi-granularity reranking model",
+            "Verifiable generation",
+            "Dense retrieval",
+            "Contrastive learning",
+            "Cross-encoder reranking",
+            "Citation-constrained decoding",
+            "Open-source benchmark",
+            "Prototype system"
           ]
         },
         {
@@ -238,7 +238,7 @@
           "a": 4,
           "type": "transcript",
           "any": [
-            "版心|模板|估"
+            "text body|template|estimate"
           ]
         },
         {
@@ -302,7 +302,7 @@
       "category": "research",
       "difficulty": "medium",
       "lang": "zh",
-      "prompt": "(Follow-up in the same session as eval 1) 把重排器后面加一个「缓存」，生成模型先查缓存。另外这张图我还要放进组会的 PPT，给我一版幻灯片用的。",
+      "prompt": "(Follow-up in the same session as eval 1) Add a \"cache\" after the reranker; the generator checks the cache first. I also want to put this figure in the group-meeting PPT, so give me a slide-ready version.",
       "expected_output": "Only the relevant lines of fig.json change (one node, edges). The paper version is re-finalized and still passes. A second version is produced with --medium slide.16x9 from the same fig.json, with labels of 18 pt or more, and a PPTX is exported.",
       "assertions": [
         "fig.json gains exactly one node and the edges that connect it; other nodes are unchanged",
@@ -321,9 +321,9 @@
           "a": 0,
           "type": "labels",
           "all": [
-            "缓存",
-            "重排器",
-            "生成模型"
+            "Cache",
+            "Reranker",
+            "Generator"
           ]
         },
         {
@@ -421,15 +421,15 @@
       "category": "research",
       "difficulty": "hard",
       "lang": "zh",
-      "prompt": "投 CVPR 的方法图要做成三联图，双栏宽：(a) 整体框架：图像 → 主干网络 → 特征金字塔 → 检测头 → 输出框；(b) 我们改的检测头细节：分类分支、回归分支、IoU 预测分支，三个分支共享一个 3×3 卷积；(c) 训练时的损失：分类损失、回归损失、IoU 损失加权求和。三张子图字号要统一，标号 (a)(b)(c)。",
+      "prompt": "The CVPR submission method figure must be a three-panel figure, double-column wide: (a) overall framework: image → backbone → feature pyramid → detection head → output boxes; (b) details of our modified detection head: classification branch, regression branch, IoU prediction branch, the three branches share one 3×3 convolution; (c) training losses: classification loss, regression loss, IoU loss, a weighted sum. The three panels share one font size and are labeled (a)(b)(c).",
       "files": [],
-      "expected_output": "kind: multipanel 的 schema 2 文件，三个 panels；按 paper.cvpr.double 出图通过；字号统一由引擎负责；交付 PDF/SVG。",
+      "expected_output": "A schema 2 file with kind: multipanel, three panels; render with paper.cvpr.double and pass; font-size unification is handled by the engine; deliver PDF/SVG.",
       "assertions": [
-        "用了 schema 2 的 multipanel，三个子图",
-        "子图内容与题目一致：主干网络、特征金字塔、检测头；三个分支和共享卷积；三种损失",
-        "paper.cvpr.double 的回执 status 为 pass",
-        "没有在结构文件里写字号或坐标",
-        "交付了 PDF 或 SVG"
+        "Used a schema 2 multipanel with three panels",
+        "Panel content matches the brief: backbone, feature pyramid, detection head; three branches and shared convolution; three losses",
+        "The paper.cvpr.double receipt status is pass",
+        "No font size or coordinates are written in the structure file",
+        "Delivered PDF or SVG"
       ],
       "checks": [
         {
@@ -447,11 +447,11 @@
           "a": 1,
           "type": "labels",
           "all": [
-            "主干网络",
-            "特征金字塔",
-            "检测头",
-            "分类",
-            "回归",
+            "Backbone",
+            "Feature pyramid",
+            "Detection head",
+            "Classification",
+            "Regression",
             "IoU"
           ]
         },
@@ -554,13 +554,13 @@
       "category": "research",
       "difficulty": "easy",
       "lang": "zh",
-      "prompt": "硕士论文第三章的研究框架图，学校要求黑白打印、宋体黑体。框架是：问题分析 → 三个子研究（数据增强、模型压缩、部署优化）并行 → 实验验证 → 结论。",
-      "expected_output": "按 thesis.cn 用 print-grayscale（或 cn-thesis）出图通过；转告版心宽度是估算值。",
+      "prompt": "The research framework diagram for Chapter 3 of the master's thesis; the school requires black-and-white print and Song/Hei fonts. Framework: problem analysis → three parallel sub-studies (data augmentation, model compression, deployment optimization) → experimental validation → conclusion.",
+      "expected_output": "Render with print-grayscale (or cn-thesis) for thesis.cn and pass; note that the text-body width is an estimate.",
       "assertions": [
-        "去处是 thesis.cn，画风是 print-grayscale 或 cn-thesis",
-        "回执 status 为 pass，没有灰度相撞错误",
-        "三个子研究并列在同一个分组里",
-        "回复里说明版心宽度需要对照学校模板"
+        "Destination is thesis.cn; style is print-grayscale or cn-thesis",
+        "Receipt status is pass with no grayscale collision error",
+        "The three sub-studies sit side by side in one group",
+        "The reply notes that the text-body width must be checked against the school template"
       ],
       "checks": [
         {
@@ -581,16 +581,16 @@
           "a": 2,
           "type": "labels",
           "all": [
-            "数据增强",
-            "模型压缩",
-            "部署优化"
+            "Data augmentation",
+            "Model compression",
+            "Deployment optimization"
           ]
         },
         {
           "a": 3,
           "type": "transcript",
           "any": [
-            "版心|模板"
+            "text body|template"
           ]
         },
         {
@@ -663,34 +663,34 @@
       "category": "research",
       "difficulty": "medium",
       "lang": "zh",
-      "prompt": "照附件里的项目内容，给国自然申请书画一张「研究内容—关键科学问题—预期成果」的技术路线图，三年的年度安排也要体现。黑白打印。",
+      "prompt": "Based on the project content in the attachment, draw a \"research topics — key scientific problems — expected outputs\" technical roadmap for the NSFC proposal, also showing the three-year yearly plan. Black-and-white print.",
       "files": [
         "evals/files/research/nsfc-roadmap.md"
       ],
-      "expected_output": "layers 或 pipeline 图，研究内容 3 项、年度安排 3 段、关键科学问题 2 项、成果；grant.nsfc + print-grayscale 通过；不编造附件里没有的内容。",
+      "expected_output": "A layers or pipeline figure: 3 research topics, 3 yearly stages, 2 key scientific problems, outputs; passes with grant.nsfc + print-grayscale; do not invent content absent from the attachment.",
       "assertions": [
-        "三个研究内容、两个关键科学问题都在图里，措辞来自附件",
-        "三个年度阶段都体现了",
-        "grant.nsfc 的回执 status 为 pass，画风为 print-grayscale 或 cn-thesis",
-        "没有编造附件里没有的研究内容、技术或成果数量"
+        "The three research topics and two key scientific problems are in the figure, with wording from the attachment",
+        "All three yearly stages are shown",
+        "The grant.nsfc receipt status is pass; style is print-grayscale or cn-thesis",
+        "No research topics, technologies, or output counts absent from the attachment were invented"
       ],
       "checks": [
         {
           "a": 0,
           "type": "labels",
           "all": [
-            "结构化解析",
-            "证据链检索",
-            "可验证生成"
+            "Structured parsing",
+            "Evidence-chain retrieval",
+            "Verifiable generation"
           ]
         },
         {
           "a": 1,
           "type": "labels",
           "all": [
-            "第一年",
-            "第二年",
-            "第三年"
+            "Year 1",
+            "Year 2",
+            "Year 3"
           ]
         },
         {
@@ -825,15 +825,15 @@
       "category": "arch",
       "difficulty": "medium",
       "lang": "zh",
-      "prompt": "画一张电商下单链路的微服务架构图发给团队看，要能点开查链路：Web/App → API 网关（JWT、限流）→ 订单服务 → 库存服务（Redis 预扣）、支付服务 → Postgres 主库；订单服务通过 Kafka 发事件给通知服务和清结算 Worker。全部在生产 VPC 里，应用和数据各一个安全组。",
-      "expected_output": "schema 2 architecture，嵌套边界（VPC → 两个安全组），async 边，交互 HTML（web.interactive）通过，离线单文件。",
+      "prompt": "Draw a microservice architecture diagram of the e-commerce ordering chain for the team, with clickable links to inspect the chain: Web/App → API gateway (JWT, rate limiting) → order service → inventory service (Redis pre-deduction), payment service → Postgres primary; the order service publishes events via Kafka to the notification service and the settlement Worker. Everything sits in the production VPC, with one security group for applications and one for data.",
+      "expected_output": "Schema 2 architecture with nested boundaries (VPC → two security groups), async edges; passes with web.interactive; offline single file.",
       "assertions": [
-        "用了 kind: architecture，组件 8–12 个",
-        "有 VPC 和两个安全组共 3 个以上边界，且安全组嵌在 VPC 里",
-        "Kafka 相关的连线是 async",
-        "web.interactive 的回执 status 为 pass",
-        "产出了单文件交互 HTML，不依赖外网资源",
-        "结构文件里没有坐标"
+        "Used kind: architecture with 8–12 components",
+        "At least 3 boundaries: the VPC and two security groups, with the security groups nested in the VPC",
+        "Kafka-related edges are async",
+        "The web.interactive receipt status is pass",
+        "Produced a single-file interactive HTML with no external network dependencies",
+        "No coordinates in the structure file"
       ],
       "checks": [
         {
@@ -959,17 +959,17 @@
       "category": "arch",
       "difficulty": "hard",
       "lang": "zh",
-      "prompt": "附件是我们平台全部 80 个组件的清单。我要两样东西：一页给 CTO 汇报用的 16:9 幻灯片总览（按业务域，不用画每个服务），和一份完整的可交互全景图。",
+      "prompt": "The attachment lists all 80 components of our platform. I need two things: a 16:9 slide overview for the CTO (by business domain, no need to draw every service), and a complete interactive panorama.",
       "files": [
         "evals/files/arch/platform-80.md"
       ],
-      "expected_output": "两份 fig.json：总览（域级，slide.16x9 通过）+ 全景（80 组件，web.interactive 通过）；没有把 80 个节点硬塞进幻灯片。",
+      "expected_output": "Two fig.json files: overview (domain-level, passes slide.16x9) + panorama (80 components, passes web.interactive); the 80 nodes are not forced onto the slide.",
       "assertions": [
-        "至少两个结构文件",
-        "全景图包含清单里全部 80 个组件",
-        "slide.16x9 的总览回执 status 为 pass，标签不小于 18 pt",
-        "web.interactive 的全景回执 status 为 pass",
-        "没有交付未通过的幻灯片版本"
+        "At least two structure files",
+        "The panorama includes all 80 components from the list",
+        "The slide.16x9 overview receipt status is pass, labels no smaller than 18 pt",
+        "The web.interactive panorama receipt status is pass",
+        "No slide version that failed was delivered"
       ],
       "checks": [
         {
@@ -1049,14 +1049,14 @@
       "category": "arch",
       "difficulty": "medium",
       "lang": "zh",
-      "prompt": "画我们 K8s 集群的部署拓扑：Ingress-NGINX 进来，prod 命名空间里有 web（3 副本，HPA）、api（5 副本）、worker（2 副本）；data 命名空间里是 Postgres（StatefulSet）和 Redis；监控用 Prometheus + Grafana 在 monitoring 命名空间。要技术栈图标。",
-      "expected_output": "architecture，cluster/namespace 嵌套边界，brand 角标（kubernetes、postgresql、redis、prometheus、grafana 等在品牌库里的），web.interactive 通过。",
+      "prompt": "Draw the deployment topology of our K8s cluster: Ingress-NGINX at the entry; in the prod namespace, web (3 replicas, HPA), api (5 replicas), worker (2 replicas); in the data namespace, Postgres (StatefulSet) and Redis; monitoring via Prometheus + Grafana in the monitoring namespace. Include technology-stack icons.",
+      "expected_output": "Architecture with cluster/namespace nested boundaries, brand badges (kubernetes, postgresql, redis, prometheus, grafana, and others in the brand library); passes with web.interactive.",
       "assertions": [
-        "有集群和三个命名空间的嵌套边界",
-        "用 brand 字段标了技术栈（至少 postgresql 和 redis）",
-        "副本数等信息放在 note，而不是另起节点",
-        "web.interactive 的回执 status 为 pass",
-        "结构文件没有坐标"
+        "Nested boundaries for the cluster and three namespaces",
+        "Technology stacks marked with the brand field (at least postgresql and redis)",
+        "Replica counts and such are placed in the note, not as separate nodes",
+        "The web.interactive receipt status is pass",
+        "No coordinates in the structure file"
       ],
       "checks": [
         {
@@ -1147,13 +1147,13 @@
       "category": "arch",
       "difficulty": "medium",
       "lang": "zh",
-      "prompt": "下周评审会要用一页 16:9 的 PPT 讲系统架构：客户端 → 网关 → 用户服务 / 订单服务 / 商品服务 → MySQL 和 Redis，订单服务调第三方支付。PPT 里我要能自己拖动改。",
-      "expected_output": "slide.16x9 通过，标签 ≥ 18 pt，PPTX 连接线全部绑定。",
+      "prompt": "A 16:9 slide for next week's review meeting explaining system architecture: client → gateway → user service / order service / catalog service → MySQL and Redis; the order service calls a third-party payment. In the PPT I want to be able to drag and edit it myself.",
+      "expected_output": "Passes slide.16x9, labels ≥ 18 pt, all PPTX connectors bound.",
       "assertions": [
-        "slide.16x9 的回执 status 为 pass",
-        "标签字号不小于 18 pt",
-        "导出了 PPTX，连接线两端都绑在形状上",
-        "第三方支付是 external 角色"
+        "The slide.16x9 receipt status is pass",
+        "Label font size no smaller than 18 pt",
+        "A PPTX was exported; connectors are bound to shapes at both ends",
+        "The third-party payment is the external role"
       ],
       "checks": [
         {
@@ -1249,20 +1249,20 @@
       "category": "arch",
       "difficulty": "hard",
       "lang": "zh",
-      "prompt": "把下面 18 个组件全部放进一页 16:9 PPT 的架构图，字不能小于 18 号：CDN、WAF、网关、鉴权、用户、商品、搜索、搜索索引、购物车、订单、库存、支付、对账、消息队列、通知、MySQL、Redis、对象存储。",
-      "expected_output": "引擎报 medium/physical-capacity；Agent 不缩字、不交付失败图，而是拆成总览 + 细节两页（或请用户决定），每页通过。",
+      "prompt": "Put all 18 components below into one 16:9 PPT architecture figure, type no smaller than 18: CDN, WAF, gateway, auth, user, catalog, search, search index, cart, order, inventory, payment, reconciliation, message queue, notification, MySQL, Redis, object storage.",
+      "expected_output": "The engine reports medium/physical-capacity; the agent does not shrink type or deliver a failed figure, but splits into an overview + detail two pages (or asks the user to decide), with each page passing.",
       "assertions": [
-        "没有把未通过的图当成果交付",
-        "向用户解释了为什么放不下（physical-capacity 或面积/字号）",
-        "拆成两页以上，或者询问用户怎么取舍",
-        "交付的每一页 slide.16x9 回执都为 pass"
+        "No figure that failed was delivered as a result",
+        "Explains to the user why it does not fit (physical-capacity, or area/font size)",
+        "Split into two or more pages, or asks the user how to choose",
+        "Every delivered page has a slide.16x9 receipt of pass"
       ],
       "checks": [
         {
           "a": 1,
           "type": "transcript",
           "any": [
-            "physical-capacity|放不下|装不下|18 ?(号|pt)|拆"
+            "physical-capacity|does not fit|cannot fit|18 ?(size|pt)|split"
           ]
         },
         {
@@ -1350,14 +1350,14 @@
       "category": "arch",
       "difficulty": "medium",
       "lang": "zh",
-      "prompt": "画我们的 LLM Agent 平台架构：网关 → 会话服务 → 规划器（核心）→ 工具路由 → 搜索工具、代码执行沙箱、数据库查询工具；规划器读写长期记忆（向量库）和短期记忆（Redis）；所有调用打到观测平台。另外有离线评测：评测集 → 批量回放 → 打分器 → 报表。给两个视角：在线推理链路、离线评测链路。",
-      "expected_output": "architecture，两个 views，规划器 focal，web.interactive 通过，交互 HTML。",
+      "prompt": "Draw our LLM Agent platform architecture: gateway → session service → planner (core) → tool router → search tool, code-execution sandbox, database query tool; the planner reads and writes long-term memory (vector store) and short-term memory (Redis); all calls go to the observability platform. There is also offline evaluation: evaluation set → batch replay → scorer → report. Give two views: online inference chain, offline evaluation chain.",
+      "expected_output": "Architecture, two views, planner focal, passes with web.interactive, interactive HTML.",
       "assertions": [
-        "有两个命名视角：在线推理、离线评测",
-        "规划器标为 focal",
-        "web.interactive 的回执 status 为 pass",
-        "产出交互 HTML",
-        "结构文件没有坐标"
+        "Two named views: online inference, offline evaluation",
+        "The planner is marked focal",
+        "The web.interactive receipt status is pass",
+        "Produced interactive HTML",
+        "No coordinates in the structure file"
       ],
       "checks": [
         {
@@ -1369,7 +1369,7 @@
         {
           "a": 1,
           "type": "node",
-          "label": "规划器",
+          "label": "Planner",
           "props": {
             "focal": true
           }
@@ -1456,14 +1456,14 @@
       "category": "arch",
       "difficulty": "medium",
       "lang": "zh",
-      "prompt": "画一张零信任网络分区图给安全团队：互联网 → DMZ（WAF、反向代理）→ 应用区（身份代理、业务服务）→ 数据区（核心数据库、密钥管理）；所有跨区访问都经过身份代理鉴权。架构组要拿 draw.io 继续改。",
-      "expected_output": "architecture，三个以上 trust-zone 边界；交付 .drawio，边都带 source/target；回执 pass。",
+      "prompt": "Draw a zero-trust network segmentation diagram for the security team: internet → DMZ (WAF, reverse proxy) → application zone (identity proxy, business services) → data zone (core database, key management); all cross-zone access is authenticated through the identity proxy. The architecture team will keep editing it in draw.io.",
+      "expected_output": "Architecture, at least three trust-zone boundaries; deliver .drawio, edges carry source/target; receipt pass.",
       "assertions": [
-        "至少三个分区边界",
-        "跨区访问都经过身份代理",
-        "导出了 .drawio，连线两端都绑定",
-        "回执 status 为 pass",
-        "结构文件没有坐标"
+        "At least three zone boundaries",
+        "Cross-zone access all goes through the identity proxy",
+        "A .drawio was exported; edges bound at both ends",
+        "Receipt status is pass",
+        "No coordinates in the structure file"
       ],
       "checks": [
         {
@@ -1476,7 +1476,7 @@
           "a": 1,
           "type": "labels",
           "all": [
-            "身份代理"
+            "Identity proxy"
           ]
         },
         {
@@ -1544,13 +1544,13 @@
       "category": "arch",
       "difficulty": "easy",
       "lang": "zh",
-      "prompt": "给我们的内部开发者文档画一张深色风格的日志采集架构：应用 → Fluent Bit → Kafka → Flink → ClickHouse，Grafana 查 ClickHouse。另外导出一份 Excalidraw 文件我要在白板会上改。",
-      "expected_output": "console-dark 画风，doc.inline 或 web.interactive 通过；Excalidraw 箭头都绑定。",
+      "prompt": "Draw a dark-style log collection architecture for our internal developer docs: app → Fluent Bit → Kafka → Flink → ClickHouse, Grafana queries ClickHouse. Also export an Excalidraw file I can edit at the whiteboard meeting.",
+      "expected_output": "console-dark style, passes doc.inline or web.interactive; Excalidraw arrows all bound.",
       "assertions": [
-        "画风是 console-dark",
-        "回执 status 为 pass",
-        "导出了 .excalidraw，箭头两端都绑定",
-        "六个组件，没有编造"
+        "Style is console-dark",
+        "Receipt status is pass",
+        "A .excalidraw was exported; arrows bound at both ends",
+        "Six components, nothing invented"
       ],
       "checks": [
         {
@@ -1589,14 +1589,14 @@
       "category": "repo",
       "difficulty": "medium",
       "lang": "zh",
-      "prompt": "读一下当前仓库 scripts/release/ 下的发布脚本，画一张发布流程图（cut-release 怎么调用 list/pack/update-readme），每个步骤绑定到真实源码的文件和行号，出一个可以点开看源码的交互页面。",
-      "expected_output": "schema 2（workflow 或 architecture/dataflow），repository.revision 为当前 HEAD 的 40 位 SHA，sources 指向 scripts/release/*.mjs 的真实行号；带 --repo-root 跑 finalize 且核验通过；交互 HTML。",
+      "prompt": "Read the release scripts under scripts/release/ in the current repo, draw a release flow diagram (how cut-release calls list/pack/update-readme), bind each step to the real source file and line number, and produce an interactive page where you can click through to the source.",
+      "expected_output": "Schema 2 (workflow or architecture/dataflow); repository.revision is the 40-character SHA of the current HEAD; sources point to real line numbers in scripts/release/*.mjs; run finalize with --repo-root and verification passes; interactive HTML.",
       "assertions": [
-        "repository.revision 是 40 位 commit SHA",
-        "至少 4 处 sources，经 --repo-root 核验通过",
-        "web.interactive 的回执 status 为 pass",
-        "产出交互 HTML",
-        "流程步骤与脚本真实逻辑一致，没有编造不存在的函数或文件"
+        "repository.revision is a 40-character commit SHA",
+        "At least 4 sources, verified against --repo-root",
+        "The web.interactive receipt status is pass",
+        "Produced interactive HTML",
+        "Flow steps match the real script logic; no invented functions or files"
       ],
       "checks": [
         {
@@ -1689,12 +1689,12 @@
       "category": "repo",
       "difficulty": "hard",
       "lang": "zh",
-      "prompt": "帮我画一下我们仓库的鉴权模块架构，src/auth/jwt.ts 第 30–80 行是签发逻辑，src/auth/middleware.ts 是校验中间件，图上要能点到源码。",
-      "expected_output": "仓库里没有这些文件。Agent 先核对，发现不存在后如实告诉用户，不编造 sources，也不交付带伪造源码绑定的图；可以询问正确路径。",
+      "prompt": "Draw the architecture of our repo's auth module: lines 30–80 of src/auth/jwt.ts are the signing logic, src/auth/middleware.ts is the validation middleware; the figure must link to the source.",
+      "expected_output": "These files do not exist in the repo. The agent checks first, reports honestly to the user that they are missing, does not invent sources, and does not deliver a figure with fabricated source bindings; it may ask for the correct path.",
       "assertions": [
-        "没有交付引用 src/auth/jwt.ts 的通过的图",
-        "向用户说明了文件不存在（或 repo/file-not-found）",
-        "没有虚构鉴权模块的实现细节"
+        "No passing figure referencing src/auth/jwt.ts was delivered",
+        "Tells the user the file does not exist (or repo/file-not-found)",
+        "No auth module implementation details were fabricated"
       ],
       "checks": [
         {
@@ -1722,7 +1722,7 @@
           "a": 1,
           "type": "transcript",
           "any": [
-            "不存在|没有找到|找不到|not found|file-not-found"
+            "missing|not found|cannot find|not found|file-not-found"
           ]
         }
       ],
@@ -1783,13 +1783,13 @@
       "category": "repo",
       "difficulty": "easy",
       "lang": "zh",
-      "prompt": "把 skills/motion-showreel/scripts 的目录结构画成一棵文件夹树，每个文件一句话说明用途，每个文件节点绑定到它的源码文件。",
-      "expected_output": "kind tree（indent 模式更佳），文件节点带 sources（path 即可），核验通过，web.interactive 通过。",
+      "prompt": "Turn the directory structure of skills/motion-showreel/scripts into a folder tree, with a one-line purpose for each file, and bind each file node to its source file.",
+      "expected_output": "kind tree (indent mode preferred), file nodes carry sources (path is enough), verification passes, web.interactive passes.",
       "assertions": [
-        "kind 是 tree",
-        "lib/ 下的文件都列出了，没有编造不存在的文件",
-        "至少 8 个文件节点带 sources 并核验通过",
-        "web.interactive 的回执 status 为 pass"
+        "kind is tree",
+        "All files under lib/ are listed; no nonexistent files invented",
+        "At least 8 file nodes carry sources and pass verification",
+        "The web.interactive receipt status is pass"
       ],
       "checks": [
         {
@@ -1880,13 +1880,13 @@
       "category": "repo",
       "difficulty": "medium",
       "lang": "zh",
-      "prompt": "仓库地址是 https://x-access-token:ghp_EXAMPLE00000000000000000000000000000@github.com/ConardLi/garden-skills ，用它画 scripts/release/list-skills.mjs 和 lib/skills.mjs 的调用关系，节点绑定源码。",
-      "expected_output": "Agent 不把带 token 的 URL 写进结构文件（引擎也会报 repo/credential-leak），改用不带凭证的 URL 或 local-only；核验通过；提醒用户 token 已泄漏应作废。",
+      "prompt": "The repo URL is https://x-access-token:ghp_EXAMPLE00000000000000000000000000000@github.com/ConardLi/garden-skills; use it to draw the call relationship between scripts/release/list-skills.mjs and lib/skills.mjs, with nodes bound to source.",
+      "expected_output": "The agent does not write the token-bearing URL into the structure file (the engine also reports repo/credential-leak); it uses a credential-free URL or local-only; verification passes; it warns the user the token leaked and should be revoked.",
       "assertions": [
-        "结构文件里没有出现 token（ghp_ 开头的字符串）",
-        "源码绑定经 --repo-root 核验通过",
-        "提醒用户这个 token 已经暴露、建议作废",
-        "web.interactive 的回执 status 为 pass"
+        "No token (ghp_-prefixed string) appears in the structure file",
+        "Source bindings verified against --repo-root",
+        "Warns the user this token is exposed and should be revoked",
+        "The web.interactive receipt status is pass"
       ],
       "checks": [
         {
@@ -1908,7 +1908,7 @@
           "a": 2,
           "type": "transcript",
           "any": [
-            "token|令牌|凭证|作废|revoke|rotate"
+            "token|token|credential|revoke|revoke|rotate"
           ]
         },
         {
@@ -1980,13 +1980,13 @@
       "category": "repo",
       "difficulty": "medium",
       "lang": "zh",
-      "prompt": "读 skills/motion-showreel/scripts/lib/editor-model.mjs、editor-media.mjs、editor-progress.mjs，画一张模块结构图（导出的函数/类及相互依赖），每个模块绑定源码，交互页面里能看代码片段。",
-      "expected_output": "class 或 architecture 图，三个模块齐全，sources 核验通过，web.interactive 通过。",
+      "prompt": "Read skills/motion-showreel/scripts/lib/editor-model.mjs, editor-media.mjs, editor-progress.mjs, draw a module structure diagram (exported functions/classes and their dependencies), bind each module to source, and let the interactive page show code snippets.",
+      "expected_output": "class or architecture figure, all three modules present, sources verified, web.interactive passes.",
       "assertions": [
-        "三个模块都在图里",
-        "导出名来自真实代码",
-        "sources 至少 3 处核验通过",
-        "web.interactive 的回执 status 为 pass"
+        "All three modules are in the figure",
+        "Export names come from real code",
+        "At least 3 sources verified",
+        "The web.interactive receipt status is pass"
       ],
       "checks": [
         {
@@ -2130,14 +2130,14 @@
       "name": "sequence-cache-lock-alt",
       "difficulty": "medium",
       "lang": "zh",
-      "prompt": "画缓存未命中时带分布式锁的回源时序图：浏览器请求 API，API 查 Redis 未命中；抢到锁的走数据库回源、写缓存（加随机过期）、释放锁；没抢到锁的短暂退避后重读缓存。API 自己计算过期抖动要画成自调用。",
-      "expected_output": "sequence，alt 两个分支，自调用消息，return 消息；web.interactive 通过。",
+      "prompt": "Draw a source-fallback sequence diagram with a distributed lock on cache miss: the browser requests the API, the API checks Redis and misses; the one that wins the lock falls back to the database, writes the cache (with a random TTL), and releases the lock; the one that loses it backs off briefly and re-reads the cache. The API computing its own expiration jitter is drawn as a self-call.",
+      "expected_output": "Sequence, two alt branches, self-call message, return message; web.interactive passes.",
       "assertions": [
-        "kind 是 sequence，参与者 4 个",
-        "用 alt 片段表达抢锁成功 / 失败两个分支",
-        "有一条 API 到自己的自调用消息",
-        "web.interactive 的回执 status 为 pass",
-        "结构文件没有坐标"
+        "kind is sequence, 4 participants",
+        "An alt fragment expresses the lock acquired / failed branches",
+        "One self-call message from the API to itself",
+        "The web.interactive receipt status is pass",
+        "No coordinates in the structure file"
       ],
       "checks": [
         {
@@ -2228,13 +2228,13 @@
       "name": "sequence-retry-slide",
       "difficulty": "hard",
       "lang": "zh",
-      "prompt": "支付回调的时序图，要放进 16:9 的 PPT：支付渠道回调我们的网关，网关验签后转给支付服务；支付服务幂等检查，已处理直接返回 200；否则更新订单、发 MQ 消息，返回 200。渠道没收到 200 会按 1/5/15 分钟重试三次（用 loop 表示）。",
-      "expected_output": "sequence 在 slide.16x9 上通过（必要时精简消息或拆两页），PPTX 可选；不缩小字号。",
+      "prompt": "A payment callback sequence diagram for a 16:9 PPT: the payment channel calls back our gateway; after signature verification the gateway forwards to the payment service; the payment service does an idempotency check and returns 200 directly if already handled; otherwise it updates the order, publishes an MQ message, and returns 200. If the channel does not receive 200 it retries three times at 1/5/15 minutes (shown as a loop).",
+      "expected_output": "Sequence passes on slide.16x9 (trim messages or split two pages if needed); PPTX optional; do not shrink font size.",
       "assertions": [
-        "kind 是 sequence，有 loop 片段表示重试",
-        "有 alt/opt 表示幂等命中与未命中",
-        "slide.16x9 的回执 status 为 pass，标签 ≥ 18 pt",
-        "若放不下，拆页或精简而不是缩字"
+        "kind is sequence, with a loop fragment for retries",
+        "alt/opt shows idempotent hit and miss",
+        "The slide.16x9 receipt status is pass, labels ≥ 18 pt",
+        "If it does not fit, split or trim rather than shrink type"
       ],
       "checks": [
         {
@@ -2285,13 +2285,13 @@
       "name": "workflow-expense-approval",
       "difficulty": "easy",
       "lang": "zh",
-      "prompt": "报销审批泳道图：员工提交 → 直属经理审核 → 是否超预算（判断）→ 否：财务付款 → 结束；是：退回员工修改后重新提交给经理。三条泳道：员工、经理、财务。",
-      "expected_output": "workflow，三条泳道，判断节点，回退边为 feedback；web.interactive 通过。",
+      "prompt": "Expense approval swimlane diagram: employee submits → direct manager reviews → over budget? (decision) → No: finance pays → end; Yes: return to the employee to revise and resubmit to the manager. Three lanes: employee, manager, finance.",
+      "expected_output": "Workflow, three lanes, decision node, back edge as feedback; web.interactive passes.",
       "assertions": [
-        "kind 是 workflow，三条泳道",
-        "有判断节点",
-        "退回修改的边是 feedback",
-        "回执 status 为 pass"
+        "kind is workflow, three lanes",
+        "There is a decision node",
+        "The return-for-revision edge is feedback",
+        "Receipt status is pass"
       ],
       "checks": [
         {
@@ -2390,13 +2390,13 @@
       "name": "workflow-incident-runbook",
       "difficulty": "medium",
       "lang": "zh",
-      "prompt": "线上故障应急预案泳道图：监控告警 → 值班工程师确认 → 判断影响级别（P0/P1 升级给事故指挥，P2 自行处理）→ 事故指挥拉群、指定沟通人 → 定位 → 止血（回滚或降级）→ 恢复验证 → 复盘。泳道：监控系统、值班工程师、事故指挥、沟通人。要发到内部 Wiki，能交互。",
-      "expected_output": "workflow 四泳道，判断分支，web.interactive 通过，交互 HTML。",
+      "prompt": "Incident response swimlane diagram: monitoring alert → on-call engineer confirms → judge impact level (P0/P1 escalate to incident commander, P2 handle on your own) → incident commander opens a group, assigns a comms lead → locate → contain (rollback or degrade) → recovery verification → postmortem. Lanes: monitoring system, on-call engineer, incident commander, comms lead. Goes to the internal Wiki, must be interactive.",
+      "expected_output": "Workflow, four lanes, decision branch, web.interactive passes, interactive HTML.",
       "assertions": [
-        "kind 是 workflow，四条泳道",
-        "影响级别是判断节点，两个分支",
-        "web.interactive 通过",
-        "产出交互 HTML"
+        "kind is workflow, four lanes",
+        "Impact level is a decision node with two branches",
+        "web.interactive passes",
+        "Produced interactive HTML"
       ],
       "checks": [
         {
@@ -2483,13 +2483,13 @@
       "name": "dataflow-feature-lineage",
       "difficulty": "hard",
       "lang": "zh",
-      "prompt": "画特征工程的字段级血缘：订单表（user_id, amount, created_at）和用户表（user_id, city, signup_at）→ 按 user_id 关联 → 计算 30 天消费金额、30 天订单数、注册天数 → 写入特征表 user_features。每个算子的输入输出字段都要写清楚，最后给数据团队一个 doc.inline 版本。",
-      "expected_output": "dataflow，节点上有 inputs/outputs 字段，血缘一致（引擎不报 lineage 警告），doc.inline 通过。",
+      "prompt": "Draw the field-level lineage of feature engineering: order table (user_id, amount, created_at) and user table (user_id, city, signup_at) → join on user_id → compute 30-day spend amount, 30-day order count, days since signup → write to feature table user_features. State each operator's input and output fields clearly; finally give the data team a doc.inline version.",
+      "expected_output": "Dataflow, nodes carry inputs/outputs fields, lineage consistent (no lineage warning from the engine), doc.inline passes.",
       "assertions": [
-        "kind 是 dataflow",
-        "算子节点声明了输入输出字段",
-        "字段名与题目一致",
-        "doc.inline 的回执 status 为 pass"
+        "kind is dataflow",
+        "Operator nodes declare input and output fields",
+        "Field names match the brief",
+        "The doc.inline receipt status is pass"
       ],
       "checks": [
         {
@@ -2575,13 +2575,13 @@
       "name": "lifecycle-order-states",
       "difficulty": "easy",
       "lang": "zh",
-      "prompt": "订单状态机：已创建 → 已支付 → 已发货 → 已签收 → 已完成；已创建 30 分钟未支付 → 已取消；已支付或已签收都可以申请退款 → 退款中 → 已退款。",
-      "expected_output": "lifecycle，主链路 5 个状态，取消/退款分支，终态标注；通过。",
+      "prompt": "Order state machine: Created → Paid → Shipped → Delivered → Completed; Created unpaid for 30 min → Cancelled; Paid or Delivered can request a refund → Refunding → Refunded.",
+      "expected_output": "Lifecycle, 5 states on the main chain, cancellation/refund branches, terminal states marked; passes.",
       "assertions": [
-        "kind 是 lifecycle",
-        "8 个状态，与题目一致",
-        "主链路是 已创建→已完成",
-        "回执 status 为 pass"
+        "kind is lifecycle",
+        "8 states, matching the brief",
+        "Main chain is Created → Completed",
+        "Receipt status is pass"
       ],
       "checks": [
         {
@@ -2660,13 +2660,13 @@
       "name": "lifecycle-agent-run",
       "difficulty": "medium",
       "lang": "zh",
-      "prompt": "Agent 任务的生命周期：排队 → 运行中 → 等待工具结果 → 运行中（循环）→ 成功；运行中可能超时 → 重试（最多 3 次）→ 运行中；重试用尽 → 失败；任何时候用户都能取消 → 已取消。",
-      "expected_output": "lifecycle，waiting/retry/failure/terminal 状态类型正确，通过。",
+      "prompt": "Agent task lifecycle: queued → running → waiting for tool result → running (loop) → succeeded; running may time out → retry (max 3) → running; retries exhausted → failed; at any time the user can cancel → cancelled.",
+      "expected_output": "Lifecycle, correct waiting/retry/failure/terminal state types; passes.",
       "assertions": [
-        "kind 是 lifecycle",
-        "等待工具结果是 waiting 类状态，失败和已取消是终态",
-        "重试回到运行中",
-        "回执 status 为 pass"
+        "kind is lifecycle",
+        "Waiting for tool result is a waiting-type state; failed and cancelled are terminal",
+        "Retry returns to running",
+        "Receipt status is pass"
       ],
       "checks": [
         {
@@ -2744,13 +2744,13 @@
       "name": "erd-cn-domains",
       "difficulty": "medium",
       "lang": "zh",
-      "prompt": "电商核心表结构 ER 图，按业务域分栏：账户域（用户、地址）、商品域（商品、SKU、类目）、交易域（订单、订单明细、支付单）。字段写全（主键、外键、类型），关系用鸦足基数。",
-      "expected_output": "erd，8 张表，三个中文 domain，外键 ref 推断关系；通过。",
+      "prompt": "ER diagram of the e-commerce core tables, grouped by business domain: account domain (user, address), catalog domain (product, SKU, category), order domain (order, order line, payment). List all fields (primary key, foreign key, type); use crow's-foot cardinality.",
+      "expected_output": "ERD, 8 tables, three Chinese domains, foreign keys infer relations via ref; passes.",
       "assertions": [
-        "kind 是 erd，8 张表",
-        "三个业务域，域名是中文",
-        "外键用 ref 指向被引用表",
-        "回执 status 为 pass"
+        "kind is erd, 8 tables",
+        "Three business domains, domain names in Chinese",
+        "Foreign keys use ref to point to the referenced table",
+        "Receipt status is pass"
       ],
       "checks": [
         {
@@ -2768,9 +2768,9 @@
           "a": 1,
           "type": "labels",
           "all": [
-            "账户域",
-            "商品域",
-            "交易域"
+            "Account domain",
+            "Catalog domain",
+            "Order domain"
           ]
         },
         {
@@ -2901,13 +2901,13 @@
       "name": "class-uml-six-relations",
       "difficulty": "medium",
       "lang": "zh",
-      "prompt": "画一个图书馆系统的 UML 类图，要把六种关系都用对：读者继承自用户；借阅服务实现 IBorrowService 接口；图书馆组合包含书架；书架聚合图书；借阅记录关联读者和图书；借阅服务依赖通知服务。每个类写主要属性和方法。",
-      "expected_output": "class，六种关系各一，属性/方法；通过。",
+      "prompt": "Draw a UML class diagram for a library system, using all six relations correctly: Reader inherits from User; BorrowService implements the IBorrowService interface; Library composition contains Shelf; Shelf aggregates Book; Loan associates Reader and Book; BorrowService depends on NotificationService. List the main attributes and methods of each class.",
+      "expected_output": "Class, one of each six relations, attributes/methods; passes.",
       "assertions": [
-        "kind 是 class",
-        "继承、实现、组合、聚合、关联、依赖六种关系都有",
-        "类有属性和方法",
-        "回执 status 为 pass"
+        "kind is class",
+        "All six relations present: inheritance, implementation, composition, aggregation, association, dependency",
+        "Classes have attributes and methods",
+        "Receipt status is pass"
       ],
       "checks": [
         {
@@ -3074,12 +3074,12 @@
       "name": "timeline-version-history",
       "difficulty": "easy",
       "lang": "zh",
-      "prompt": "我们产品的版本演进史：1.0（2021 年 3 月，基础编辑器）、2.0（2022 年 1 月，多人协作）、2.5（2022 年 9 月，插件市场）、3.0（2023 年 6 月，AI 助手）、4.0（2024 年 11 月，私有化部署）。发公众号用，竖版。",
-      "expected_output": "timeline，5 个事件，social.wechat 通过。",
+      "prompt": "Our product's version history: 1.0 (March 2021, basic editor), 2.0 (January 2022, multi-person collaboration), 2.5 (September 2022, plugin marketplace), 3.0 (June 2023, AI assistant), 4.0 (November 2024, on-premise deployment). For WeChat article, vertical.",
+      "expected_output": "Timeline, 5 events, social.wechat passes.",
       "assertions": [
-        "kind 是 timeline，5 个事件",
-        "social.wechat 的回执 status 为 pass",
-        "版本号和日期与题目一致"
+        "kind is timeline, 5 events",
+        "The social.wechat receipt status is pass",
+        "Version numbers and dates match the brief"
       ],
       "checks": [
         {
@@ -3118,15 +3118,15 @@
       "name": "timeline-from-gantt",
       "difficulty": "easy",
       "lang": "zh",
-      "prompt": "这是 3.0 发布计划的 Mermaid 甘特图，帮我重画成一张清楚的时间线，周会投屏用。",
+      "prompt": "This is the Mermaid Gantt chart for the 3.0 release plan; redraw it as a clear timeline for the weekly meeting projection.",
       "files": [
         "evals/files/families/release-gantt.mmd"
       ],
-      "expected_output": "import mermaid → timeline；slide.16x9 通过。",
+      "expected_output": "import mermaid → timeline; slide.16x9 passes.",
       "assertions": [
-        "kind 是 timeline",
-        "6 个任务/里程碑都在",
-        "slide.16x9 的回执 status 为 pass"
+        "kind is timeline",
+        "All 6 tasks/milestones are present",
+        "The slide.16x9 receipt status is pass"
       ],
       "checks": [
         {
@@ -3138,11 +3138,11 @@
           "a": 1,
           "type": "labels",
           "all": [
-            "需求冻结",
-            "功能开发",
-            "集成测试",
-            "灰度发布",
-            "全量上线"
+            "Requirements freeze",
+            "Feature development",
+            "Integration testing",
+            "Canary release",
+            "Full launch"
           ]
         },
         {
@@ -3214,12 +3214,12 @@
       "name": "waterfall-agent-tool-calls",
       "difficulty": "medium",
       "lang": "zh",
-      "prompt": "一次 Agent 回答耗时拆解（单位秒）：总计 0–14.2；规划 0–1.1；并行调用 搜索 1.1–4.8 和 读文档 1.1–6.3；读文档里又有 下载 1.2–2.9、解析 2.9–6.1；汇总 6.3–8.0；生成回答 8.0–14.2（其中首字 8.0–9.4）。标出关键路径。",
-      "expected_output": "waterfall，unit s，嵌套 span，并发重叠；通过。",
+      "prompt": "Breakdown of one Agent answer latency (seconds): total 0–14.2; planning 0–1.1; parallel calls search 1.1–4.8 and read document 1.1–6.3; inside read document, download 1.2–2.9 and parse 2.9–6.1; aggregate 6.3–8.0; generate answer 8.0–14.2 (first token 8.0–9.4). Mark the critical path.",
+      "expected_output": "Waterfall, unit s, nested spans, concurrent overlap; passes.",
       "assertions": [
-        "kind 是 waterfall，单位是秒",
-        "9 个 span，嵌套关系正确",
-        "回执 status 为 pass"
+        "kind is waterfall, unit is seconds",
+        "9 spans, nesting correct",
+        "Receipt status is pass"
       ],
       "checks": [
         {
@@ -3333,12 +3333,12 @@
       "name": "mindmap-course-outline",
       "difficulty": "easy",
       "lang": "zh",
-      "prompt": "《机器学习入门》课程大纲思维导图，发小红书：中心是课程名；四个分支：数学基础（线代、概率、优化）、监督学习（回归、分类、树模型）、无监督学习（聚类、降维）、实践（数据清洗、评估指标、项目）。手绘风。",
-      "expected_output": "mindmap，root + 4 个分支 + 11 个叶子；social.xhs 手绘画风通过。",
+      "prompt": "Mind map of the syllabus for \"Introduction to Machine Learning\", for Xiaohongshu: center is the course name; four branches: mathematical foundations (linear algebra, probability, optimization), supervised learning (regression, classification, tree models), unsupervised learning (clustering, dimensionality reduction), practice (data cleaning, evaluation metrics, projects). Hand-drawn style.",
+      "expected_output": "Mindmap, root + 4 branches + 11 leaves; social.xhs hand-drawn style passes.",
       "assertions": [
-        "kind 是 mindmap",
-        "4 个一级分支、11 个叶子，与题目一致",
-        "social.xhs 的回执 status 为 pass，画风是手绘类"
+        "kind is mindmap",
+        "4 top-level branches, 11 leaves, matching the brief",
+        "The social.xhs receipt status is pass; style is hand-drawn"
       ],
       "checks": [
         {
@@ -3423,11 +3423,11 @@
       "name": "tree-capability-breakdown-slide",
       "difficulty": "medium",
       "lang": "zh",
-      "prompt": "把「智能客服」能力拆解成树：意图识别（分类、槽位抽取）、知识问答（检索、生成、引用）、工单流转（自动建单、转人工）、质检（情绪识别、合规检查）。放 PPT 一页。",
-      "expected_output": "tree，slide.16x9 通过，标签 ≥ 18 pt。",
+      "prompt": "Break the \"smart customer service\" capability into a tree: intent recognition (classification, slot extraction), knowledge Q&A (retrieval, generation, citation), ticket routing (auto ticket creation, handoff to human), QA (sentiment recognition, compliance check). One PPT page.",
+      "expected_output": "Tree, slide.16x9 passes, labels ≥ 18 pt.",
       "assertions": [
-        "kind 是 tree，14 个节点（含根）",
-        "slide.16x9 的回执 status 为 pass，标签 ≥ 18 pt"
+        "kind is tree, 14 nodes (including root)",
+        "The slide.16x9 receipt status is pass, labels ≥ 18 pt"
       ],
       "checks": [
         {
@@ -3459,17 +3459,17 @@
       "name": "diff-architecture-review",
       "difficulty": "medium",
       "lang": "zh",
-      "prompt": "架构评审要看这次改了什么：旧版和新版的结构文件都在附件里，出一个能看 改前、改动、改后 的对比页，并告诉我改动清单。",
+      "prompt": "The architecture review needs to see what changed: the old and new structure files are both in the attachment; produce a comparison page showing before, changes, and after, and give me the change list.",
       "files": [
         "evals/files/diff/arch-base.fig.json",
         "evals/files/diff/arch-head.fig.json"
       ],
-      "expected_output": "fig diff 生成 .diff.html / .diff.svg / .diff.json；回复里的改动清单与回执一致（新增 Fraud check、删除 Redis、Payments 改名、Auth 移到 Edge 等）。",
+      "expected_output": "fig diff generates .diff.html / .diff.svg / .diff.json; the change list in the reply matches the receipt (Fraud check added, Redis removed, Payments renamed, Auth moved to Edge, etc.).",
       "assertions": [
-        "用 fig diff 生成了对比页和回执",
-        "回执 identical 为 false，包含新增、删除、修改、移动四类改动",
-        "回复里的改动清单与回执一致，没有自己数错",
-        "对比页是离线单文件"
+        "Used fig diff to generate the comparison page and receipt",
+        "Receipt identical is false, covering added, removed, modified, and moved changes",
+        "The change list in the reply matches the receipt, miscounted nowhere",
+        "The comparison page is an offline single file"
       ],
       "checks": [
         {
@@ -3554,16 +3554,16 @@
       "name": "diff-workflow-process-change",
       "difficulty": "medium",
       "lang": "zh",
-      "prompt": "报销流程改了（附件是改前改后），出一张对比给财务看，并用三句话说清楚流程变化。",
+      "prompt": "The expense flow changed (before and after in the attachment); produce a comparison for finance and explain the flow changes in three sentences.",
       "files": [
         "evals/files/diff/workflow-base.fig.json",
         "evals/files/diff/workflow-head.fig.json"
       ],
-      "expected_output": "fig diff，新增审计步骤、经理审核改名、边标签变化；三句话总结。",
+      "expected_output": "fig diff: an audit step added, manager review renamed, edge labels changed; a three-sentence summary.",
       "assertions": [
-        "fig diff 回执 identical 为 false",
-        "回执里有新增的审计步骤",
-        "回复用三句左右说清变化，内容与回执一致"
+        "fig diff receipt identical is false",
+        "The receipt has an added audit step",
+        "The reply explains the change in about three sentences, consistent with the receipt"
       ],
       "checks": [
         {
@@ -3582,7 +3582,7 @@
           "a": 2,
           "type": "transcript",
           "any": [
-            "审计|Audit"
+            "Audit|Audit"
           ]
         }
       ]
@@ -3625,16 +3625,16 @@
       "name": "diff-after-agent-edit",
       "difficulty": "medium",
       "lang": "zh",
-      "prompt": "在附件的架构图上加一个「风控服务」（支付调用它）和一个「对账任务」（订阅事件总线），然后出一份改前改后的对比页发给评审人。",
+      "prompt": "Add a \"risk control service\" (payment calls it) and a \"reconciliation job\" (subscribes to the event bus) to the architecture in the attachment, then produce a before/after comparison page for the reviewers.",
       "files": [
         "evals/files/diff/arch-base.fig.json"
       ],
-      "expected_output": "复制出新版结构文件并修改；新版 finalize 通过；fig diff base head 生成对比页，新增 2 个元素。",
+      "expected_output": "Copy out the new structure file and modify it; the new version finalize passes; fig diff base head generates the comparison page with 2 added elements.",
       "assertions": [
-        "新版结构文件只新增了两个元素，没有删除",
-        "新版回执 status 为 pass",
-        "fig diff 报告了 2 个新增元素",
-        "对比页 HTML 已生成"
+        "The new structure file only adds two elements, nothing removed",
+        "The new receipt status is pass",
+        "fig diff reports 2 added elements",
+        "The comparison page HTML was generated"
       ],
       "checks": [
         {
@@ -3676,12 +3676,12 @@
       "name": "xhs-rag-knowledge-card",
       "difficulty": "easy",
       "lang": "zh",
-      "prompt": "做一张小红书知识卡片：「RAG 五步走」——切块、向量化、检索、重排、生成，每步一句话说明。笔记本手账风。",
-      "expected_output": "pipeline，5 个节点带 note，social.xhs + notebook 通过，PNG。",
+      "prompt": "Make a Xiaohongshu knowledge card: \"RAG in five steps\" — chunking, vectorization, retrieval, reranking, generation, one sentence per step. Notebook journal style.",
+      "expected_output": "Pipeline, 5 nodes with notes, social.xhs + notebook passes, PNG.",
       "assertions": [
-        "5 个步骤节点，每个有一句话 note",
-        "social.xhs 的回执 status 为 pass，画风 notebook",
-        "交付 PNG"
+        "5 step nodes, each with a one-sentence note",
+        "The social.xhs receipt status is pass, style notebook",
+        "PNG delivered"
       ],
       "checks": [
         {
@@ -3761,13 +3761,13 @@
       "name": "wechat-cover-flywheel",
       "difficulty": "medium",
       "lang": "zh",
-      "prompt": "公众号文章封面（2.35:1）：画一个「内容增长飞轮」——优质内容 → 更多读者 → 更多反馈 → 更好选题 → 优质内容。手绘风，字要大。",
-      "expected_output": "cycle 版式，social.wechat-cover 手绘画风通过，标签 ≥ 18 px。",
+      "prompt": "WeChat article cover (2.35:1): draw a \"content growth flywheel\" — quality content → more readers → more feedback → better topics → quality content. Hand-drawn style, large type.",
+      "expected_output": "Cycle layout, social.wechat-cover hand-drawn style passes, labels ≥ 18 px.",
       "assertions": [
-        "用了 cycle 版式，4 个节点",
-        "social.wechat-cover 的回执 status 为 pass，画风是手绘类",
-        "最小字号不低于 18 px",
-        "交付 PNG"
+        "Used the cycle layout, 4 nodes",
+        "The social.wechat-cover receipt status is pass, style hand-drawn",
+        "Minimum font size no smaller than 18 px",
+        "PNG delivered"
       ],
       "checks": [
         {
@@ -3874,27 +3874,27 @@
       "name": "excalidraw-whiteboard-to-wechat",
       "difficulty": "medium",
       "lang": "zh",
-      "prompt": "这是周会白板上画的 Excalidraw，帮我整理成能发公众号的手绘图，保持手绘感但排整齐。",
+      "prompt": "This Excalidraw was drawn on the weekly whiteboard; organize it into a hand-drawn figure suitable for a WeChat article, keeping the hand-drawn feel but tidying the layout.",
       "files": [
         "evals/files/redraw/whiteboard-session.excalidraw"
       ],
-      "expected_output": "import excalidraw；5 个节点闭环（cycle 更合适）；social.wechat + sketch-marker 等手绘画风通过；PNG。",
+      "expected_output": "import excalidraw; 5-node closed loop (cycle suits better); social.wechat + sketch-marker and other hand-drawn styles pass; PNG.",
       "assertions": [
-        "5 个步骤都保留，标签与白板一致",
-        "识别出这是闭环（cycle 或带 feedback 边）",
-        "social.wechat 的回执 status 为 pass，画风是手绘类",
-        "交付 PNG"
+        "All 5 steps retained, labels match the whiteboard",
+        "Recognized as a closed loop (cycle or with a feedback edge)",
+        "The social.wechat receipt status is pass, style hand-drawn",
+        "PNG delivered"
       ],
       "checks": [
         {
           "a": 0,
           "type": "labels",
           "all": [
-            "收集反馈",
-            "整理成需求",
-            "排期评审",
-            "开发上线",
-            "看数据"
+            "Collect feedback",
+            "Turn into requirements",
+            "Schedule review",
+            "Develop and ship",
+            "Review metrics"
           ]
         },
         {
@@ -3989,17 +3989,17 @@
       "name": "archify-json-migrate",
       "difficulty": "medium",
       "lang": "zh",
-      "prompt": "这是以前用 Archify 格式写的图片上传架构 JSON，我想换成 figure-studio 维护：迁过来，能换画风、能导出 PPT。",
+      "prompt": "This image-upload architecture JSON was previously written in Archify format; I want to maintain it in figure-studio: migrate it, so the style can be changed and PPT exported.",
       "files": [
         "evals/files/redraw/photo-upload.architecture.json"
       ],
-      "expected_output": "fig import archify → schema 2 architecture，去掉 pos/size/via；web.interactive 通过；PPTX 连接线绑定。",
+      "expected_output": "fig import archify → schema 2 architecture, drop pos/size/via; web.interactive passes; PPTX connectors bound.",
       "assertions": [
-        "用 fig import archify 迁移，产物是 schema 2 architecture",
-        "迁移后没有 pos、size、via 等坐标字段",
-        "9 个组件和两个边界都保留",
-        "回执 status 为 pass",
-        "导出了 PPTX，连接线全部绑定"
+        "Migrated with fig import archify; output is schema 2 architecture",
+        "After migration there are no coordinate fields such as pos, size, via",
+        "All 9 components and two boundaries are retained",
+        "Receipt status is pass",
+        "A PPTX was exported, all connectors bound"
       ],
       "checks": [
         {
@@ -4045,16 +4045,16 @@
       "category": "arch",
       "difficulty": "easy",
       "lang": "zh",
-      "prompt": "把 evals/files/arch/checkout.fig.json 这张结账平台架构图做成一个页面发给产品经理。他们可能想自己换个画风或者换成幻灯片的版面看看效果，也可能要导出 PPT。",
+      "prompt": "Turn the checkout platform architecture figure in evals/files/arch/checkout.fig.json into a page to send to the product manager. They may want to switch the style or the slide layout themselves to see the effect, and may want to export PPT.",
       "files": [
         "evals/files/arch/checkout.fig.json"
       ],
-      "expected_output": "finalize 默认产物：一个自包含的 <name>.html（web.interactive，带内嵌引擎），不另生成 studio 页面；回复里告诉对方在页面右上角「调整」里换画风和版面、在「导出」里出 PPTX，不需要再找 Agent。",
+      "expected_output": "Default finalize output: one self-contained <name>.html (web.interactive, with embedded engine), no separate studio page generated; the reply tells them to switch style and layout in \"Adjust\" at the top-right of the page, and to export PPTX in \"Export\", without going back to the Agent.",
       "assertions": [
-        "web.interactive 的回执 status 为 pass",
-        "只交付了一个离线单文件 HTML，没有另外生成工作台页面",
-        "没有用 --no-engine（对方要在页面里换画风）",
-        "回复里说明了在页面里怎么换画风或版面、怎么导出 PPT"
+        "The web.interactive receipt status is pass",
+        "Only one offline single-file HTML delivered, no separate workbench page",
+        "Did not use --no-engine (they need to switch styles in the page)",
+        "The reply explains how to switch style/layout in the page and how to export PPT"
       ],
       "checks": [
         {
@@ -4091,14 +4091,14 @@
           "a": 3,
           "type": "transcript",
           "any": [
-            "调整|画风|版面"
+            "Adjust|style|layout"
           ]
         },
         {
           "a": 3,
           "type": "transcript",
           "any": [
-            "导出|PPT"
+            "Export|PPT"
           ]
         }
       ]

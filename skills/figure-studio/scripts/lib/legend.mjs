@@ -12,27 +12,27 @@ import { pathToD, roundRectPath, polyPath, ellipsePath, fmt, round } from './uti
 import { pathEl } from './pens.mjs';
 
 const KIND_NAMES = {
-  module: ['模块', 'Module'], data: ['数据', 'Data'], store: ['存储', 'Store'], actor: ['角色', 'Actor'],
-  decision: ['判断', 'Decision'], event: ['事件', 'Event'], external: ['外部', 'External'], operator: ['运算', 'Operator'],
-  artifact: ['产物', 'Artifact'], control: ['网关/安全', 'Gateway / security'],
+  module: ['\u6a21\u5757', 'Module'], data: ['\u6570\u636e', 'Data'], store: ['\u5b58\u50a8', 'Store'], actor: ['\u89d2\u8272', 'Actor'],
+  decision: ['\u5224\u65ad', 'Decision'], event: ['\u4e8b\u4ef6', 'Event'], external: ['\u5916\u90e8', 'External'], operator: ['\u8fd0\u7b97', 'Operator'],
+  artifact: ['\u4ea7\u7269', 'Artifact'], control: ['\u7f51\u5173/\u5b89\u5168', 'Gateway / security'],
 };
 const EDGE_NAMES = {
-  flow: ['调用/流向', 'Call / flow'], async: ['异步', 'Async'], security: ['安全/鉴权', 'Security'], feedback: ['回路', 'Loop back'],
-  return: ['返回', 'Return'], skip: ['跳过', 'Skip'], contains: ['包含', 'Contains'], emphasis: ['强调', 'Emphasis'],
+  flow: ['\u8c03\u7528/\u6d41\u5411', 'Call / flow'], async: ['\u5f02\u6b65', 'Async'], security: ['\u5b89\u5168/\u9274\u6743', 'Security'], feedback: ['\u56de\u8def', 'Loop back'],
+  return: ['\u8fd4\u56de', 'Return'], skip: ['\u8df3\u8fc7', 'Skip'], contains: ['\u5305\u542b', 'Contains'], emphasis: ['\u5f3a\u8c03', 'Emphasis'],
 };
 // A plain line means different things in different figures.
 const FLOW_NAMES = {
-  lifecycle: ['状态转移', 'Transition'], workflow: ['流转', 'Flow'], sequence: ['请求/调用', 'Call'], dataflow: ['数据流', 'Data flow'],
-  pipeline: ['流向', 'Flow'], erd: ['关系', 'Relationship'], class: ['继承/关联', 'Inheritance / association'], timeline: ['因果', 'Leads to'],
+  lifecycle: ['\u72b6\u6001\u8f6c\u79fb', 'Transition'], workflow: ['\u6d41\u8f6c', 'Flow'], sequence: ['\u8bf7\u6c42/\u8c03\u7528', 'Call'], dataflow: ['\u6570\u636e\u6d41', 'Data flow'],
+  pipeline: ['\u6d41\u5411', 'Flow'], erd: ['\u5173\u7cfb', 'Relationship'], class: ['\u7ee7\u627f/\u5173\u8054', 'Inheritance / association'], timeline: ['\u56e0\u679c', 'Leads to'],
 };
 // Dashed lines too: an optional relation in an ER diagram, a realization or
 // dependency in a class diagram.
-const ASYNC_NAMES = { erd: ['可选关系（可为空）', 'Optional relation'], class: ['实现/依赖', 'Realization / dependency'], sequence: ['异步消息', 'Async message'] };
+const ASYNC_NAMES = { erd: ['\u53ef\u9009\u5173\u7cfb（\u53ef\u4e3a\u7a7a）', 'Optional relation'], class: ['\u5b9e\u73b0/\u4f9d\u8d56', 'Realization / dependency'], sequence: ['\u5f02\u6b65\u6d88\u606f', 'Async message'] };
 const WORDS = {
-  title: ['图例', 'Legend'], main: ['①② 主线顺序', '①② main path, in order'], focal: ['重点', 'Focus'],
-  assumed: ['待确认（推测补全）', 'Assumed, to confirm'], error: ['出错/超时', 'Error / timeout'], critical: ['★ 关键路径', '★ Critical path'],
-  pii: ['含个人信息', 'Contains PII'], trainable: ['可训练', 'Trainable'], frozen: ['冻结', 'Frozen'], active: ['活跃', 'Active'],
-  retry: ['重试', 'Retry'],
+  title: ['\u56fe\u4f8b', 'Legend'], main: ['①② \u4e3b\u7ebf\u987a\u5e8f', '①② main path, in order'], focal: ['\u91cd\u70b9', 'Focus'],
+  assumed: ['\u5f85\u786e\u8ba4（\u63a8\u6d4b\u8865\u5168）', 'Assumed, to confirm'], error: ['\u51fa\u9519/\u8d85\u65f6', 'Error / timeout'], critical: ['★ \u5173\u952e\u8def\u5f84', '★ Critical path'],
+  pii: ['\u542b\u4e2a\u4eba\u4fe1\u606f', 'Contains PII'], trainable: ['\u53ef\u8bad\u7ec3', 'Trainable'], frozen: ['\u51bb\u7ed3', 'Frozen'], active: ['\u6d3b\u8dc3', 'Active'],
+  retry: ['\u91cd\u8bd5', 'Retry'],
 };
 const say = (pair, lang) => (lang === 'zh' ? pair[0] : pair[1]);
 

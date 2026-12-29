@@ -1,6 +1,6 @@
 {
   "id": "console-dark",
-  "name": "深色终端",
+  "name": "Console dark",
   "nameEn": "Console dark",
   "extends": "_base",
   "family": "engineering",

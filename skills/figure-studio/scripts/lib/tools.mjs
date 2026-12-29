@@ -61,39 +61,39 @@ export async function doctor() {
 const RULES = {
   // Schema 2 kinds win over the generic patterns: a sequence diagram is never a pipeline.
   kind: [
-    ['sequence', /时序|序列图|调用链|握手|sequence|请求.*顺序|谁先谁后|交互顺序/i, 'who calls whom, in order'],
-    ['erd', /\bER\b|ER ?图|实体关系|表结构|数据库设计|schema 设计|erd|entity.?relation|主外键/i, 'tables, columns and keys'],
-    ['class', /类图|uml|class diagram|继承关系|接口.*实现/i, 'types, members and their relations'],
-    ['lifecycle', /状态机|状态流转|生命周期|state ?machine|lifecycle|状态图/i, 'states and the transitions between them'],
-    ['workflow', /泳道|审批流|swim ?lane|ci\/?cd|runbook|应急预案|业务流程|workflow/i, 'steps in lanes by who does them'],
-    ['waterfall', /瀑布|耗时|trace|span|火焰|调用耗时|latency breakdown|waterfall/i, 'where the time of one request went'],
-    ['timeline', /时间线|时间轴|复盘|故障时间|里程碑|版本史|timeline|incident|postmortem|发展历程/i, 'events on a real time axis'],
-    ['dataflow', /数据流|数据血缘|etl|血缘|lineage|data ?flow|数据管道|特征工程/i, 'data moving through stages'],
-    ['c4', /\bc4\b|系统上下文|容器图|component view|下钻/i, 'people, systems, containers, components'],
-    ['quadrant', /象限|四象限|优先级矩阵|quadrant|2x2|选型定位/i, 'items placed on two axes'],
-    ['mindmap', /思维导图|脑图|mind ?map|知识图谱|课程大纲/i, 'ideas branching from a centre'],
-    ['multipanel', /多子图|\(a\)|（a）|子图|subfigure|multi.?panel/i, 'a figure with (a)(b)(c) panels'],
-    ['architecture', /架构|微服务|部署|拓扑|基础设施|architecture|infra|vpc|k8s|kubernetes|服务.*依赖|仓库.*结构|代码库|repo|中间件|服务层|存储层|网关|kafka|redis|hbase|hive|spark|flink|storm|mysql|postgres|mongodb|elasticsearch|nginx|消息队列|数据总线/i, 'systems, services and their boundaries'],
+    ['sequence', /\u65f6\u5e8f|\u5e8f\u5217\u56fe|\u8c03\u7528\u94fe|\u63e1\u624b|sequence|\u8bf7\u6c42.*\u987a\u5e8f|\u8c01\u5148\u8c01\u540e|\u4ea4\u4e92\u987a\u5e8f/i, 'who calls whom, in order'],
+    ['erd', /\bER\b|ER ?\u56fe|\u5b9e\u4f53\u5173\u7cfb|\u8868\u7ed3\u6784|\u6570\u636e\u5e93\u8bbe\u8ba1|schema \u8bbe\u8ba1|erd|entity.?relation|\u4e3b\u5916\u952e/i, 'tables, columns and keys'],
+    ['class', /\u7c7b\u56fe|uml|class diagram|\u7ee7\u627f\u5173\u7cfb|\u63a5\u53e3.*\u5b9e\u73b0/i, 'types, members and their relations'],
+    ['lifecycle', /\u72b6\u6001\u673a|\u72b6\u6001\u6d41\u8f6c|\u751f\u547d\u5468\u671f|state ?machine|lifecycle|\u72b6\u6001\u56fe/i, 'states and the transitions between them'],
+    ['workflow', /\u6cf3\u9053|\u5ba1\u6279\u6d41|swim ?lane|ci\/?cd|runbook|\u5e94\u6025\u9884\u6848|\u4e1a\u52a1\u6d41\u7a0b|workflow/i, 'steps in lanes by who does them'],
+    ['waterfall', /\u7011\u5e03|\u8017\u65f6|trace|span|\u706b\u7130|\u8c03\u7528\u8017\u65f6|latency breakdown|waterfall/i, 'where the time of one request went'],
+    ['timeline', /\u65f6\u95f4\u7ebf|\u65f6\u95f4\u8f74|\u590d\u76d8|\u6545\u969c\u65f6\u95f4|\u91cc\u7a0b\u7891|\u7248\u672c\u53f2|timeline|incident|postmortem|\u53d1\u5c55\u5386\u7a0b/i, 'events on a real time axis'],
+    ['dataflow', /\u6570\u636e\u6d41|\u6570\u636e\u8840\u7f18|etl|\u8840\u7f18|lineage|data ?flow|\u6570\u636e\u7ba1\u9053|\u7279\u5f81\u5de5\u7a0b/i, 'data moving through stages'],
+    ['c4', /\bc4\b|\u7cfb\u7edf\u4e0a\u4e0b\u6587|\u5bb9\u5668\u56fe|component view|\u4e0b\u94bb/i, 'people, systems, containers, components'],
+    ['quadrant', /\u8c61\u9650|\u56db\u8c61\u9650|\u4f18\u5148\u7ea7\u77e9\u9635|quadrant|2x2|\u9009\u578b\u5b9a\u4f4d/i, 'items placed on two axes'],
+    ['mindmap', /\u601d\u7ef4\u5bfc\u56fe|\u8111\u56fe|mind ?map|\u77e5\u8bc6\u56fe\u8c31|\u8bfe\u7a0b\u5927\u7eb2/i, 'ideas branching from a centre'],
+    ['multipanel', /\u591a\u5b50\u56fe|\(a\)|（a）|\u5b50\u56fe|subfigure|multi.?panel/i, 'a figure with (a)(b)(c) panels'],
+    ['architecture', /\u67b6\u6784|\u5fae\u670d\u52a1|\u90e8\u7f72|\u62d3\u6251|\u57fa\u7840\u8bbe\u65bd|architecture|infra|vpc|k8s|kubernetes|\u670d\u52a1.*\u4f9d\u8d56|\u4ed3\u5e93.*\u7ed3\u6784|\u4ee3\u7801\u5e93|repo|\u4e2d\u95f4\u4ef6|\u670d\u52a1\u5c42|\u5b58\u50a8\u5c42|\u7f51\u5173|kafka|redis|hbase|hive|spark|flink|storm|mysql|postgres|mongodb|elasticsearch|nginx|\u6d88\u606f\u961f\u5217|\u6570\u636e\u603b\u7ebf/i, 'systems, services and their boundaries'],
   ],
-  screen: /交互|可点击|点开|点击|探索|html|网页|链接|wiki|评审|review|源码|代码仓库|仓库|repo|codebase/i,
+  screen: /\u4ea4\u4e92|\u53ef\u70b9\u51fb|\u70b9\u5f00|\u70b9\u51fb|\u63a2\u7d22|html|\u7f51\u9875|\u94fe\u63a5|wiki|\u8bc4\u5ba1|review|\u6e90\u7801|\u4ee3\u7801\u4ed3\u5e93|\u4ed3\u5e93|repo|codebase/i,
   pattern: [
-    ['layers', /技术路线|路线图|分层|层次|架构层|layer|stack|roadmap|体系结构|总体框架/i, 'stacked bands read top to bottom'],
-    ['cycle', /循环|闭环|飞轮|迭代|loop|cycle|flywheel|反馈回路/i, 'the last step feeds the first'],
-    ['compare', /对比|比较|\bvs\b|versus|优劣|前后|差异|compar/i, 'two or more options side by side'],
-    ['tree', /思维导图|分类|层级|树|taxonomy|mind ?map|tree|组织结构|拆解|分解/i, 'parents and children'],
-    ['pipeline', /流程|方法图|框架图|管线|pipeline|workflow|方法总览|overview|method|步骤|流水线|系统图|数据流/i, 'a main line from input to output'],
+    ['layers', /\u6280\u672f\u8def\u7ebf|\u8def\u7ebf\u56fe|\u5206\u5c42|\u5c42\u6b21|\u67b6\u6784\u5c42|layer|stack|roadmap|\u4f53\u7cfb\u7ed3\u6784|\u603b\u4f53\u6846\u67b6/i, 'stacked bands read top to bottom'],
+    ['cycle', /\u5faa\u73af|\u95ed\u73af|\u98de\u8f6e|\u8fed\u4ee3|loop|cycle|flywheel|\u53cd\u9988\u56de\u8def/i, 'the last step feeds the first'],
+    ['compare', /\u5bf9\u6bd4|\u6bd4\u8f83|\bvs\b|versus|\u4f18\u52a3|\u524d\u540e|\u5dee\u5f02|compar/i, 'two or more options side by side'],
+    ['tree', /\u601d\u7ef4\u5bfc\u56fe|\u5206\u7c7b|\u5c42\u7ea7|\u6811|taxonomy|mind ?map|tree|\u7ec4\u7ec7\u7ed3\u6784|\u62c6\u89e3|\u5206\u89e3/i, 'parents and children'],
+    ['pipeline', /\u6d41\u7a0b|\u65b9\u6cd5\u56fe|\u6846\u67b6\u56fe|\u7ba1\u7ebf|pipeline|workflow|\u65b9\u6cd5\u603b\u89c8|overview|method|\u6b65\u9aa4|\u6d41\u6c34\u7ebf|\u7cfb\u7edf\u56fe|\u6570\u636e\u6d41/i, 'a main line from input to output'],
   ],
   medium: [
     ['paper.nature.double', /nature/i], ['paper.science.2col', /\bscience\b/i], ['paper.ieee.double', /ieee|trans\b/i], ['paper.cell.double', /\bcell\b/i],
     ['paper.neurips', /neurips|nips|iclr/i], ['paper.icml.double', /icml/i], ['paper.cvpr.double', /cvpr|iccv|eccv/i], ['paper.acl.double', /\bacl\b|emnlp|naacl/i],
-    ['grant.nsfc', /国自然|基金|申请书|nsfc|标书/i], ['thesis.cn', /学位论文|毕业论文|硕士论文|博士论文|thesis/i],
-    ['slide.16x9', /ppt|幻灯|slide|keynote|汇报|答辩|演讲|deck/i], ['social.xhs', /小红书|xhs|rednote/i], ['social.wechat', /公众号|推文|微信/i],
-    ['doc.readme', /readme|github/i], ['doc.inline', /文档|博客|blog|doc|notion|飞书|语雀/i],
+    ['grant.nsfc', /\u56fd\u81ea\u7136|\u57fa\u91d1|\u7533\u8bf7\u4e66|nsfc|\u6807\u4e66/i], ['thesis.cn', /\u5b66\u4f4d\u8bba\u6587|\u6bd5\u4e1a\u8bba\u6587|\u7855\u58eb\u8bba\u6587|\u535a\u58eb\u8bba\u6587|thesis/i],
+    ['slide.16x9', /ppt|\u5e7b\u706f|slide|keynote|\u6c47\u62a5|\u7b54\u8fa9|\u6f14\u8bb2|deck/i], ['social.xhs', /\u5c0f\u7ea2\u4e66|xhs|rednote/i], ['social.wechat', /\u516c\u4f17\u53f7|\u63a8\u6587|\u5fae\u4fe1/i],
+    ['doc.readme', /readme|github/i], ['doc.inline', /\u6587\u6863|\u535a\u5ba2|blog|doc|notion|\u98de\u4e66|\u8bed\u96c0/i],
   ],
   style: [
-    ['sketch-marker', /手绘|sketch|hand.?drawn|excalidraw|草图/i], ['whiteboard', /白板|whiteboard|记号笔/i], ['notebook', /笔记|手账|notebook|方格/i],
-    ['print-grayscale', /黑白|灰度|打印|grayscale|black.?and.?white/i], ['console-dark', /终端|terminal|控制台|console|黑客|hacker/i], ['product-dark', /深色|暗色|dark ?mode|\bdark\b/i], ['product-light', /浅色|亮色|light ?mode|产品风/i],
-    ['editorial-hairline', /简洁|极简|杂志|editorial|minimal|细线/i], ['journal-plain', /期刊|journal|朴素/i], ['ml-paper-pastel', /论文|paper|顶会|柔和|pastel/i],
+    ['sketch-marker', /\u624b\u7ed8|sketch|hand.?drawn|excalidraw|\u8349\u56fe/i], ['whiteboard', /\u767d\u677f|whiteboard|\u8bb0\u53f7\u7b14/i], ['notebook', /\u7b14\u8bb0|\u624b\u8d26|notebook|\u65b9\u683c/i],
+    ['print-grayscale', /\u9ed1\u767d|\u7070\u5ea6|\u6253\u5370|grayscale|black.?and.?white/i], ['console-dark', /\u7ec8\u7aef|terminal|\u63a7\u5236\u53f0|console|\u9ed1\u5ba2|hacker/i], ['product-dark', /\u6df1\u8272|\u6697\u8272|dark ?mode|\bdark\b/i], ['product-light', /\u6d45\u8272|\u4eae\u8272|light ?mode|\u4ea7\u54c1\u98ce/i],
+    ['editorial-hairline', /\u7b80\u6d01|\u6781\u7b80|\u6742\u5fd7|editorial|minimal|\u7ec6\u7ebf/i], ['journal-plain', /\u671f\u520a|journal|\u6734\u7d20/i], ['ml-paper-pastel', /\u8bba\u6587|paper|\u9876\u4f1a|\u67d4\u548c|pastel/i],
   ],
 };
 
@@ -102,8 +102,9 @@ export async function guide(text) {
   const q = String(text ?? '');
   const hit = (rules) => rules.find(([, re]) => re.test(q));
   // How strongly a rule speaks for the request: distinct places it matches.
-  // A long system description says "架构" and names its middleware many times
-  // and "闭环" once; the first hit alone would route it to a loop diagram.
+  // A long system description names its architecture and middleware many times
+  // and mentions a closed loop once; the first hit alone would route it to a
+  // loop diagram.
   const strength = (re) => (re ? (q.match(new RegExp(re.source, re.flags.includes('g') ? re.flags : `${re.flags}g`)) ?? []).length : 0);
   const strongest = (rules) => rules.map((r, i) => ({ r, n: strength(r[1]), i })).filter((x) => x.n > 0).sort((a, b) => b.n - a.n || a.i - b.i)[0]?.r;
   const pat = hit(RULES.pattern), med = hit(RULES.medium), sty = hit(RULES.style);
@@ -114,8 +115,8 @@ export async function guide(text) {
   const patternWins = pat && ['layers', 'cycle', 'compare'].includes(pat[0]) && generic && strength(pat[1]) >= strength(kindHit[1]);
   const kind = kindHit && !patternWins ? kindHit : null;
   const screen = RULES.screen.test(q);
-  const paperNoColumn = med && /^paper\./.test(med[0]) && !/单栏|双栏|通栏|single|double|column|栏/i.test(q);
-  const widthSaid = /单栏|single.?col/i.test(q);
+  const paperNoColumn = med && /^paper\./.test(med[0]) && !/\u5355\u680f|\u53cc\u680f|\u901a\u680f|single|double|column|\u680f/i.test(q);
+  const widthSaid = /\u5355\u680f|single.?col/i.test(q);
   let mediumId = med?.[0] ?? null;
   if (mediumId && widthSaid) mediumId = mediumId.replace(/\.double$/, '.single').replace(/\.2col$/, '.1col');
   // Engineering kinds with no stated destination, or any request to click and explore, go to the screen.
@@ -124,12 +125,12 @@ export async function guide(text) {
   const medium = loadMedium(mediumId ?? 'doc.inline');
   const styles = sty ? [sty[0], ...pickStyles(medium).filter((s) => s !== sty[0])].slice(0, 3) : pickStyles(medium);
   const ask = [];
-  if (!mediumId) ask.push('Where will the figure go? (screen / interactive HTML, journal and column width, slide, README, 小红书, 公众号 …)');
+  if (!mediumId) ask.push('Where will the figure go? (screen / interactive HTML, journal and column width, slide, README, Chinese social platforms ...)');
   else if (paperNoColumn) ask.push(`Single column or full width? Defaulting to ${medium.name}.`);
-  if (/论文|paper/i.test(q) && !med) ask.push('Which venue? Column width and font limits differ between them.');
-  const sourcesWanted = /源码|代码|仓库|repo|codebase|行号/i.test(q);
-  // "分为线上服务层、管控层、计算层": a layered description wants tiers.
-  const layered = kind?.[0] === 'architecture' && /分为.{0,60}层|[一二三四五六七八九十两\d]\s*层|分层|tiers?\b|layered/i.test(q);
+  if (/\u8bba\u6587|paper/i.test(q) && !med) ask.push('Which venue? Column width and font limits differ between them.');
+  const sourcesWanted = /\u6e90\u7801|\u4ee3\u7801|\u4ed3\u5e93|repo|codebase|\u884c\u53f7/i.test(q);
+  // A description that splits the system into named layers wants tiers.
+  const layered = kind?.[0] === 'architecture' && /\u5206\u4e3a.{0,60}\u5c42|[\u4e00\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341\u4e24\d]\s*\u5c42|\u5206\u5c42|tiers?\b|layered/i.test(q);
   const out = kind
     ? { schema: 2, kind: kind[0], kindWhy: kind[2], readNext: ['references/families/README.md', `references/families/${kind[0]}.md`] }
     : { schema: 1, pattern: pat?.[0] ?? 'pipeline', patternWhy: pat?.[2] ?? 'default: a main line from input to output', readNext: [`references/patterns/${pat?.[0] ?? 'pipeline'}.md`] };
@@ -140,7 +141,7 @@ export async function guide(text) {
     medium: medium.id, mediumName: medium.name, mediumGuessed: !med, mediumStatus: medium.status, mediumCaveat: medium.caveat ?? null,
     limits: medium.unbounded ? { width: 'grows with the content', label: `${medium.type.label.join('–')} ${medium.unit}` } : { width: `${medium.width} ${medium.unit}`, label: `${medium.type.label.join('–')} ${medium.unit}`, smallestText: `${medium.type.min} ${medium.unit}`, fonts: medium.fonts?.names ?? 'any', greyscale: medium.color?.gray ?? 'off' },
     styles, styleNamed: sty?.[0] ?? null,
-    ...(layered ? { tiers: 'The request names layers. List the top-level boundaries of each layer under "tiers", top to bottom (references/families/architecture.md, 分层).' } : {}),
+    ...(layered ? { tiers: 'The request names layers. List the top-level boundaries of each layer under "tiers", top to bottom (references/families/architecture.md).' } : {}),
     ...(sourcesWanted ? { sources: 'Read the code first; bind nodes with "sources" and a "repository" revision, then pass --repo-root <repo>.' } : {}),
     ask: ask.length ? ask : null,
     command: track === 'screen'

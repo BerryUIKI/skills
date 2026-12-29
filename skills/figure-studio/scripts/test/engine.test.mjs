@@ -36,13 +36,13 @@ test('colour: WCAG contrast, OKLCH round trip, colour-vision simulation', () => 
 });
 
 test('text: width table, spacing between scripts, line breaking rules', () => {
-  assert.equal(normalizeText('模型 A  的输出'), '模型A的输出');
-  assert.ok(Math.abs(textWidth('查询编码器', face, 10) - 50) < 1e-9, 'Han characters are one em');
-  assert.ok(textWidth('模型A', face, 10) > 20 + 6.67, 'a gap is added between Chinese and Latin');
+  assert.equal(normalizeText('\u6a21\u578b A  \u7684\u8f93\u51fa'), '\u6a21\u578bA\u7684\u8f93\u51fa');
+  assert.ok(Math.abs(textWidth('\u67e5\u8be2\u7f16\u7801\u5668', face, 10) - 50) < 1e-9, 'Han characters are one em');
+  assert.ok(textWidth('\u6a21\u578bA', face, 10) > 20 + 6.67, 'a gap is added between Chinese and Latin');
   const lines = (s, w) => wrapText(s, face, 10, { maxWidth: w, maxLines: 3 }).lines.map((l) => l.text);
-  assert.deepEqual(lines('带引用的回答', 40), ['带引用', '的回答'], 'two lines come out even');
-  for (const l of lines('检索增强生成，含重排。', 46)) assert.ok(!/^[，。、]/.test(l), `no line starts with punctuation: ${l}`);
-  assert.deepEqual(lines('Transformer 编码器', 60), ['Transformer', '编码器'], 'breaks where the script changes');
+  assert.deepEqual(lines('\u5e26\u5f15\u7528\u7684\u56de\u7b54', 40), ['\u5e26\u5f15\u7528', '\u7684\u56de\u7b54'], 'two lines come out even');
+  for (const l of lines('\u68c0\u7d22\u589e\u5f3a\u751f\u6210，\u542b\u91cd\u6392。', 46)) assert.ok(!/^[，。、]/.test(l), `no line starts with punctuation: ${l}`);
+  assert.deepEqual(lines('Transformer \u7f16\u7801\u5668', 60), ['Transformer', '\u7f16\u7801\u5668'], 'breaks where the script changes');
 });
 
 test('structure: presentational fields and dangling edges are rejected with repairs', () => {
@@ -129,7 +129,7 @@ test('layout invariants on random structures: no overlap, inside the canvas, edg
   const kinds = ['module', 'data', 'store', 'decision', 'actor', 'artifact', 'external'];
   for (let round = 0; round < 40; round++) {
     const n = 3 + Math.floor(rnd() * 9);
-    const nodes = Array.from({ length: n }, (_, i) => ({ id: `n${i}`, kind: kinds[Math.floor(rnd() * kinds.length)], label: ['Encoder', '向量索引', 'Reranker module', '用户', 'Cache', 'Planner'][Math.floor(rnd() * 6)] + (rnd() < 0.3 ? ` ${i}` : '') }));
+    const nodes = Array.from({ length: n }, (_, i) => ({ id: `n${i}`, kind: kinds[Math.floor(rnd() * kinds.length)], label: ['Encoder', '\u5411\u91cf\u7d22\u5f15', 'Reranker module', '\u7528\u6237', 'Cache', 'Planner'][Math.floor(rnd() * 6)] + (rnd() < 0.3 ? ` ${i}` : '') }));
     const edges = [];
     for (let i = 1; i < n; i++) edges.push([`n${Math.floor(rnd() * i)}`, `n${i}`, ...(rnd() < 0.3 ? ['x'] : [])]);
     for (let k = 0; k < Math.floor(n / 4); k++) { const a = Math.floor(rnd() * n), b = Math.floor(rnd() * n); if (a !== b && !edges.some((e) => (e[0] === `n${a}` && e[1] === `n${b}`) || (e[0] === `n${b}` && e[1] === `n${a}`))) edges.push({ from: `n${a}`, to: `n${b}`, kind: a < b ? 'skip' : 'feedback' }); }
@@ -519,11 +519,11 @@ test('references/families: every full example on the kind pages passes, and docu
   assert.deepEqual(qf.items.map((i) => [i.xScore, i.yScore]), [[30, 80], [70, 25]]);
   // ER domains whose names have no ASCII letters stay separate groups.
   const erd = normalizeAnyFig({ schema: 2, kind: 'erd', tables: [
-    { id: 'u', domain: '账户', columns: [{ name: 'id', pk: true }] },
-    { id: 'o', domain: '交易', columns: [{ name: 'id', pk: true }] },
+    { id: 'u', domain: '\u8d26\u6237', columns: [{ name: 'id', pk: true }] },
+    { id: 'o', domain: '\u4ea4\u6613', columns: [{ name: 'id', pk: true }] },
     { id: 'p', domain: 'catalog', columns: [{ name: 'id', pk: true }] },
   ] }).fig;
-  assert.deepEqual(erd.groups.map((g) => [g.id, g.label]), [['domain_1', '账户'], ['domain_2', '交易'], ['domain_catalog', 'catalog']]);
+  assert.deepEqual(erd.groups.map((g) => [g.id, g.label]), [['domain_1', '\u8d26\u6237'], ['domain_2', '\u4ea4\u6613'], ['domain_catalog', 'catalog']]);
   // A C4 stereotype is drawn once.
   const c4 = produce({ schema: 2, kind: 'c4', systems: [{ id: 's', label: 'Shop', containers: [{ id: 'web', label: 'Web', technology: 'React' }] }] }, { style: 'editorial-hairline', medium: 'web.interactive', cjk: false });
   assert.equal((c4.rendered.svg.match(/\[Container \(React\)\]/g) ?? []).length, 1);

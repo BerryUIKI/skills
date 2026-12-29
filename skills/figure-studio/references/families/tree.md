@@ -1,21 +1,21 @@
-# tree：层级树（schema 2）
+# tree: hierarchy tree (schema 2)
 
-父子关系：代码仓库目录、能力拆解、组织架构。三种排法：自上而下、自左向右、文件夹式缩进。
+Parent-child relationships: code repository directory, capability breakdown, org chart. Three layouts: top-down, left-to-right, folder-style indent.
 
-v1 的 `pattern: "tree"`（`references/patterns/tree.md`）适合论文里的分类树；要源码绑定、技术栈角标、缩进式目录树时用这一页的写法。
+The v1 `pattern: "tree"` (`references/patterns/tree.md`) suits classification trees in papers; for source binding, stack badges, or an indented directory tree, use the form on this page.
 
-## 最小写法
+## Minimal example
 
 ```json
 {
   "schema": 2,
   "kind": "tree",
-  "title": "仓库结构",
+  "title": "Repository Structure",
   "mode": "indent",
   "nodes": [
     { "id": "root", "label": "figure-studio/", "role": "container" },
     { "id": "scripts", "label": "scripts/", "parent": "root" },
-    { "id": "fig", "label": "fig.mjs", "parent": "scripts", "note": "命令行入口", "brand": "node-js" },
+    { "id": "fig", "label": "fig.mjs", "parent": "scripts", "note": "CLI entry point", "brand": "node-js" },
     { "id": "lib", "label": "lib/", "parent": "scripts" },
     { "id": "styles", "label": "styles/", "parent": "root" },
     { "id": "refs", "label": "references/", "parent": "root", "focal": true }
@@ -23,19 +23,19 @@ v1 的 `pattern: "tree"`（`references/patterns/tree.md`）适合论文里的分
 }
 ```
 
-## 字段
+## Fields
 
-| 字段 | 取值 | 说明 |
+| Field | Values | Description |
 |---|---|---|
-| `nodes` | 数组 | 节点。必填。兄弟节点的先后就是数组里的先后 |
-| `nodes[].parent` | 节点 id | 父节点。根节点不写 |
-| `nodes[].role` | 见 `README.md` 的角色表 | 默认 `module` |
-| `nodes[].label` `note` `brand` `glyph` `focal` `sources` | | 同 `architecture.md` |
-| `edges` | `[父, 子, 标签?]` 数组 | 不用 `parent` 时改用连线表达父子；写了 `edges` 就忽略 `parent` |
-| `mode` | `down`（默认）`right` `indent` | 自上而下、自左向右、缩进式目录树 |
+| `nodes` | Array | Nodes. Required. Sibling order follows array order. |
+| `nodes[].parent` | Node id | Parent node. Root node omits it. |
+| `nodes[].role` | See the role table in `README.md` | Default `module` |
+| `nodes[].label` `note` `brand` `glyph` `focal` `sources` | | As in `architecture.md` |
+| `edges` | `[parent, child, label?]` array | Use edges for parent-child instead of `parent`; with `edges` written, `parent` is ignored |
+| `mode` | `down` (default) `right` `indent` | Top-down, left-to-right, indented directory tree |
 
-## 怎么选排法
+## How to choose a layout
 
-- `down`：组织架构、能力拆解，层数少、每层节点不多。
-- `right`：层数多、标签长时横向更省地方。
-- `indent`：文件目录、配置项层级，像编辑器侧栏那样一行一项。
+- `down`: org chart, capability breakdown; few levels, not many nodes per level.
+- `right`: saves space horizontally when levels are many and labels are long.
+- `indent`: file directory, config-item hierarchy; one item per line like an editor sidebar.

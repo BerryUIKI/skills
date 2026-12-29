@@ -1,117 +1,117 @@
-# schema 2 图种：共用字段
+# schema 2 figure kinds: shared fields
 
-`schema: 2` 的图用 `kind` 选图种，每种图有自己的一页说明，只读命中的那一页。这一页是各图种都认的外壳字段。
+`schema: 2` figures pick a kind with `kind`; each kind has its own page, and you read only the matching page. This page covers the shell fields every kind recognizes.
 
-| `kind` | 画什么 | 说明 |
+| `kind` | Draws | Page |
 |---|---|---|
-| `architecture` | 系统架构、部署拓扑、信任边界 | `architecture.md` |
-| `c4` | C4 模型：人、系统、容器，可下钻到组件 | `c4.md` |
-| `workflow` | 泳道流程、审批、CI/CD、应急预案 | `workflow.md` |
-| `sequence` | 时序图：调用链、握手、回源 | `sequence.md` |
-| `dataflow` | 按阶段分列的数据管线、字段血缘 | `dataflow.md` |
-| `lifecycle` | 状态机：订单、任务、发布的状态流转 | `lifecycle.md` |
-| `erd` | 数据库表结构、主外键、基数 | `erd.md` |
-| `class` | UML 类图 | `class.md` |
-| `tree` | 目录树、能力拆解、组织架构 | `tree.md` |
-| `mindmap` | 思维导图、课程大纲 | `mindmap.md` |
-| `timeline` | 故障复盘、版本史、里程碑 | `timeline.md` |
-| `waterfall` | 一次请求的调用耗时瀑布（trace） | `waterfall.md` |
-| `quadrant` | 2×2 象限：优先级、技术选型 | `quadrant.md` |
-| `multipanel` | 论文 (a)(b)(c) 多子图 | `multipanel.md` |
+| `architecture` | System architecture, deployment topology, trust boundaries | `architecture.md` |
+| `c4` | C4 model: people, systems, containers, drill-down to components | `c4.md` |
+| `workflow` | Swimlane flow, approval, CI/CD, incident response | `workflow.md` |
+| `sequence` | Sequence diagram: call chain, handshake, origin fetch | `sequence.md` |
+| `dataflow` | Staged data pipelines, field lineage | `dataflow.md` |
+| `lifecycle` | State machine: state flow of orders, tasks, releases | `lifecycle.md` |
+| `erd` | Database schema, primary/foreign keys, cardinality | `erd.md` |
+| `class` | UML class diagram | `class.md` |
+| `tree` | Directory tree, capability breakdown, org chart | `tree.md` |
+| `mindmap` | Mind map, course outline | `mindmap.md` |
+| `timeline` | Incident review, release history, milestones | `timeline.md` |
+| `waterfall` | Call-duration waterfall of one request (trace) | `waterfall.md` |
+| `quadrant` | 2×2 quadrants: priority, technology choice | `quadrant.md` |
+| `multipanel` | Paper (a)(b)(c) multipanel figures | `multipanel.md` |
 
-`pipeline` `layers` `tree` `cycle` `compare` 也能写成 `schema: 2`，字段和 `references/patterns/` 里的 v1 写法一样。
+`pipeline` `layers` `tree` `cycle` `compare` may also be written as `schema: 2`; the fields match the v1 forms in `references/patterns/`.
 
-## 外壳
+## Shell
 
 ```json
 {
   "schema": 2,
   "kind": "sequence",
-  "title": "下单",
-  "subtitle": "生产环境，单区域",
-  "caption": "图注，交互阅读器里显示在图下方",
+  "title": "Order Placement",
+  "subtitle": "Production, single region",
+  "caption": "Caption, shown under the figure in the interactive reader",
   "lang": "zh-CN"
 }
 ```
 
-- `kind` 不写时引擎按字段猜：有 `participants` 当时序图，有 `tables` 当 ER 图……猜错的代价比写一个词大，**总是写上**。
-- `id` 只能用字母、数字、`_ . : / -`，以字母或下划线开头。同一张图里所有 id 不重复。
-- `schema: 2` 不写 `--medium` 时默认 `web.interactive`：只出一种画风，直接产交互阅读器 `<名字>.html`。
-- 换到固定尺寸的去处时引擎会重新排：状态机、C4 转成竖排或折行，思维导图改成单侧展开，ER 图的业务域分两行，时间轴和耗时轴压缩，泳道标题移到泳道上方，多子图改列数。文档（`doc.inline`）和期刊单栏、通栏上所有图种的样例都能过。
-- 幻灯片最难：`slide.16x9` 只有 400 pt 高，最小字号 18 pt。样例里 C4、数据流、思维导图、多子图、象限、树、调用瀑布能放下；架构（11 个组件）、时序（9 条消息）、状态机（7 个状态）、类图、ER、时间线、泳道还放不下，回执报 `medium/physical-capacity`。这时拆成两页，或者换 `doc.canvas`，不要硬缩。
+- Without `kind`, the engine guesses from fields: `participants` means a sequence diagram, `tables` means an ER diagram, … Guessing wrong costs more than writing one word; **always write it**.
+- `id` may use only letters, digits, `_ . : / -`, starting with a letter or underscore. All ids in one figure are unique.
+- Without `--medium`, `schema: 2` defaults to `web.interactive`: one style only, producing the interactive reader `<name>.html` directly.
+- Moving to a fixed-size destination makes the engine relayout: state machine and C4 turn vertical or wrap, mind map switches to one-sided spread, ER domains split into two rows, timeline and duration axes compress, swimlane titles move above lanes, and multipanel changes column count. Samples for document (`doc.inline`), single-column journal, and full-width rows pass for every kind.
+- Slides are the hardest: `slide.16x9` is only 400 pt high, minimum font 18 pt. Samples that fit: C4, dataflow, mindmap, multipanel, quadrant, tree, call waterfall; architecture (11 components), sequence (9 messages), state machine (7 states), class, ER, timeline, and swimlane do not fit yet, and the receipt reports `medium/physical-capacity`. Split into two pages or switch to `doc.canvas`; do not shrink by force.
 
-## 不写外观
+## No appearance fields
 
-`x` `y` `w` `h` `width` `height` `size` `position` `points` `via` `color` `fill` `stroke` `fontSize` `fontFamily` `labelDx` `labelDy` 等字段一律报 `struct/presentational-field` 错误。要影响排版，写各页列出的意图字段：泳道、列、阶段、分组、`mainPath`、网格格子。唯一例外是象限图条目的 `size: "sm" | "md" | "lg"`。
+`x` `y` `w` `h` `width` `height` `size` `position` `points` `via` `color` `fill` `stroke` `fontSize` `fontFamily` `labelDx` `labelDy` and similar fields all error out as `struct/presentational-field`. To affect layout, write the intent fields listed on each page: lanes, columns, stages, groups, `mainPath`, grid cells. The sole exception is the quadrant item `size: "sm" | "md" | "lg"`.
 
-## 角色 `role`
+## Role `role`
 
-节点类字段大多认 `role`，引擎把它映射到画风里的语义类，决定形状和颜色。按含义选：
+Most node fields recognize `role`; the engine maps it to a semantic class in the style, which determines shape and color. Pick by meaning:
 
-| 写 `role` | 归到 | 写 `role` | 归到 |
+| `role` written | Maps to | `role` written | Maps to |
 |---|---|---|---|
-| `service` `backend` `worker` `processor` `container` `component` `system` `ai` `model` | 模块 | `database` `store` `cache` `storage` | 存储 |
-| `frontend` `client` `ui` `data` `source` | 数据/界面 | `queue` `bus` `stream` `event` | 事件 |
-| `gateway` `security` `auth` `policy` `proxy` `firewall` `waf` `iam` | 网关/安全（方框，判断色） | `user` `person` `actor` `consumer` | 人 |
-| `decision` | 判断（菱形） | `observability` `artifact` | 产物 |
-| `external` `cloud` `infra` | 外部系统 | | |
+| `service` `backend` `worker` `processor` `container` `component` `system` `ai` `model` | Module | `database` `store` `cache` `storage` | Storage |
+| `frontend` `client` `ui` `data` `source` | Data/UI | `queue` `bus` `stream` `event` | Event |
+| `gateway` `security` `auth` `policy` `proxy` `firewall` `waf` `iam` | Gateway/security (box, decision color) | `user` `person` `actor` `consumer` | Person |
+| `decision` | Decision (diamond) | `observability` `artifact` | Artifact |
+| `external` `cloud` `infra` | External system | | |
 
-不认识的 `role` 按模块画。网关和鉴权守着一条路，不是分支，所以画成方框；只有 `decision` 画菱形。旧图要保持网关是菱形，顶层写 `"semantics": 1`。
+An unrecognized `role` draws as a module. Gateways and auth guard one path, not a branch, so they draw as boxes; only `decision` draws a diamond. To keep gateways as diamonds in an older figure, write `"semantics": 1` at top level.
 
-## 各图种都认的可选字段
+## Optional fields recognized by every kind
 
-| 字段 | 写在哪 | 作用 |
+| Field | Where | Effect |
 |---|---|---|
-| `focal: true` | 节点 | 重点。一张图最多两个 |
-| `brand` | 节点、参与者 | 技术栈角标，写常见叫法即可：`postgres` `redis` `kafka` `k8s` `aws`。第一次 `finalize` 时从 Simple Icons 取来存进同目录的 `fig-brands.json`；写错名字回执报 `brand/not-found` 并给出最接近的名字。见 `references/brands.md` |
-| `sources` | 节点、表、类、事件、span | 源码位置 `[{ "path": "src/a.ts", "lines": [42, 88], "symbol": "dispatch" }]`。必须配 `repository` 和 `--repo-root`，见下 |
-| `metrics` | 节点 | 任意键值，只在交互阅读器的详情卡里显示 |
-| `views` | 顶层 | 命名视角 `[{ "id": "write", "label": "写路径", "focus": ["api", "pg"] }]`，阅读器里一键切换 |
-| `cards` | 顶层 | 阅读器底部的摘要卡 `[{ "title": "结论", "items": ["……", "……"] }]` |
-| `assumed: true` | 节点、分组/边界 | 推测补全、用户没说过的元素。画成虚线框，标题后带问号，图例里列「待确认」。不要用它掩盖瞎编：拿不准的东西宁可不画 |
-| `near` | 节点、分组 | 屏幕上把它放在另一个元素旁边：`"near": "pay"`。只影响屏幕排版，期刊和幻灯片不动。id 写错报 `struct/unknown-near` 警告 |
-| `side` | 架构图的组件、边界 | 屏幕上放在 `left` `right` `above` `below` 哪一侧，比如外部系统 `"side": "below"`。只影响屏幕排版。值写错报 `struct/unknown-side` 警告 |
-| `layout` | 顶层 | `{ "wrap": 2 }`：屏幕上把主轴折成 2–4 行。主线太长、首屏读不清时用，见 `screen/first-screen-legibility`。架构图太长时引擎也会自己试折行 |
-| `legend` | 顶层 | 自动图例。屏幕去处（`web.*`、`doc.canvas`）默认开，期刊和幻灯片默认关；`false` 关掉，`true` 强制打开。只列这张图用到的类别和线型。导出 PPTX、draw.io、Excalidraw 时图例也一起带上，是可以单独挪动、删除的图形 |
-| `requirements` | 顶层 | 需求台账，见下 |
+| `focal: true` | Node | Emphasis. At most two per figure. |
+| `brand` | Node, participant | Stack badge; any common name works: `postgres` `redis` `kafka` `k8s` `aws`. On the first `finalize` it is pulled from Simple Icons and stored in `fig-brands.json` next to the file; a misspelled name reports `brand/not-found` with the closest name. See `references/brands.md`. |
+| `sources` | Node, table, class, event, span | Source location `[{ "path": "src/a.ts", "lines": [42, 88], "symbol": "dispatch" }]`. Must pair with `repository` and `--repo-root`; see below. |
+| `metrics` | Node | Any key/value pair; shown only in the interactive reader's detail card |
+| `views` | Top level | Named views `[{ "id": "write", "label": "Write path", "focus": ["api", "pg"] }]`, switchable with one click in the reader |
+| `cards` | Top level | Summary cards at the reader's bottom `[{ "title": "Conclusion", "items": ["...", "..."] }]` |
+| `assumed: true` | Node, group/boundary | Inferred element the user did not state. Drawn as a dashed box with a question mark after the title, listed as "to confirm" in the legend. Do not use it to cover guesses: when unsure, leave it out. |
+| `near` | Node, group | On screen, place it beside another element: `"near": "pay"`. Affects screen layout only; journals and slides are unchanged. A wrong id reports a `struct/unknown-near` warning. |
+| `side` | Architecture component, boundary | Which side on screen: `left` `right` `above` `below`, for example an external system `"side": "below"`. Screen layout only. A wrong value reports a `struct/unknown-side` warning. |
+| `layout` | Top level | `{ "wrap": 2 }`: on screen, fold the main axis into 2–4 rows. Use when the main chain is too long to read on first paint; see `screen/first-screen-legibility`. The engine also tries wrapping automatically when an architecture figure is overlong. |
+| `legend` | Top level | Automatic legend. On screen destinations (`web.*`, `doc.canvas`) it defaults on; journals and slides default off; `false` turns it off, `true` forces it on. Lists only the categories and edge types this figure uses. Exporting PPTX, draw.io, or Excalidraw carries the legend along as shapes that can be moved or deleted individually. |
+| `requirements` | Top level | Requirement ledger; see below |
 
-### 需求台账 `requirements`
+### Requirement ledger `requirements`
 
-用户点名要看的东西，逐条写下由哪个元素画出来。回执的 `figure.requirements` 会报 `shown / missing / dropped`，漏掉的报 `struct/dropped-requirement` 警告。
+Things the user named must be shown, written one by one with the element that draws them. The receipt's `figure.requirements` reports `shown / missing / dropped`; a missed one reports a `struct/dropped-requirement` warning.
 
 ```json
 "requirements": [
-  { "need": "幂等键", "by": ["idem"] },
-  { "need": "超时重试", "by": ["order->pay"] },
-  { "need": "审计日志", "dropped": "这张图只画写路径，审计在数据流图里" }
+  { "need": "Idempotency key", "by": ["idem"] },
+  { "need": "Timeout retry", "by": ["order->pay"] },
+  { "need": "Audit log", "dropped": "This figure shows only the write path; audit is in the dataflow figure" }
 ]
 ```
 
-- `by` 写 id、`from->to`（一条边）或元素上的原样标签。
-- 放不下时先用 `layout.wrap`、`near`、`side`、时间轴的 `axis.breaks` 腾地方，不要悄悄删掉。确实要拿掉的写 `dropped` 和理由，交付时告诉用户。
-- 不写 `requirements` 时不检查，也不多花 token；用户列了三条以上要求时再写。
+- `by` writes an id, a `from->to` (one edge), or the label as-is on the element.
+- When space is tight, first free room with `layout.wrap`, `near`, `side`, or the timeline's `axis.breaks`; do not delete silently. If something must be dropped, write `dropped` with the reason and tell the user at delivery.
+- Without `requirements`, no check runs and no extra tokens are spent; write it only once the user lists three or more requirements.
 
-## 源码绑定
+## Source binding
 
 ```json
-"repository": { "url": "https://github.com/org/repo", "revision": "<40 位 commit SHA>", "linkMode": "web" }
+"repository": { "url": "https://github.com/org/repo", "revision": "<40-char commit SHA>", "linkMode": "web" }
 ```
 
-- `revision` 必须是完整的 40 位 SHA，`git rev-parse HEAD` 拿。`url` 里带用户名、密码或 token 直接报错。本地仓库没有远端时写 `"linkMode": "local-only"`。
-- 声明了 `sources` 就要带 `--repo-root <仓库目录>`：引擎在那个 commit 下核对文件存在、行号不越界，过了才把代码片段放进阅读器；静态导出（SVG、PDF、PPTX）不带源码标记。
-- `sources` 只写你真的打开看过的文件和行号。核对不过整张图不出。
+- `revision` must be the full 40-char SHA, obtained with `git rev-parse HEAD`. A `url` carrying a username, password, or token errors out directly. When the local repository has no remote, write `"linkMode": "local-only"`.
+- Declaring `sources` requires `--repo-root <repo directory>`: the engine verifies under that commit that the file exists and line numbers are in range, and only then puts code snippets into the reader; static exports (SVG, PDF, PPTX) carry no source markers.
+- Write in `sources` only files and line numbers you actually opened and read. A failed check means the whole figure does not ship.
 
-## 回执里常见的结构错误
+## Common structural errors in the receipt
 
-| 规则码 | 意思 | 怎么改 |
+| Code | Meaning | Fix |
 |---|---|---|
-| `struct/dangling-edge` | 连线或消息指向不存在的 id | 补上那个元素，或删掉这条线 |
-| `struct/duplicate-id` | id 重复 | 改成唯一的 |
-| `struct/node-id` | id 缺失或含非法字符 | 按上面的 id 规则改 |
-| `struct/no-nodes` | 这类图的主体数组是空的 | 看各页「最小写法」里哪个数组必填 |
-| `struct/presentational-field` | 写了坐标或外观字段 | 删掉，改写意图字段 |
-| `struct/kind` | `kind` 拼错 | 用上面表里的名字 |
-| `struct/dropped-requirement`（警告） | 台账里某条要求没有元素画它 | 补上元素，或用排版意图腾地方，或写 `dropped` 和理由 |
-| `struct/unknown-near`（警告） | `near` 指向不存在的 id | 改正 id |
+| `struct/dangling-edge` | An edge or message points at a nonexistent id | Add that element or delete the edge |
+| `struct/duplicate-id` | Repeated id | Make them unique |
+| `struct/node-id` | Missing id or illegal characters | Fix per the id rules above |
+| `struct/no-nodes` | The body array for this kind is empty | See which array is required on each page's "Minimal example" |
+| `struct/presentational-field` | Coordinates or appearance fields written | Remove them; write intent fields instead |
+| `struct/kind` | Misspelled `kind` | Use the name in the table above |
+| `struct/dropped-requirement` (warning) | A ledger requirement has no element drawing it | Add the element, free room with layout intent, or write `dropped` with the reason |
+| `struct/unknown-near` (warning) | `near` points at a nonexistent id | Correct the id |
 
-几何、字号、对比度类的规则码和 v1 一样，查 `references/repair.md`。
+Geometry, font-size, and contrast rule codes match v1; look them up in `references/repair.md`.

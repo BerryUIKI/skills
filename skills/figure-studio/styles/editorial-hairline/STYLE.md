@@ -1,48 +1,48 @@
-# 编辑设计·细线（editorial-hairline）
+# Editorial hairline (editorial-hairline)
 
-> 暖色纸底、细线、黑字，全图只有重点用一个强调色。像杂志内页的图解。
-> 参照（只学语法）：编辑设计里的信息图；把审美写成可检查的规则。
+> Warm paper ground, hairlines, black text; only the focal uses one accent color in the whole figure. Looks like a magazine inside-page diagram.
+> Reference (grammar only): infographics in editorial design; the idea of writing taste as checkable rules.
 
-## 本质 / 不是什么
+## What it is / what it is not
 
-- 本质：先删，再画。节点都是纸色上的细线框，类别靠形状和很轻的底色区分，强调色只出现在一两处。
-- 不是极简到没有层次。标题用衬线字，分组用一条横线加小号大写标题，批注用斜体，层次靠字来做。
+- Essence: cut first, then draw. Nodes are hairline frames on paper color; categories are distinguished by shape and a very light backing; the accent appears only in one or two places.
+- Not minimal to the point of no hierarchy. The title uses serif, groups get a horizontal rule with a small uppercase title, notes are italic; hierarchy comes from the lettering.
 
-## 辨识信号
+## Recognition signals
 
-| 信号 | 长什么样 |
+| Signal | What it looks like |
 |---|---|
-| 纸底 | 暖白色，不是纯白 |
-| 细线 | 轮廓和连线都很细 |
-| 一个强调色 | 砖红色，只给重点节点和批注 |
-| 横线分组 | 分组没有框，只在上沿画一条线，线下是小号大写标题 |
-| 衬线标题 | 图标题用衬线字，批注用衬线斜体 |
-| 小圆角 | 节点圆角很小，连线拐角圆润 |
-| 没有阴影 | 任何元素都没有阴影和渐变 |
+| Paper ground | Warm white, not pure white |
+| Hairlines | Both outlines and edges are very thin |
+| One accent | Brick red, only on focal nodes and notes |
+| Rule group | No box around groups; only a line across the top, with a small uppercase title under it |
+| Serif title | Figure title in serif; notes in serif italic |
+| Small radius | Node corners very small; edge corners rounded |
+| No shadow | No element has shadow or gradient |
 
-## 最俗的版本
+## Tasteless version
 
-把强调色用在五六个「都重要」的节点上，于是没有一个显得重要。
+Use the accent on five or six "all important" nodes, so none feels important.
 
-## 适配
+## Fit
 
-- 去处：文档、README、幻灯片、`paper.neurips` 这类不限字体的会议、公众号。
-- 内容：一个结论明确的图：系统总览、流程、分类。
-- 要靠颜色区分很多类别时不合适，这里几乎没有颜色。它靠留白，十二个节点以内最好看；更多时考虑拆图或换别的画风。
+- Destinations: docs, READMEs, slides, font-agnostic venues like `paper.neurips`, WeChat articles.
+- Content: a figure with one clear conclusion: system overview, flow, classification.
+- Not a good fit when many categories must be told apart by color; there is almost no color here. It relies on whitespace and looks best within twelve nodes; beyond that consider splitting or switching style.
 
-## 规则
+## Rules
 
-- 密度控制在四成左右。超过九个节点先想能不能拆。
-- 强调色只给 `focal` 节点和批注。状态用角标，不改颜色。
-- `data` 是比纸色略深的直角方块，`store` 是圆柱，`external` 是虚线框。
+- Keep density around four-tenths. Above nine nodes, first consider splitting.
+- Accent only for `focal` nodes and notes. States use badges, no color change.
+- `data` is a right-angle square slightly deeper than the paper, `store` a cylinder, `external` a dashed frame.
 
-## 可以改的
+## What you may change
 
-- 强调色 `color.focal` 换成品牌色，这是最常见的改造，一个键就够。
-- 纸色 `color.paper`。换成纯白时，把 `color.override` 里各类的底色也调浅。
-- 想要分组有框，`group.stroke` 设 `dashed`。
+- Accent `color.focal` to a brand color; this is the most common customization, one key is enough.
+- Paper color `color.paper`. When going pure white, also lighten the category backings in `color.override`.
+- If you want a box around groups, set `group.stroke` to `dashed`.
 
-## 坑
+## Pitfalls
 
-- 分组只有一条横线，嵌套两层时读者分不清哪条线管到哪里。这个画风里分组不要嵌套。
-- 细线在投影仪上会发虚。大屏幕演示时把 `pen.width` 和 `edge.width` 调粗一档。
+- A group has only one horizontal rule; nested two levels, readers cannot tell which rule reaches where. Do not nest groups in this style.
+- Hairlines wash out on a projector. For large-screen talks, bump up `pen.width` and `edge.width` one step.

@@ -305,10 +305,10 @@ export function normalizeTopologyFamily(raw, kind) {
   return { fig, diagnostics: out };
 }
 
-// `tiers`: the layers a layered architecture is described in ("线上服务层、
-// 管控层、计算层"), top to bottom, each a list of top-level boundaries or
-// components read left to right. Only top-level elements can form a tier; a
-// top-level element left out joins the tier it has most connections to.
+// `tiers`: the layers a layered architecture is described in, from top to
+// bottom, each a list of top-level boundaries or components read left to
+// right. Only top-level elements can form a tier; a top-level element left out
+// joins the tier it has most connections to.
 function normalizeTiers(rawTiers, { nodes, groups, edges, nodeById, groupById, out }) {
   if (!Array.isArray(rawTiers) || !rawTiers.length) return null;
   const top = new Set([...nodes.filter((n) => !n.parent).map((n) => n.id), ...groups.filter((g) => !g.parent).map((g) => g.id)]);

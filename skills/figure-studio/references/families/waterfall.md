@@ -1,10 +1,10 @@
-# waterfall：调用耗时瀑布
+# waterfall: call-duration waterfall
 
-一次请求或一次 Agent 运行里，每个调用从什么时候开始、花了多久、谁是谁的子调用。共用一条时间标尺，父子缩进，并发的调用条重叠显示，关键路径自动标出。
+In one request or one agent run, when each call starts, how long it took, and who is whose child call. One shared time scale, parents and children indented, concurrent call bars overlap, and the critical path is marked automatically.
 
-数字照 trace 里的原样抄，不要估。
+Copy numbers as in the trace; do not estimate.
 
-## 最小写法
+## Minimal example
 
 ```json
 {
@@ -23,40 +23,40 @@
 }
 ```
 
-## 字段
+## Fields
 
-| 字段 | 取值 | 说明 |
+| Field | Values | Description |
 |---|---|---|
-| `unit` | `ms`（默认）`s` `us` 等 | 时间单位，印在标尺和每条耗时后面 |
-| `spans` | 数组 | 调用。必填。顺序不限：引擎按父子关系排成树，兄弟按开始时间排 |
-| `spans[].id` | 文本 | 必填 |
-| `spans[].name`（或 `label`） | 文本 | 调用名，如方法名、SQL、工具名 |
-| `spans[].service` | 文本 | 所属服务，显示在名字旁边 |
-| `spans[].start` | 非负数 | 相对整条 trace 起点的开始时间 |
-| `spans[].duration` 或 `end` | 非负数 | 耗时，或结束时间。二选一 |
-| `spans[].parent` | span id | 父调用。不写是根 |
-| `spans[].status` | `error` `timeout` `retry` `cancelled` | 状态，印在耗时后面（「· 超时」）。`error` 和 `timeout` 标红。`"error": true` 等于 `"status": "error"` |
-| `spans[].detail`（或 `note`） | 文本 | 补充说明，如缓存未命中、重试次数。图上不画（行里放不下），只在交互阅读器的详情卡里显示 |
-| `spans[].critical` | `true` | 手动指定关键路径。写了任何一个，就不再自动推断 |
-| `spans[].sources` | | 同 `README.md` |
+| `unit` | `ms` (default) `s` `us`, etc. | Time unit, printed after the scale and each duration |
+| `spans` | Array | Calls. Required. Order is free: the engine builds a tree from parent-child relations, and siblings order by start time. |
+| `spans[].id` | Text | Required |
+| `spans[].name` (or `label`) | Text | Call name, such as method name, SQL, tool name |
+| `spans[].service` | Text | Owning service; shown beside the name |
+| `spans[].start` | Non-negative number | Start time relative to the trace start |
+| `spans[].duration` or `end` | Non-negative number | Duration, or end time; one of the two |
+| `spans[].parent` | Span id | Parent call. Root omits it. |
+| `spans[].status` | `error` `timeout` `retry` `cancelled` | Status, printed after the duration ("· timeout"). `error` and `timeout` mark red. `"error": true` equals `"status": "error"`. |
+| `spans[].detail` (or `note`) | Text | Supplementary note, such as cache miss, retry count. Not drawn on the figure (no room in the row); shown only in the interactive reader's detail card. |
+| `spans[].critical` | `true` | Mark the critical path manually. Once any one is written, automatic inference stops. |
+| `spans[].sources` | | As in `README.md` |
 
-## 关键路径
+## Critical path
 
-没有任何 span 写 `critical` 时，引擎从结束最晚的根调用开始往回找：每一层取结束最晚的子调用，再沿着它之前首尾相接、不重叠的兄弟调用往前走。这条链上的 span 都标成关键路径，读者看它就知道总耗时是谁拖的。
+When no span writes `critical`, the engine starts from the root call that ends latest and walks back: at each level it takes the child call that ends latest, then continues along sibling calls that abut it end-to-end without overlap. Spans on this chain are marked critical, so the reader sees at a glance what pulled the total duration.
 
-推断出的不是你要讲的那条，就自己写 `critical: true`。
+If the inferred chain is not the one you mean to explain, write `critical: true` yourself.
 
-关键路径上占总耗时两成以上的 span 在耗时后面加 `★`。图例下方自动印两行摘要：「总耗时」和「时间去向」——关键路径上**自身耗时**（减掉子调用之后）最多的前三个 span 和各自的占比。读者不用自己减。
+A span on the critical path taking more than a fifth of the total gets a `★` after its duration. Two summary lines print under the legend automatically: "Total duration" and "Time spent on" — the top three spans by **self time** on the critical path (after subtracting child calls), with each share. The reader does not have to subtract themselves.
 
-按类着色的画风（`product-light` 等）里，每个 `service` 一种颜色，同一服务的调用颜色一致。
+In category-colored styles (`product-light`, etc.), each `service` has one color, and calls of the same service share it.
 
-## 屏幕上
+## On screen
 
-屏幕上引擎会多试一种把时间轴拉宽、铺满一屏的排法，和紧凑排法按同一套打分比较。短的 span 挤在一起、标签放不下时，拉宽的那种通常胜出。期刊、幻灯片不受影响。
+On screen the engine also tries a layout that stretches the time axis to fill one screen, compared against the compact layout by the same scoring. When short spans cluster and labels do not fit, the stretched version usually wins. Journals and slides are unaffected.
 
-## 常见规则码
+## Common rule codes
 
-| 规则码 | 意思 | 怎么改 |
+| Code | Meaning | Fix |
 |---|---|---|
-| `waterfall/invalid-timing` | `start` 或 `duration` 不是非负数，或 `end` 早于 `start` | 照 trace 改数字 |
-| `waterfall/unknown-parent` | `parent` 指向不存在的 span | 改拼写，或删掉 `parent` |
+| `waterfall/invalid-timing` | `start` or `duration` is not non-negative, or `end` precedes `start` | Fix the numbers per the trace |
+| `waterfall/unknown-parent` | `parent` points at a nonexistent span | Fix the spelling or remove `parent` |

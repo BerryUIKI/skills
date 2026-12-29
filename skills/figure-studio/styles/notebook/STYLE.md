@@ -1,46 +1,46 @@
-# 方格笔记本（notebook）
+# Grid notebook (notebook)
 
-> 方格纸、铅笔线、荧光笔。像认真记的课堂笔记，重点的地方涂了一道。
-> 参照（只学语法）：手账和理工科课堂笔记。
+> Grid paper, pencil lines, highlighter. Looks like careful class notes, with a highlighter stroke across the focal points.
+> Reference (grammar only): journals and STEM class notes.
 
-## 本质 / 不是什么
+## What it is / what it is not
 
-- 本质：线是铅笔的细线，叠了几遍，有轻有重。颜色只以荧光笔的方式出现：宽宽的半透明一道，压在字的后面。
-- 不是 `sketch-marker` 换个底纹。这里线细、色淡，没有颜色的方块能透出底下的方格。
+- Essence: lines are thin pencil strokes, layered a few passes, light and heavy. Color appears only as a highlighter: a wide, semi-transparent stroke behind the text.
+- Not `sketch-marker` on a different texture. Here lines are thin, color pale, and unfilled boxes let the grid show through.
 
-## 辨识信号
+## Recognition signals
 
-| 信号 | 长什么样 |
+| Signal | What it looks like |
 |---|---|
-| 方格纸 | 浅蓝色的细方格铺满画布 |
-| 铅笔线 | 细线叠三遍，深浅不一 |
-| 荧光笔 | 填充是两三道横向的半透明宽笔触，边缘不齐 |
-| 模块不涂色 | `module` 没有填充，能看到方格；`data`、`store` 等有淡淡的荧光色 |
-| 黄色重点 | 重点节点涂黄色荧光笔 |
-| 曲线箭头 | 铅笔画的弧线，开口箭头 |
+| Grid paper | Light-blue thin grid fills the canvas |
+| Pencil lines | Three passes of thin line, varying depth |
+| Highlighter | Fill is two or three horizontal semi-transparent wide strokes, uneven edges |
+| Module unfilled | `module` has no fill, grid visible; `data`, `store` carry a faint highlighter color |
+| Yellow focal | Focal node highlighted in yellow |
+| Curved arrows | Pencil-drawn arcs, open arrows |
 
-## 最俗的版本
+## Tasteless version
 
-每个方块都涂满荧光色，再贴上贴纸和胶带图案。笔记好看是因为重点少。
+Every box filled with highlighter color, then stickers and tape decals. Notes look good because the focal points are few.
 
-## 适配
+## Fit
 
-- 去处：`social.xhs`、`social.wechat`、文档、课件。
-- 内容：知识卡片、学习笔记、概念梳理。
-- 正式汇报和论文不合适。节点多于十四五个时方格会显得乱，考虑拆图。
+- Destinations: `social.xhs`, `social.wechat`, docs, course slides.
+- Content: knowledge cards, study notes, concept organization.
+- Not for formal reports or papers. Above fourteen or fifteen nodes the grid gets messy; consider splitting.
 
-## 规则
+## Rules
 
-- 荧光笔用正片叠底，压在方格和文字后面。不支持混合模式的软件里会退成普通的半透明。
-- 笔迹位移上限 2.5 个单位，比马克笔小，因为线细。
-- 墨色是深灰蓝，不是纯黑。
+- Highlighter uses multiply blend, behind the grid and text. In software without blend modes it falls back to plain translucency.
+- Stroke displacement capped at 2.5 units, smaller than marker because the line is thin.
+- Ink color is dark gray-blue, not pure black.
 
-## 可以改的
+## What you may change
 
-- 方格的大小和颜色在 `paper` 里；`paper.pattern` 改成 `dots` 是点阵本，`none` 是白纸。
-- 各 `kind` 的荧光色在 `color.roles` 里。设成 `none` 就不涂。
+- Grid size and color live in `paper`; set `paper.pattern` to `dots` for a dot notebook, `none` for plain paper.
+- Highlighter color for each `kind` lives in `color.roles`; set to `none` to leave it unfilled.
 
-## 坑
+## Pitfalls
 
-- 方格在图很小的时候会变成一片灰。论文类的小尺寸去处不要用。
-- 荧光色很淡，印成黑白就没了。这个画风只用于屏幕。
+- The grid turns to a gray wash when the figure is small. Do not use for small-size destinations like papers.
+- Highlighter colors are very pale and vanish in black and white. This style is for screens only.

@@ -1,8 +1,8 @@
-# 导入旧图
+# Importing older figures
 
-用户贴来 Mermaid，或者给了 draw.io、Excalidraw、Archify 文件，想重画成像样的图。导入只保留结构：节点、连线、分组。位置、颜色、字体都丢掉，由排版引擎和画风重新决定。
+The user pastes Mermaid, or gives a draw.io, Excalidraw, or Archify file, wanting a redrawn, presentable figure. Import keeps structure only: nodes, edges, groups. Position, color, and font are dropped and decided again by the layout engine and style.
 
-导入的结果是草稿。它替你省掉抄写，判断还得你来做。
+The imported result is a draft. It saves you the copying; the judgment is still yours.
 
 ## Mermaid
 
@@ -10,20 +10,20 @@
 fig import mermaid old.mmd --out method.fig.json
 ```
 
-按第一行判断图种，转成对应的原生图种：
+The kind is judged from the first line and converted to the matching native kind:
 
-| Mermaid | 结构文件 | 说明 |
+| Mermaid | Structure file | Notes |
 |---|---|---|
-| `graph` / `flowchart` | schema 1 流程图 | 形状猜 `kind`，`-.->` 是 `async`，指回前面的边是 `feedback`，`subgraph` 是分组 |
-| `sequenceDiagram` | `kind: sequence` | `actor` 读成 `role: user`；`-->>` 是 `return`，`-)` 是 `async`；`+`/`-` 和 `activate` 读成激活条；`alt/opt/loop/par/critical/break` 读成片段；`Note over A,B` 读成注释 |
-| `erDiagram` | `kind: erd` | 实体块里的 `PK` `UK` `FK` 和注释保留；`||--o{` 这类鸦脚符号换算成 `cardinality` |
-| `classDiagram` | `kind: class` | `<|--` 继承、`..|>` 实现、`*--` 组合、`o--` 聚合、`-->` 关联、`..>` 依赖；`<<interface>>` 读成 `stereotype` |
-| `stateDiagram` / `-v2` | `kind: lifecycle` | `[*]` 读成开始和结束；`<<choice>>` 是 `decision`；复合状态摊平 |
-| `gantt` | `kind: timeline` | `section` 是泳道；任务按开始日期成为事件，时长写进 `detail`；`after x` 会推算日期；`milestone`、`crit`、`done` 换成事件类型 |
+| `graph` / `flowchart` | schema 1 flow diagram | `kind` guessed from shape; `-.->` is `async`; an edge pointing back to an earlier one is `feedback`; `subgraph` is a group |
+| `sequenceDiagram` | `kind: sequence` | `actor` reads as `role: user`; `-->>` is `return`, `-)` is `async`; `+`/`-` and `activate` read as activation bars; `alt/opt/loop/par/critical/break` read as fragments; `Note over A,B` reads as a note |
+| `erDiagram` | `kind: erd` | `PK` `UK` `FK` and comments in entity blocks are kept; crow's-foot such as `||--o{` converts to `cardinality` |
+| `classDiagram` | `kind: class` | `<|--` inheritance, `..|>` realization, `*--` composition, `o--` aggregation, `-->` association, `..>` dependency; `<<interface>>` reads as `stereotype` |
+| `stateDiagram` / `-v2` | `kind: lifecycle` | `[*]` reads as start and end; `<<choice>>` is `decision`; composite states flatten |
+| `gantt` | `kind: timeline` | `section` is a lane; tasks become events by start date, duration goes into `detail`; `after x` computes the date; `milestone`, `crit`, `done` map to event kinds |
 
-不读的：`style` `classDef` `linkStyle`、序列图的 `box` 和 `rect`、类图的多重性标注、状态图的并发分区、甘特图的 `excludes`。丢掉了什么，`notes` 里都会写明。饼图、象限图、git 图等其他 Mermaid 图种会直接报错，照着写结构文件。
+Not read: `style` `classDef` `linkStyle`, sequence `box` and `rect`, class multiplicity annotations, state diagram concurrent regions, Gantt `excludes`. Whatever was dropped is named in `notes`. Pie charts, quadrant charts, git graphs, and other Mermaid kinds error out directly; write the structure file yourself.
 
-用户把 Mermaid 贴在对话里时，存成文件再导入；内容很短的话，直接照着写结构文件更快。
+When the user pastes Mermaid in chat, save it to a file first, then import; for a very short snippet, writing the structure file directly is faster.
 
 ## draw.io
 
@@ -31,11 +31,11 @@ fig import mermaid old.mmd --out method.fig.json
 fig import drawio old.drawio --out method.fig.json
 ```
 
-- 有文字的形状成为节点，圆柱、菱形、椭圆、平行四边形等按形状猜 `kind`。HTML 标签里用换行隔开的第二行起读成 `note`。
-- 两端都接在形状上的连接线成为边。没接上的线读不出来，报告里会说有几条，需要在 draw.io 里重新接好，或者手工补边。
-- 里面放了其他形状的形状成为分组。
-- 节点顺序按它们在页面上的位置：横向展开的图从左到右，纵向的从上到下。
-- 只读第一页。
+- Shapes with text become nodes; cylinder, diamond, ellipse, parallelogram, etc. guess `kind` by shape. Text after the first line separated by a line break in an HTML label reads as `note`.
+- Connectors glued to a shape at both ends become edges. Unconnected edges are not read out; the report states how many there are, and they must be reconnected in draw.io or added by hand.
+- A shape holding other shapes becomes a group.
+- Node order follows their on-page position: a horizontally spread figure left to right, a vertical one top to bottom.
+- Only the first page is read.
 
 ## Excalidraw
 
@@ -43,11 +43,11 @@ fig import drawio old.drawio --out method.fig.json
 fig import excalidraw old.excalidraw --out method.fig.json
 ```
 
-- 带文字的矩形、椭圆、菱形成为节点；文字里手动换的行，第一行是标签，其余是 `note`。
-- 空图形下方紧挨着的文字（或和它编在一组的文字）算它的标签，图标式节点就是这样画的。
-- 两端绑定在图形上的箭头成为边；没绑定的端点按落在哪个图形上去猜，报告里会写猜了几处。
-- Frame 和包住其他图形的大框成为分组，可以嵌套。
-- 虚线框是 `external`，虚线箭头是 `async`。手绘线条和图片丢弃。
+- Rectangles, ellipses, and diamonds with text become nodes; in manually wrapped text, the first line is the label and the rest is `note`.
+- Text directly below an empty shape (or grouped with it) counts as its label; this is how icon-style nodes draw.
+- Arrows bound to shapes at both ends become edges; an unbound endpoint is guessed by which shape it lands on, and the report says how many were guessed.
+- Frames and big boxes enclosing other shapes become groups, nestable.
+- Dashed boxes are `external`; dashed arrows are `async`. Hand-drawn strokes and images are dropped.
 
 ## Archify
 
@@ -55,27 +55,27 @@ fig import excalidraw old.excalidraw --out method.fig.json
 fig import archify old-system.architecture.json --out old-system.fig.json
 ```
 
-Archify 的语义字段（`components`/`boundaries`/`connections`、`participants`/`messages`、`entities`/`relationships` 等）本来就能直接读，迁移只做四件事：
+Archify's semantic fields (`components`/`boundaries`/`connections`, `participants`/`messages`, `entities`/`relationships`, etc.) are already directly readable; the migration does only four things:
 
-1. 去掉手写的几何：`pos` `size` `width` `via` `y` `fromSide` `labelDy` `pad` `viewBox` 等，坐标交给排版引擎。
-2. `diagram_type` 换成 `kind`，`meta.title` 提到顶层，输出 `schema: 2`。
-3. 时序图的激活条是像素区间，先换算成消息上的 `activate` / `deactivate`；阶段色带（`segments`）丢弃并在 `notes` 里点名。
-4. ER 图的 `fromCardinality` / `toCardinality` 换算成 `cardinality`。
+1. Strip hand-written geometry: `pos` `size` `width` `via` `y` `fromSide` `labelDy` `pad` `viewBox`, etc.; coordinates go to the layout engine.
+2. Replace `diagram_type` with `kind`, hoist `meta.title` to top level, and output `schema: 2`.
+3. Sequence activation bars are pixel intervals; convert them to `activate` / `deactivate` on messages first. Phase bands (`segments`) are dropped and named in `notes`.
+4. ER `fromCardinality` / `toCardinality` convert to `cardinality`.
 
-边界的 `wraps` 原样保留：一个边界的成员是另一个的子集（或完全相同、写在后面）时，自动嵌套进去。Archify 的 `explainer` 页面不支持导入，把每个面板里的图单独导入。
+Boundary `wraps` are kept as-is: when one boundary's members are a subset of another (or identical and written later), it nests automatically. Archify's `explainer` pages do not support import; import each panel's figure separately.
 
-## 图片
+## Images
 
-用户给的是一张图片（截图、扫描件）时，看图读出节点和关系，写成结构文件，并请用户核对一遍内容。箭头方向和文字最容易读错。
+When the user provides an image (screenshot, scan), read the nodes and relationships from it, write the structure file, and ask the user to verify the content. Arrow direction and text are easiest to misread.
 
-## 导入之后
+## After importing
 
-1. 读一遍 `notes`，它列出了猜的地方和丢掉的东西。
-2. 补 `title`。
-3. 逐个检查 `kind`。导入只能按形状猜，含义要你来定。
-4. 主线明确的话写上 `mainPath`。
-5. 标签太长的缩短，解释挪到 `note`。
-6. 节点太多就拆图。旧图往往什么都往里放。
-7. 照常 `finalize`。
+1. Read `notes`; it lists guesses and what was dropped.
+2. Add the `title`.
+3. Check each `kind` one by one. Import can only guess by shape; the meaning is yours to decide.
+4. Write `mainPath` when the main chain is clear.
+5. Shorten over-long labels; move the explanation to `note`.
+6. Split the figure when there are too many nodes. Older figures tend to put everything in.
+7. Run `finalize` as usual.
 
-导入过来的旧图常常超过画风的节点上限，或者线很乱。这时别照搬，先问用户这张图最想说明什么，再决定留哪些。
+An imported older figure often exceeds the style's node limit or has messy edges. Do not copy it over; first ask what the figure most needs to show, then decide what to keep.

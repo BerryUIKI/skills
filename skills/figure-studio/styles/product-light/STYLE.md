@@ -1,48 +1,48 @@
-# 产品浅色（product-light）
+# Product light (product-light)
 
-> 白底、浅色调的卡片、彩色细描边，每类一个小图标，一条靛蓝主线。像一份认真做过的产品技术文档里的图。
-> 参照（只学语法）：云厂商和开发者平台文档里的架构图；Linear、Vercel 这类产品文档的克制配色。
+> White ground, pale tinted cards, colored hairline outlines, a small icon per category, one indigo main line. Looks like a figure in a carefully made product technical doc.
+> Reference (grammar only): architecture diagrams in cloud and developer-platform docs; the restrained palettes of Linear, Vercel product docs.
 
-## 本质 / 不是什么
+## What it is / what it is not
 
-- 本质：屏幕上一眼读懂。颜色按含义分类（网关/安全、服务、存储、消息、前端、云设施、外部、AI），每类一个色相、一个图标，图例自动列出。主线用靛蓝加粗并标 ①②③，其他线退后一档。
-- 不是彩虹。卡片底色很浅，颜色主要落在描边和图标上；靛蓝只留给主线和重点，任何一类节点都不用它。
+- Essence: read at a glance on screen. Colors classify by meaning (gateway/security, service, storage, messaging, frontend, cloud facility, external, AI), one hue and one icon per category, and the legend is listed automatically. The main line is bold indigo and numbered 1, 2, 3; other lines step back a notch.
+- Not a rainbow. Card fills are very pale; color sits mainly on outlines and icons; indigo is reserved for the main line and focal node, and no category node uses it.
 
-## 辨识信号
+## Recognition signals
 
-| 信号 | 长什么样 |
+| Signal | What it looks like |
 |---|---|
-| 浅色卡片 | 白底上浅色调圆角卡片，描边比底色深一档 |
-| 类别图标 | 卡片标签左边一个小图标（网关是盾、服务是 `<>`、存储是圆柱……） |
-| 主线 | 靛蓝、加粗、线上标签带 ①②③，其余线是浅一档的灰 |
-| 重点 | 保留本类颜色，外面套一圈靛蓝光环 |
-| 线上标签 | 带边框的小胶囊，读得出属于哪条线 |
-| 分组 | 浅灰底、标题在左上角的小标签里；VPC、集群、信任区按边界类型着色，集群和信任区用虚线 |
-| 图例 | 图下方一行，只列这张图用到的类别和线型，带数量 |
+| Pale card | Rounded pale-tint cards on white, outline one step deeper than the fill |
+| Category icon | A small icon to the left of the card label (gateway shield, service `<>`, storage cylinder, ...) |
+| Main line | Indigo, bold, edge labels carry 1, 2, 3; other lines are a paler gray |
+| Focal | Keeps its category color with an indigo ring around it |
+| Edge label | A bordered small capsule, readable as belonging to which line |
+| Group | Light gray backing, title in a top-left small tag; VPC, cluster, and trust zone are colored by boundary type, cluster and trust zone dashed |
+| Legend | One row under the figure, listing only the categories and line styles used, with counts |
 
-## 最俗的版本
+## Tasteless version
 
-每个盒子一个饱和色块，渐变加阴影，十几种颜色没有含义。看着热闹，读者分不清哪种颜色说了什么。
+One saturated color block per box, gradients and shadows, a dozen meaningless colors. Lively to look at, but the reader cannot tell what each color says.
 
-## 适配
+## Fit
 
-- 去处：`web.interactive`（默认）、`doc.canvas`。
-- 内容：系统架构、请求链路、数据流、时间线、调用瀑布图、状态机。
-- 有深色孪生画风 `product-dark`：查看器按读者系统的浅色/深色设置自动切换，不需要重排。
-- 不适合期刊和黑白印刷：类别靠颜色和图标区分，灰度下会弱。投稿用 `journal-plain` 或 `print-grayscale`。
+- Destinations: `web.interactive` (default), `doc.canvas`.
+- Content: system architecture, request chains, data flow, timeline, call waterfall, state machine.
+- It has a dark twin `product-dark`: the viewer switches automatically by the reader's light/dark system setting, no re-layout needed.
+- Not for journals or black-and-white print: categories rely on color and icons and weaken in grayscale. Use `journal-plain` or `print-grayscale` for submission.
 
-## 规则
+## Rules
 
-- 类别颜色来自角色（`role`）：不要为了好看手工指定颜色，写对 `role` 就好。
-- 一张图只有一条主线（`mainPath`）；主线以外的线自动退后，不需要手工淡化。
-- 推测补全的元素写 `"assumed": true`，画成虚线框加问号，图例里列「待确认」。
+- Category colors come from the role (`role`): do not hand-pick colors for looks; set the right `role`.
+- One main line per figure (`mainPath`); other edges step back automatically, no need to fade them by hand.
+- Inferred, completed elements are marked `"assumed": true`, drawn as a dashed frame with a question mark, and listed in the legend as "to confirm".
 
-## 可以改的
+## What you may change
 
-- 主线和重点的颜色在 `color.accent`、`color.focal`。改的时候注意和各类别的色相拉开（测试要求 ΔE ≥ 12）。
-- 各类别的色相在 `color.classes`，边界类型的颜色在 `color.boundaries`。
+- Main-line and focal colors live in `color.accent`, `color.focal`. When changing, keep them apart from category hues (the test requires ΔE ≥ 12).
+- Category hues in `color.classes`; boundary-type colors in `color.boundaries`.
 
-## 坑
+## Pitfalls
 
-- 节点类别很多（超过七八类）时图例会变长，考虑合并角色。
-- 图标只在有对应类别时出现；自定义 `role` 没有图标。
+- With many categories (more than seven or eight), the legend grows; consider merging roles.
+- Icons appear only when there is a matching category; a custom `role` has no icon.

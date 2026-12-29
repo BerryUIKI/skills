@@ -52,7 +52,7 @@ export function overviewOf(fig) {
   // An overview as big as the figure, or one box for nearly everything, says nothing.
   if (boxes > 24 || boxes > N / 2 || boxes < 2) return null;
 
-  const zh = String(fig.lang ?? '').startsWith('zh') || /[一-鿿]/.test(`${fig.title ?? ''}${fig.nodes.slice(0, 6).map((n) => n.label).join('')}`);
+  const zh = String(fig.lang ?? '').startsWith('zh') || /[\u4e00-\u9fff]/.test(`${fig.title ?? ''}${fig.nodes.slice(0, 6).map((n) => n.label).join('')}`);
   const used = new Set([...nodeById.keys(), ...groupById.keys()]);
   const boxId = new Map();
   for (const gid of collapsed) {
@@ -76,7 +76,7 @@ export function overviewOf(fig) {
     const parent = frameOf(g);
     components.push({
       id: boxId.get(gid), label: g.label || gid, role,
-      note: zh ? `${members.length} 个组件` : `${members.length} component${members.length > 1 ? 's' : ''}`,
+      note: zh ? `${members.length} \u4e2a\u7ec4\u4ef6` : `${members.length} component${members.length > 1 ? 's' : ''}`,
       ...(parent ? { parent } : {}), ...(g.assumed ? { assumed: true } : {}),
     });
     expand[boxId.get(gid)] = { group: gid, members: members.map((n) => n.id) };
@@ -102,14 +102,14 @@ export function overviewOf(fig) {
   }
   const connections = [...pairs.values()].map((p) => {
     const one = p.labels.size === 1 ? [...p.labels][0] : '';
-    const label = p.n === 1 ? one : one ? `${one} ×${p.n}` : (zh ? `${p.n} 条连线` : `${p.n} links`);
+    const label = p.n === 1 ? one : one ? `${one} ×${p.n}` : (zh ? `${p.n} \u6761\u8fde\u7ebf` : `${p.n} links`);
     return { from: p.from, to: p.to, ...(label ? { label } : {}), kind: p.kinds.size === 1 ? [...p.kinds][0] : 'flow' };
   });
 
   const mainPath = [];
   for (const id of fig.mainPath ?? []) { const b = idOf(id); if (shown.has(b) && !frames.has(b) && mainPath[mainPath.length - 1] !== b) mainPath.push(b); }
 
-  const title = `${fig.title || (zh ? '架构' : 'Architecture')}${zh ? '（分组概览）' : ' (overview)'}`;
+  const title = `${fig.title || (zh ? '\u67b6\u6784' : 'Architecture')}${zh ? '（\u5206\u7ec4\u6982\u89c8）' : ' (overview)'}`;
   return {
     raw: {
       schema: 2, kind: 'architecture', title, lang: fig.lang ?? (zh ? 'zh' : 'en'), flow: fig.flow ?? 'right',

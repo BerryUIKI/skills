@@ -43,8 +43,8 @@ export function upperCaseHeading(str) {
   return String(str ?? '').replace(/[A-Za-z][A-Za-z0-9]*/g, (w) => (/[a-z]/.test(w) && /[A-Z]/.test(w.slice(1)) ? w : w.toUpperCase()));
 }
 
-// "模型 A" and "模型A" should look the same: a single space between scripts is
-// replaced by the automatic gap.
+// "Model A" and "ModelA" should look the same: a single space between scripts
+// is replaced by the automatic gap.
 export function normalizeText(str) {
   const chars = [...String(str ?? '').replace(/\s+/g, ' ').trim()];
   const out = [];
@@ -54,7 +54,7 @@ export function normalizeText(str) {
       const a = classOf(prevCh), b = classOf(nextCh);
       // A space next to a separator such as "·" or "/" is the author's own
       // spacing around that separator, not a gap between scripts: keep it, or
-      // "PMML · 自定义" would lose one side and come out lopsided.
+      // "PMML · custom" would lose one side and come out lopsided.
       if (isPunct(prevCh) || isPunct(nextCh)) { out.push(' '); continue; }
       if ((a === 'cjk' && b === 'latin') || (a === 'latin' && b === 'cjk')) continue;
     }

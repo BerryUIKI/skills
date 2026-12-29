@@ -1,6 +1,6 @@
 {
   "id": "product-dark",
-  "name": "产品深色",
+  "name": "Product dark",
   "nameEn": "Product dark",
   "extends": "product-light",
   "family": "engineering",

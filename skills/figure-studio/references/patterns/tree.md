@@ -1,49 +1,49 @@
-# tree：父与子
+# tree: parent and child
 
-分类体系、问题拆解、组织结构、思维导图用它。父节点在子节点的正中，同一层对齐。
+Use it for classification, problem breakdown, org structure, mind map. A parent sits centered above its children; one level aligns.
 
-## 最小写法
+## Minimal example
 
 ```json
 {
   "schema": 1,
-  "title": "检索方法的分类",
+  "title": "Retrieval Methods by Category",
   "pattern": "tree",
   "nodes": [
-    { "id": "r",  "label": "检索", "focal": true },
-    { "id": "s",  "label": "稀疏检索" },
-    { "id": "d",  "label": "稠密检索" },
-    { "id": "h",  "label": "混合检索" },
+    { "id": "r",  "label": "Retrieval", "focal": true },
+    { "id": "s",  "label": "Sparse" },
+    { "id": "d",  "label": "Dense" },
+    { "id": "h",  "label": "Hybrid" },
     { "id": "bm", "kind": "data", "label": "BM25" },
     { "id": "sp", "kind": "data", "label": "SPLADE" },
-    { "id": "bi", "kind": "data", "label": "双塔编码" },
-    { "id": "li", "kind": "data", "label": "延迟交互" },
-    { "id": "rf", "kind": "data", "label": "RRF 融合" }
+    { "id": "bi", "kind": "data", "label": "Two-tower encoder" },
+    { "id": "li", "kind": "data", "label": "Late interaction" },
+    { "id": "rf", "kind": "data", "label": "RRF fusion" }
   ],
   "edges": [["r", "s"], ["r", "d"], ["r", "h"], ["s", "bm"], ["s", "sp"], ["d", "bi"], ["d", "li"], ["h", "rf"]]
 }
 ```
 
-## 引擎怎么排
+## How the engine lays out
 
-- 边的方向是父到子。没有父节点的那个是根；有几个这样的节点，就并排画几棵树。
-- 子节点按它们的边在 `edges` 里出现的顺序排。
-- `flow` 为 `down` 时根在上，适合层数少、每层不多的树。为 `right` 时根在左，适合叶子多的树，也就是思维导图的样子。不写 `flow`，引擎两种都试，取放得下、更紧凑的那个。
-- 同一个父节点的线先合成一股再分开。
-- 一个节点已经有父节点了，再连向它的边不参与排版，当成普通连线画出来。这类交叉引用用 `"kind": "skip"`，画成虚线，和树枝分开。
+- Edge direction is parent to child. The node with no parent is the root; with several such nodes, that many trees draw side by side.
+- Children order by the appearance of their edges in `edges`.
+- With `flow` `down`, the root is on top, suiting a tree with few levels and few nodes per level. With `right`, the root is left, suiting a leaf-heavy tree, i.e. a mind map. Without `flow`, the engine tries both and picks the one that fits and is tighter.
+- Edges to the same parent merge into one trunk before splitting.
+- An edge pointing at a node that already has a parent does not take part in layout; it draws as an ordinary edge. Mark such a cross-reference `"kind": "skip"`, drawn dashed apart from the branches.
 
-## 写好一张 tree 的要点
+## Points for a good tree
 
-- 三层以内最清楚。第四层开始，叶子多半已经小到看不清，拆成两张。
-- 同一层的节点用同一种 `kind`，层次靠位置表达，颜色只用来区分层。上例里叶子用了 `data`，和中间层区别开。
-- 叶子很多时用 `"flow": "right"`。窄栏里纵向的树很快就超宽。
-- 重点节点标 `focal`，根节点往往就是。
-- 分组在树里只画一个框，不影响排版。框住的应该是一整棵子树；框进了不相干的节点，会报 `geom/group-intrusion`。
+- Up to three levels reads clearest. From the fourth level, leaves are usually too small to read; split into two.
+- Nodes on one level share one `kind`; hierarchy comes from position, and color separates levels only. In the example, leaves use `data`, distinct from the middle level.
+- With many leaves, use `"flow": "right"`. A vertical tree widens fast in a narrow column.
+- Mark the key node `focal`; often the root.
+- In a tree, a group draws one box only and does not affect layout. The box should hold a whole subtree; boxing an unrelated node reports `geom/group-intrusion`.
 
-## 常见回执
+## Common receipts
 
-| 规则码 | 多半是因为 | 先试 |
+| Code | Most likely because | Try first |
 |---|---|---|
-| `medium/overflow` `type/below-floor` | 叶子太多，横向排不下 | `"flow": "right"`；缩短叶子标签；拆成两棵树 |
-| `struct/isolated-node` | 有节点没接到树上 | 补一条父到子的边 |
-| `geom/group-intrusion` | 分组框进了别的节点 | 让分组成员是一整棵子树，或者去掉这个分组 |
+| `medium/overflow` `type/below-floor` | Too many leaves to fit horizontally | `"flow": "right"`; shorten leaf labels; split into two trees |
+| `struct/isolated-node` | A node is not attached to the tree | Add a parent-to-child edge |
+| `geom/group-intrusion` | The group box encloses another node | Make group members a whole subtree, or remove the group |

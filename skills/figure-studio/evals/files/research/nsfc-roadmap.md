@@ -1,14 +1,14 @@
-项目：面向科学文献的可信问答关键技术研究（青年基金）
+Project: Key technologies for trustworthy question answering over scientific literature (Youth Fund)
 
-研究内容：
-1. 多源异构文献的结构化解析
-2. 证据链检索与重排
-3. 基于证据约束的可验证生成
+Research topics:
+1. Structured parsing of multi-source heterogeneous literature
+2. Evidence-chain retrieval and reranking
+3. Evidence-constrained verifiable generation
 
-技术路线（按年度）：
-- 第一年：构建学科文献语料与标注规范；完成版面解析模型
-- 第二年：证据链检索模型与跨文档重排；构建评测基准
-- 第三年：引用约束解码与事实核验；原型系统与示范应用
+Technical roadmap (by year):
+- Year 1: Build the disciplinary literature corpus and annotation guidelines; complete the layout parsing model
+- Year 2: Evidence-chain retrieval model and cross-document reranking; build the evaluation benchmark
+- Year 3: Citation-constrained decoding and fact verification; prototype system and demonstration application
 
-关键科学问题：异构证据的对齐表示；生成过程中的事实一致性约束。
-预期成果：评测基准 1 套、原型系统 1 套、高水平论文 4–6 篇、发明专利 2 项。
+Key scientific problems: aligned representation of heterogeneous evidence; fact-consistency constraints during generation.
+Expected outputs: 1 evaluation benchmark, 1 prototype system, 4–6 high-level papers, 2 invention patents.

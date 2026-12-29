@@ -163,6 +163,6 @@ test('tuning: trace.mjs summarises first-pass rate, repairs and top error codes 
   assert.equal(s.topErrorCodes[0].count, 3);
   assert.ok(s.byCategory.research && s.byCategory.arch);
   const md = markdown(summary);
-  assert.match(md, /首次 finalize 通过率/);
+  assert.match(md, /\u9996\u6b21 finalize \u901a\u8fc7\u7387/);
   assert.match(md, /`struct\/presentational-field` × 3/);
 });

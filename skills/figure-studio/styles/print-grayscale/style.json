@@ -1,6 +1,6 @@
 {
   "id": "print-grayscale",
-  "name": "黑白印刷",
+  "name": "Print grayscale",
   "nameEn": "Print grayscale",
   "extends": "_base",
   "family": "science",

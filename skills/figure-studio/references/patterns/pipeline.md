@@ -1,85 +1,85 @@
-# pipeline：一条主线
+# pipeline: one main chain
 
-从输入走到输出的图都用它：方法图、流程图、系统总览、数据流。主线拉成一条直线，分支挂在主线两侧，分组画成框。
+Any figure from input to output: method figure, flow diagram, system overview, data flow. The main chain pulls into a straight line, branches hang beside it, and groups draw as boxes.
 
-## 最小写法
+## Minimal example
 
 ```json
 {
   "schema": 1,
-  "title": "多模态智能体",
+  "title": "Multimodal Agent",
   "pattern": "pipeline",
   "nodes": [
-    { "id": "img",  "kind": "data",   "label": "图片", "glyph": "image" },
-    { "id": "venc", "kind": "module", "label": "视觉编码器", "state": "frozen", "glyph": "encoder" },
-    { "id": "proj", "kind": "module", "label": "投影层", "state": "trainable" },
-    { "id": "llm",  "kind": "module", "label": "规划模型", "focal": true },
-    { "id": "mem",  "kind": "store",  "label": "记忆" },
-    { "id": "ans",  "kind": "artifact", "label": "回答" }
+    { "id": "img",  "kind": "data",   "label": "Image", "glyph": "image" },
+    { "id": "venc", "kind": "module", "label": "Vision Encoder", "state": "frozen", "glyph": "encoder" },
+    { "id": "proj", "kind": "module", "label": "Projection", "state": "trainable" },
+    { "id": "llm",  "kind": "module", "label": "Planner", "focal": true },
+    { "id": "mem",  "kind": "store",  "label": "Memory" },
+    { "id": "ans",  "kind": "artifact", "label": "Answer" }
   ],
   "edges": [
-    ["img", "venc"], ["venc", "proj", "图块"], ["proj", "llm", "词元"],
-    ["llm", "mem", "写入"], { "from": "mem", "to": "llm", "kind": "feedback", "label": "读取" },
+    ["img", "venc"], ["venc", "proj", "Patch"], ["proj", "llm", "Tokens"],
+    ["llm", "mem", "Write"], { "from": "mem", "to": "llm", "kind": "feedback", "label": "Read" },
     ["llm", "ans"]
   ],
   "mainPath": ["img", "venc", "proj", "llm", "ans"]
 }
 ```
 
-## 引擎怎么排
+## How the engine lays out
 
-- **主线**：`mainPath` 上的节点排成一条直线，一个接一个。没写 `mainPath` 时，引擎取按出场顺序能走通的最长一条路；有几条一样长，取中间那条，扇形分支会左右对称。
-- **分支**：不在主线上的节点挂在它连着的主线节点旁边，线是一段直线。在 `nodes` 里写在那个主线节点**前面**的，排在主线上方（纵向时在左边）；写在**后面**的，排在下方（右边）。输入写在前，存储和输出写在后，图读起来最顺。
-- **支线**：分支自己还有后续节点时，沿主线方向往后排，和主线平行。支线太长，主线会自动拉开让位。
-- **分组**：`groups` 里的每一组画成一个框，框内部照同样的规则排。分组可以嵌套，成员可以是别的分组。
-- **回路和跨越**：`feedback` 是往回走的线，`skip` 是跳过中间节点的线，都画成虚线，从主线外侧绕过去。
-- **排不下**：先收紧间距，再把字号在去处允许的范围内调小，再折成两行或三行，最后才转向。横排折行时第二行往回走，转弯处是一小段竖线。
+- **Main chain**: nodes on `mainPath` line up one after another. Without `mainPath`, the engine takes the longest path that walks in entry order; among equally long ones, the middle one, so fan-out branches stay symmetric left and right.
+- **Branches**: nodes off the main chain hang beside the main-chain node they connect to, as a straight segment. Written **before** that main-chain node in `nodes`, they sit above the line (left when vertical); written **after**, below (right). Inputs first, storage and output after, reads most smoothly.
+- **Side branches**: when a branch has later nodes of its own, they continue along the main direction, parallel to the main chain. When a side branch is too long, the main chain spreads apart to make room.
+- **Groups**: each group in `groups` draws as a box, laid out by the same rules inside. Groups nest, and members may be other groups.
+- **Loops and jumps**: `feedback` is a line going back, `skip` jumps over intermediate nodes; both draw dashed, routed around the outside of the main chain.
+- **Does not fit**: first tighten spacing, then lower the size within the destination's allowed range, then wrap into two or three rows, and turn vertical only last. On horizontal wrap, the second row runs backward; the turn is a short vertical segment.
 
-## 边的种类
+## Edge kinds
 
-| `kind` | 画法 | 用在哪里 |
+| `kind` | Drawing | Used for |
 |---|---|---|
-| `flow`（默认） | 实线箭头 | 数据或控制的正向流动 |
-| `skip` | 虚线箭头 | 跳过中间步骤，如残差、原始输入直通 |
-| `feedback` | 虚线箭头 | 往回走，如梯度、读回、重试 |
-| `async` | 点线箭头 | 异步、可选、旁路 |
-| `contains` | 点线，无箭头 | 归属关系 |
+| `flow` (default) | Solid arrow | Forward flow of data or control |
+| `skip` | Dashed arrow | Skipping intermediate steps, such as residual or direct raw input |
+| `feedback` | Dashed arrow | Going back, such as gradient, read-back, retry |
+| `async` | Dotted arrow | Async, optional, side path |
+| `contains` | Dotted, no arrow | Ownership |
 
-边的端点可以写分组的 id，线会接在框上。阶段到阶段的关系这样写最干净。
+Edge endpoints may be group ids; the edge attaches to the box. This is the cleanest way to write stage-to-stage relations.
 
-## 干预排版
+## Layout intervention
 
 ```json
 {
   "flow": "down",
   "break": "after:proj",
   "side": { "mem": "above:llm" },
-  "groups": [{ "id": "enc", "label": "编码", "members": ["a", "b", "c", "d"], "arrange": "grid", "cols": 2 }]
+  "groups": [{ "id": "enc", "label": "Encoding", "members": ["a", "b", "c", "d"], "arrange": "grid", "cols": 2 }]
 }
 ```
 
-- `flow`：主轴方向。不写时引擎在横竖之间按去处挑；写了以后只有实在排不下才会转向。
-- `break`：在某个节点后面折行，可以给数组。
-- `side`：把某个分支放到指定节点的上、下、左、右。
-- `arrange`：分组内部排成 `row`、`column` 或 `grid`，`cols` 是网格列数。并行的几个模块用 `column` 叠起来。
-- `cell`：写在节点上，`[行, 列]`，从 1 起，指定它在所属容器网格里的位置。
+- `flow`: main-axis direction. Without it, the engine picks between horizontal and vertical by destination; once written, it turns only when it truly cannot fit.
+- `break`: wrap after a node; may be an array.
+- `side`: place a branch above, below, left, or right of a chosen node.
+- `arrange`: inside a group, arrange as `row`, `column`, or `grid`; `cols` is the grid column count. Stack several parallel modules with `column`.
+- `cell`: written on a node, `[row, column]`, from 1, fixing its position in its owning container grid.
 
-这些都是相对位置。换画风、换去处时，每一行每一列的尺寸照样重算。
+These are relative positions. When style or destination changes, every row and column size recomputes.
 
-## 写好一张 pipeline 的要点
+## Points for a good pipeline
 
-- 主线节点按出场顺序写在 `nodes` 里，再把 `mainPath` 写出来。主线不明确，图就会散。
-- 主线上控制在五到七个节点。更多时用分组分成两三个阶段，读者先看阶段，再看细节。
-- 一个节点连出四条以上的线，先想想有没有可以合并或去掉的。
-- 边标签写两到四个字，说明线上流的是什么：`向量`、`Top-5`、`梯度`。标签长了，节点间距会被撑开。
-- 存储、外部系统、用户这类角色不要放进主线，让它们挂在使用它们的节点旁边。
-- 批注 `notes` 只用来点出一两处读者最该看的地方，比如「本文贡献」。
+- Write main-chain nodes in entry order in `nodes`, then write `mainPath`. Without a clear main chain the figure falls apart.
+- Keep five to seven nodes on the main chain. Beyond that, group into two or three stages; the reader sees stages first, details after.
+- When a node draws four or more edges, first see whether any can merge or drop.
+- Edge labels are two to four characters saying what flows on the line: `Vector`, `Top-5`, `Gradient`. Long labels stretch node spacing.
+- Roles such as storage, external systems, and users do not go on the main chain; let them hang beside the node using them.
+- Notes `notes` point out only the one or two spots the reader should see first, such as "this paper's contribution".
 
-## 常见回执
+## Common receipts
 
-| 规则码 | 多半是因为 | 先试 |
+| Code | Most likely because | Try first |
 |---|---|---|
-| `type/below-floor` `medium/overflow` | 一行排不下，折行后还是太宽或太高 | 缩短最长的标签；把 `note` 和边标签移到图注；换通栏；拆图 |
-| `geom/crossings` | 节点顺序和连线方向不一致 | 按主线走的顺序重排 `nodes`，写上 `mainPath` |
-| `geom/too-many-bends` | 一条线绕了远路 | 用 `side` 把它的端点挪到另一侧 |
-| `struct/isolated-node` | 有节点没连线 | 补上关系，或者把它移到图注 |
+| `type/below-floor` `medium/overflow` | Does not fit one row, and still too wide or tall after wrapping | Shorten the longest labels; move `note` and edge labels to the caption; switch to full width; split the figure |
+| `geom/crossings` | Node order disagrees with edge direction | Reorder `nodes` along the main path and write `mainPath` |
+| `geom/too-many-bends` | An edge takes a long detour | Use `side` to move its endpoint to the other side |
+| `struct/isolated-node` | A node has no edges | Add the relation or move it to the caption |

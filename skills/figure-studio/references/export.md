@@ -1,110 +1,110 @@
-# 导出
+# Export
 
 ```bash
 fig export method.fig.json --style ml-paper-pastel --medium paper.nature.double --to svg,pdf,png,pptx,drawio,excalidraw,html
 ```
 
-`export` 只导出通过质量门的图。没通过时它会打印回执并退出。用户明确要一份没通过的图时加 `--force`，并在回复里说明哪条没过。
+`export` only ships figures that pass the quality gates. When one fails, it prints the receipt and exits. Add `--force` when the user explicitly wants a figure that did not pass, and say in the reply which check failed.
 
-旁边有 `style.lock.json` 时，`--style` 和 `--medium` 可以省略。
+When a `style.lock.json` sits next to it, `--style` and `--medium` may be omitted.
 
-## 各格式
+## Formats
 
-| 格式 | 依赖 | 说明 |
+| Format | Dependency | Notes |
 |---|---|---|
-| `svg` | 无 | 尺寸就是最终尺寸。真文字，按 `fig-groups`、`fig-edges`、`fig-nodes`、`fig-notes` 分层，元素 id 形如 `node-<id>`、`edge-<from>--<to>`，没有外链。带 `<title>` 和 `<desc>`，读屏软件能读 |
-| `pdf` | 本机浏览器 | 矢量，页面等于画布，字体内嵌。可以直接 `\includegraphics` |
-| `png` | 本机浏览器 | 论文类去处按规范的 dpi 出（Nature 300，学位论文 600），屏幕类按 2 倍。`--dpi 600`、`--scale 3` 可改 |
-| `pptx` | 无 | 见下 |
-| `drawio` | 无 | 见下 |
-| `excalidraw` | 无 | 见下 |
-| `html` | 无 | 单文件查看器：浏览，也能换画风和版面后导出，见下 |
+| `svg` | None | The size is the final size. Real text, layered by `fig-groups`, `fig-edges`, `fig-nodes`, `fig-notes`; element ids look like `node-<id>`, `edge-<from>--<to>`; no external links. Carries `<title>` and `<desc>` for screen readers |
+| `pdf` | Local browser | Vector; the page equals the canvas, fonts embedded. Can be `\includegraphics` directly |
+| `png` | Local browser | Paper destinations export at the standard dpi (Nature 300, thesis 600); screen destinations at 2×. `--dpi 600`, `--scale 3` adjust this |
+| `pptx` | None | See below |
+| `drawio` | None | See below |
+| `excalidraw` | None | See below |
+| `html` | None | Single-file viewer: browse, and switch style/format before exporting; see below |
 
-PDF 和 PNG 用本机的 Chrome、Edge 或 Chromium 无头渲染，不下载任何东西。找不到浏览器时这两种格式会被跳过并说明原因，其余格式照常。`fig doctor` 能看到当前能出哪些格式。
+PDF and PNG render headlessly with the local Chrome, Edge, or Chromium, downloading nothing. When no browser is found, those two formats are skipped with the reason, and the rest proceed. `fig doctor` shows which formats can be produced now.
 
-手绘画风的 SVG 里，字是轮廓，只带用到的字形，所以贴进 README、Word、公众号编辑器都不会掉字体。旁边留了一份透明的真文字，搜索、复制、读屏照常。
+In hand-drawn style SVGs, text is outlined and only the glyphs used are carried, so pasting into a README, Word, or a public-account editor loses no fonts. A transparent real-text copy is kept alongside, so search, copy, and screen reading still work.
 
 ## PPTX
 
-- 每个节点是一个原生形状，标签是形状自己的文字，可以直接改。
-- 每条线是连接线，两端粘在形状的连接点上。拖动方块，线跟着走。
-- 分组框是一个独立的矩形，标题是文本框。成员没有和框打成组，这样每个方块可以直接拖。
-- 幻灯片类去处导出整页，图放在页面中下部，上方留给页标题。其他去处的页面大小等于图的大小。
-- `--steps` 按主线顺序一步一页，讲的时候逐步出现。
+- Each node is a native shape; its label is the shape's own text and can be edited directly.
+- Each line is a connector, glued to the shape's connection points at both ends. Drag a box and the line follows.
+- A group box is a standalone rectangle whose title is a text box. Members are not grouped with the box, so each box can be dragged directly.
+- Slide destinations export the whole page; the figure sits in the lower-middle of the page, leaving the top for the slide title. Other destinations have a page size equal to the figure size.
+- `--steps` exports one slide per step in main-path order, so elements appear one by one during the talk.
 
-需要知道的几处差别：
+A few differences worth knowing:
 
-- **手绘画风导出的是干净的形状加手写字体**。笔迹带不过去，可编辑更要紧。打开文件的电脑没装手写字体时会换成别的字体。
-- 斜线和网点填充换成 PowerPoint 自带的图案填充或同色系浅色。
-- 拐弯超过四次的线画成直线，移动任一端后 PowerPoint 会重新走线。环形版式的弧线画成曲线连接线。这些都记在导出报告的 `approximated` 里。
-- 线粘在形状四边的中点上。原图里一条边上有几条线错开的，拖动后会并到中点。
+- **Hand-drawn styles export clean shapes plus a handwritten font.** The brush strokes do not carry over; editability matters more. If the computer opening the file lacks the handwriting font, a substitute font is used.
+- Diagonal hatching and dot fills are replaced with PowerPoint's built-in pattern fills or a light tint of the same hue.
+- Edges with more than four bends are drawn straight; after either end moves, PowerPoint reroutes them. Curved edges in circular layouts are drawn as curve connectors. These are recorded in the export report's `approximated`.
+- Edges glue to the midpoint of each shape's four sides. When several edges along one side are offset in the original, they converge to the midpoint after dragging.
 
-导出报告里的 `bindingRate` 是两端都粘住的连接线比例，应该是 1。
+`bindingRate` in the export report is the share of connectors glued at both ends; it should be 1.
 
-交付 PPTX 时提醒用户：在 PowerPoint、Keynote 或 WPS 里打开，拖一下方块，确认线跟着走。
+When delivering PPTX, remind the user: open it in PowerPoint, Keynote, or WPS, drag a box, and confirm the lines follow.
 
 ## draw.io
 
-- 每条边带 `source` 和 `target`，以及拐点。
-- 分组是容器，成员是它的子元素，拖动容器成员一起走。
-- 标签是可编辑的文字，副标签用小一号的字。
-- 图标零件作为内嵌的 SVG 图片带过去，标签在图片下面，仍是文字。
-- 手绘画风打开 draw.io 的草图模式，笔迹由 draw.io 重画。
+- Each edge carries `source` and `target`, plus its bend points.
+- Groups are containers; members are their children, and dragging the container moves the members together.
+- Labels are editable text; secondary labels use one size smaller.
+- Icon parts carry over as embedded SVG images; the label sits below the image and remains text.
+- Hand-drawn styles open draw.io's sketch mode; the strokes are redrawn by draw.io.
 
-用 app.diagrams.net 或桌面版打开 `.drawio` 文件。
+Open the `.drawio` file in app.diagrams.net or the desktop app.
 
 ## Excalidraw
 
-- 箭头绑定到两端的图形，拖动图形箭头跟着走。
-- 标签是绑定在容器里的文字。
-- 最外层的分组是 Excalidraw 的 Frame，里面的分组是虚线矩形。
-- Excalidraw 的箭头只能绑定矩形、菱形和椭圆，所以圆柱、平行四边形、梯形这些形状会导出成矩形，圆柱多带一条上沿的弧线。导出报告的 `simplified` 里列出了哪些被简化。
-- 手绘程度和填充方式映射到 Excalidraw 自己的设置，笔迹由它重画。
+- Arrows bind to the shapes at both ends; dragging a shape moves the arrow with it.
+- Labels are text bound inside the container.
+- The outermost group is an Excalidraw Frame; inner groups are dashed rectangles.
+- Excalidraw arrows can bind only to rectangles, diamonds, and ellipses, so shapes such as cylinders, parallelograms, and trapezoids export as rectangles, with cylinders carrying an extra arc along the top edge. `simplified` in the export report lists what was simplified.
+- Hand-drawn extent and fill mapping go to Excalidraw's own settings; strokes are redrawn there.
 
-在 excalidraw.com 用「打开」载入 `.excalidraw` 文件。
+Load the `.excalidraw` file with "Open" in excalidraw.com.
 
-## HTML 查看器
+## HTML viewer
 
-`--to html`（`finalize` 的默认产物）写一个单文件 `<名字>.html`，不联网、没有外链，`file://` 双击就能开。阅读和调整是同一个页面，旧的 `--to studio`、`--to reader` 现在都等于 `html`，`studio` 下个版本去掉。
+`--to html` (the default `finalize` product) writes a single-file `<name>.html`, offline and with no external links, opened by double-clicking `file://`. Reading and adjusting happen on the same page; the old `--to studio` and `--to reader` now both equal `html`, and `studio` will be removed in the next release.
 
-**打开就是排好的图。** 生成时已经按推荐的画风和版面排好、嵌在页面里，打开不做任何排版，多大的图都马上出来。页面是一张「看样台」：图（样张）占满画面，四角有裁切标记，界面浮在上面，只用一种蓝色做标记，永远不进入导出文件。
+**It opens already laid out.** At generation it was laid out with the recommended style and format and embedded in the page; opening does no layout, so even a large figure appears instantly. The page is a "proofing table": the figure (proof) fills the canvas, crop marks sit at the four corners, and the interface floats above it, using a single blue for markers that never enters the exported file.
 
-| 位置 | 是什么 |
+| Location | What it is |
 |---|---|
-| 左上 | 标题区：图名、核验过源码时的提交号（点开仓库）、版面、比例。有 `cards` 时下面有「这张图的结论」 |
-| 顶部居中 | 搜索和命令（`/` 或 `⌘K`）：节点、源码文件、视角、画风、版面、操作都能搜，方向键选择时画布上实时预览 |
-| 右上 | 三个主操作：调整（`A`）、演示（`F`）、导出 |
-| 底部 | 视角页签（有 `views` 时）、路径探针（`R`）、角色透镜（`L`）、连线流光开关（`M`） |
-| 左下 | 比例尺：交互版面显示缩放百分比，固定版面显示毫米和刻度；质量检查没过时有红色记号和条数 |
-| 右下 | 小地图，图超过窗口两倍时自动展开 |
+| Top left | Title area: figure name, commit hash when source was verified (opens the repository), format, ratio. When `cards` exist, the figure's conclusion appears below |
+| Top center | Search and command palette (`/` or `⌘K`): nodes, source files, views, styles, formats, and actions are all searchable; the canvas previews live as the arrow keys select |
+| Top right | Three main actions: Adjust (`A`), Present (`F`), Export |
+| Bottom | View tabs (when `views` exist), path probe (`R`), role lens (`L`), edge-flow toggle (`M`) |
+| Bottom left | Scale bar: interactive formats show the zoom percentage, fixed formats show millimeters and ticks; when checks fail, a red marker with the count appears |
+| Bottom right | Minimap, expanded automatically when the figure exceeds twice the window |
 
-点节点弹出详情卡（名称、角色、说明、关键指标、上下游、核验过的源码），按 `Enter` 展开成右侧整高面板看完整源码。`Tab` 进入画布后方向键沿连线移动。C4 图的容器可以「进入」下一层，标题区左侧有返回上一层。`?` 是快捷键一览。1024 px 以下面板变成整高侧栏，600 px 以下变成底部抽屉。
+Click a node to open its detail card (name, role, description, key metrics, upstream/downstream, verified source); press `Enter` to expand it into a full-height panel on the right showing the full source. After `Tab` enters the canvas, the arrow keys move along edges. C4 containers can go "into" the next level; the title area has a back-up control on its left. `?` opens the keyboard shortcut list. Below 1024 px the panels become full-height sidebars; below 600 px they become bottom drawers.
 
-**「调整」面板换画风和版面。** 打样册是这张图本身在各画风下的缩略图，在后台依次生成；适合当前版面的排在前面，推荐的有标记，其余在「更多画风」里。悬停 0.4 秒在样张上预览，点击才换上。版面按网页、文档、论文、幻灯片、社交分组，每项画着按真实比例缩小的轮廓。「检查」里有实际尺寸、五种色觉模拟（可以左右并排对比，中间分隔线能拖）、逐步显示；论文版面多一个「放进版面看」，把图放进按真实尺寸画的期刊页面。「质量检查」把没过的条目写成作者能看懂的话和建议，点一条，图上对应位置出现校对红圈注。最下面是「复制参数」：一句说明和一行 `fig export` 命令，发给 Agent 或贴进终端，出投稿用的 PDF 和高 DPI PNG。
+**The Adjust panel switches style and format.** The proof book is this figure's own thumbnails under each style, generated in sequence in the background; ones suited to the current format come first, the recommended one is marked, and the rest are under "More styles". Hover a proof for 0.4 s to preview it; click to apply. Formats are grouped by web, document, paper, slide, social; each shows an outline scaled to real proportions. "Inspect" has actual size, five color-vision simulations (side-by-side comparison possible, the center divider draggable), and step-through; paper formats add "Place on the page", which puts the figure on a journal page drawn at real size. "Checks" writes failed items in plain author language with suggestions; clicking a row draws a proofreading red circle at the matching spot on the figure. At the bottom is "Copy command": a sentence and one `fig export` line; send it to an agent or paste it into a terminal for the submission PDF and high-DPI PNG.
 
-换画风和版面时，排版在浏览器后台（Web Worker）进行，页面一直能操作，旧样张略微变淡，裁切标记之间有一条进度线，可以取消。中小图一秒左右；超过 60 个节点的图先提示预计耗时（100 节点约二十秒）再排。排好后样张「重新打样」：节点从旧位置移到新位置，连线沿走线描出来，裁切标记和比例尺读数一起变到新尺寸；系统要求减少动态效果时改为交叉淡入。排过的组合会缓存，切回来是瞬间的。链接会记住当前组合（`?style=…&medium=…`），分享出去先显示推荐版，再在后台排出链接里的组合。其他链接参数：`?view=`、`?lens=`、`?focus=`、`?route=a~b`、`?present=1`、`?embed=1`（只留图）、`?theme=light|dark`（只管台面深浅）。
+When switching style or format, layout runs in the browser background (Web Worker); the page stays usable, old proofs fade slightly, a progress line runs between the crop marks, and the action can be cancelled. Small and medium figures take about a second; figures over 60 nodes first show an estimated time (100 nodes ≈ twenty seconds) before laying out. Once laid out, proofs are "re-proofed": nodes move from old to new positions, edges trace along their routing, and crop marks and the scale-bar reading change to the new size together; when the system asks to reduce motion, a crossfade is used instead. Combinations that have been laid out are cached, so switching back is instant. Links remember the current combination (`?style=…&medium=…`); a shared link first shows the recommended version, then lays out the linked combination in the background. Other link parameters: `?view=`, `?lens=`, `?focus=`, `?route=a~b`, `?present=1`, `?embed=1` (figure only), `?theme=light|dark` (tabletop shade only).
 
-**导出跟随当前选择**：「导出」面板里每种格式一行，写明能做什么和产出尺寸。SVG、PNG、PPTX、draw.io、Excalidraw 都按页面上正在看的画风和版面生成，SVG 和命令行导出的逐字节一致；推荐组合的 Office 文件生成时已经放在页面里，其他组合在后台现做。**PDF 不在浏览器里出**：期刊要的精确页面尺寸和内嵌字体只有命令行做得到，这一行是「复制参数」。
+**Export follows the current selection**: the "Export" panel has one row per format stating what it can do and the produced size. SVG, PNG, PPTX, draw.io, and Excalidraw all render in the style and format currently on screen; SVG is byte-identical to the command-line export. Office files for the recommended combination are already in the page; other combinations are made on demand in the background. **PDF is not made in the browser**: the precise page size and embedded fonts a journal requires only the command line can do, so that row is "Copy command".
 
-**体积**：页面里带着排版引擎、画风包、版面表和这张图用到的字形，示例图约 630 KB，40 节点的图约 880 KB。只要浏览、不需要换画风时加 `--no-engine`，体积约减半（示例图约 290 KB），页面里只能看推荐的那一版，「调整」里会写明换画风要用命令行并给出「复制参数」。
+**Size**: the page carries the layout engine, style packs, format table, and the glyphs this figure uses; example figures are about 630 KB and a 40-node figure about 880 KB. When only browsing is needed and no style switch is required, add `--no-engine` to roughly halve the size (example ≈ 290 KB); the page shows only the recommended version, and "Adjust" notes that switching style requires the command line, with "Copy command" provided.
 
-**界面语言**跟着图走：图的 `lang` 是中文或图里有汉字就是简体中文界面，其余是英文界面；`?lang=zh|en` 可以强制指定。画风和版面的英文名来自 `style.json` 和 `mediums.json` 的 `nameEn`。
+**Interface language** follows the figure: when the figure's `lang` is Chinese or the figure contains Chinese characters, the interface is Simplified Chinese; otherwise English. `?lang=zh|en` forces one. English style and format names come from `nameEn` in `style.json` and `mediums.json`.
 
-## 给论文用户的一小包
+## A small pack for paper users
 
 ```bash
 fig export method.fig.json --to pdf,svg,pptx
 ```
 
-连同一句引用和图注草稿一起给：
+Hand it over with a citation and a draft caption:
 
 ```latex
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{figures/method.pdf}
-  \caption{……}
+  \caption{...}
   \label{fig:method}
 \end{figure}
 ```
 
-图注里要补上从图里移出去的内容：`note`、长标签、状态角标的含义（火焰表示可训练，雪花表示冻结）、虚线的含义。
+The caption should add what was moved out of the figure: `note`, long labels, the meaning of status badges (flame = trainable, snowflake = frozen), and the meaning of dashed lines.

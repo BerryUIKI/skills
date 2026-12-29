@@ -1,47 +1,47 @@
-# 便利贴墙（sticky-notes）
+# Sticky notes (sticky-notes)
 
-> 米灰色墙面上贴满方方正正的彩色便利贴，马克笔写字、画箭头。像工作坊结束时的那面墙。
-> 参照（只学语法）：设计冲刺、用户旅程工作坊、看板墙。
+> A beige-gray wall covered with square, colored sticky notes, written on and arrowed with a marker. Looks like the wall at the end of a workshop.
+> Reference (grammar only): design sprints, user-journey workshops, kanban walls.
 
-## 本质 / 不是什么
+## What it is / what it is not
 
-- 本质：每个节点是一张实心的便利贴：黄、蓝、绿、粉、橙、紫，颜色按 `kind` 分。便利贴近乎直角，比普通方块高一些，边上一圈同色系的深色马克笔线。连线是细马克笔弧线。
-- 不是 `sketch-marker`：那里是彩色排线、抖动双线；这里是平涂的实色纸片，线条很稳。
+- Essence: each node is a solid sticky note: yellow, blue, green, pink, orange, purple, colored by `kind`. Notes are nearly right-angled, a bit taller than ordinary boxes, with a dark marker outline of the same hue around the edge. Edges are thin marker arcs.
+- Not `sketch-marker`: that uses colored hatching and jittery double lines; here the paper is flat solid color and the lines are steady.
 
-## 辨识信号
+## Recognition signals
 
-| 信号 | 长什么样 |
+| Signal | What it looks like |
 |---|---|
-| 墙面 | 底色 `#f1ede4` |
-| 实色便利贴 | 节点平涂饱和度不高的便利贴色，不排线 |
-| 方正偏高 | 圆角 1.5 个单位，最小高度比别的手绘画风大 |
-| 同色描边 | 每张便利贴的边框是同色相的深色 |
-| 稳的马克笔 | 抖动很小，单遍 |
-| 橙红重点 | 重点节点的边框换成橙红色加粗 |
+| Wall | Background `#f1ede4` |
+| Solid notes | Nodes are flat, low-saturation sticky colors, no hatching |
+| Square and tall | 1.5-unit radius; minimum height larger than other hand-drawn styles |
+| Same-hue outline | Each note's border is a dark step of the same hue |
+| Steady marker | Very little jitter, single pass |
+| Orange-red focal | Focal node border switches to bold orange-red |
 
-## 最俗的版本
+## Tasteless version
 
-便利贴加投影、卷角、图钉和胶带贴图，每张还歪着贴。贴满装饰的墙看不清内容。
+Sticky notes with drop shadows, curled corners, pins, and tape decals, each pasted at a tilt. A wall covered in decorations hides the content.
 
-## 适配
+## Fit
 
-- 去处：`social.xhs`、`social.wechat`、文档、工作坊总结、幻灯片。
-- 内容：头脑风暴归类、用户旅程、看板、流程梳理、分组对比。
-- 不适合期刊（文字是轮廓），也不适合线很多的图。
+- Destinations: `social.xhs`, `social.wechat`, docs, workshop summaries, slides.
+- Content: brainstorm clustering, user journeys, kanban, process organization, side-by-side comparison.
+- Not for journals (lettering is an outline), and not for figures with many lines.
 
-## 规则
+## Rules
 
-- 笔：`marker`，单遍，位移上限 2.5 个单位。
-- 颜色：节点平涂，最多四种色相；文字始终是深色墨。
-- 便利贴比普通节点高，竖排的图更容易放下。
+- Pen: `marker`, single pass, displacement capped at 2.5 units.
+- Colors: nodes are flat, at most four hues; lettering is always dark ink.
+- Notes are taller than ordinary nodes, so a vertical layout fits more easily.
 
-## 可以改的
+## What you may change
 
-- 各 `kind` 的便利贴色在 `color.roles` 里。
-- 墙面颜色（`color.paper`），白色也行。
-- 想要更像手写，把 `pen.roughness` 调到 0.8。
+- Sticky color for each `kind` lives in `color.roles`.
+- Wall color (`color.paper`); white works too.
+- For a more handwritten feel, set `pen.roughness` to 0.8.
 
-## 坑
+## Pitfalls
 
-- 便利贴颜色在色盲模拟下有几对接近，回执会提醒，靠分组和标签区分。
-- 便利贴偏高，16:9 幻灯片上节点多的图更容易超高，拆成两页。
+- A few note colors are close under color-blind simulation; the receipt reminds you, and you distinguish by group and label.
+- Notes are tall, so a node-heavy figure on a 16:9 slide easily exceeds the height; split into two pages.

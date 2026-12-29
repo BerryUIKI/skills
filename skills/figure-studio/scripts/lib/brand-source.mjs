@@ -27,8 +27,8 @@ const NICKNAMES = {
   postgres: 'postgresql', pg: 'postgresql', k8s: 'kubernetes', kafka: 'apachekafka', airflow: 'apacheairflow', spark: 'apachespark',
   flink: 'apacheflink', node: 'nodedotjs', nextjs: 'nextdotjs', vue: 'vuedotjs', vuejs: 'vuedotjs', reactjs: 'react', golang: 'go',
   js: 'javascript', ts: 'typescript', gcp: 'googlecloud', aliyun: 'alibabacloud', gemini: 'googlegemini', mistral: 'mistralai',
-  llama: 'meta', mongo: 'mongodb', elastic: 'elasticsearch', twitter: 'x', weixin: 'wechat', '微信': 'wechat', douyin: 'tiktok',
-  '抖音': 'tiktok', argocd: 'argo', 'claude-ai': 'claude', 'spring-boot': 'springboot', springboot: 'springboot', envoyproxy: 'envoyproxy', envoy: 'envoyproxy',
+  llama: 'meta', mongo: 'mongodb', elastic: 'elasticsearch', twitter: 'x', weixin: 'wechat', '\u5fae\u4fe1': 'wechat', douyin: 'tiktok',
+  '\u6296\u97f3': 'tiktok', argocd: 'argo', 'claude-ai': 'claude', 'spring-boot': 'springboot', springboot: 'springboot', envoyproxy: 'envoyproxy', envoy: 'envoyproxy',
   jdk: 'openjdk', openjdk: 'openjdk', otel: 'opentelemetry', rabbit: 'rabbitmq', mssql: 'microsoftsqlserver', es: 'elasticsearch',
 };
 // Names Simple Icons does not carry, drawn for this project instead.

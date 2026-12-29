@@ -1,47 +1,47 @@
-# 黑板粉笔（chalkboard）
+# Chalkboard (chalkboard)
 
-> 墨绿黑板、粉笔线、彩色粉笔描边。像老师在课堂上边讲边画。
-> 参照（只学语法）：课堂板书、可汗学院式的讲解视频。
+> Dark-green chalkboard, chalk lines, colored chalk strokes. Looks like a teacher drawing along while lecturing in class.
+> Reference (grammar only): classroom board writing, Khan Academy-style explainer videos.
 
-## 本质 / 不是什么
+## What it is / what it is not
 
-- 本质：底是墨绿的黑板，线条是带颗粒、断断续续的粉笔。方块不涂满，每类用一种彩色粉笔描边，字是白粉笔写的手写体。重点用黄粉笔。
-- 不是 `whiteboard` 的反色。白板是记号笔的连续粗线、几乎不用色；黑板是颗粒感的粉笔线，每类一种柔和的粉笔色。
+- Essence: a dark-green board as ground, with grainy, broken chalk strokes. Boxes are not filled; each category gets a colored chalk outline, and the lettering is a white-chalk handwritten style. The focal node uses yellow chalk.
+- Not the inverted colors of `whiteboard`. A whiteboard uses continuous thick marker lines and almost no color; a chalkboard uses grainy chalk strokes, one soft chalk color per category.
 
-## 辨识信号
+## Recognition signals
 
-| 信号 | 长什么样 |
+| Signal | What it looks like |
 |---|---|
-| 墨绿底 | 底色 `#26392f` |
-| 粉笔颗粒 | 主线是断续的颗粒笔触，外面叠一层很淡的粉尘 |
-| 彩色描边 | 蓝、黄、绿、粉、橙、紫六种粉笔色描节点边框 |
-| 白字 | 标签是白粉笔色的手写字 |
-| 弧线箭头 | 连线是手画弧线，开口箭头 |
-| 黄粉笔重点 | 重点节点用亮黄粉笔描边 |
+| Dark-green ground | Background `#26392f` |
+| Chalk grain | Main strokes are broken, grainy marks with a faint layer of dust on top |
+| Colored outline | Node borders drawn in six chalk colors: blue, yellow, green, pink, orange, purple |
+| White lettering | Labels are white-chalk handwritten marks |
+| Curved arrows | Edges are hand-drawn arcs with open arrows |
+| Yellow focal | Focal node outlined in bright yellow chalk |
 
-## 最俗的版本
+## Tasteless version
 
-黑板贴图背景加木框、粉笔擦、苹果和「Back to School」字样。黑板的味道来自线，不来自道具。
+Chalkboard wallpaper with a wooden frame, chalk eraser, apple, and "Back to School" lettering. The chalkboard feel comes from the lines, not the props.
 
-## 适配
+## Fit
 
-- 去处：课件、讲解视频、`social.xhs`、`social.wechat`、深色幻灯片。
-- 内容：概念讲解、推导步骤、知识梳理、课堂流程。
-- 不能印刷，不能投期刊：深色底，文字是轮廓。
+- Destinations: course slides, explainer videos, `social.xhs`, `social.wechat`, dark slides.
+- Content: concept walkthroughs, derivation steps, knowledge organization, classroom flow.
+- Not printable, and not for journals: dark ground, and the lettering is an outline.
 
-## 规则
+## Rules
 
-- 笔：`chalk`，带种子，同样的输入每次画得一样；颗粒是固定的虚线节奏，不会让线偏离骨架。
-- 位移上限 3 个单位。
-- 颜色：节点描边按 `kind` 取粉笔色，可训练、冻结等状态也改描边色。
+- Pen: `chalk`, seeded; the same input draws the same figure every time. The grain is a fixed dashed rhythm that does not pull the line off its skeleton.
+- Displacement capped at 3 units.
+- Colors: node stroke picks a chalk color by `kind`; states such as trainable and frozen also change the stroke color.
 
-## 可以改的
+## What you may change
 
-- 黑板颜色（`color.paper`），换成 `#2b2f33` 是深灰石板。
-- 各 `kind` 的粉笔色在 `color.roles` 里。
-- 重点色（`color.focal`）。
+- Board color (`color.paper`); `#2b2f33` gives a dark gray slate.
+- Chalk color for each `kind` lives in `color.roles`.
+- Focal color (`color.focal`).
 
-## 坑
+## Pitfalls
 
-- 粉笔色都比较浅，色盲读者分不开其中几对，回执会给出 `color/cvd-collision` 提醒；靠形状和标签区分。
-- 节点很多时彩色描边会显得花，四种 `kind` 以内效果最好。
+- Chalk colors are all fairly light; colorblind readers cannot separate some pairs, and the receipt raises a `color/cvd-collision` reminder. Rely on shape and labels to distinguish them.
+- With many nodes, colored outlines look busy; it works best within four `kind` values.

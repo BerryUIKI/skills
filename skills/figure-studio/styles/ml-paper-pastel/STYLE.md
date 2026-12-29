@@ -1,50 +1,50 @@
-# 机器学习论文·柔和色（ml-paper-pastel）
+# ML paper pastel (ml-paper-pastel)
 
-> 浅色分区里放圆角模块，颜色用来分组和标状态，不用来装饰。
-> 参照（只学语法）：NeurIPS、ICML 近两年方法图的通行画法；PaperBanana 从 NeurIPS 2025 论文归纳的风格指南。
+> Rounded modules in pale sections; color groups and marks states, it does not decorate.
+> Reference (grammar only): the common drawing approach in recent NeurIPS/ICML method figures; the style guide PaperBanana derived from NeurIPS 2025 papers.
 
-## 本质 / 不是什么
+## What it is / what it is not
 
-- 本质：读者先看到两三个浅色的阶段，再看到阶段里的模块，最后才注意到线。饱和的颜色只留给状态和重点。
-- 不是 PowerPoint 默认的蓝橙配色加粗黑边，也不是每个方块一种颜色的彩虹图。
+- Essence: the reader first sees two or three pale stages, then the modules inside them, and only notices the lines last. Saturated color is reserved for states and focal nodes.
+- Not PowerPoint's default blue-orange with bold black borders, nor a rainbow figure with one color per box.
 
-## 辨识信号
+## Recognition signals
 
-| 信号 | 长什么样 |
+| Signal | What it looks like |
 |---|---|
-| 浅色分区 | 分组是很淡的底色加虚线边，标题用同色系的深色粗体 |
-| 圆角是过程，直角是数据 | `module` 圆角，`data` 接近直角 |
-| 暖训冷冻 | 可训练的节点偏暖并带火焰角标，冻结的偏冷并带雪花角标 |
-| 立体只给张量 | 立方体、特征图这些零件是立体的，其余全是平面 |
-| 圆柱只给存储 | `store` 画成圆柱 |
-| 深灰直角线 | 连线走直角，拐角略圆，实心小箭头；跳连和回传用虚线 |
-| 一处强调 | 重点节点描边加粗，换成朱红 |
+| Pale section | Groups are very pale backing with a dashed edge, title in a dark bold step of the same hue |
+| Rounded for process, right-angle for data | `module` rounded, `data` near right-angle |
+| Warm trainable, cold frozen | Trainable nodes lean warm with a flame badge; frozen lean cold with a snowflake badge |
+| 3D only for tensors | Cubes, feature maps and such parts are 3D; everything else flat |
+| Cylinder only for storage | `store` drawn as a cylinder |
+| Dark gray right-angle lines | Edges right-angled with slightly rounded corners, solid small arrows; skip and return edges dashed |
+| One accent | Focal node stroke boldened and switched to crimson |
 
-## 最俗的版本
+## Tasteless version
 
-每个模块一种高饱和颜色，箭头又粗又黑，标签用 Times New Roman，分区是饱和的黄色或蓝色。这些都会让图显得过时。
+One high-saturation color per module, thick black arrows, Times New Roman labels, sections in saturated yellow or blue. All of these make the figure look dated.
 
-## 适配
+## Fit
 
-- 去处：`paper.neurips`、`paper.icml.*`、`paper.cvpr.*`、`paper.acl.*`、幻灯片、文档。Nature、Science 也能用，但 `journal-plain` 更贴近它们的版面。
-- 内容：模型结构、训练流程、系统总览。有状态、有零件时最能发挥。
-- 不适合要求灰度可分的去处：各类浅色印成黑白几乎是同一种灰。这时回执会提醒，换 `print-grayscale`。
+- Destinations: `paper.neurips`, `paper.icml.*`, `paper.cvpr.*`, `paper.acl.*`, slides, docs. Nature/Science work too, but `journal-plain` matches their layout better.
+- Content: model structure, training flow, system overview. Shows best with states and parts.
+- Not for destinations requiring separable grayscale: pale categories print nearly the same gray in black and white. The receipt then reminds you to switch to `print-grayscale`.
 
-## 规则
+## Rules
 
-- 字体：无衬线（Arial、Helvetica 及度量相同的字体），中文用系统黑体。分组标题加粗。
-- 颜色：类别色取自 Paul Tol 的浅色板，填充明度固定在 0.93 左右，描边 0.56 左右。状态色取自 Okabe-Ito。
-- 一张图用到的颜色种类最好不超过四种。`kind` 用得太杂，回执会报 `color/too-many-hues`。
-- 节点数没有硬上限；栏宽放不下时回执报 `medium/physical-capacity`，按建议拆图或换通栏。
+- Fonts: sans-serif (Arial, Helvetica, and metric-compatible faces); Chinese uses the system sans. Group titles bold.
+- Colors: category hues from the Paul Tol pastel board, fill lightness fixed around 0.93, stroke around 0.56. State colors from Okabe-Ito.
+- Prefer no more than four colors in one figure. Overusing `kind` triggers `color/too-many-hues`.
+- No hard node limit; when the column cannot fit, the receipt reports `medium/physical-capacity`, split or go full width as suggested.
 
-## 可以改的
+## What you may change
 
-- 强调色（`color.focal`）可以换成课题组或产品的主色，注意对比度。
-- 分区的色相顺序（`color.groups`）。
-- 不想让状态改变颜色，把 `color.stateRecolor` 设为 `false`，只留角标。
+- Accent (`color.focal`) to your group's or product's main color, minding contrast.
+- Section hue order (`color.groups`).
+- If you do not want states to change color, set `color.stateRecolor` to `false`, keeping badges only.
 
-## 坑
+## Pitfalls
 
-- 平面方块和立体零件不要随意混用。数据都用零件，或者都用方块。
-- 同一条线型不要既表示数据流又表示梯度。回传用 `feedback`。
-- 分区超过四个，底色会开始重复，读者分不清哪些是一组。
+- Do not mix flat boxes and 3D parts carelessly. Use parts for all data, or boxes for all.
+- The same line style must not carry both data flow and gradient. Use `feedback` for returns.
+- Beyond four sections, backings start repeating; readers cannot tell which belong together.

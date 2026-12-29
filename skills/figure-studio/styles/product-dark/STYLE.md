@@ -1,36 +1,36 @@
-# 产品深色（product-dark）
+# Product dark (product-dark)
 
-> `product-light` 的深色孪生：深蓝灰底、暗色卡片、亮一档的彩色描边，主线仍是靛蓝。
-> 参照（只学语法）：开发者平台的深色模式文档。
+> The dark twin of `product-light`: deep blue-gray ground, dark cards, one step brighter colored outlines; the main line stays indigo.
+> Reference (grammar only): developer-platform dark mode docs.
 
-## 本质 / 不是什么
+## What it is / what it is not
 
-- 本质：和 `product-light` 同一套含义、同一套排版，只换明暗。读者系统是深色时，查看器直接换成它，位置一格不动。
-- 不是霓虹。描边是亮度 0.74 左右的彩色细线，没有发光、没有渐变。
+- Essence: same meanings and layout as `product-light`, only the light/dark switches. When the reader's system is dark, the viewer switches to it directly, with no position moved.
+- Not neon. The outline is a colored hairline at lightness ~0.74, no glow, no gradient.
 
-## 辨识信号
+## Recognition signals
 
-| 信号 | 长什么样 |
+| Signal | What it looks like |
 |---|---|
-| 深蓝灰底 | 底色 `#0f172a` |
-| 暗色卡片 | 卡片比底色略亮，颜色只在描边和图标上 |
-| 主线 | 饱和的靛蓝，比节点描边更深更艳，和存储、数据两类明显分开 |
-| 其余 | 与 `product-light` 相同：类别图标、胶囊标签、按边界类型着色的分组、自动图例 |
+| Deep blue-gray ground | Background `#0f172a` |
+| Dark cards | Cards slightly lighter than the ground, color only on outlines and icons |
+| Main line | Saturated indigo, deeper and more vivid than node outlines, clearly apart from the storage and data categories |
+| Otherwise | Same as `product-light`: category icons, capsule labels, groups colored by boundary type, automatic legend |
 
-## 最俗的版本
+## Tasteless version
 
-黑底加荧光描边和外发光。暗处一片亮线，主线淹没在里面。
+Black ground with neon outlines and outer glow. A wash of bright lines in the dark, and the main line drowns in it.
 
-## 适配
+## Fit
 
-- 去处：`web.interactive`、`doc.canvas` 的深色页面。
-- 不能用于任何要印刷的去处，引擎会报 `medium/dark-paper`。
+- Destinations: dark pages of `web.interactive`, `doc.canvas`.
+- Not for any printable destination; the engine raises `medium/dark-paper`.
 
-## 规则
+## Rules
 
-- 和 `product-light` 共用 `style.json` 的结构（`"extends": "product-light"`），只覆盖颜色。改 `product-light` 的排版会同时改它。
-- 主线颜色故意比节点描边暗一档、更饱和，避免和浅紫的存储类混在一起。
+- Shares the `style.json` structure with `product-light` (`"extends": "product-light"`), overriding colors only. Changing `product-light` layout changes it too.
+- The main line color is deliberately one step darker and more saturated than node outlines, to avoid mixing with the light-purple storage category.
 
-## 坑
+## Pitfalls
 
-- 贴进浅色页面时，图周围会有一块深色矩形；浅色页面用 `product-light`。
+- Embedded in a light page, a dark rectangle surrounds the figure; use `product-light` for light pages.

@@ -1,32 +1,32 @@
-# multipanel：论文多子图
+# multipanel: paper multipanel figures
 
-一张图里排几幅子图，编号 (a)(b)(c)：整体架构 + 核心模块细化 + 训练流程，或者方法 A 和方法 B 并排。所有子图用同一种画风、同一档字号，编号自动对齐。
+Several subfigures in one figure, numbered (a)(b)(c): overall architecture plus a core-module detail plus training pipeline, or method A and method B side by side. All subfigures share one style and one font-size tier, and numbers align automatically.
 
-每幅子图就是一份普通的结构文件，可以是任何图种。
+Each subfigure is an ordinary structure file of any figure kind.
 
-## 最小写法
+## Minimal example
 
 ```json
 {
   "schema": 2,
   "kind": "multipanel",
-  "title": "方法总览",
+  "title": "Method Overview",
   "panels": [
-    { "label": "训练", "figure": {
+    { "label": "Training", "figure": {
       "kind": "pipeline",
       "nodes": [
-        { "id": "data", "kind": "data", "label": "数据集" },
-        { "id": "model", "kind": "module", "label": "模型", "state": "trainable" },
-        { "id": "loss", "kind": "operator", "label": "损失" }
+        { "id": "data", "kind": "data", "label": "Dataset" },
+        { "id": "model", "kind": "module", "label": "Model", "state": "trainable" },
+        { "id": "loss", "kind": "operator", "label": "Loss" }
       ],
       "edges": [["data", "model"], ["model", "loss"]]
     } },
-    { "label": "推理", "figure": {
+    { "label": "Inference", "figure": {
       "kind": "pipeline",
       "nodes": [
-        { "id": "q", "kind": "data", "label": "查询" },
-        { "id": "model", "kind": "module", "label": "模型", "state": "frozen" },
-        { "id": "ans", "kind": "artifact", "label": "回答" }
+        { "id": "q", "kind": "data", "label": "Query" },
+        { "id": "model", "kind": "module", "label": "Model", "state": "frozen" },
+        { "id": "ans", "kind": "artifact", "label": "Answer" }
       ],
       "edges": [["q", "model"], ["model", "ans"]]
     } }
@@ -34,24 +34,24 @@
 }
 ```
 
-## 字段
+## Fields
 
-| 字段 | 取值 | 说明 |
+| Field | Values | Description |
 |---|---|---|
-| `panels` | 数组 | 子图，按顺序编号 (a)(b)(c)…。必填 |
-| `panels[].label` | 文本 | 子图标题，自动加编号：`训练` 显示成 `(a) 训练`。自己写了 `(a)` 开头就不再加 |
-| `panels[].figure` | 一份结构文件 | 子图内容。`kind` 必写；`schema` 不写当 2 |
-| `panels[].id` | 文本 | 可选，默认 `a` `b` `c`。回执里子图的报错以 `panel:<id>/` 开头 |
-| `arrange` | `row`（默认）`column` `grid` | 子图横排、竖排或网格 |
-| `cols` | 整数 | 网格的列数 |
+| `panels` | Array | Subfigures, numbered (a)(b)(c)… in order. Required. |
+| `panels[].label` | Text | Subfigure title; the number is added automatically: `Training` renders as `(a) Training`. If you write one starting with `(a)`, no number is added. |
+| `panels[].figure` | A structure file | Subfigure content. `kind` is required; `schema` falls back to 2. |
+| `panels[].id` | Text | Optional; default `a` `b` `c`. In the receipt, subfigure errors start with `panel:<id>/`. |
+| `arrange` | `row` (default) `column` `grid` | Panels in a row, column, or grid |
+| `cols` | Integer | Number of grid columns |
 
-不同子图里的 id 可以重复：上例两幅子图都有 `model`，互不影响。
+Ids may repeat across panels: both panels above have `model` without affecting each other.
 
-## 怎么写更清楚
+## How to write it clearly
 
-- 每幅子图本身就要能讲清一件事；子图之间的关系写在图注里，不跨子图连线。
-- 两三幅子图横排最好读；四幅用 `"arrange": "grid", "cols": 2`。
-- 去处放不下时引擎减少每行的子图数，再不行就把能转向的子图（流程、架构、树等）改成竖排。
-- 屏幕上没写 `cols` 和 `arrange` 时，引擎还会试每行放一半、三分之一或一幅，以及把子图转成竖排，按首屏可读性和标签冲突挑一种；换列数要明显更好读才会换。写了 `cols` 或 `arrange` 就照写的排。
-- 进论文时照常写 `--medium paper.<期刊>.double`；子图多、栏宽窄时回执会提示装不下，按提示拆图或换通栏。
-- `fig diff` 对多子图目前只报「子图有改动」，不逐幅比较。
+- Each subfigure should explain one thing on its own; the relationship between panels goes in the caption, with no edges crossing panels.
+- Two or three panels in a row read best; four use `"arrange": "grid", "cols": 2`.
+- When the destination cannot fit, the engine reduces the number of panels per row, and if that still fails, turns panels that can turn (flow, architecture, tree, etc.) vertical.
+- On screen, when `cols` and `arrange` are omitted, the engine also tries half, a third, or one panel per row, and turning panels vertical, picking by first-paint legibility and label conflicts; it changes the column count only when that reads clearly better. With `cols` or `arrange` written, it follows what you wrote.
+- For paper, write `--medium paper.<journal>.double` as usual; with many panels and narrow columns, the receipt flags that it does not fit, and you split the figure or switch to a full-width row as advised.
+- `fig diff` currently reports only "panel changed" for multipanel figures, not a per-panel comparison.

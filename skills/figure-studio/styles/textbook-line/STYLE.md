@@ -1,47 +1,47 @@
-# 教科书线描（textbook-line）
+# Textbook line (textbook-line)
 
-> 藏青一种墨，衬线字，白底细线框。像理工科教材里的插图：干净、规矩、经得起复印。
-> 参照（只学语法）：经典计算机、通信教材里的系统框图和流程图。
+> One navy ink, serif lettering, white-ground hairline frames. Like a STEM textbook figure: clean, proper, photocopy-proof.
+> Reference (grammar only): system block diagrams and flowcharts in classic CS and communications textbooks.
 
-## 本质 / 不是什么
+## What it is / what it is not
 
-- 本质：整张图只用一种藏青墨。方块是白底细线框，数据和存储只加一层很淡的蓝。注释和连线标签是斜体衬线字，读起来像教材正文里的旁注。
-- 不是 `journal-plain` 换个颜色。`journal-plain` 是黑色无衬线配色盲安全的类别色，这里是单色衬线，类别只靠形状区分。
+- Essence: the whole figure uses a single navy ink. Boxes are white-ground hairline frames; data and storage carry only a faint blue layer. Notes and edge labels are italic serif, reading like marginal notes in textbook text.
+- Not `journal-plain` with a different color. `journal-plain` is black sans-serif with colorblind-safe category colors; here it is monochrome serif, categories distinguished by shape only.
 
-## 辨识信号
+## Recognition signals
 
-| 信号 | 长什么样 |
+| Signal | What it looks like |
 |---|---|
-| 一种墨 | 线、字、箭头全是藏青 `#15305a` |
-| 衬线正文 | 标签是衬线字，注释和连线标签是斜体 |
-| 直角细线 | 0.9 线宽，直角拐弯不带圆角，实心小箭头 |
-| 方正 | 节点和分组都是直角 |
-| 淡蓝只给数据 | `data`、`store` 有一层很淡的蓝，`module` 留白 |
-| 朱红批改 | 重点节点描边换成朱红，像老师的批注 |
+| One ink | Lines, text, arrows all navy `#15305a` |
+| Serif body | Labels serif; notes and edge labels italic |
+| Hairline right angle | 0.9 width, right-angle corners with no radius, solid small arrows |
+| Square | Nodes and groups are right-angled |
+| Faint blue for data only | `data`, `store` have a faint blue layer; `module` white |
+| Crimson correction | Focal node outline switches to crimson, like a teacher's mark |
 
-## 最俗的版本
+## Tasteless version
 
-藏青加金色、渐变标题栏、立体阴影的「精装教材封面」。教材插图好看是因为它朴素。
+Navy plus gold, gradient title bars, and 3D-shadow "hardcover textbook cover". Textbook figures look good because they are plain.
 
-## 适配
+## Fit
 
-- 去处：期刊、学位论文、讲义、教材、技术文档。黑白复印也能看清。
-- 内容：系统框图、算法流程、协议分层、概念关系。
-- 不适合要靠颜色区分五六种类别的图，换 `ml-paper-pastel` 或 `journal-plain`。
+- Destinations: journals, theses, lecture notes, textbooks, technical docs. Still legible in black-and-white copy.
+- Content: system block diagrams, algorithm flow, protocol layers, concept relations.
+- Not for figures needing five or six categories by color; switch to `ml-paper-pastel` or `journal-plain`.
 
-## 规则
+## Rules
 
-- 字体：衬线（Times New Roman 及度量相同的字体），中文用系统宋体。分组标题加粗。
-- 颜色：墨色藏青，强调色朱红，一张图最多两种色相。
-- 分组是实线细框，不加底色。
+- Fonts: serif (Times New Roman and metric-compatible); Chinese uses the system Song. Group titles bold.
+- Colors: ink navy, accent crimson; at most two hues per figure.
+- Groups are thin solid frames, no backing fill.
 
-## 可以改的
+## What you may change
 
-- 墨色（`color.ink`、`color.line`）可以换成纯黑或深棕，注意和纸色的对比度。
-- 强调色（`color.focal`）。
-- `color.override` 里数据、存储的淡蓝底，可以改成 `#ffffff` 变成纯线描。
+- Ink (`color.ink`, `color.line`) to pure black or dark brown, minding contrast with the paper.
+- Accent (`color.focal`).
+- In `color.override`, the faint blue backing for data and storage can be set to `#ffffff` for pure line drawing.
 
-## 坑
+## Pitfalls
 
-- 期刊要求无衬线字时（Nature 推荐 Arial），用 `journal-plain`。
-- 节点全是 `module` 时整张图会是一片白框，记得按含义给 `kind`，让形状来区分。
+- When a journal requires sans-serif (Nature recommends Arial), use `journal-plain`.
+- If all nodes are `module`, the whole figure is a wash of white frames; assign `kind` by meaning and let shape distinguish.

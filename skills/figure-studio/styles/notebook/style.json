@@ -1,6 +1,6 @@
 {
   "id": "notebook",
-  "name": "方格笔记本",
+  "name": "Grid notebook",
   "nameEn": "Grid notebook",
   "extends": "_base-hand",
   "family": "hand",

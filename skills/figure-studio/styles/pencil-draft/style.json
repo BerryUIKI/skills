@@ -1,6 +1,6 @@
 {
   "id": "pencil-draft",
-  "name": "铅笔草稿",
+  "name": "Pencil draft",
   "nameEn": "Pencil draft",
   "extends": "_base-hand",
   "family": "hand",

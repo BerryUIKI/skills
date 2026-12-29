@@ -310,7 +310,7 @@ browserTest('viewer: in Chrome, opening and re-solving never block the main thre
     const busy = await evaluate(`({ resolving: document.querySelector('#world .sheet').classList.contains('resolving'), hint: document.getElementById('hint').textContent, progress: !!document.querySelector('#overlay .progress') })`);
     assert.equal(busy.resolving, true, 'the old figure stays, dimmed');
     assert.ok(busy.progress, 'a progress line runs between the crop marks');
-    assert.match(busy.hint, /重排/, 'and says what it is doing');
+    assert.match(busy.hint, /\u91cd\u6392/, 'and says what it is doing');
     await evaluate(settled('console-dark@doc.canvas'));
     const t1 = await evaluate('performance.now()');
     const during = await evaluate(`window.__lt.filter((t) => t.start >= ${t0} && t.start <= ${t1} && t.ms > 100)`);
@@ -320,12 +320,12 @@ browserTest('viewer: in Chrome, opening and re-solving never block the main thre
     const browse = await evaluate(`(async () => {
       const F = ${R};
       F.openPalette(true);
-      const inp = document.getElementById('pal-input'); inp.value = '支付存储1'; inp.dispatchEvent(new Event('input'));
+      const inp = document.getElementById('pal-input'); inp.value = '\u652f\u4ed8\u5b58\u50a81'; inp.dispatchEvent(new Event('input'));
       inp.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
       await new Promise((r) => setTimeout(r, 50));
       const card = document.getElementById('card');
       const sc = F.S.combo.scene;
-      return { selected: F.S.sel, card: card.classList.contains('open') && card.textContent.includes('支付存储1'), sceneNodes: sc.nodes.length, sceneMatchesSvg: sc.nodes.every((n) => document.querySelector('#world .sheet [id="node-' + n.id + '"]')) };
+      return { selected: F.S.sel, card: card.classList.contains('open') && card.textContent.includes('\u652f\u4ed8\u5b58\u50a81'), sceneNodes: sc.nodes.length, sceneMatchesSvg: sc.nodes.every((n) => document.querySelector('#world .sheet [id="node-' + n.id + '"]')) };
     })()`);
     assert.equal(browse.selected, 'c1');
     assert.ok(browse.card, 'the detail card shows the node');
@@ -416,7 +416,7 @@ browserTest('viewer: in Chrome, a large figure opens on its grouped overview; a 
     await evaluate(`${R}.expandGroup('ov_b1'), ${until(`${R}.S.fig.id === 'root' && !${R}.S.anim`)}`);
     const full = await evaluate(`({ nodes: ${R}.S.sheetEl.querySelectorAll('.fig-node').length, up: document.getElementById('tb-up-t').textContent })`);
     assert.equal(full.nodes, 40);
-    assert.match(full.up, /分组概览/);
+    assert.match(full.up, /\u5206\u7ec4\u6982\u89c8/);
     await evaluate(`document.getElementById('tb-up').click(), ${until(`${R}.S.fig.id === '__overview' && !${R}.S.anim`)}`);
     // A page layout has no overview: the full figure takes the new combination.
     await evaluate(`${R}.commit('product-light', 'doc.canvas'), true`);
@@ -434,18 +434,18 @@ browserTest('viewer: in Chrome, a page that cannot re-solve says how to get the 
   const raw = example('pipeline.fig.json');
   const lite = build(raw, 'console-dark', 'web.interactive', { engine: false, source: 'pipeline.fig.json' }).html;
   const full = build(raw, 'console-dark', 'web.interactive', { source: 'pipeline.fig.json' }).html;
-  for (const [html, query, reason, why] of [[lite, '', 'no-engine', /浏览版/], [full, '?engine=off', 'disabled', /不能在后台重排/]]) {
+  for (const [html, query, reason, why] of [[lite, '', 'no-engine', /\u6d4f\u89c8\u7248/], [full, '?engine=off', 'disabled', /\u4e0d\u80fd\u5728\u540e\u53f0\u91cd\u6392/]]) {
     await withPage(html, async ({ evaluate, errors }) => {
       assert.equal(await evaluate(`${R}.runtime.reason`), reason);
       await evaluate(`${R}.commit('editorial-hairline', 'web.interactive').then(() => new Promise((r) => setTimeout(r, 100)))`);
       const r = await evaluate(`({ variant: ${R}.variant, toast: document.getElementById('toasts').textContent, params: ${R}.paramsText('editorial-hairline', 'web.interactive') })`);
       assert.equal(r.variant, 'console-dark@web.interactive', 'the figure stays');
       assert.match(r.toast, why, 'the reader is told why');
-      assert.match(r.toast, /命令行/, 'and where to go instead');
+      assert.match(r.toast, /\u547d\u4ee4\u884c/, 'and where to go instead');
       assert.match(r.params, /fig export pipeline\.fig\.json --style editorial-hairline --medium web\.interactive/);
       await evaluate(`${R}.openPanel(true), true`);
       const panel = await evaluate(`({ notice: document.querySelector('#panel .notice')?.textContent ?? '', solved: document.querySelectorAll('#panel .book .thumb:not(.na)').length })`);
-      assert.match(panel.notice, /命令行/);
+      assert.match(panel.notice, /\u547d\u4ee4\u884c/);
       assert.equal(panel.solved, 1, 'only the combination in the page is offered');
       assert.deepEqual(errors, []);
     }, { query });
@@ -497,7 +497,7 @@ browserTest('viewer: in Chrome, a figure switched to a print medium (pt) still f
 
 // The design's layout rules, checked at the four review widths: no float
 // covers another, none covers the fitted sheet, no text is cut off, nothing
-// leaves the viewport. (docs: 设计验收 / 评审矩阵)
+// leaves the viewport. (docs: layout acceptance / review matrix)
 const LAYOUT_CHECKS = `(() => {
   const S = ${R}.S; const problems = [];
   const vis = (el) => el && getComputedStyle(el).display !== 'none' && getComputedStyle(el).visibility !== 'hidden' && +getComputedStyle(el).opacity > 0.05 && el.getBoundingClientRect().width > 0;
@@ -552,7 +552,7 @@ browserTest('viewer: in Chrome, the layout holds at 1440, 1024, 768 and 390 px w
         for (const [state, js] of [['open', ''], ['adjust', `${R}.openPanel(true)`], ['export', `${R}.openPanel(false); ${R}.openExport(true)`], ['card', `${R}.openExport(false); ${R}.selectNode('pay')`]]) {
           if (js) await evaluate(`(() => { ${js}; return new Promise((r) => setTimeout(r, 450)); })()`);
           assert.deepEqual(await evaluate(LAYOUT_CHECKS), [], `${w} px, ${state}`);
-          const han = (await evaluate(UI_TEXT)).filter((t) => /[一-鿿]/.test(t));
+          const han = (await evaluate(UI_TEXT)).filter((t) => /[\u4e00-\u9fff]/.test(t));
           assert.deepEqual(han, [], `${w} px, ${state}: an English figure gets no Chinese interface text`);
         }
       }

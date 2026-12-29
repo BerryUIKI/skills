@@ -1,43 +1,43 @@
-# mindmap：思维导图
+# mindmap: mind map
 
-一个中心主题向外发散：知识梳理、课程大纲、读书笔记、头脑风暴。每条一级分支一种颜色，子节点沿用所属分支的颜色。手绘画风配小红书、公众号去处效果最好。
+A central topic radiating outward: knowledge review, course outline, reading notes, brainstorming. Each first-level branch has one color, and child nodes follow the branch's color. Hand-drawn styles read best on social and public-account destinations.
 
-要讲严格的父子归属（目录、组织架构），用 `tree`。
+For strict parent-child ownership (directory, org chart), use `tree`.
 
-## 最小写法
+## Minimal example
 
 ```json
 {
   "schema": 2,
   "kind": "mindmap",
-  "title": "Transformer 入门",
+  "title": "Transformer Intro",
   "root": {
     "label": "Transformer",
     "children": [
-      { "label": "注意力", "children": ["缩放点积", "多头", "掩码"] },
-      { "label": "位置编码", "children": ["正弦", "可学习", "RoPE"] },
-      { "label": "训练", "children": ["预热", "标签平滑"] },
-      { "label": "变体", "note": "按结构分", "children": ["仅编码器", "仅解码器"] }
+      { "label": "Attention", "children": ["Scaled dot-product", "Multi-head", "Masking"] },
+      { "label": "Positional encoding", "children": ["Sinusoidal", "Learned", "RoPE"] },
+      { "label": "Training", "children": ["Warmup", "Label smoothing"] },
+      { "label": "Variants", "note": "by structure", "children": ["Encoder-only", "Decoder-only"] }
     ]
   }
 }
 ```
 
-## 字段
+## Fields
 
-| 字段 | 取值 | 说明 |
+| Field | Values | Description |
 |---|---|---|
-| `root` | 对象 | 中心主题。必填（或用下面的 `nodes`） |
-| `root.label`（或 `title`） | 文本 | 中心主题文字 |
-| `children`（或 `branches`） | 数组 | 子节点。元素可以是字符串，也可以是带自己 `children` 的对象 |
-| 节点的 `id` | 文本 | 可选。写了 `id`，`fig diff` 按 `id` 对齐；不写按「从根到它的标签路径」对齐 |
-| 节点的 `note` `focal` | | 副标签和重点。中心主题自动是重点 |
-| `layout` | `balanced`（默认）`right` | 左右平衡展开，或全部向右展开 |
-| `nodes` | `[{ id, label, parent }]` | 不想写嵌套时的平铺写法，没有 `parent` 的第一个节点是中心 |
+| `root` | Object | Central topic. Required (or use `nodes` below) |
+| `root.label` (or `title`) | Text | Central topic text |
+| `children` (or `branches`) | Array | Child nodes. Items may be strings, or objects with their own `children` |
+| Node `id` | Text | Optional. With an `id`, `fig diff` aligns by `id`; otherwise by "label path from root to it". |
+| Node `note` `focal` | | Secondary label and emphasis. The central topic is emphasized automatically. |
+| `layout` | `balanced` (default) `right` | Balanced left-right spread, or all spreading to the right |
+| `nodes` | `[{ id, label, parent }]` | Flat form when you do not want nesting; the first node without a `parent` is the center |
 
-## 怎么写更清楚
+## How to write it clearly
 
-- 一级分支三到六条最好读，每条分支下不超过五个子节点，再细就拆一张图。
-- 标签写关键词，不写句子。
-- 一级分支按数组顺序轮流分到左右两侧，哪侧当前更矮就放哪侧，第一条在右边；同一侧从上往下排。
-- 去处太窄时，`balanced` 会自动改成全部向右展开。
+- Three to six first-level branches read best; no more than five child nodes per branch; split into another figure when finer.
+- Labels are keywords, not sentences.
+- First-level branches alternate between left and right in array order, going to whichever side is currently shorter; the first goes on the right, and the same side stacks top to bottom.
+- When the destination is too narrow, `balanced` switches automatically to an all-right spread.

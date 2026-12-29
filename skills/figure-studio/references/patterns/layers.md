@@ -1,65 +1,65 @@
-# layers：一层一层叠起来
+# layers: stacked tiers
 
-技术路线图、分层架构、能力栈用它。每个分组是一层，层和层等宽，层标题排成一列，眼睛可以顺着往下读。
+Use it for technology roadmaps, layered architectures, capability stacks. Each group is a tier; tiers share width, and tier titles line up in a column so the eye reads top to bottom.
 
-## 最小写法
+## Minimal example
 
 ```json
 {
   "schema": 1,
-  "title": "技术路线图",
+  "title": "Technology Roadmap",
   "pattern": "layers",
   "nodes": [
-    { "id": "p",  "kind": "data", "label": "科学问题：长文档问答中的证据定位" },
-    { "id": "c1", "label": "研究内容一", "note": "证据检索机理" },
-    { "id": "c2", "label": "研究内容二", "note": "多粒度重排模型" },
-    { "id": "c3", "label": "研究内容三", "note": "可验证生成" },
-    { "id": "t1", "label": "稠密检索" },
-    { "id": "t2", "label": "对比学习" },
-    { "id": "t3", "label": "交叉编码重排", "focal": true },
-    { "id": "t4", "label": "引用约束解码" },
-    { "id": "o1", "kind": "artifact", "label": "开源评测基准" },
-    { "id": "o2", "kind": "artifact", "label": "原型系统" }
+    { "id": "p",  "kind": "data", "label": "Research question: evidence localization in long-doc QA" },
+    { "id": "c1", "label": "Research item 1", "note": "Evidence retrieval mechanism" },
+    { "id": "c2", "label": "Research item 2", "note": "Multi-granularity reranker" },
+    { "id": "c3", "label": "Research item 3", "note": "Verifiable generation" },
+    { "id": "t1", "label": "Dense retrieval" },
+    { "id": "t2", "label": "Contrastive learning" },
+    { "id": "t3", "label": "Cross-encoder rerank", "focal": true },
+    { "id": "t4", "label": "Citation-constrained decoding" },
+    { "id": "o1", "kind": "artifact", "label": "Open benchmark" },
+    { "id": "o2", "kind": "artifact", "label": "Prototype system" }
   ],
   "edges": [["p", "content"], ["content", "tech"], ["tech", "out"]],
   "groups": [
-    { "id": "content", "label": "研究内容", "members": ["c1", "c2", "c3"] },
-    { "id": "tech",    "label": "关键技术", "members": ["t1", "t2", "t3", "t4"] },
-    { "id": "out",     "label": "预期成果", "members": ["o1", "o2"] }
+    { "id": "content", "label": "Research Items", "members": ["c1", "c2", "c3"] },
+    { "id": "tech",    "label": "Key Tech", "members": ["t1", "t2", "t3", "t4"] },
+    { "id": "out",     "label": "Expected Outcomes", "members": ["o1", "o2"] }
   ]
 }
 ```
 
-## 引擎怎么排
+## How the engine lays out
 
-- `groups` 的顺序就是层的顺序，从上到下。
-- 每层的成员排成一行，并拉宽到把这一层填满。一行放不下时自动折成两行，也可以用 `cols` 指定每行几个。
-- 所有层拉到一样宽。层标题放在左侧，排成一列。
-- 不属于任何分组的节点自己占一行，居中放在它在 `nodes` 里出现的位置：上例的「科学问题」写在最前面，所以在最上面。
-- `flow` 写 `right` 时，层变成并排的几列，标题在每列顶上。
+- `groups` order is tier order, top to bottom.
+- Each tier's members form a row, stretched to fill the tier. When a row does not fit, it wraps into two rows automatically; `cols` may set how many per row.
+- All tiers stretch to the same width. Tier titles sit on the left in one column.
+- A node outside any group takes its own row, centered at its position in `nodes`: in the example, "Research question" writes first, so it sits on top.
+- With `flow` `right`, tiers become side-by-side columns, titles on top of each column.
 
-## 层与层之间的线
+## Edges between tiers
 
-端点写分组 id，线接在层的边框上，一条线就说清了「这一层支撑下一层」：
+Write group ids as endpoints; the edge attaches to the tier's border, so one edge says "this tier supports the next":
 
 ```json
 "edges": [["content", "tech"], ["tech", "out"]]
 ```
 
-也可以连具体的节点，比如 `["c2", "t3"]`。节点到节点的线多了会乱，超过四五条时改成只连层，对应关系写进图注。
+You may also connect specific nodes, for example `["c2", "t3"]`. Node-to-node edges get messy when many; beyond four or five, connect tiers only and put the mapping in the caption.
 
-## 写好一张 layers 的要点
+## Points for a good layers
 
-- 三到五层最好读。超过五层，考虑合并或拆图。
-- 同一层的成员是并列关系，写法和粒度保持一致。不要一个是「对比学习」，另一个是「我们提出的一种新的训练方法」。
-- 每层成员数差得太多，图会一头重一头轻。可以给成员多的那层设 `cols`，让它折成两行。
-- 层标题写两到四个字。
-- 基金申请书和学位论文多半黑白打印，去处选 `grant.nsfc` 或 `thesis.cn`，画风用 `print-grayscale`。这两个去处要求灰度下也分得清，彩色画风可能过不了。
+- Three to five tiers read best. Beyond five, consider merging or splitting.
+- Members of one tier are parallel; keep wording and granularity consistent. Do not write "Contrastive learning" on one and "a new training method we propose" on another.
+- When tier member counts differ a lot, the figure weighs unevenly. Set `cols` for the heavier tier so it wraps into two rows.
+- Tier titles are two to four words.
+- Grant applications and theses mostly print in black and white; choose `grant.nsfc` or `thesis.cn` and the `print-grayscale` style. These destinations require grayscale separability, and a color style may not pass.
 
-## 常见回执
+## Common receipts
 
-| 规则码 | 多半是因为 | 先试 |
+| Code | Most likely because | Try first |
 |---|---|---|
-| `type/below-floor` `medium/overflow` | 某一层成员太多，或标签太长 | 给那一层设 `cols`；缩短标签；把说明移到 `note` 或图注 |
-| `type/ragged-wrap` `type/long-label` | 标签折行后参差不齐 | 把标签改短，细节放 `note` |
-| `color/gray-collision` | 去处要求灰度可分，而颜色是唯一区别 | 换 `print-grayscale`，或给要区分的节点不同的 `kind` |
+| `type/below-floor` `medium/overflow` | One tier has too many members, or labels are over-long | Set `cols` for that tier; shorten labels; move detail to `note` or caption |
+| `type/ragged-wrap` `type/long-label` | Labels wrap raggedly | Shorten labels; details in `note` |
+| `color/gray-collision` | The destination requires grayscale separability, but color is the only difference | Switch to `print-grayscale`, or give the nodes to distinguish different `kind`s |

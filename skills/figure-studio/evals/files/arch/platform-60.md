@@ -1,8 +1,8 @@
 # Commerce platform — service inventory (60 components)
 
-服务清单按业务域分组，`->` 后面是它同步或异步调用的下游。数据存储和外部系统也算组件。
+The service list is grouped by business domain; after `->` is the downstream it calls synchronously or asynchronously. Data stores and external systems also count as components.
 
-## 接入层
+## Edge layer
 
 - cdn -> waf
 - waf -> api-gateway
@@ -12,7 +12,7 @@
 - auth-service -> user-service, session-store, risk-engine
 - rate-limiter
 
-## 账户域
+## Account domain
 
 - user-service -> profile-service
 - profile-service
@@ -20,7 +20,7 @@
 - risk-engine
 - kyc-service -> risk-engine
 
-## 商品域
+## Catalog domain
 
 - catalog-service -> pricing-service, inventory-service
 - search-service -> search-index
@@ -30,7 +30,7 @@
 - inventory-service -> inventory-cache, event-bus
 - inventory-cache
 
-## 交易域
+## Order domain
 
 - cart-service -> pricing-service, inventory-service
 - checkout-service -> order-service, payment-service, tax-service, risk-engine
@@ -42,7 +42,7 @@
 - invoice-service
 - tax-service
 
-## 履约域
+## Fulfillment domain
 
 - warehouse-service -> inventory-service
 - shipping-service -> carrier-adapter, tracking-service
@@ -50,7 +50,7 @@
 - tracking-service
 - returns-service -> refund-service, warehouse-service
 
-## 触达域
+## Reachout domain
 
 - notification-service -> template-service, email-sender, sms-sender, push-sender
 - email-sender -> email-provider
@@ -58,7 +58,7 @@
 - push-sender
 - template-service
 
-## 数据平台
+## Data platform
 
 - event-bus -> stream-processor, shipping-service, notification-service, warehouse-service
 - cdc-connector -> event-bus
@@ -70,7 +70,7 @@
 - recommendation-service -> feature-store, ml-serving
 - ml-serving
 
-## 平台与运维
+## Platform and Ops
 
 - config-service
 - secrets-vault
@@ -81,7 +81,7 @@
 - alert-manager
 - feature-flags
 
-## 外部系统
+## External systems
 
 - card-network
 - bank-gateway

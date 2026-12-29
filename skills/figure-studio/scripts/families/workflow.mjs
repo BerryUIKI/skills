@@ -248,7 +248,7 @@ export function layoutWorkflowFamily(fig, theme, variant) {
     mainCursor += colSize[c] + (c + 1 < nCols && bandOfCol[c + 1] === bandOfCol[c] ? colGap[c] : m.group.pad * 1.4);
     totalMainSpan = Math.max(totalMainSpan, mainCursor);
   }
-  const cont = figLang(fig) === 'zh' ? '（续）' : ' (cont.)';
+  const cont = figLang(fig) === 'zh' ? '（\u7eed）' : ' (cont.)';
   const seenLane = new Set();
 
   // On screen, return lines run between lanes, not through them: each gap

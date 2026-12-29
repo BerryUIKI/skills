@@ -15,7 +15,7 @@ export const fontCacheDir = () => process.env.FIG_FONT_CACHE || path.join(proces
 // Fonts that are too large to ship. Fetched only on request, verified by hash.
 export const FONT_DOWNLOADS = {
   xiaolai: {
-    name: 'Xiaolai', label: '小赖字体', file: 'Xiaolai-Regular.ttf', version: '3.126', license: 'OFL-1.1', size: 22220806,
+    name: 'Xiaolai', label: '\u5c0f\u8d56\u5b57\u4f53', file: 'Xiaolai-Regular.ttf', version: '3.126', license: 'OFL-1.1', size: 22220806,
     url: 'https://github.com/lxgw/kose-font/releases/download/v3.126/Xiaolai-Regular.ttf',
     sha256: 'e2f68daf0e72777a8cf58bc83de1b98634b251e537ddbfca24b0ae50d1802da2',
     homepage: 'https://github.com/lxgw/kose-font',

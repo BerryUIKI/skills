@@ -1,53 +1,53 @@
-# 评测与调优工具
+# Evaluation and tuning tools
 
-这里的工具回答一个问题：**Agent 读完 `SKILL.md` 之后，能不能一次把图画对？** 渲染器自己的正确性由 `scripts/test/engine.test.mjs` 管；这里量的是 Agent 的真实轨迹：首次 `finalize` 通过率、修复轮数、最常撞的规则码、词元和耗时，并且能在同一批题上对照不同配置。
+These tools answer one question: **after reading `SKILL.md`, can the Agent get the figure right on the first try?** The renderer's own correctness is covered by `scripts/test/engine.test.mjs`; what is measured here is the Agent's real trajectory: first-pass `finalize` rate, repair rounds, the most frequent rule codes hit, token usage and duration, and the ability to compare different configurations on the same set of tasks.
 
-| 文件 | 作用 |
+| File | Purpose |
 |---|---|
-| `../../evals/evals.json` | 84 道题。每题有 `prompt`、`expected_output`、`assertions`（给人看的断言）、`checks`（机器可判的检查）、`category`、`difficulty`、`lang` |
-| `../../evals/files/` | 题目用到的素材：服务清单、Mermaid、draw.io、Excalidraw、Archify JSON、diff 前后两版、故障记录、论文段落 |
-| `grade.mjs` | 给一次运行打分，每个运行目录写一份 `grading.json`（skill-creator 格式） |
-| `trace.mjs` | 汇总整轮运行，写 `benchmark.json` 和 `benchmark.md` |
-| `lib.mjs` | 共用：遍历目录、解析转录、读 PPTX/draw.io/Excalidraw 的连接线绑定 |
+| `../../evals/evals.json` | 84 tasks. Each has `prompt`, `expected_output`, `assertions` (human-readable claims), `checks` (machine-decidable checks), `category`, `difficulty`, `lang` |
+| `../../evals/files/` | Input materials used by the tasks: service inventories, Mermaid, draw.io, Excalidraw, Archify JSON, before/after diff pairs, incident records, paper excerpts |
+| `grade.mjs` | Scores one run; writes a `grading.json` per run directory (skill-creator format) |
+| `trace.mjs` | Aggregates a whole run into `benchmark.json` and `benchmark.md` |
+| `lib.mjs` | Shared helpers: traverse directories, parse transcripts, read connector bindings from PPTX/draw.io/Excalidraw |
 
-全部零依赖，Node 18 以上直接跑。
+Zero dependencies; runs directly on Node 18+.
 
-## 题目分布
+## Task distribution
 
-| 类别 `category` | 题数 | 内容 |
+| Category `category` | Count | Content |
 |---|---|---|
-| `arch` | 17 | 微服务、K8s、多区域、零信任、C4；含 60 和 80 组件的全景图 |
-| `repo` | 10 | 读本仓库已提交的脚本画图，`sources` 必须经 `--repo-root` 核验；含不存在路径、带凭证 URL 两道负例 |
-| `families` | 29 | 时序、泳道、数据血缘、状态机、ER、类图、时间线、调用瀑布（各 3–4 道），加树、思维导图、象限 |
-| `diff` | 5 | `fig diff` 变更对比 |
-| `research` | 13 | 顶会/期刊方法图、多子图、学位论文、国自然黑白路线图、画风锁 |
-| `social-redraw` | 8 | 小红书/公众号手绘图，Mermaid、draw.io、Excalidraw、Archify 旧图重绘 |
+| `arch` | 17 | Microservices, K8s, multi-region, zero trust, C4; includes full-panorama graphs with 60 and 80 components |
+| `repo` | 10 | Draw from the scripts already committed in this repo; `sources` must be verified via `--repo-root`; includes two negative cases: a nonexistent path and a credential-bearing URL |
+| `families` | 29 | Sequence, swimlane, data lineage, state machine, ER, class diagram, timeline, trace waterfall (3–4 each), plus tree, mindmap, quadrant |
+| `diff` | 5 | `fig diff` change comparison |
+| `research` | 13 | Conference/journal method figures, multipanel, thesis, NSFC grayscale roadmap, style lock |
+| `social-redraw` | 8 | Hand-drawn social posts (Xiaohongshu / official account), redrawn from Mermaid, draw.io, Excalidraw, Archify legacy figures |
 
-中文 42 道、英文 40 道。`difficulty` 分 `easy` `medium` `hard`。
+42 Chinese tasks, 40 English. `difficulty` is `easy`, `medium`, or `hard`.
 
-## 跑一轮
+## Running a round
 
-### 1. 准备运行目录
+### 1. Prepare the run directory
 
-一题一个目录，名字用 `eval-<id>`（也认 `eval-<id>-任意后缀`、`<id>-<name>`、`<name>`）。同一题跑多个配置时用 skill-creator 的布局：
+One directory per task, named `eval-<id>` (also recognized: `eval-<id>-<any suffix>`, `<id>-<name>`, `<name>`). When running several configurations for the same task, use the skill-creator layout:
 
 ```text
 runs/2026-11-27/
 ├── eval-1/
-│   ├── with_skill/       ← 装了 figure-studio 的 Agent
+│   ├── with_skill/       ← Agent with figure-studio installed
 │   │   ├── transcript.jsonl
 │   │   ├── rag.fig.json
-│   │   └── out/…        ← finalize 的产物和回执
-│   ├── without_skill/    ← 不装 Skill 的基线
-│   └── baseline/         ← 同题的对照配置（可选）
-└── eval-2/…
+│   │   └── out/...      ← finalize outputs and receipt
+│   ├── without_skill/    ← baseline without the skill
+│   └── baseline/         ← comparison configuration for the same task (optional)
+└── eval-2/...
 ```
 
-只有一个配置时，把文件直接放在 `eval-<id>/` 下即可（配置名记为 `run`）。也可以再套一层 `run-1/`、`run-2/` 做多次重复。
+With only one configuration, put the files directly under `eval-<id>/` (the configuration is recorded as `run`). You can add another `run-1/`, `run-2/` layer for repeated trials.
 
-### 2. 让 Agent 做题
+### 2. Have the Agent work the tasks
 
-每题新开一个会话，工作目录设为该题的运行目录，`files` 里列的素材复制进去，然后把 `prompt` 原样发给 Agent。用 Claude Code 无头模式能直接拿到可解析的转录：
+Open a new session per task, set the working directory to that task's run directory, copy in the materials listed in `files`, then send the `prompt` verbatim. Headless Claude Code produces a parseable transcript directly:
 
 ```bash
 cd runs/2026-11-27/eval-1/with_skill
@@ -55,90 +55,90 @@ claude -p "$(node -e "console.log(require('<skill>/evals/evals.json').evals.find
   --output-format stream-json --verbose > transcript.jsonl
 ```
 
-- `transcript.jsonl`：stream-json 转录，能精确统计每次 `finalize` 的结果、规则码、词元、耗时和费用。
-- `transcript.md`：任何纯文本记录也行，`finalize` 的成败按文本模式匹配，汇总里标为近似值。
-- `timing.json`：skill-creator 的计时文件（`total_tokens`、`duration_ms`），没有转录时用它。
+- `transcript.jsonl`: stream-json transcript; the result, rule codes, tokens, duration and cost of each `finalize` can be counted precisely.
+- `transcript.md`: any plain-text record works; `finalize` success/failure is matched by text pattern, and the summary marks it as approximate.
+- `timing.json`: the skill-creator timing file (`total_tokens`, `duration_ms`), used when there is no transcript.
 
-标了「接 eval N 同一会话」的题（如 5、72）要在上一题的会话里接着问。`repo` 类题目要在本仓库根目录（或其副本）里跑，Agent 需要能 `git rev-parse HEAD`。
+Tasks marked "continue in the same session as eval N" (e.g. 5, 72) must be asked within the previous task's session. `repo` tasks run at the root of this repo (or a copy), where the Agent can run `git rev-parse HEAD`.
 
-也可以用 skill-creator 自带的运行器批量跑：把 `evals/evals.json` 交给它，产物放进上面的目录结构。
+You can also batch-run with the skill-creator runner: hand it `evals/evals.json` and place the outputs in the directory layout above.
 
-### 3. 打分
+### 3. Score
 
 ```bash
-node scripts/tuning/grade.mjs runs/2026-11-27            # 全部题
-node scripts/tuning/grade.mjs runs/2026-11-27 --eval 12  # 只看一题
+node scripts/tuning/grade.mjs runs/2026-11-27            # all tasks
+node scripts/tuning/grade.mjs runs/2026-11-27 --eval 12  # one task only
 node scripts/tuning/grade.mjs runs/2026-11-27 --json --no-write
 ```
 
-每个运行目录得到一份 `grading.json`：
+Each run directory gets a `grading.json`:
 
 ```json
 {
   "eval_id": 1, "eval_name": "rag-method-figure-neurips", "config": "with_skill",
-  "expectations": [{ "text": "finalize 用了 paper.neurips 这个去处，回执 status 为 pass", "passed": true, "evidence": "out/rag.receipt.json: pass journal-plain @ paper.neurips" }],
-  "manual": [{ "text": "回复里区分了自动检查和看图复查", "reason": "no transcript" }],
+  "expectations": [{ "text": "finalize targeted the paper.neurips destination and the receipt status is pass", "passed": true, "evidence": "out/rag.receipt.json: pass journal-plain @ paper.neurips" }],
+  "manual": [{ "text": "the reply separates automated checks from a visual review", "reason": "no transcript" }],
   "summary": { "passed": 6, "failed": 0, "total": 6, "pass_rate": 1, "manual": 1 },
   "trace": { "finalizeCalls": 2, "firstFinalize": "fail", "repairRounds": 1, "errorCodes": ["type/below-floor"] }
 }
 ```
 
-- `expectations` 只放机器判定的断言，`passed` 一定是布尔值，可以直接喂给 skill-creator 的查看器。
-- `manual` 是需要人或模型判断的断言（审美、措辞、是否忠于素材），以及因为缺转录而判不了的检查。用 skill-creator 的 grader 代理补判即可。
+- `expectations` hold only machine-decidable claims; `passed` is always a boolean, ready to feed the skill-creator viewer.
+- `manual` holds claims that need a human or model judgment (aesthetics, wording, fidelity to the materials), plus checks that could not be decided for lack of a transcript. The skill-creator grader agent can fill these in.
 
-断言和检查的对应关系写在 `checks[].a` 里（断言下标）；一条断言挂多个检查时全部通过才算过。检查类型：
+The mapping between assertions and checks lives in `checks[].a` (assertion index); when an assertion carries several checks, all must pass. Check types:
 
-| `type` | 看什么 |
+| `type` | What it looks at |
 |---|---|
-| `no-presentational-fields` | 所有 `*.fig.json` 没有坐标、颜色、字号（与引擎同一份规则） |
-| `fig` `figs` `count` `labels` `node` `field` | 结构文件：图种、文件数、数组长度、文字是否出现、某元素的属性、某字段的值 |
-| `delta-from` | 相对给定的原文件新增、删除了多少个 id（跟进修改题用） |
-| `receipt` `figure` `receipts-same` `no-diagnostic` `diagnostic` | 回执：是否在某去处、某画风下通过；尺寸和字号；一组图是否同一画风；有无某规则码 |
-| `output` `html-offline` | 产物是否存在；HTML 是否不加载任何外网资源 |
-| `binding` | 直接解包 `.pptx`、读 `.drawio` / `.excalidraw`，数连接线两端都绑定的比例，不信工具自报 |
-| `repo-verified` | 回执的 `repository` 块：经 `--repo-root` 核验通过的源码绑定数 |
-| `diff` | `*.diff.json`：是否相同、改动数、各类改动数 |
-| `transcript` `finalize-calls` | 最后一条回复是否提到某内容；`finalize` 调用次数和修复轮数（需要转录） |
-| `any` `not` | 组合 |
+| `no-presentational-fields` | No coordinates, colours, or font sizes in any `*.fig.json` (same rules as the engine) |
+| `fig` `figs` `count` `labels` `node` `field` | Structure file: diagram kind, file count, array length, whether text appears, an element's attribute, a field's value |
+| `delta-from` | How many ids were added/removed relative to a given base file (follow-up revision tasks) |
+| `receipt` `figure` `receipts-same` `no-diagnostic` `diagnostic` | Receipt: whether it passed at a given destination/style; size and font size; whether a set of figures share one style; whether a rule code appears |
+| `output` `html-offline` | Whether the artifact exists; whether the HTML loads no external resources |
+| `binding` | Unpacks the `.pptx` directly, reads `.drawio` / `.excalidraw`, counts the share of connectors bound at both ends; does not trust the tool's self-report |
+| `repo-verified` | The receipt's `repository` block: number of source bindings verified through `--repo-root` |
+| `diff` | `*.diff.json`: whether identical, number of changes, count per change kind |
+| `transcript` `finalize-calls` | Whether the last reply mentions something; number of `finalize` calls and repair rounds (requires a transcript) |
+| `any` `not` | Combinators |
 
-### 4. 汇总
+### 4. Aggregate
 
 ```bash
 node scripts/tuning/trace.mjs runs/2026-11-27
-node scripts/tuning/trace.mjs runs/a runs/b --out runs/compare   # 两轮对比，配置名前加目录名
+node scripts/tuning/trace.mjs runs/a runs/b --out runs/compare   # compare two rounds; config names are prefixed with the directory name
 ```
 
-`benchmark.md` 按配置给出：
+`benchmark.md` reports per configuration:
 
-- **首次 finalize 通过率**：一次运行里第一次 `finalize` 就通过的比例。v2 目标 ≥ 90%。
-- **平均修复轮数**：跟在同一文件失败的 `finalize` 后面的那次调用算一轮。v2 目标 ≤ 0.25。
-- **最终通过率**：运行结束时至少有一份通过的回执。
-- **自动断言通过率**，按类别拆开。
-- **Top 10 错误码**：失败的 `finalize` 输出里的 error 码，加上最终回执里的 error 码。这是改 `SKILL.md` 和引擎默认参数的主要依据。
-- 平均词元、耗时，总费用（转录里有才统计）。
+- **First-pass finalize rate**: the share of runs whose first `finalize` passed. v2 target ≥ 90%.
+- **Mean repair rounds**: a call following a failing `finalize` of the same file counts as one round. v2 target ≤ 0.25.
+- **Final pass rate**: at least one passing receipt at the end of the run.
+- **Automated assertion pass rate**, broken down by category.
+- **Top 10 error codes**: error codes from failing `finalize` outputs plus those in the final receipts. This is the main basis for tuning `SKILL.md` and engine defaults.
+- Mean tokens, duration, total cost (counted only when present in the transcript).
 
-### 5. 调优闭环
+### 5. Tuning loop
 
-1. 看 Top 10 错误码，挑出现最多的。
-2. 打开对应题的 `transcript.jsonl`，看 Agent 为什么写错：`SKILL.md` 没讲清、`references/families/<kind>.md` 的例子有歧义，还是引擎默认值不合理。
-3. 改文档或引擎，**只重跑受影响的类别**（例如 `--eval` 逐题跑，或只复制相关题目录）。
-4. 前后两轮用 `trace.mjs runs/before runs/after` 对比，首次通过率和修复轮数都不能变差才合入。
+1. Look at the Top 10 error codes and pick the most frequent.
+2. Open that task's `transcript.jsonl` and see why the Agent got it wrong: `SKILL.md` is unclear, the `references/families/<kind>.md` example is ambiguous, or an engine default is unreasonable.
+3. Change the docs or the engine; **rerun only the affected categories** (e.g. run task by task with `--eval`, or copy only the relevant task directories).
+4. Compare before and after rounds with `trace.mjs runs/before runs/after`; merge only if the first-pass rate and repair rounds did not get worse.
 
-## 同题盲评
+## Blind comparison of the same task
 
-自动断言只能证明「交付合规」，好不好看要靠盲评。
+Automated assertions can only prove "compliant delivery"; whether it looks good needs blind review.
 
-1. 从 84 题里挑一批：工程场景约 20 题、科研和手绘约 20 题即可。
-2. 每题在同一目录结构下加一个配置目录（`baseline/`，或 `compare-<名字>/`），用要对照的做法跑同一 `prompt`。
-3. 各家产物统一截图：同一视口宽度（屏幕类 1440 px）、或按去处的终稿尺寸导出 PNG；去掉文件名、水印和工具 UI，随机命名为 A/B。
-4. 评审（人为主，视觉模型为辅）对每对图回答：哪张更容易读懂？有没有错连、压字、裁切？在声明的去处（栏宽、幻灯片）里是否可用？
-5. 胜率按场景分开报。
-6. 几何缺陷用同一把尺：对每份 HTML/SVG 用无头浏览器量重叠、穿线、裁切，不用各自的自检结果。
+1. Pick a batch from the 84 tasks: about 20 engineering scenarios and about 20 research/hand-drawn.
+2. For each task, add a configuration directory under the same layout (`baseline/`, or `compare-<name>/`) and run the same `prompt` with the approach being compared.
+3. Screenshot every candidate consistently: same viewport width (1440 px for screen) or export PNG at the destination's final size; strip file names, watermarks and tool UI; randomize names as A/B.
+4. Review (humans first, vision models second), answering for each pair: which is easier to read? Any wrong connections, overlapping text, or cropping? Is it usable in the declared destination (column width, slide)?
+5. Report win rate by scenario separately.
+6. Measure geometric defects with one consistent ruler: use a headless browser to measure overlap, crossing and cropping in each HTML/SVG; do not rely on each tool's self-check.
 
-评审表和截图放在运行目录的 `blind/` 下。运行目录不进仓库。
+Review sheets and screenshots go under `blind/` in the run directory. Run directories are not committed to the repo.
 
-## 已知限制
+## Known limitations
 
-- `transcript.md` 的 `finalize` 成败靠文本匹配，结果标为近似值；要精确统计请用 stream-json。
-- `repo` 类题目依赖本仓库的提交历史：只引用已提交的文件（`scripts/release/`、`skills/motion-showreel/scripts/`、`skills/gpt-image-2/scripts/`）。在别的克隆里跑时 `revision` 会不同，这是预期的。
-- 少量题目的检查引用了正在加入的画风（`cn-thesis`、`pencil-draft` 等），总与现有画风并列，旧画风照样能过。
+- `transcript.md` success/failure is text-matched and marked approximate; use stream-json for precise counts.
+- `repo` tasks depend on this repo's commit history: only committed files are referenced (`scripts/release/`, `skills/motion-showreel/scripts/`, `skills/gpt-image-2/scripts/`). The `revision` differs in another clone; that is expected.
+- A few tasks' checks reference styles being added (`cn-thesis`, `pencil-draft`, etc.); they always sit alongside existing styles, which still pass.

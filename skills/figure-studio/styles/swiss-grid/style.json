@@ -1,6 +1,6 @@
 {
   "id": "swiss-grid",
-  "name": "瑞士网格",
+  "name": "Swiss grid",
   "nameEn": "Swiss grid",
   "extends": "_base",
   "family": "engineering",

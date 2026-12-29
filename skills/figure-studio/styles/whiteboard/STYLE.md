@@ -1,47 +1,47 @@
-# 白板记号笔（whiteboard）
+# Whiteboard marker (whiteboard)
 
-> 一支粗记号笔，不填色，只有重点换一种颜色，箭头走直线。像白板上推演思路时画的图。
-> 参照（只学语法）：白板讲解视频里的分步手绘。
+> One thick marker, no fill, only the focal changes color, edges straight. Looks like a figure sketched while working through ideas on a whiteboard.
+> Reference (grammar only): step-by-step hand drawing in whiteboard explainer videos.
 
-## 本质 / 不是什么
+## What it is / what it is not
 
-- 本质：线粗、图形少、一笔画成。全图只有墨色，再加一两种有固定含义的强调色。
-- 和 `sketch-marker` 的区别：这里没有排线填充，线只描一遍，连线是直线。它更空、更快。
+- Essence: thick lines, few shapes, one-stroke drawing. The whole figure is ink color plus one or two accent colors with fixed meanings.
+- Difference from `sketch-marker`: no hatching fill, the line is drawn once, edges are straight. It is emptier and faster.
 
-## 辨识信号
+## Recognition signals
 
-| 信号 | 长什么样 |
+| Signal | What it looks like |
 |---|---|
-| 粗单线 | 线宽明显比别的画风粗，只描一遍 |
-| 不填色 | 所有方块都是空心的 |
-| 直线箭头 | 两个方块之间直接连一条线，会走对角 |
-| 胶囊形数据 | `data` 是两头圆的胶囊，`module` 是大圆角方块 |
-| 一种强调色 | 重点节点的线和字换成橙红 |
-| 状态换线色 | 可训练的节点描橙红，冻结的描青绿 |
-| 暖白底 | 底色是略带暖灰的白 |
+| Thick single line | Clearly wider than other styles, one pass |
+| No fill | All boxes are hollow |
+| Straight arrows | A direct line between two boxes, may run diagonally |
+| Capsule data | `data` a capsule with round ends, `module` a large-radius box |
+| One accent | Focal node line and text switch to orange-red |
+| State line color | Trainable node outlined orange-red, frozen outlined teal |
+| Warm white | Background a white with a slight warm gray |
 
-## 最俗的版本
+## Tasteless version
 
-灯泡、齿轮、手掌图标堆满板面，每个图形一种颜色。白板的说服力来自少。
+Bulbs, gears, and hand icons crowding the board, one color per shape. Whiteboard persuasiveness comes from restraint.
 
-## 适配
+## Fit
 
-- 去处：幻灯片、`social.xhs`、课件。
-- 内容：讲一条思路、一个因果链、一个五六步的流程。
-- 十二个节点以内最好看。关系密的图不要用它：直线会穿过别的方块，引擎只能把那几条改成绕行的曲线，风格就散了。
+- Destinations: slides, `social.xhs`, course slides.
+- Content: explaining one line of thought, one causal chain, a five-or-six-step flow.
+- Best within twelve nodes. Do not use for tightly related graphs: straight lines cross other boxes, and the engine can only turn those edges into detouring curves; the style falls apart.
 
-## 规则
+## Rules
 
-- 颜色只有墨色、橙红、青绿三种，各有固定含义，不按节点换颜色。
-- 批注用橙红。
-- 笔迹位移上限 3 个单位。
+- Only three colors: ink, orange-red, teal, each with fixed meaning; do not recolor per node.
+- Notes in orange-red.
+- Stroke displacement capped at 3 units.
 
-## 可以改的
+## What you may change
 
-- 强调色 `color.focal`、第二强调色 `color.states.frozen`。
-- 线的粗细 `pen.width` 和 `edge.width` 要一起改。
+- Accent `color.focal`, second accent `color.states.frozen`.
+- Line thickness `pen.width` and `edge.width` must change together.
 
-## 坑
+## Pitfalls
 
-- 直线连线下，边标签放在线的一侧。两条线靠得近时标签会没地方放，回执报 `geom/label-clearance`，去掉其中一个标签。
-- 分组框的虚线也是粗的。分组超过两个，画面会被框占满。
+- With straight edges, edge labels sit on one side of the line. When two lines are close, labels run out of room; the receipt reports `geom/label-clearance`, drop one label.
+- Group frame dashed lines are thick too. Beyond two groups, the figure fills up with frames.

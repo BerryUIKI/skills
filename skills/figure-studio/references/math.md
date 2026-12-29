@@ -1,37 +1,37 @@
-# 标签里的公式
+# Formulas in labels
 
-节点的 `label`、`note`，边标签，批注，以及各图种里的文字字段，都可以用 `$...$` 包住一段 LaTeX。引擎自己排版，不需要 MathJax，也不联网。
+A node's `label` and `note`, edge labels, annotations, and the text fields of every kind may wrap a LaTeX segment in `$...$`. The engine typesets it itself; no MathJax and no network needed.
 
 ```json
 { "id": "att", "kind": "module", "label": "Attention", "note": "$\\sigma(QK^\\top/\\sqrt{d_k})V$" }
 ```
 
-JSON 里反斜杠要写两遍：`\\frac`、`\\mathbf`。
+In JSON, write a backslash twice: `\\frac`, `\\mathbf`.
 
-## 支持什么
+## What is supported
 
-| 写法 | 例子 |
+| Form | Examples |
 |---|---|
-| 上下标 | `x_i` `x_{t-1}` `W^Q` `Q_k^\top` `x'` |
-| 希腊字母 | `\alpha` … `\omega`，`\Gamma` … `\Omega`，`\ell` `\nabla` `\partial` `\infty` |
-| 分式、根号 | `\frac{1}{N}` `\sqrt{d_k}` |
-| 字体 | `\mathbf{h}` `\mathbb{R}` `\mathcal{L}` `\mathrm{KL}` `\text{Top-}k` `\operatorname{softmax}` |
-| 重音 | `\hat{y}` `\tilde{x}` `\bar{h}` `\vec{v}` `\dot{x}` |
-| 运算和关系 | `\sum` `\prod` `\int` `\in` `\le` `\ge` `\neq` `\approx` `\times` `\cdot` `\oplus` `\otimes` `\to` `\Rightarrow` |
-| 函数名 | `\log` `\exp` `\min` `\max` `\arg\max` `\softmax`，直体 |
-| 空白 | `\,` `\;` `\quad` `\qquad` |
+| Sub/superscript | `x_i` `x_{t-1}` `W^Q` `Q_k^\top` `x'` |
+| Greek letters | `\alpha` … `\omega`, `\Gamma` … `\Omega`, `\ell` `\nabla` `\partial` `\infty` |
+| Fractions, roots | `\frac{1}{N}` `\sqrt{d_k}` |
+| Fonts | `\mathbf{h}` `\mathbb{R}` `\mathcal{L}` `\mathrm{KL}` `\text{Top-}k` `\operatorname{softmax}` |
+| Accents | `\hat{y}` `\tilde{x}` `\bar{h}` `\vec{v}` `\dot{x}` |
+| Operators and relations | `\sum` `\prod` `\int` `\in` `\le` `\ge` `\neq` `\approx` `\times` `\cdot` `\oplus` `\otimes` `\to` `\Rightarrow` |
+| Function names | `\log` `\exp` `\min` `\max` `\arg\max` `\softmax`, upright |
+| Space | `\,` `\;` `\quad` `\qquad` |
 
-不支持：矩阵和多行环境（`\begin{...}`）、`\left`/`\right` 自动伸缩的大括号（会画成普通括号）、颜色和字号命令。需要这些时把公式放进图注。
+Not supported: matrices and multi-line environments (`\begin{...}`), `\left`/`\right` auto-sized delimiters (drawn as ordinary brackets), color and font-size commands. When you need these, put the formula in the caption.
 
-## 画出来是什么样
+## What it looks like
 
-- SVG 里是真文字：变量是 Times 类衬线斜体，`\text{}`、数字和函数名用标签自己的字体，分数线和根号是线条。论文画风导出后在 Illustrator 里仍能改字。
-- 宽度用标签字体的字宽表量，方块按公式真实宽度撑开；带分式的一行会自动加高，基线下移，不会顶出方块。
-- 手绘画风里公式也是真文字，不转轮廓。
-- PPTX、draw.io、Excalidraw 不支持排版公式，导出为 Unicode：`hₜ∈ℝᵈ`、`QKᵀ`、`xₜ₋₁`。没有对应 Unicode 上下标的字符写成 `_{CE}` 这样。分式写成 `(1/N)`，根号写成 `√(d)`。
+- In the SVG it is real text: variables are Times-style serif italic; `\text{}`, digits, and function names use the label's own font; fraction bars and roots are lines. After a paper-style export, text remains editable in Illustrator.
+- Width is measured with the label font's advance table, and the box stretches to the formula's true width; a row with a fraction grows taller automatically and the baseline drops so it does not poke out of the box.
+- In hand-drawn styles the formula is also real text, not outlined.
+- PPTX, draw.io, and Excalidraw cannot typeset formulas, so they export to Unicode: `hₜ∈ℝᵈ`, `QKᵀ`, `xₜ₋₁`. Characters without a matching Unicode sub/superscript write as `_{CE}`. Fractions write as `(1/N)`, roots as `√(d)`.
 
-## 写的时候
+## When writing
 
-- 公式要短。一个标签里放一个符号或一个短式子，长推导放图注。
-- 同一个量全图写法一致，`\mathbf{h}_t` 不要一会儿写成 `h_t`。
-- 字面上的美元符号写 `\$`。
+- Keep formulas short. One symbol or one short expression per label; put long derivations in the caption.
+- Spell the same quantity consistently across the figure; do not write `\mathbf{h}_t` as `h_t` one moment and `\mathbf{h}_t` the next.
+- A literal dollar sign writes `\$`.

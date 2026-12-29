@@ -56,20 +56,20 @@
   </defs>
 </svg>
 
-<main id="table" aria-label="看样台" data-en-aria-label="Proofing table" tabindex="-1">
+<main id="table" aria-label="Proofing table" data-en-aria-label="Proofing table" tabindex="-1">
   <div id="world"></div>
   <canvas id="flow" aria-hidden="true"></canvas>
   <svg id="overlay" aria-hidden="true"></svg>
   <div id="split-handle" aria-hidden="true"><svg class="i sm"><use href="#i-left"/></svg><svg class="i sm" style="margin-left:-6px"><use href="#i-right"/></svg></div>
   <div class="split-tag" id="split-l"></div>
   <div class="split-tag" id="split-r"></div>
-  <div id="canvas-focus" class="sr-only" tabindex="0" role="application" aria-roledescription="图" aria-label="图的节点。方向键沿连线移动，Enter 打开详情。" data-en-aria-roledescription="figure" data-en-aria-label="Figure nodes. Arrow keys move along edges; Enter opens details."></div>
-  <ol id="a11y-nodes" class="sr-only" aria-label="节点，按主线顺序" data-en-aria-label="Nodes, in main-path order"></ol>
+  <div id="canvas-focus" class="sr-only" tabindex="0" role="application" aria-roledescription="figure" aria-label="Figure nodes. Arrow keys move along edges; Enter opens details." data-en-aria-roledescription="figure" data-en-aria-label="Figure nodes. Arrow keys move along edges; Enter opens details."></div>
+  <ol id="a11y-nodes" class="sr-only" aria-label="Nodes, in main-path order" data-en-aria-label="Nodes, in main-path order"></ol>
 </main>
 
 <!-- Title block -->
-<header id="titleblock" class="float" aria-label="图框标题栏" data-en-aria-label="Title block">
-  <div class="tb-row"><button class="tb-up" id="tb-up" type="button" hidden aria-label="回到上一层" data-en-aria-label="Back up a level"><svg class="i sm"><use href="#i-left"/></svg><span id="tb-up-t"></span></button><div class="tb-name" id="tb-name"></div></div>
+<header id="titleblock" class="float" aria-label="Title block" data-en-aria-label="Title block">
+  <div class="tb-row"><button class="tb-up" id="tb-up" type="button" hidden aria-label="Back up a level" data-en-aria-label="Back up a level"><svg class="i sm"><use href="#i-left"/></svg><span id="tb-up-t"></span></button><div class="tb-name" id="tb-name"></div></div>
   <div class="tb-cells">
     <button class="tb-cell opt" id="tb-rev" type="button"></button>
     <span class="tb-cell" id="tb-medium"></span>
@@ -77,104 +77,104 @@
   </div>
 </header>
 <button id="cards-toggle" class="float" type="button" aria-expanded="false" aria-controls="cards-sheet"></button>
-<section id="cards-sheet" class="float" aria-label="这张图的结论" data-en-aria-label="Takeaways"></section>
+<section id="cards-sheet" class="float" aria-label="Takeaways" data-en-aria-label="Takeaways"></section>
 
 <!-- Command bar -->
-<button id="cmdbar" class="float" type="button" aria-label="搜索节点或输入命令" data-en-aria-label="Search nodes or type a command" aria-keyshortcuts="Meta+K /">
-  <svg class="i"><use href="#i-search"/></svg><span class="ph" data-en-text="Search nodes or type a command">搜索节点或输入命令</span><kbd id="cmd-kbd">⌘K</kbd>
+<button id="cmdbar" class="float" type="button" aria-label="Search nodes or type a command" data-en-aria-label="Search nodes or type a command" aria-keyshortcuts="Meta+K /">
+  <svg class="i"><use href="#i-search"/></svg><span class="ph" data-en-text="Search nodes or type a command">Search nodes or type a command</span><kbd id="cmd-kbd">⌘K</kbd>
 </button>
 
 <!-- Three primary actions: the only persistent buttons on the page -->
-<nav id="actions" class="float" aria-label="主操作" data-en-aria-label="Main actions">
-  <button class="btn" id="btn-adjust" type="button" aria-keyshortcuts="A" aria-expanded="false" aria-controls="panel"><svg class="i"><use href="#i-adjust"/></svg><span class="t" data-en-text="Adjust">调整</span></button>
-  <button class="btn" id="btn-present" type="button" aria-keyshortcuts="F"><svg class="i"><use href="#i-present"/></svg><span class="t" data-en-text="Present">演示</span></button>
-  <button class="btn" id="btn-export" type="button" aria-expanded="false" aria-controls="export"><svg class="i"><use href="#i-export"/></svg><span class="t" data-en-text="Export">导出</span></button>
+<nav id="actions" class="float" aria-label="Main actions" data-en-aria-label="Main actions">
+  <button class="btn" id="btn-adjust" type="button" aria-keyshortcuts="A" aria-expanded="false" aria-controls="panel"><svg class="i"><use href="#i-adjust"/></svg><span class="t" data-en-text="Adjust">Adjust</span></button>
+  <button class="btn" id="btn-present" type="button" aria-keyshortcuts="F"><svg class="i"><use href="#i-present"/></svg><span class="t" data-en-text="Present">Present</span></button>
+  <button class="btn" id="btn-export" type="button" aria-expanded="false" aria-controls="export"><svg class="i"><use href="#i-export"/></svg><span class="t" data-en-text="Export">Export</span></button>
 </nav>
 
 <!-- Scale bar -->
-<div id="scalebar" class="float" role="group" aria-label="比例尺" data-en-aria-label="Scale">
-  <button class="btn icon quiet zoomout" id="zoom-out" type="button" aria-label="缩小" data-en-aria-label="Zoom out"><svg class="i"><use href="#i-minus"/></svg></button>
-  <button class="readout" id="readout" type="button" aria-label="缩放读数，点按回到 100%" data-en-aria-label="Zoom; click for 100%"><span id="readout-main" class="roll"></span><span class="zoompct" id="readout-zoom"></span></button>
-  <button class="btn icon quiet zoomin" id="zoom-in" type="button" aria-label="放大" data-en-aria-label="Zoom in"><svg class="i"><use href="#i-plus"/></svg></button>
-  <button class="btn icon quiet" id="zoom-fit" type="button" aria-label="适应窗口" data-en-aria-label="Fit to window" aria-keyshortcuts="0"><svg class="i"><use href="#i-fit"/></svg></button>
+<div id="scalebar" class="float" role="group" aria-label="Scale" data-en-aria-label="Scale">
+  <button class="btn icon quiet zoomout" id="zoom-out" type="button" aria-label="Zoom out" data-en-aria-label="Zoom out"><svg class="i"><use href="#i-minus"/></svg></button>
+  <button class="readout" id="readout" type="button" aria-label="Zoom; click for 100%" data-en-aria-label="Zoom; click for 100%"><span id="readout-main" class="roll"></span><span class="zoompct" id="readout-zoom"></span></button>
+  <button class="btn icon quiet zoomin" id="zoom-in" type="button" aria-label="Zoom in" data-en-aria-label="Zoom in"><svg class="i"><use href="#i-plus"/></svg></button>
+  <button class="btn icon quiet" id="zoom-fit" type="button" aria-label="Fit to window" data-en-aria-label="Fit to window" aria-keyshortcuts="0"><svg class="i"><use href="#i-fit"/></svg></button>
   <span class="ruler" id="ruler" aria-hidden="true"><svg width="60" height="10"><line x1="0" y1="2" x2="0" y2="9"/><line x1="0" y1="9" x2="40" y2="9"/><line x1="40" y1="2" x2="40" y2="9"/></svg><span id="ruler-t"></span></span>
-  <button id="quality-mark" type="button" aria-label="质量检查" data-en-aria-label="Checks"><svg class="i sm"><use href="#i-proofmark"/></svg><span id="quality-n"></span></button>
+  <button id="quality-mark" type="button" aria-label="Checks" data-en-aria-label="Checks"><svg class="i sm"><use href="#i-proofmark"/></svg><span id="quality-n"></span></button>
 </div>
 
 <!-- Views and tools -->
-<div id="viewbar" class="float" role="toolbar" aria-label="视角和工具" data-en-aria-label="Views and tools">
-  <div class="tabs" role="tablist" id="view-tabs" aria-label="视角" data-en-aria-label="Views"></div>
-  <button class="btn view-select" id="view-select" type="button" aria-haspopup="listbox"><svg class="i"><use href="#i-views"/></svg><span id="view-select-t">全景</span><svg class="i sm"><use href="#i-chev"/></svg></button>
+<div id="viewbar" class="float" role="toolbar" aria-label="Views and tools" data-en-aria-label="Views and tools">
+  <div class="tabs" role="tablist" id="view-tabs" aria-label="Views" data-en-aria-label="Views"></div>
+  <button class="btn view-select" id="view-select" type="button" aria-haspopup="listbox"><svg class="i"><use href="#i-views"/></svg><span id="view-select-t">Overview</span><svg class="i sm"><use href="#i-chev"/></svg></button>
   <span class="sep" id="view-sep"></span>
-  <button class="btn tool" id="tool-probe" type="button" aria-pressed="false" aria-keyshortcuts="R" aria-label="路径探针" data-en-aria-label="Path probe"><svg class="i"><use href="#i-probe"/></svg><span class="t" data-en-text="Probe">探针</span></button>
-  <button class="btn tool" id="tool-lens" type="button" aria-pressed="false" aria-keyshortcuts="L" aria-label="角色透镜" data-en-aria-label="Role lens" aria-controls="lens-pop"><svg class="i"><use href="#i-lens"/></svg><span class="t" data-en-text="Lens">透镜</span></button>
+  <button class="btn tool" id="tool-probe" type="button" aria-pressed="false" aria-keyshortcuts="R" aria-label="Path probe" data-en-aria-label="Path probe"><svg class="i"><use href="#i-probe"/></svg><span class="t" data-en-text="Probe">Probe</span></button>
+  <button class="btn tool" id="tool-lens" type="button" aria-pressed="false" aria-keyshortcuts="L" aria-label="Role lens" data-en-aria-label="Role lens" aria-controls="lens-pop"><svg class="i"><use href="#i-lens"/></svg><span class="t" data-en-text="Lens">Lens</span></button>
   <span class="sep" id="flow-sep"></span>
-  <!-- 连线流光: a display property, not a mode, so it sits apart from the exclusive views / probe / lens,
+  <!-- Edge flow: a display property, not a mode, so it sits apart from the exclusive views / probe / lens,
        and it is drawn as a switch: the one blue line in the bar belongs to the active view or tool. -->
-  <button class="btn tool" id="tool-flow" type="button" role="switch" aria-checked="false" aria-keyshortcuts="M" aria-label="连线流光" title="连线流光（M）" data-en-aria-label="Edge flow" data-en-title="Edge flow (M)"><svg class="i"><use href="#i-flow"/></svg><span class="t" data-en-text="Flow">流光</span><span class="sw" aria-hidden="true"></span></button>
+  <button class="btn tool" id="tool-flow" type="button" role="switch" aria-checked="false" aria-keyshortcuts="M" aria-label="Edge flow" title="Edge flow (M)" data-en-aria-label="Edge flow" data-en-title="Edge flow (M)"><svg class="i"><use href="#i-flow"/></svg><span class="t" data-en-text="Flow">Flow</span><span class="sw" aria-hidden="true"></span></button>
 </div>
 <div id="hint" class="float" role="status" aria-live="polite"></div>
-<div id="lens-pop" class="float" role="menu" aria-label="角色透镜" data-en-aria-label="Role lens"></div>
+<div id="lens-pop" class="float" role="menu" aria-label="Role lens" data-en-aria-label="Role lens"></div>
 
 <!-- Minimap -->
-<div id="minimap" class="float" aria-label="小地图" data-en-aria-label="Minimap">
+<div id="minimap" class="float" aria-label="Minimap" data-en-aria-label="Minimap">
   <div class="mm-body" id="mm-body"><img id="mm-img" alt=""><div class="mm-view" id="mm-view"></div></div>
-  <div class="mm-head"><button class="btn icon quiet" id="mm-toggle" type="button" aria-expanded="false" aria-label="小地图" data-en-aria-label="Minimap"><svg class="i"><use href="#i-minimap"/></svg></button></div>
+  <div class="mm-head"><button class="btn icon quiet" id="mm-toggle" type="button" aria-expanded="false" aria-label="Minimap" data-en-aria-label="Minimap"><svg class="i"><use href="#i-minimap"/></svg></button></div>
 </div>
 
 <div id="tip" class="float" role="tooltip"></div>
 
 <!-- Magnifier: node detail card -->
-<aside id="card" class="float open-able" role="dialog" aria-label="节点详情" data-en-aria-label="Node details" aria-modal="false">
+<aside id="card" class="float open-able" role="dialog" aria-label="Node details" data-en-aria-label="Node details" aria-modal="false">
   <div class="drawer-grip"></div>
   <div class="card-scroll" id="card-body"></div>
   <div class="card-foot" id="card-foot"></div>
 </aside>
 
 <!-- Proofing panel -->
-<aside id="panel" class="float" role="dialog" aria-label="调整" data-en-aria-label="Adjust" aria-modal="false">
+<aside id="panel" class="float" role="dialog" aria-label="Adjust" data-en-aria-label="Adjust" aria-modal="false">
   <div class="drawer-grip"></div>
-  <div class="panel-head"><h2 data-en-text="Adjust">调整</h2><button class="btn icon quiet" id="panel-close" type="button" aria-label="关闭调整" data-en-aria-label="Close adjust"><svg class="i"><use href="#i-close"/></svg></button></div>
+  <div class="panel-head"><h2 data-en-text="Adjust">Adjust</h2><button class="btn icon quiet" id="panel-close" type="button" aria-label="Close adjust" data-en-aria-label="Close adjust"><svg class="i"><use href="#i-close"/></svg></button></div>
   <div class="panel-body" id="panel-body"></div>
 </aside>
 
 <!-- Export panel -->
-<aside id="export" class="float" role="dialog" aria-label="导出" data-en-aria-label="Export" aria-modal="false">
+<aside id="export" class="float" role="dialog" aria-label="Export" data-en-aria-label="Export" aria-modal="false">
   <div class="drawer-grip"></div>
-  <div class="panel-head"><h2 data-en-text="Export">导出</h2><button class="btn icon quiet" id="export-close" type="button" aria-label="关闭导出" data-en-aria-label="Close export"><svg class="i"><use href="#i-close"/></svg></button></div>
+  <div class="panel-head"><h2 data-en-text="Export">Export</h2><button class="btn icon quiet" id="export-close" type="button" aria-label="Close export" data-en-aria-label="Close export"><svg class="i"><use href="#i-close"/></svg></button></div>
   <div class="xhead" id="export-head"></div>
   <div class="xrows" id="export-rows"></div>
 </aside>
 
 <!-- Command palette -->
 <div id="palette-scrim"></div>
-<div id="palette" class="float lifted" role="dialog" aria-label="命令面板" data-en-aria-label="Command palette" aria-modal="true">
-  <div class="pin"><svg class="i"><use href="#i-search"/></svg><input id="pal-input" type="text" autocomplete="off" spellcheck="false" placeholder="搜索节点、源码、视角、画风、版面或操作" data-en-placeholder="Search nodes, source, views, styles, formats or actions" role="combobox" aria-expanded="true" aria-controls="pal-list" aria-autocomplete="list"><kbd>Esc</kbd></div>
-  <div class="pbody"><div class="plist" id="pal-list" role="listbox" aria-label="结果" data-en-aria-label="Results"></div><div class="pprev" id="pal-prev"></div></div>
-  <div class="pfoot"><span><kbd>↑</kbd> <kbd>↓</kbd> <span data-en-text="Select and preview">选择并预览</span></span><span><kbd>Enter</kbd> <span data-en-text="Run">执行</span></span><span><kbd>Esc</kbd> <span data-en-text="Close">关闭</span></span></div>
+<div id="palette" class="float lifted" role="dialog" aria-label="Command palette" data-en-aria-label="Command palette" aria-modal="true">
+  <div class="pin"><svg class="i"><use href="#i-search"/></svg><input id="pal-input" type="text" autocomplete="off" spellcheck="false" placeholder="Search nodes, source, views, styles, formats or actions" data-en-placeholder="Search nodes, source, views, styles, formats or actions" role="combobox" aria-expanded="true" aria-controls="pal-list" aria-autocomplete="list"><kbd>Esc</kbd></div>
+  <div class="pbody"><div class="plist" id="pal-list" role="listbox" aria-label="Results" data-en-aria-label="Results"></div><div class="pprev" id="pal-prev"></div></div>
+  <div class="pfoot"><span><kbd>↑</kbd> <kbd>↓</kbd> <span data-en-text="Select and preview">Select and preview</span></span><span><kbd>Enter</kbd> <span data-en-text="Run">Run</span></span><span><kbd>Esc</kbd> <span data-en-text="Close">Close</span></span></div>
 </div>
 
 <!-- Large-figure confirm -->
 <div id="confirm" class="float dialog lifted" role="alertdialog" aria-modal="true" aria-labelledby="confirm-t" aria-describedby="confirm-d">
-  <h2 id="confirm-t" data-en-text="Re-lay out this figure">重排这张图</h2>
+  <h2 id="confirm-t" data-en-text="Re-lay out this figure">Re-lay out this figure</h2>
   <p id="confirm-d"></p>
-  <div class="row"><button class="btn solid" id="confirm-no" type="button" data-en-text="Cancel">取消</button><button class="btn primary" id="confirm-yes" type="button" data-en-text="Re-lay out">重排</button></div>
+  <div class="row"><button class="btn solid" id="confirm-no" type="button" data-en-text="Cancel">Cancel</button><button class="btn primary" id="confirm-yes" type="button" data-en-text="Re-lay out">Re-lay out</button></div>
 </div>
 
 <!-- Shortcuts -->
 <div id="keys" class="float dialog lifted" role="dialog" aria-modal="true" aria-labelledby="keys-t">
-  <div style="display:flex;align-items:center"><h2 id="keys-t" style="flex:1" data-en-text="Keyboard shortcuts">快捷键</h2><button class="btn icon quiet" id="keys-close" type="button" aria-label="关闭快捷键一览" data-en-aria-label="Close shortcuts"><svg class="i"><use href="#i-close"/></svg></button></div>
+  <div style="display:flex;align-items:center"><h2 id="keys-t" style="flex:1" data-en-text="Keyboard shortcuts">Keyboard shortcuts</h2><button class="btn icon quiet" id="keys-close" type="button" aria-label="Close shortcuts" data-en-aria-label="Close shortcuts"><svg class="i"><use href="#i-close"/></svg></button></div>
   <dl id="keys-list"></dl>
 </div>
 
 <!-- Present mode: a minimal bar that appears at the top edge -->
-<div id="present-bar" class="float keep-in-present" role="toolbar" aria-label="演示" data-en-aria-label="Presentation">
-  <button class="btn icon" id="pr-prev" type="button" aria-label="上一个视角" data-en-aria-label="Previous view"><svg class="i"><use href="#i-left"/></svg></button>
+<div id="present-bar" class="float keep-in-present" role="toolbar" aria-label="Presentation" data-en-aria-label="Presentation">
+  <button class="btn icon" id="pr-prev" type="button" aria-label="Previous view" data-en-aria-label="Previous view"><svg class="i"><use href="#i-left"/></svg></button>
   <span class="vl" id="pr-view"></span>
-  <button class="btn icon" id="pr-next" type="button" aria-label="下一个视角" data-en-aria-label="Next view"><svg class="i"><use href="#i-right"/></svg></button>
+  <button class="btn icon" id="pr-next" type="button" aria-label="Next view" data-en-aria-label="Next view"><svg class="i"><use href="#i-right"/></svg></button>
   <span class="sep"></span>
-  <button class="btn" id="pr-play" type="button" aria-keyshortcuts="P"><svg class="i"><use href="#i-play"/></svg><span data-en-text="Play data flow">播放数据流向</span></button>
-  <button class="btn" id="pr-exit" type="button"><svg class="i"><use href="#i-close"/></svg><span data-en-text="Exit">退出演示</span></button>
+  <button class="btn" id="pr-play" type="button" aria-keyshortcuts="P"><svg class="i"><use href="#i-play"/></svg><span data-en-text="Play data flow">Play data flow</span></button>
+  <button class="btn" id="pr-exit" type="button"><svg class="i"><use href="#i-close"/></svg><span data-en-text="Exit">Exit</span></button>
 </div>
 
 <div id="toasts" role="status" aria-live="polite"></div>

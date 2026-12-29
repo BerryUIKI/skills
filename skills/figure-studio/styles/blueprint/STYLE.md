@@ -1,47 +1,47 @@
-# 工程蓝图（blueprint）
+# Blueprint (blueprint)
 
-> 深蓝底、浅色方格、白色细线框、大写技术字。像晒图纸上的工程图。
-> 参照（只学语法）：建筑和机械蓝图的晒图效果、工程白皮书的封面插图。
+> Deep-blue ground, light grid, white hairline frames, uppercase technical lettering. Looks like an engineering drawing on blueprint paper.
+> Reference (grammar only): the blueprint-paper look of architectural and mechanical drawings, and cover illustrations of engineering white papers.
 
-## 本质 / 不是什么
+## What it is / what it is not
 
-- 本质：底是深蓝，铺一层略亮的方格。方块不填色，只有白色细线框，方格从框里透出来。注释和连线标签是等宽字，分组标题是加宽字距的大写。
-- 不是 `console-dark` 换成蓝色。`console-dark` 是近黑底、每类一种彩色描边、方块有暗面；这里所有线条都是同一种白，类别只靠形状区分，重点用琥珀色。
+- Essence: a deep-blue ground with a slightly lighter grid laid over it. Boxes are not filled; only white hairline outlines, with the grid showing through. Notes and edge labels are monospace; group titles are uppercase with wide tracking.
+- Not `console-dark` recolored blue. `console-dark` has a near-black ground, one colored stroke per category, and shaded faces on boxes; here every line is the same white, categories are distinguished by shape only, and the focal node uses amber.
 
-## 辨识信号
+## Recognition signals
 
-| 信号 | 长什么样 |
+| Signal | What it looks like |
 |---|---|
-| 晒图蓝 | 底色 `#123c6e` |
-| 方格纸 | 20 个单位一格的浅蓝方格 |
-| 白线不填色 | 节点只有白色细线框，透出方格 |
-| 技术字 | 标签无衬线，注释和连线标签等宽，分组标题大写加宽 |
-| 直角 | 节点、分组、连线拐角都是直角 |
-| 琥珀重点 | 重点节点描边换成琥珀色 |
+| Blueprint blue | Background `#123c6e` |
+| Grid paper | Light-blue grid, one cell per 20 units |
+| White outline, unfilled | Nodes are only white hairline frames showing the grid |
+| Technical lettering | Labels sans-serif; notes and edge labels monospace; group titles uppercase and wide-tracked |
+| Right angles | Node, group, and edge corners are all right angles |
+| Amber focal | Focal node stroke switches to amber |
 
-## 最俗的版本
+## Tasteless version
 
-蓝底加发光线条、齿轮图标、科幻 HUD 圆环。蓝图的气质来自克制的线和方格，不是特效。
+Blue background with glowing lines, gear icons, and sci-fi HUD rings. Blueprint quality comes from restrained lines and the grid, not effects.
 
-## 适配
+## Fit
 
-- 去处：深色幻灯片、技术分享、产品白皮书、网页头图、`web.interactive`。
-- 内容：系统架构、硬件或部署拓扑、数据管线。
-- 不能印刷：深色底在纸上会糊成一片，期刊和学位论文去处会直接拒绝（`medium/dark-paper`）。
+- Destinations: dark slides, technical talks, product white papers, web headers, `web.interactive`.
+- Content: system architecture, hardware or deployment topology, data pipelines.
+- Not for print: a dark ground turns to a smudge on paper; journal and thesis destinations reject it outright (`medium/dark-paper`).
 
-## 规则
+## Rules
 
-- 字体：无衬线加等宽。
-- 颜色：线和字都是近白，状态用描边色区分（橙为可训练，浅蓝为冻结）。一张图最多两种色相。
-- 方格在 `paper` 里定义，不参与排版。
+- Fonts: sans-serif plus monospace.
+- Colors: lines and text are near-white; states are distinguished by stroke color (orange = trainable, light blue = frozen). At most two hues in one figure.
+- The grid is defined in `paper` and does not participate in layout.
 
-## 可以改的
+## What you may change
 
-- 底色和方格色（`color.paper`、`paper.color`）。
-- 方格大小（`paper.step`），`paper.pattern` 改成 `none` 就是纯色底。
-- 强调色（`color.focal`）。
+- Ground and grid colors (`color.paper`, `paper.color`).
+- Grid size (`paper.step`); set `paper.pattern` to `none` for a solid ground.
+- Accent color (`color.focal`).
 
-## 坑
+## Pitfalls
 
-- 方块不填色，节点很密时方格会让画面发花，这时把 `paper.pattern` 改成 `none`。
-- 浅色投影仪会把深蓝投成灰紫，正式场合先试投。
+- Boxes are unfilled; when nodes are dense, the grid makes the figure look busy. Set `paper.pattern` to `none` in that case.
+- A light projector renders deep blue as gray-purple; test-project before a formal session.

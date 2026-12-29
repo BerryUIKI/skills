@@ -97,8 +97,9 @@ export function normalizeDataflowFamily(raw) {
       label: fullLabel,
       rawLabel: fullLabel,
       classification: cls,
-      // Which pipeline the flow belongs to ("realtime", "offline", "实时"):
-      // each channel is drawn in its own colour and listed in the legend.
+      // Which pipeline the flow belongs to ("realtime", "offline", or another
+      // channel name): each channel is drawn in its own colour and listed in
+      // the legend.
       channel: typeof spec.channel === 'string' && spec.channel.trim() ? spec.channel.trim().slice(0, 24) : null,
     });
   }

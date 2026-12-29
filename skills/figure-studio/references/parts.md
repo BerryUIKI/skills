@@ -1,79 +1,79 @@
-# 零件库
+# Parts library
 
-方法图里反复出现的东西：张量、特征图、矩阵、词元序列、编码器的梯形、可训练和冻结的角标。零件是一段参数化的绘图代码，由当前画风的笔来画，所以同一个张量立方体，在论文画风里是利落的方块，在手绘画风里是手画的。
+Things that recur in method figures: tensors, feature maps, matrices, token sequences, the encoder trapezoid, trainable and frozen badges. A part is a parameterized drawing routine drawn with the current style's pen, so the same tensor cube is a clean block in a paper style and hand-drawn in a hand-drawn style.
 
-## 图标零件
+## Icon parts
 
-写在节点的 `glyph` 上。节点会画成这个图标，标签放在图标下面。
+Written on the node's `glyph`. The node draws as this icon, with the label below it.
 
-| `glyph` | 画的是 | 常配的 `kind` |
+| `glyph` | Draws as | Common `kind` |
 |---|---|---|
-| `tensor` | 立方体，表示张量或一批数据 | `data` |
-| `featuremap` | 几层错开的方片，表示特征图 | `data` |
-| `matrix` | 4×4 的方格，部分格子着色，表示矩阵或注意力图 | `data` |
-| `tokens` | 一排小方块，表示词元序列 | `data` |
-| `vector` | 一条竖着的格子，表示向量或嵌入 | `data` |
-| `image` | 带山和太阳的图片占位 | `data` |
-| `doc` | 折角的文档 | `data` `artifact` |
-| `chat` | 对话气泡，表示提示词或对话 | `data` |
-| `agent` | 机器人头像 | `actor` `module` |
-| `user` | 人像 | `actor` |
-| `db` | 带环的圆柱，表示数据库 | `store` |
-| `gear` | 齿轮，表示处理或工具 | `module` `external` |
-| `cloud` | 云，表示外部服务 | `external` |
+| `tensor` | Cube, a tensor or batch of data | `data` |
+| `featuremap` | A few offset square sheets, a feature map | `data` |
+| `matrix` | A 4×4 grid with some cells filled, a matrix or attention map | `data` |
+| `tokens` | A row of small squares, a token sequence | `data` |
+| `vector` | A vertical strip of cells, a vector or embedding | `data` |
+| `image` | Image placeholder with mountains and sun | `data` |
+| `doc` | Folded-corner document | `data` `artifact` |
+| `chat` | Speech bubble, a prompt or conversation | `data` |
+| `agent` | Robot avatar | `actor` `module` |
+| `user` | Person silhouette | `actor` |
+| `db` | Cylinder with a ring, a database | `store` |
+| `gear` | Gear, processing or tool | `module` `external` |
+| `cloud` | Cloud, an external service | `external` |
 
 ```json
-{ "id": "x", "kind": "data", "label": "输入图块", "glyph": "tokens" }
+{ "id": "x", "kind": "data", "label": "Input patch", "glyph": "tokens" }
 ```
 
-## 盒子零件
+## Box parts
 
-这三个零件改变方块本身的形状，标签仍在里面。
+These three change the box's own shape; the label stays inside.
 
-| `glyph` | 画的是 |
+| `glyph` | Draws as |
 |---|---|
-| `stack` | 方块后面露出两层，表示多层堆叠的模型 |
-| `encoder` | 沿着流向收窄的梯形 |
-| `decoder` | 沿着流向放宽的梯形 |
+| `stack` | Two layers peeking behind the box, a multi-layer stacked model |
+| `encoder` | Trapezoid narrowing along the flow |
+| `decoder` | Trapezoid widening along the flow |
 
 ```json
-{ "id": "enc", "kind": "module", "label": "视觉编码器", "glyph": "encoder", "state": "frozen" }
+{ "id": "enc", "kind": "module", "label": "Vision Encoder", "glyph": "encoder", "state": "frozen" }
 ```
 
-## 状态角标
+## Status badges
 
-写在节点的 `state` 上，角标画在节点右上角。
+Written on the node's `state`; the badge draws at the node's top right.
 
-| `state` | 角标 | 含义 |
+| `state` | Badge | Meaning |
 |---|---|---|
-| `trainable` | 火焰 | 参与训练 |
-| `frozen` | 雪花 | 参数冻结 |
-| `active` | 闪电 | 当前激活 |
-| `error` | 警示三角 | 出错或失败路径 |
-| `muted` | 无角标，整体变淡 | 背景信息，不是这张图的重点 |
+| `trainable` | Flame | Takes part in training |
+| `frozen` | Snowflake | Parameters frozen |
+| `active` | Lightning | Currently active |
+| `error` | Warning triangle | Errored or failed path |
+| `muted` | No badge, faded overall | Background information, not the focus of this figure |
 
-`ml-paper-pastel` 里可训练的节点还会换成暖色、冻结的换成冷色，这是机器学习论文的通行做法。黑白画风里只有角标。
+In `ml-paper-pastel`, trainable nodes also switch to a warm color and frozen ones to a cool color, a common practice in ML papers. Grayscale styles keep the badge only.
 
-## 运算符
+## Operators
 
-`kind` 为 `operator` 的节点画成一个小圆，标签是下面这些符号时画成对应的记号：
+A node with `kind` `operator` draws as a small circle; when the label is one of the symbols below, it draws the matching mark:
 
-| 标签 | 记号 |
+| Label | Mark |
 |---|---|
-| `+` `⊕` | 加号，表示相加或残差 |
-| `×` `⊗` `*` | 乘号，表示相乘 |
-| `-` | 减号 |
-| `·` `⊙` | 圆点，表示点积 |
-| `||` `concat` | 两条竖线，表示拼接 |
+| `+` `⊕` | Plus, addition or residual |
+| `×` `⊗` `*` | Times, multiplication |
+| `-` | Minus |
+| `·` `⊙` | Dot, dot product |
+| `||` `concat` | Two bars, concatenation |
 
-其他一到三个字符的标签原样写在圆里，比如 `σ`、`Σ`。
+Other labels of one to three characters write as-is inside the circle, such as `σ`, `Σ`.
 
 ```json
 { "id": "add", "kind": "operator", "label": "+" }
 ```
 
-## 用零件的分寸
+## Moderation in using parts
 
-- 一张图里数据都用零件，或者都用普通方块，不要混着来。平面方块和立体图标随便混用，是方法图显得业余的常见原因。
-- 图标只在它能帮读者认出「这是什么」的时候用。每个节点都配图标，图就花了。
-- 生物、化学类的专业图标这里没有，也不从外面找图贴进来。需要时请用户提供，或者用普通方块加文字。
+- Within one figure, either use parts for all data or plain boxes for all; do not mix. Mixing flat boxes and 3D icons freely is a common reason a method figure looks amateur.
+- Use an icon only when it helps the reader recognize "what this is". An icon on every node makes the figure busy.
+- Domain-specific icons for biology or chemistry are not here, and none are fetched from outside. When needed, ask the user to provide one, or use a plain box with text.

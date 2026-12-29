@@ -2,14 +2,14 @@
  "schema": 2,
  "kind": "architecture",
  "lang": "zh-CN",
- "title": "算法数据平台架构",
- "subtitle": "特征生产、模型管理、算法下发、线上推理全链路闭环",
- "caption": "实线为同步调用，点线为消息与异步写入。上下游与路径只沿图上声明的连线计算，不代表线上真实调用链。",
+ "title": "Algorithm data platform architecture",
+ "subtitle": "End-to-end closed loop: feature production, model management, algorithm deployment, online inference",
+ "caption": "Solid lines are synchronous calls; dotted lines are messages and asynchronous writes. Up/downstream and paths are computed only along the edges declared in the figure; they do not represent the real online call chain.",
  "boundaries": [
   {
    "id": "online",
    "type": "zone",
-   "label": "线上业务服务",
+   "label": "Online business services",
    "members": [
     "biz",
     "bizdb",
@@ -19,7 +19,7 @@
   {
    "id": "agent",
    "type": "group",
-   "label": "平台-AgentJar",
+   "label": "Platform AgentJar",
    "members": [
     "boot",
     "run"
@@ -28,7 +28,7 @@
   {
    "id": "boot",
    "type": "group",
-   "label": "启动过程",
+   "label": "Startup process",
    "arrange": "row",
    "members": [
     "b_start",
@@ -40,7 +40,7 @@
   {
    "id": "run",
    "type": "group",
-   "label": "运行过程",
+   "label": "Runtime process",
    "arrange": "row",
    "members": [
     "r_route",
@@ -52,7 +52,7 @@
   {
    "id": "ctrl",
    "type": "zone",
-   "label": "算法管理平台",
+   "label": "Algorithm management platform",
    "members": [
     "m_model",
     "m_feat",
@@ -62,7 +62,7 @@
   {
    "id": "store",
    "type": "zone",
-   "label": "特征服务存储与中间服务",
+   "label": "Feature storage and intermediate services",
    "members": [
     "aos",
     "mos",
@@ -75,7 +75,7 @@
   {
    "id": "rt",
    "type": "zone",
-   "label": "实时计算链路",
+   "label": "Real-time compute chain",
    "members": [
     "storm",
     "memtab"
@@ -84,7 +84,7 @@
   {
    "id": "storm",
    "type": "group",
-   "label": "Storm-特征",
+   "label": "Storm features",
    "arrange": "grid",
    "cols": 4,
    "members": [
@@ -100,7 +100,7 @@
   {
    "id": "fsvc",
    "type": "zone",
-   "label": "特征计算服务",
+   "label": "Feature compute service",
    "members": [
     "rfcs",
     "fas"
@@ -109,7 +109,7 @@
   {
    "id": "offline",
    "type": "zone",
-   "label": "离线计算链路",
+   "label": "Offline compute chain",
    "members": [
     "hive",
     "spark_f",
@@ -120,7 +120,7 @@
   {
    "id": "base",
    "type": "zone",
-   "label": "底层数据流总线与监控",
+   "label": "Underlying data bus and monitoring",
    "members": [
     "bus",
     "monitor"
@@ -130,111 +130,111 @@
  "components": [
   {
    "id": "biz",
-   "label": "业务端",
+   "label": "Business end",
    "role": "client"
   },
   {
    "id": "bizdb",
-   "label": "业务库",
+   "label": "Business database",
    "role": "database"
   },
   {
    "id": "b_start",
-   "label": "服务启动",
+   "label": "Service startup",
    "role": "service"
   },
   {
    "id": "b_scan",
-   "label": "代码扫描",
+   "label": "Code scanning",
    "role": "service"
   },
   {
    "id": "b_model",
-   "label": "模型加载",
+   "label": "Model loading",
    "role": "service"
   },
   {
    "id": "b_rule",
-   "label": "版本规则加载",
+   "label": "Version rule loading",
    "role": "service"
   },
   {
    "id": "r_route",
-   "label": "版本路由",
+   "label": "Version routing",
    "role": "decision",
-   "note": "按流量属性",
+   "note": "By traffic attributes",
    "focal": true
   },
   {
    "id": "r_feat",
-   "label": "获取特征",
+   "label": "Fetch features",
    "role": "service"
   },
   {
    "id": "r_algo",
-   "label": "调用算法",
+   "label": "Invoke algorithm",
    "role": "model"
   },
   {
    "id": "r_result",
-   "label": "返回推理结果",
+   "label": "Return inference result",
    "role": "service"
   },
   {
    "id": "m_model",
-   "label": "模型管理",
+   "label": "Model management",
    "role": "service",
-   "note": "PMML · 自定义 ZIP"
+   "note": "PMML · custom ZIP"
   },
   {
    "id": "m_feat",
-   "label": "特征管理",
+   "label": "Feature management",
    "role": "service",
-   "note": "实时计算 · 离线聚合"
+   "note": "Real-time compute · offline aggregation"
   },
   {
    "id": "m_algo",
-   "label": "算法管理",
+   "label": "Algorithm management",
    "role": "service",
-   "note": "资源 · 结点状态 · 版本"
+   "note": "Resources · node status · version"
   },
   {
    "id": "aos",
-   "label": "AOS 算法版本",
+   "label": "AOS algorithm version",
    "role": "service",
    "focal": true
   },
   {
    "id": "mos",
-   "label": "MOS 模型管理",
+   "label": "MOS model management",
    "role": "service"
   },
   {
    "id": "ffs",
-   "label": "FFS 特征门户",
+   "label": "FFS feature portal",
    "role": "service",
-   "note": "特征查询 · 版本特征"
+   "note": "Feature query · versioned features"
   },
   {
    "id": "replay",
-   "label": "回放服务",
+   "label": "Replay service",
    "role": "service"
   },
   {
    "id": "redis",
-   "label": "Redis 特征库",
+   "label": "Redis feature store",
    "role": "cache",
    "brand": "redis"
   },
   {
    "id": "hbase",
-   "label": "Hbase 回放库",
+   "label": "Hbase replay store",
    "role": "database",
-   "note": "特征回放 · 问题复现"
+   "note": "Feature replay · issue reproduction"
   },
   {
    "id": "third",
-   "label": "第三方服务",
+   "label": "Third-party service",
    "role": "external"
   },
   {
@@ -249,79 +249,79 @@
   },
   {
    "id": "s_count",
-   "label": "count 统计",
+   "label": "count statistics",
    "role": "processor"
   },
   {
    "id": "s_cache",
-   "label": "cache 缓存",
+   "label": "cache",
    "role": "processor"
   },
   {
    "id": "s_index",
-   "label": "index 索引",
+   "label": "index",
    "role": "processor"
   },
   {
    "id": "s_prop",
-   "label": "prop 属性",
+   "label": "prop property",
    "role": "processor"
   },
   {
    "id": "s_msg",
-   "label": "msg 消息",
+   "label": "msg message",
    "role": "processor"
   },
   {
    "id": "memtab",
-   "label": "Redis 中间内存表",
+   "label": "Redis intermediate in-memory table",
    "role": "cache",
    "brand": "redis"
   },
   {
    "id": "rfcs",
-   "label": "RFCS 特征计算分片",
+   "label": "RFCS feature compute shard",
    "role": "processor",
-   "note": "内存库 · SQL 实时计算"
+   "note": "In-memory store · real-time SQL compute"
   },
   {
    "id": "fas",
-   "label": "FAS 特征管理",
+   "label": "FAS feature management",
    "role": "service",
-   "note": "实时 / 离线特征"
+   "note": "Real-time / offline features"
   },
   {
    "id": "hive",
-   "label": "Hive 数据仓库",
+   "label": "Hive data warehouse",
    "role": "database"
   },
   {
    "id": "spark_f",
-   "label": "Spark-特征",
+   "label": "Spark features",
    "role": "processor",
    "brand": "apache-spark",
-   "note": "抽取 · 聚合 · PB 压缩 · 限速"
+   "note": "Extract · aggregate · PB compression · rate limiting"
   },
   {
    "id": "spark_m",
-   "label": "Spark-模型",
+   "label": "Spark models",
    "role": "processor",
    "brand": "apache-spark",
-   "note": "模型训练"
+   "note": "Model training"
   },
   {
    "id": "hdfs",
-   "label": "HDFS 模型库",
+   "label": "HDFS model store",
    "role": "storage"
   },
   {
    "id": "bus",
-   "label": "实时数据总线",
+   "label": "Real-time data bus",
    "role": "bus"
   },
   {
    "id": "monitor",
-   "label": "特征&模型监控",
+   "label": "Feature & model monitoring",
    "role": "observability"
   }
  ],
@@ -353,93 +353,93 @@
   {
    "from": "biz",
    "to": "r_route",
-   "label": "流量",
+   "label": "Traffic",
    "kind": "emphasis"
   },
   {
    "from": "r_result",
    "to": "biz",
-   "label": "推理结果",
+   "label": "Inference result",
    "kind": "return"
   },
   {
    "from": "aos",
    "to": "b_rule",
-   "label": "版本下发"
+   "label": "Version deployment"
   },
   {
    "from": "mos",
    "to": "b_model",
-   "label": "模型数据"
+   "label": "Model data"
   },
   {
    "from": "mos",
    "to": "r_route",
-   "label": "版本路由配置"
+   "label": "Version routing config"
   },
   {
    "from": "ffs",
    "to": "r_feat",
-   "label": "版本特征"
+   "label": "Versioned features"
   },
   {
    "from": "run",
    "to": "mos",
-   "label": "过程数据回传",
+   "label": "Runtime data feedback",
    "kind": "async"
   },
   {
    "from": "biz",
    "to": "bus",
-   "label": "Kafka 通道1",
+   "label": "Kafka channel 1",
    "kind": "async"
   },
   {
    "from": "bizdb",
    "to": "hive",
-   "label": "通道2 同步",
+   "label": "Channel 2 sync",
    "kind": "async"
   },
   {
    "from": "online",
    "to": "hive",
-   "label": "通道3 同步",
+   "label": "Channel 3 sync",
    "kind": "async"
   },
   {
    "from": "m_algo",
    "to": "aos",
-   "label": "算法管理接口"
+   "label": "Algorithm management API"
   },
   {
    "from": "m_model",
    "to": "aos",
-   "label": "模型管理接口"
+   "label": "Model management API"
   },
   {
    "from": "m_model",
    "to": "mos",
-   "label": "模型下发"
+   "label": "Model deployment"
   },
   {
    "from": "m_model",
    "to": "redis",
-   "label": "httpsfs 刷新模型"
+   "label": "Refresh model via httpsfs"
   },
   {
    "from": "third",
    "to": "redis",
-   "label": "实时特征"
+   "label": "Real-time features"
   },
   {
    "from": "ffs",
    "to": "hbase",
-   "label": "回放读写"
+   "label": "Replay read/write"
   },
   {
    "from": "replay",
    "to": "hbase",
-   "label": "回放"
+   "label": "Replay"
   },
   {
    "from": "ffs",
@@ -448,50 +448,50 @@
   {
    "from": "bus",
    "to": "storm",
-   "label": "消息",
+   "label": "Message",
    "kind": "async"
   },
   {
    "from": "storm",
    "to": "memtab",
-   "label": "实时特征"
+   "label": "Real-time features"
   },
   {
    "from": "memtab",
    "to": "rfcs",
-   "label": "映射 · 索引 · 消息驱动"
+   "label": "Map · index · message-driven"
   },
   {
    "from": "rfcs",
    "to": "redis",
-   "label": "实时特征",
+   "label": "Real-time features",
    "kind": "emphasis"
   },
   {
    "from": "fas",
    "to": "spark_f",
-   "label": "特征组描述"
+   "label": "Feature group description"
   },
   {
    "from": "spark_f",
    "to": "fas",
-   "label": "特征组产出",
+   "label": "Feature group output",
    "kind": "feedback"
   },
   {
    "from": "hive",
    "to": "spark_f",
-   "label": "离线数据"
+   "label": "Offline data"
   },
   {
    "from": "hive",
    "to": "spark_m",
-   "label": "离线数据"
+   "label": "Offline data"
   },
   {
    "from": "spark_m",
    "to": "hdfs",
-   "label": "模型入库"
+   "label": "Model persistence"
   },
   {
    "from": "hdfs",
@@ -511,7 +511,7 @@
   {
    "from": "agent",
    "to": "aos",
-   "label": "状态 · 版本上报",
+   "label": "Status · version reporting",
    "kind": "async"
   }
  ],
@@ -525,7 +525,7 @@
  "views": [
   {
    "id": "v_offline",
-   "label": "离线侧",
+   "label": "Offline side",
    "focus": [
     "hive",
     "spark_f",
@@ -537,7 +537,7 @@
   },
   {
    "id": "v_realtime",
-   "label": "实时侧",
+   "label": "Real-time side",
    "focus": [
     "biz",
     "bus",
@@ -550,7 +550,7 @@
   },
   {
    "id": "v_control",
-   "label": "管控侧",
+   "label": "Control side",
    "focus": [
     "m_model",
     "m_feat",
@@ -568,12 +568,12 @@
  ],
  "cards": [
   {
-   "title": "链路总览",
+   "title": "Chain overview",
    "items": [
-    "离线侧：Hive 仓库 → Spark-特征 / Spark-模型 → 特征入库、模型入库（HDFS）",
-    "实时侧：业务消息 / 业务库 → 实时总线 → Storm 实时特征 → Redis 中间内存表 → RFCS / FAS → 线上 Redis 特征库",
-    "管控侧：算法管理平台 → AOS / MOS → 业务 AgentJar，完成版本下发、模型下发、特征获取、算法推理",
-    "特征&模型监控贯穿全链路，覆盖 HDFS 模型库、FAS、RFCS"
+    "Offline: Hive warehouse → Spark features / Spark models → feature persistence, model persistence (HDFS)",
+    "Real-time: business messages / business database → real-time bus → Storm real-time features → Redis intermediate in-memory table → RFCS / FAS → online Redis feature store",
+    "Control: algorithm management platform → AOS / MOS → business AgentJar, completing version deployment, model deployment, feature fetch, algorithm inference",
+    "Feature & model monitoring spans the whole chain, covering HDFS model store, FAS, RFCS"
    ]
   }
  ]

@@ -1,90 +1,90 @@
-# architecture：系统架构与部署边界
+# architecture: system architecture and deployment boundaries
 
-画组件、组件之间的调用，以及它们所在的区域、VPC、集群、信任边界。边界可以层层嵌套，屏幕去处上可以画到上百个组件。
+Draw components, the calls between them, and the regions, VPCs, clusters, and trust boundaries they sit in. Boundaries may nest; screen destinations can hold up to a hundred components.
 
-## 最小写法
+## Minimal example
 
 ```json
 {
   "schema": 2,
   "kind": "architecture",
-  "title": "下单平台",
+  "title": "Order Platform",
   "boundaries": [
-    { "id": "prod", "label": "生产环境", "type": "region" },
-    { "id": "svc",  "label": "服务", "parent": "prod", "members": ["api", "auth", "pay"] },
-    { "id": "data", "label": "数据", "parent": "prod", "members": ["pg", "bus"] }
+    { "id": "prod", "label": "Production", "type": "region" },
+    { "id": "svc",  "label": "Services", "parent": "prod", "members": ["api", "auth", "pay"] },
+    { "id": "data", "label": "Data", "parent": "prod", "members": ["pg", "bus"] }
   ],
   "components": [
-    { "id": "user", "label": "用户", "role": "user" },
-    { "id": "api",  "label": "API 网关", "role": "gateway", "note": "REST", "focal": true },
-    { "id": "auth", "label": "鉴权", "role": "security" },
-    { "id": "pay",  "label": "支付", "role": "backend", "brand": "go" },
-    { "id": "pg",   "label": "订单库", "role": "database", "brand": "postgresql" },
-    { "id": "bus",  "label": "事件总线", "role": "queue", "brand": "apache-kafka" },
-    { "id": "psp",  "label": "卡组织", "role": "external" }
+    { "id": "user", "label": "User", "role": "user" },
+    { "id": "api",  "label": "API Gateway", "role": "gateway", "note": "REST", "focal": true },
+    { "id": "auth", "label": "Auth", "role": "security" },
+    { "id": "pay",  "label": "Payment", "role": "backend", "brand": "go" },
+    { "id": "pg",   "label": "Order DB", "role": "database", "brand": "postgresql" },
+    { "id": "bus",  "label": "Event Bus", "role": "queue", "brand": "apache-kafka" },
+    { "id": "psp",  "label": "Card network", "role": "external" }
   ],
   "connections": [
     { "from": "user", "to": "api", "label": "HTTPS", "kind": "emphasis" },
-    { "from": "api", "to": "auth", "label": "校验", "kind": "security" },
+    { "from": "api", "to": "auth", "label": "Verify", "kind": "security" },
     ["api", "pay"],
     ["pay", "pg", "SQL"],
     { "from": "pay", "to": "bus", "kind": "async" },
-    ["pay", "psp", "扣款"]
+    ["pay", "psp", "Charge"]
   ],
   "mainPath": ["user", "api", "pay", "psp"]
 }
 ```
 
-## 字段
+## Fields
 
-| 字段 | 取值 | 说明 |
+| Field | Values | Description |
 |---|---|---|
-| `components` 或 `nodes` | 数组 | 组件。必填 |
-| `components[].role` | 见 `README.md` 的角色表 | 决定形状和颜色。也可以直接写 v1 的 `kind`（`module` `store` …） |
-| `components[].label` `note` | 文本 | 主标签和小一号的副标签 |
-| `components[].tag` | 短文本 | 接在副标签后面的小标记，如 `v2` `beta` |
-| `components[].brand` | 品牌名 | 技术栈角标，如 `postgres` `kafka`，见 `references/brands.md` |
-| `components[].glyph` `state` | 同 v1 | 零件和状态角标，见 `references/parts.md` |
-| `components[].parent` 或 `boundary` | 边界 id | 归属哪个边界，和在边界上写 `members` 二选一 |
-| `components[].cell` | `[行, 列]`，从 1 起 | 钉在所属边界网格的某一格。边界内有一个钉了格子就按网格排 |
-| `components[].near` | 组件或边界 id | 屏幕上放在它旁边，比如第三方支付挨着支付服务。期刊、幻灯片不受影响 |
-| `components[].side` | `left` `right` `above` `below` | 屏幕上放在哪一侧。顺着主方向的两侧（`flow: right` 时是左、右）单独占一列，排在最前或最后；横着主方向的两侧（上、下）和调用它的框同一列，排在那一列的最上或最下。写错值报 `struct/unknown-side` 警告。期刊、幻灯片不受影响 |
-| `components[].assumed` | `true` | 推测补全的组件：虚线框加问号，图例列「待确认」 |
-| `boundaries` | 数组 | 边界框。可嵌套 |
-| `boundaries[].type` | `region` `vpc` `subnet` `public-subnet` `private-subnet` `security-group` `cluster` `namespace` `trust-zone` `account` `zone` `group` | 边界种类，进查看器详情和回执。除 `zone` `group` 外，标题前会加种类前缀，如「VPC · 生产网络」 |
-| `boundaries[].members` 或 `wraps` | id 数组 | 成员，可以是组件或别的边界。不写时收集 `parent` 指向它的元素 |
-| `boundaries[].parent` | 边界 id | 嵌进另一个边界 |
-| `boundaries[].arrange` `cols` | `row` `column` `grid`，整数 | 边界内部排成一行、一列或网格 |
-| `boundaries[].flow` | `right` `down` | 只改这个边界内部的方向 |
-| `boundaries[].collapsible` | `true` | 阅读器里可以折叠 |
-| `boundaries[].assumed` | `true` | 用户没说过、推测出来的边界（比如猜的 VPC）：虚线框，标题后带问号 |
-| `boundaries[].near` | 组件或边界 id | 屏幕上把整个边界放在它旁边 |
-| `boundaries[].side` | `left` `right` `above` `below` | 屏幕上把整个边界放在那一侧，规则同 `components[].side` |
-| `groups` | 数组 | 和 `boundaries` 一样的框，不带边界语义 |
-| `connections` 或 `edges` | `[from, to, 标签?]` 或对象 | 端点可以是边界 id |
-| `connections[].kind` | 见下表 | 线型 |
-| `mainPath` | id 数组 | 主链路，排版时尽量拉直 |
-| `tiers` | 数组的数组，从上到下 | 分层架构的层：每层列出顶层边界或组件，同层从左到右。见下面「分层」 |
-| `flow` | `right` `down` | 全图主方向，默认 `right` |
-| `profile` | `"deployment-ownership"` | 开启部署归属门禁：存储、服务、worker 类组件不在任何边界里就报错 |
-| `layout` | `{ "wrap": 2 }` | 屏幕上把主轴折成 2–4 行（S 形，第二行反向走），主链路太长、首屏读不清时用。折的是排得最长的那一段：顶层一字排开时折顶层，长链在某个边界里时折那个边界。写了 `tiers` 时不折。期刊、幻灯片不受影响 |
-| `semantics` | `1` | 网关、鉴权、策略按旧版画成菱形。不写时画成方框（`control`） |
+| `components` or `nodes` | Array | Components. Required. |
+| `components[].role` | See the role table in `README.md` | Determines shape and color. The v1 `kind` (`module`, `store`, …) may also be written directly. |
+| `components[].label` `note` | Text | Main label and one-size-smaller secondary label |
+| `components[].tag` | Short text | A small badge after the secondary label, such as `v2` `beta` |
+| `components[].brand` | Brand name | Stack badge such as `postgres` `kafka`; see `references/brands.md` |
+| `components[].glyph` `state` | Same as v1 | Parts and status badges; see `references/parts.md` |
+| `components[].parent` or `boundary` | Boundary id | Which boundary it belongs to; either this or `members` on the boundary |
+| `components[].cell` | `[row, column]`, from 1 | Pinned to a cell of its owning boundary's grid. Once one member inside a boundary is pinned, the rest lay out on the grid. |
+| `components[].near` | Component or boundary id | Placed beside it on screen, for example a third-party payment next to the payment service. Journals and slides are unaffected. |
+| `components[].side` | `left` `right` `above` `below` | Which side on screen. The two sides along the main direction (left and right when `flow: right`) take a column on their own, laid out first or last; the two sides across the main direction (above, below) share the column of the calling box and sit at its top or bottom. A bad value reports a `struct/unknown-side` warning. Journals and slides are unaffected. |
+| `components[].assumed` | `true` | An inferred component: dashed box with a question mark; the legend lists "to confirm" |
+| `boundaries` | Array | Boundary boxes. Nestable. |
+| `boundaries[].type` | `region` `vpc` `subnet` `public-subnet` `private-subnet` `security-group` `cluster` `namespace` `trust-zone` `account` `zone` `group` | Boundary kind; appears in viewer details and the receipt. Except for `zone` and `group`, a kind prefix is added before the title, such as "VPC · Production network" |
+| `boundaries[].members` or `wraps` | Id array | Members, which may be components or other boundaries. When omitted, elements whose `parent` points here are collected. |
+| `boundaries[].parent` | Boundary id | Nested inside another boundary |
+| `boundaries[].arrange` `cols` | `row` `column` `grid`, integer | Inside the boundary, arrange in a row, a column, or a grid |
+| `boundaries[].flow` | `right` `down` | Changes only the direction inside this boundary |
+| `boundaries[].collapsible` | `true` | Collapsible in the reader |
+| `boundaries[].assumed` | `true` | A boundary the user did not state and was inferred (a guessed VPC, for example): dashed box with a question mark after the title |
+| `boundaries[].near` | Component or boundary id | Place the whole boundary beside it on screen |
+| `boundaries[].side` | `left` `right` `above` `below` | Place the whole boundary on that side; same rule as `components[].side` |
+| `groups` | Array | Boxes like `boundaries`, without boundary semantics |
+| `connections` or `edges` | `[from, to, label?]` or object | Endpoints may be boundary ids |
+| `connections[].kind` | See below | Line type |
+| `mainPath` | Id array | Main chain; straightened as much as possible during layout |
+| `tiers` | Array of arrays, top to bottom | Layers of a layered architecture: each tier lists top-level boundaries or components, left to right. See "Layers" below. |
+| `flow` | `right` `down` | Main direction of the whole figure; default `right` |
+| `profile` | `"deployment-ownership"` | Enable the deployment-ownership gate: storage, service, and worker components outside any boundary error out |
+| `layout` | `{ "wrap": 2 }` | On screen, fold the main axis into 2–4 rows (S-shape, the second row runs backward); use when the main chain is too long to read on first paint. The longest run is folded: top level laid out in a row folds the top level; a long chain inside a boundary folds that boundary. No folding when `tiers` are written. Journals and slides are unaffected. |
+| `semantics` | `1` | Gateways, auth, and policy draw as diamonds as in the older version; otherwise they draw as boxes (`control`) |
 
-## 连线种类
+## Edge kinds
 
-| `kind` | 画法 | 用在哪里 |
+| `kind` | Drawing | Used for |
 |---|---|---|
-| `flow` | 实线箭头（默认） | 同步调用 |
-| `emphasis` | 加粗，用重点色 | 主链路上要读者先看的那条 |
-| `async` | 点线 | 消息、事件、异步写入 |
-| `security` | 警示色实线 | 鉴权、校验、加密通道 |
-| `return` | 灰色细虚线，开口箭头 | 响应、回调 |
-| `feedback` `skip` | 虚线，从外侧绕 | 回路、跨层直连 |
-| `contains` | 无箭头 | 包含关系 |
+| `flow` | Solid arrow (default) | Synchronous call |
+| `emphasis` | Bold, accent color | The edge on the main chain the reader should see first |
+| `async` | Dotted line | Messages, events, async writes |
+| `security` | Solid warning-color line | Auth, verification, encrypted channel |
+| `return` | Gray thin dashed line, open arrow | Response, callback |
+| `feedback` `skip` | Dashed, routed around the outside | Loopback, cross-layer direct connection |
+| `contains` | No arrow | Containment |
 
-## 分层
+## Layers
 
-需求里写着「整体分为 A 层、B 层、C 层」时，用 `tiers` 把这几层告诉引擎，每层一行，从上往下排：
+When the requirement says "overall split into layer A, layer B, layer C", use `tiers` to tell the engine about these layers, one row each, laid out top to bottom:
 
 ```json
 "tiers": [
@@ -95,35 +95,35 @@
 ]
 ```
 
-- 只能列顶层的边界或组件（没有 `parent` 的）。列了某个边界里面的东西会报 `arch/tier-member`，改成列它所在的顶层边界。
-- 没列进任何一层的顶层元素，引擎放进和它连线最多的那一层。
-- 同层的先后是你写的顺序；引擎还会试「按连线把同层重新排序」的方案，按交叉和走线打分，挑最好的。
-- 不写 `tiers` 时，顶层边界按连线方向从左往右一字排开。几个区域之间来回连线很多时，结果会又宽又扁（比如 6:1），读的时候要来回拖。这种情况用 `tiers` 通常好读得多。
+- Only top-level boundaries or components (without a `parent`) may be listed. Listing something inside a boundary reports `arch/tier-member`; list the owning top-level boundary instead.
+- Top-level elements not listed in any tier go into the tier they connect to most.
+- Within a tier, order follows your writing order; the engine also tries "reorder the same tier by connections", scoring by crossings and routing, and picks the best.
+- Without `tiers`, top-level boundaries lay out in a row left to right along the connection direction. When many edges crisscross between a few regions, the result is wide and flat (for example 6:1) and requires scrolling back and forth; `tiers` usually reads far better in that case.
 
-## 引擎怎么排
+## How the engine lays out
 
-- **边界从外往里排**：每个边界内部按 `mainPath` 先拉直主链路，其余成员挂在旁边；写了 `arrange` 或钉了 `cell` 就按网格。
-- **边界可以只列叶子**：两个边界的 `members` 一个是另一个的子集，小的自动嵌进大的；成员完全相同时后写的嵌进先写的。所以从别的工具导入的平铺 `wraps` 不用手动改成树。
-- **一个元素只能属于一条嵌套链**。两个互不包含的边界都列了它，报 `struct/multi-group`。
-- **扇出多的节点自动加端口**，共用一段走线的同向边合成总线。屏幕去处只把**标签相同**的边合成一条总线，标签不同的边各走各的，读得出哪条线说了什么；期刊和幻灯片照旧合并，省地方。
-- **屏幕上主链路拉成一条直线**：`mainPath` 跨过边界时，引擎会把两边的框上下挪齐，让主线不拐弯。只被少数组件调用的外部系统（第三方支付、短信）放到调用方旁边，不再甩到图的最右端。
-- **屏幕去处会试几种排法再挑**：作者顺序、按两区之间的连线条数决定谁在前、同层顺序反过来（写了 `tiers` 时换成同层重排），按交叉、拐弯、标签冲突打分，挑最好的一种。小改动时上次通过的排法记在 `<名字>.layout.json` 里，会优先沿用，所以改一行不会让整张图大挪。
-- **太长的图会自动折行**：最好的排法仍是长条（宽高比超过约 2.2 : 1），而且整图缩进一屏后明显缩小时，引擎会再试折成 2 行（S 形、Z 形）、3 行和换方向，和原排法按同一套打分比较。所以一般不用手写 `layout.wrap`；想固定折几行时再写。
-- **大图先开分组概览**（屏幕去处）：组件超过 30 个、有两个以上顶层边界、没写 `subfigures` 时，查看器先打开一张分组概览：每个边界收成一个框（副标签写「12 个组件」，形状随框里多数成员的角色），两个框之间的多条线并成一条，标签写「×3」或「5 条连线」，不在边界里的组件照原样画。某个边界装了大半张图时，概览会把它展开一层，画成外框，里面是它的子边界。点框上的「展开」或双击，打开完整的图并停在这个边界；工具栏左上角的返回键回到概览。链接里带 `?overview=0`（或 `view` `focus` 等定位参数）时直接打开完整的图。概览里的名字、角色和连线全部来自这张图，不另加内容；期刊、幻灯片不受影响。
-- **一列里上下叠放的边界等宽**（屏幕去处）：每层只有一个边界时，宽度相近的几个框会拉成一样宽，读起来是一摞分层。窄很多的框不拉。
+- **Boundaries are laid out outside in**: inside each boundary, the main chain is straightened first per `mainPath`, and the rest of the members hang beside it; with `arrange` or pinned `cell`, it follows the grid.
+- **A boundary may list only leaves**: when one boundary's `members` is a subset of another's, the smaller nests into the larger; when members match exactly, the later one nests into the earlier one. So flat `wraps` imported from another tool do not need manual tree conversion.
+- **One element belongs to one nesting chain only.** Two non-containing boundaries both list it: `struct/multi-group`.
+- **High-fan-out nodes get ports automatically**, and same-direction edges sharing a routing run merge into a bus. On screen destinations, only edges with the **same label** merge into one bus; edges with different labels keep their own routes so you can tell what each line says; journals and slides still merge them to save space.
+- **On screen the main chain pulls into a straight line**: when `mainPath` crosses a boundary, the engine lines up the boxes on both sides vertically so the main path does not bend. External systems called by only a few components (third-party payment, SMS) sit beside the caller instead of being flung to the far right edge.
+- **Screen destinations try a few layouts and pick the best**: author order, deciding who comes first by the edge count between two regions, reversing the same-tier order (or reordering tiers when `tiers` are written); scored by crossings, bends, and label conflicts, picking the best. For small changes, the last passing layout is recorded in `<name>.layout.json` and reused first, so editing one row does not shift the whole figure.
+- **Over-long figures wrap automatically**: when the best layout is still a long strip (aspect ratio beyond about 2.2:1) and the whole figure shrinks noticeably once on screen, the engine also tries folding into 2 rows (S-shape, Z-shape), 3 rows, and reversing direction, compared against the original by the same scoring. So `layout.wrap` usually need not be written by hand; write it only when you want to fix the number of rows.
+- **Large figures open with a grouped overview first** (screen destinations): with more than 30 components, two or more top-level boundaries, and no `subfigures`, the reader opens a grouped overview: each boundary collapses to a box (secondary label "12 components", shape following the majority role inside), the several lines between two boxes merge into one labeled "×3" or "5 edges", and components outside boundaries draw as before. When a boundary holds most of the figure, the overview expands it one level: an outer frame with its child boundaries inside. Click "Expand" on a box or double-click to open the full figure stopped at that boundary; the back button at the toolbar's top left returns to the overview. A link with `?overview=0` (or locators such as `view`, `focus`) opens the full figure directly. Names, roles, and edges in the overview all come from this figure; nothing extra is added. Journals and slides are unaffected.
+- **Boundaries stacked in one column share a width** (screen destinations): when a tier has one boundary, several boxes of similar width pull to the same width, reading as a stack of layers. Boxes far narrower do not pull.
 
-## 常见规则码
+## Common rule codes
 
-| 规则码 | 意思 | 怎么改 |
+| Code | Meaning | Fix |
 |---|---|---|
-| `struct/multi-group` | 一个元素同时在两个不嵌套的边界里 | 删掉其中一处，或让一个边界包含另一个 |
-| `struct/empty-group` | 边界没有成员 | 补 `members`，或让组件写 `parent` |
-| `struct/unknown-member` | 成员 id 不存在 | 改拼写或补组件 |
-| `struct/self-loop` | 组件连自己 | 架构图不画自环，改用 `sequence` 或 `lifecycle` |
-| `arch/deployment-ownership` | 开了部署门禁，有组件不在边界里 | 给它找个边界 |
-| `medium/physical-capacity` | 去处装不下这么多组件 | 换 `web.interactive`，或拆成总览加细节 |
-| `arch/tier-member` | `tiers` 里列了非顶层的元素 | 改成列它所在的顶层边界 |
-| `struct/unknown-near`（警告） | `near` 指向不存在的 id | 改正 id |
-| `screen/first-screen-legibility`（警告） | 屏幕上整张图缩到一屏时字太小 | 写 `layout.wrap`、`near`，或加 `views`，见 `references/repair.md` |
-| `screen/first-screen-measured`（警告） | 真浏览器 1600×1000 打开时首屏字太小或看不全 | 同上 |
-| `geom/label-ownership`（警告） | 一个连线标签离别的线和离自己的线差不多近，读者分不清它属于哪条 | 先用排版意图，再缩短或挪进图注，见 `references/repair.md` |
+| `struct/multi-group` | One element sits in two non-nested boundaries | Remove it from one, or make one boundary contain the other |
+| `struct/empty-group` | A boundary has no members | Add `members`, or let the component write `parent` |
+| `struct/unknown-member` | Member id does not exist | Fix the spelling or add the component |
+| `struct/self-loop` | A component connects to itself | Architecture figures do not draw self-loops; use `sequence` or `lifecycle` instead |
+| `arch/deployment-ownership` | Deployment gate enabled, a component is outside any boundary | Find a boundary for it |
+| `medium/physical-capacity` | The destination cannot hold this many components | Switch to `web.interactive`, or split into overview plus detail |
+| `arch/tier-member` | `tiers` lists a non-top-level element | List its owning top-level boundary instead |
+| `struct/unknown-near` (warning) | `near` points at a nonexistent id | Correct the id |
+| `screen/first-screen-legibility` (warning) | Text too small once the whole figure fits one screen on screen | Write `layout.wrap`, `near`, or add `views`; see `references/repair.md` |
+| `screen/first-screen-measured` (warning) | On opening in a real browser at 1600×1000, first-paint text is too small or clipped | Same as above |
+| `geom/label-ownership` (warning) | An edge label sits about equally close to another edge and its own, so the reader cannot tell which it belongs to | Start with layout intent, then shorten it or move it into the caption; see `references/repair.md` |

@@ -1,47 +1,47 @@
-# 瑞士网格（swiss-grid）
+# Swiss grid (swiss-grid)
 
-> 白底、粗黑线、粗体无衬线、一块红。国际主义平面设计的那种直接。
-> 参照（只学语法）：瑞士国际主义海报和版式、德国工业产品说明书。
+> White ground, bold black lines, bold sans-serif, one block of red. The directness of International Typographic Style.
+> Reference (grammar only): Swiss International Style posters and layouts, German industrial product manuals.
 
-## 本质 / 不是什么
+## What it is / what it is not
 
-- 本质：所有东西都是直角矩形。标签是粗体无衬线，线宽 1.5，分组用一条粗黑横线压在上方，像版式里的栏线。全图只有黑、白、两档灰，加上一块实心红色的重点。
-- 不是 `editorial-hairline`：那里是暖纸底、发丝细线、常规字重、重点只描边；这里是纯白、粗线、粗字，重点是整块红。
+- Essence: everything is a right-angle rectangle. Labels are bold sans-serif, line width 1.5, groups topped by a thick black rule like a column rule in layout. The whole figure is black, white, two gray steps, plus one solid red focal block.
+- Not `editorial-hairline`: that has a warm paper ground, hairline rules, regular weight, and outline-only focal; here it is pure white, thick lines, bold type, and the focal is a solid red block.
 
-## 辨识信号
+## Recognition signals
 
-| 信号 | 长什么样 |
+| Signal | What it looks like |
 |---|---|
-| 纯白 | 底色 `#ffffff` |
-| 粗黑线 | 节点、连线 1.5 线宽，直角拐弯，实心箭头 |
-| 粗体标签 | 标签粗体，分组标题是加宽字距的大写小字 |
-| 栏线分组 | 分组只有上方一条 2.2 粗的黑线 |
-| 全是矩形 | `data`、`actor`、`event`、`artifact` 也画成矩形，只有存储和判断保留圆柱、菱形 |
-| 一块红 | 重点节点实心红底白字 |
+| Pure white | Background `#ffffff` |
+| Bold black lines | Nodes and edges 1.5 width, right-angle corners, solid arrows |
+| Bold labels | Labels bold; group titles small uppercase with wide tracking |
+| Column-rule group | Groups have only a 2.2-thick black rule on top |
+| All rectangles | `data`, `actor`, `event`, `artifact` drawn as rectangles too; only storage and decision keep the cylinder and diamond |
+| One red block | Focal node solid red background, white text |
 
-## 最俗的版本
+## Tasteless version
 
-红黑配色加斜放的大号数字、满屏 Helvetica 粗体、几何色块装饰。瑞士风格的核心是网格和留白，不是红黑撞色。
+Red-and-black with tilted big numerals, Helvetica bold everywhere, geometric color-block decoration. Swiss style's core is grid and whitespace, not red-black contrast.
 
-## 适配
+## Fit
 
-- 去处：幻灯片、文档、README、汇报、海报。
-- 内容：结构清楚、重点明确的流程和架构，节点十个以内效果最好。
-- 不适合需要按颜色区分多类的图，也不适合手绘、轻松的讲解场合。
+- Destinations: slides, docs, READMEs, reports, posters.
+- Content: clear-structure, clear-focus flows and architectures; best within ten nodes.
+- Not for figures needing many categories distinguished by color, nor for hand-drawn, relaxed explainers.
 
-## 规则
+## Rules
 
-- 字体：无衬线（Arial、Helvetica 及度量相同的字体），中文用系统黑体。标签粗体。
-- 颜色：只有一种强调色，重点最多一两个。
-- 灰度：数据浅灰，存储深一档灰，其余白底。
+- Fonts: sans-serif (Arial, Helvetica, metric-compatible); Chinese uses the system sans. Labels bold.
+- One accent color only; at most one or two focal nodes.
+- Grays: data light gray, storage a deeper gray step, the rest white.
 
-## 可以改的
+## What you may change
 
-- 强调色（`color.focal`）换成品牌色，保证白字对比度不低于 4.5:1。
-- 线宽（`pen.width`、`edge.width`）。
-- 分组栏线粗细（`group.width`）。
+- Accent (`color.focal`) to a brand color; keep white-text contrast ≥ 4.5:1.
+- Line width (`pen.width`, `edge.width`).
+- Group rule thickness (`group.width`).
 
-## 坑
+## Pitfalls
 
-- 粗线粗字占地方，窄栏期刊用 `journal-plain`。
-- 重点超过两个，红块会打散视线，回执会报 `struct/too-many-focal`。
+- Thick lines and bold type take space; use `journal-plain` for narrow-column journals.
+- More than two focal nodes and the red blocks scatter the eye; the receipt reports `struct/too-many-focal`.

@@ -1,6 +1,6 @@
 {
   "id": "sticky-notes",
-  "name": "便利贴墙",
+  "name": "Sticky notes",
   "nameEn": "Sticky notes",
   "extends": "_base-hand",
   "family": "hand",

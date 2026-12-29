@@ -33,7 +33,7 @@ const T0 = performance.now();
 
 // --------------------------------------------------------------- words --
 
-// The interface speaks the figure's language: Simplified Chinese or English,
+// The interface speaks the figure's language: Chinese or English,
 // the two locales the skill ships. ?lang=zh|en overrides it for review.
 // Every bilingual table is [zh, en]; L(zh, en) picks one.
 let LANG = 'zh';
@@ -60,36 +60,36 @@ function applyStaticLang() {
 
 // Every role the structure files accept (scripts/core/schema.mjs ROLE_TO_THEME_KIND).
 const ROLE = {
-  module: ['模块', 'Module'], data: ['数据', 'Data'], store: ['存储', 'Store'], service: ['服务', 'Service'], database: ['数据库', 'Database'], queue: ['队列', 'Queue'], gateway: ['网关', 'Gateway'],
-  frontend: ['前端', 'Frontend'], cache: ['缓存', 'Cache'], worker: ['后台任务', 'Worker'], external: ['外部系统', 'External system'], event: ['事件', 'Event'], decision: ['判断', 'Decision'], actor: ['参与者', 'Actor'],
-  backend: ['后端服务', 'Backend service'], processor: ['处理器', 'Processor'], container: ['容器', 'Container'], component: ['组件', 'Component'], system: ['系统', 'System'],
-  client: ['客户端', 'Client'], ui: ['界面', 'Interface'], source: ['数据源', 'Source'], storage: ['存储', 'Storage'], bus: ['消息总线', 'Message bus'], messagebus: ['消息总线', 'Message bus'],
-  stream: ['数据流', 'Stream'], security: ['安全', 'Security'], policy: ['策略', 'Policy'], auth: ['认证', 'Authentication'], user: ['用户', 'User'], person: ['人员', 'Person'],
-  consumer: ['消费方', 'Consumer'], cloud: ['云服务', 'Cloud service'], infra: ['基础设施', 'Infrastructure'], observability: ['可观测性', 'Observability'], artifact: ['产物', 'Artifact'],
-  ai: ['AI 模块', 'AI module'], model: ['模型', 'Model'], operator: ['算子', 'Operator'], span: ['调用', 'Span'],
+  module: ['Module', 'Module'], data: ['Data', 'Data'], store: ['Store', 'Store'], service: ['Service', 'Service'], database: ['Database', 'Database'], queue: ['Queue', 'Queue'], gateway: ['Gateway', 'Gateway'],
+  frontend: ['Frontend', 'Frontend'], cache: ['Cache', 'Cache'], worker: ['Worker', 'Worker'], external: ['External system', 'External system'], event: ['Event', 'Event'], decision: ['Decision', 'Decision'], actor: ['Actor', 'Actor'],
+  backend: ['Backend service', 'Backend service'], processor: ['Processor', 'Processor'], container: ['Container', 'Container'], component: ['Component', 'Component'], system: ['System', 'System'],
+  client: ['Client', 'Client'], ui: ['Interface', 'Interface'], source: ['Source', 'Source'], storage: ['Storage', 'Storage'], bus: ['Message bus', 'Message bus'], messagebus: ['Message bus', 'Message bus'],
+  stream: ['Stream', 'Stream'], security: ['Security', 'Security'], policy: ['Policy', 'Policy'], auth: ['Authentication', 'Authentication'], user: ['User', 'User'], person: ['Person', 'Person'],
+  consumer: ['Consumer', 'Consumer'], cloud: ['Cloud service', 'Cloud service'], infra: ['Infrastructure', 'Infrastructure'], observability: ['Observability', 'Observability'], artifact: ['Artifact', 'Artifact'],
+  ai: ['AI module', 'AI module'], model: ['Model', 'Model'], operator: ['Operator', 'Operator'], span: ['Span', 'Span'],
 };
-const STATE = { frozen: ['冻结', 'frozen'], trainable: ['可训练', 'trainable'], active: ['运行中', 'running'], error: ['出错', 'failing'] };
-const KIND_PAIR = { 'module(frozen)': ['冻结模块', 'frozen modules'], module: ['模块', 'modules'], store: ['存储', 'stores'], data: ['数据', 'data'], service: ['服务', 'services'], database: ['数据库', 'databases'], queue: ['队列', 'queues'] };
-const VISION = { protan: ['红色盲', 'protanopic'], deutan: ['绿色盲', 'deuteranopic'], tritan: ['蓝色盲', 'tritanopic'] };
-const GATE = { struct: ['结构', 'Structure'], geom: ['几何', 'Geometry'], type: ['字号和字体', 'Type'], color: ['颜色', 'Color'], medium: ['版面', 'Format'], style: ['画风', 'Style'] };
+const STATE = { frozen: ['frozen', 'frozen'], trainable: ['trainable', 'trainable'], active: ['running', 'running'], error: ['failing', 'failing'] };
+const KIND_PAIR = { 'module(frozen)': ['frozen modules', 'frozen modules'], module: ['modules', 'modules'], store: ['stores', 'stores'], data: ['data', 'data'], service: ['services', 'services'], database: ['databases', 'databases'], queue: ['queues', 'queues'] };
+const VISION = { protan: ['protanopic', 'protanopic'], deutan: ['deuteranopic', 'deuteranopic'], tritan: ['tritanopic', 'tritanopic'] };
+const GATE = { struct: ['Structure', 'Structure'], geom: ['Geometry', 'Geometry'], type: ['Type', 'Type'], color: ['Color', 'Color'], medium: ['Format', 'Format'], style: ['Style', 'Style'] };
 const gateName = (g) => pick(GATE[g]) ?? g;
-const mgroups = () => [['web', L('网页', 'Web')], ['doc', L('文档', 'Documents')], ['paper', L('论文', 'Papers')], ['slide', L('幻灯片', 'Slides')], ['social', L('社交', 'Social')]];
-const cvdList = () => [['none', L('正常', 'Normal')], ['gray', L('灰度', 'Grayscale')], ['protan', L('红色盲', 'Protanopia')], ['deutan', L('绿色盲', 'Deuteranopia')], ['tritan', L('蓝色盲', 'Tritanopia')]];
-// Style and format names come from the packs: `name` (Chinese) and `nameEn`.
+const mgroups = () => [['web', L('Web', 'Web')], ['doc', L('Documents', 'Documents')], ['paper', L('Papers', 'Papers')], ['slide', L('Slides', 'Slides')], ['social', L('Social', 'Social')]];
+const cvdList = () => [['none', L('Normal', 'Normal')], ['gray', L('Grayscale', 'Grayscale')], ['protan', L('Protanopia', 'Protanopia')], ['deutan', L('Deuteranopia', 'Deuteranopia')], ['tritan', L('Tritanopia', 'Tritanopia')]];
+// Style and format names come from the packs: `name` and `nameEn`.
 const roleName = (r) => pick(ROLE[String(r ?? '').toLowerCase()]) ?? (r ? (LANG === 'en' ? String(r)[0].toUpperCase() + String(r).slice(1) : r) : '');
 const styleName = (id) => L(DATA.styles[id]?.name ?? id, DATA.styles[id]?.nameEn ?? id);
 const mediumOf = (id) => DATA.mediums[id] ?? DATA.mediums['web.interactive'];
 const mediumName = (id) => L(DATA.mediums[id]?.name ?? id, DATA.mediums[id]?.nameEn ?? id);
-const mediumShort = (id) => (id === 'web.interactive' ? L('交互', 'Interactive') : mediumName(id));
+const mediumShort = (id) => (id === 'web.interactive' ? L('Interactive', 'Interactive') : mediumName(id));
 const isFixed = (mid) => !mediumOf(mid)?.unbounded;
 const isPaper = (mid) => mediumOf(mid)?.group === 'paper';
 const unitScale = (c) => (c.unit === 'pt' ? 96 / 72 : c.unit === 'mm' ? 96 / 25.4 : 1);
 const PX_MM = 96 / 25.4;
 const fmtBytes = (b) => (b >= 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`);
-const secs = (ms) => (ms < 1500 ? L('约\u00a01\u00a0秒', 'about 1\u00a0s') : L(`约\u00a0${Math.round(ms / 1000)}\u00a0秒`, `about ${Math.round(ms / 1000)}\u00a0s`));
+const secs = (ms) => (ms < 1500 ? L('about 1\u00a0s', 'about 1\u00a0s') : L(`about ${Math.round(ms / 1000)}\u00a0s`, `about ${Math.round(ms / 1000)}\u00a0s`));
 // English list: a, b and c.
 const andList = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`);
-// A space between Chinese and a following or preceding Latin word, as in 适合 Nature 双栏.
+// A space between a Chinese and a following or preceding Latin word.
 const sp = (a, b) => (/[A-Za-z0-9]$/.test(a) && /^[\u4e00-\u9fff]/.test(b)) || (/[\u4e00-\u9fff]$/.test(a) && /^[A-Za-z0-9]/.test(b)) ? `${a} ${b}` : a + b;
 const cj = (...parts) => parts.reduce((acc, p) => sp(acc, String(p)), '');
 
@@ -244,7 +244,7 @@ function drillInto(id) {
   const n = nodeById(id);
   if (!n?.drilldown || !SUBS[n.drilldown]) return;
   SUBS[n.drilldown].parentNode = id;
-  loadFrame(SUBS[n.drilldown]).then(() => { announce(L(`已进入「${SUBS[n.drilldown].title}」`, `Opened ${SUBS[n.drilldown].title}`)); S.readable = true; fitNow(false); });
+  loadFrame(SUBS[n.drilldown]).then(() => { announce(L(`Opened ${SUBS[n.drilldown].title}`, `Opened ${SUBS[n.drilldown].title}`)); S.readable = true; fitNow(false); });
 }
 function expandGroup(id) {
   const ex = S.fig.expand?.[id];
@@ -253,18 +253,18 @@ function expandGroup(id) {
   loadFrame(ROOT).then(() => {
     S.readable = true; fitNow(false);
     zoomToIds(ex.members, 1.15);
-    announce(L(`已展开「${name}」`, `Opened ${name}`));
+    announce(L(`Opened ${name}`, `Opened ${name}`));
   });
 }
 function openOverview() {
   if (!overviewHere() || S.fig === OVERVIEW) return;
-  loadFrame(OVERVIEW).then(() => { S.readable = true; fitNow(false); announce(L('分组概览', 'Grouped overview')); });
+  loadFrame(OVERVIEW).then(() => { S.readable = true; fitNow(false); announce(L('Grouped overview', 'Grouped overview')); });
 }
 function drillOut() {
   if (S.fig === ROOT && overviewHere()) { openOverview(); return; }
   if (!S.fig.parent) return;
   const back = S.fig.parentNode;
-  loadFrame(S.fig.parent).then(() => { S.readable = true; fitNow(false); if (back) selectNode(back, { open: false }); announce(L(`回到「${S.fig.title}」`, `Back to ${S.fig.title}`)); });
+  loadFrame(S.fig.parent).then(() => { S.readable = true; fitNow(false); if (back) selectNode(back, { open: false }); announce(L(`Back to ${S.fig.title}`, `Back to ${S.fig.title}`)); });
 }
 
 // --------------------------------------------------------------- sheet --
@@ -315,7 +315,7 @@ async function showCombo(key, { mode = 'flip', preview = false } = {}) {
   if (!S.firstPaint) S.firstPaint = Math.round(performance.now() - T0);
 }
 
-// ------------------------------------------------------------ 连线流光 --
+// ------------------------------------------------------------ edge flow --
 // Data travelling downstream, drawn as comets on one canvas over the sheet.
 // Every edge is sampled once from its own path data; a single rAF loop draws
 // all comets with the current camera, so they stay crisp at any zoom and the
@@ -697,7 +697,7 @@ function transition(old, next, mode) {
     const A = (el, kf, opts) => { const a = el.animate(kf, { duration: D, fill: 'both', ...opts }); anims.push(a); return a; };
     const oldSvg = old.el.querySelector('svg');
     const newSvg = next.el.querySelector('svg');
-    // 连线流光 pauses while the sheet is re-proofed; showCombo restarts the wave
+    // Edge flow pauses while the sheet is re-proofed; showCombo restarts the wave
     // from the sources once the new proof has landed.
     flowPause();
 
@@ -816,13 +816,13 @@ const splitKey = (key) => { const i = key.indexOf('@'); return [key.slice(0, i),
 
 // Why this page cannot lay out another combination, in the reader's words.
 function unavailableText() {
-  if (RT?.reason === 'no-engine') return L('这个页面是浏览版，没有内嵌排版引擎', 'This page is browse-only and carries no layout engine');
-  return L('这个浏览器不能在后台重排', 'This browser cannot lay out in the background');
+  if (RT?.reason === 'no-engine') return L('This page is browse-only and carries no layout engine', 'This page is browse-only and carries no layout engine');
+  return L('This browser cannot lay out in the background', 'This browser cannot lay out in the background');
 }
 function showUnavailable(style, medium) {
   copyParams(style, medium, true).then((ok) => toast(unavailableText(), ok
-    ? L('换画风或版面请用命令行，参数已复制。', 'Use the command line to change the style or format; the command is copied.')
-    : L(`换画风或版面请用命令行：${paramsText(style, medium).split('\n').pop()}`, `Use the command line to change the style or format: ${paramsText(style, medium).split('\n').pop()}`)));
+    ? L('Use the command line to change the style or format; the command is copied.', 'Use the command line to change the style or format; the command is copied.')
+    : L(`Use the command line to change the style or format: ${paramsText(style, medium).split('\n').pop()}`, `Use the command line to change the style or format: ${paramsText(style, medium).split('\n').pop()}`)));
 }
 
 async function commit(style, medium, { fromLink = false } = {}) {
@@ -866,7 +866,7 @@ function afterCommit() {
   if (S.exportOpen) renderExport();
   syncUrl();
   const errs = qualityItems().filter((i) => i.sev === 'error').length;
-  announce(L(cj('已换成', styleName(S.style), '，', mediumShort(S.medium), '版面', errs ? `，质量检查有 ${errs} 项需要处理` : ''), `Now ${styleName(S.style)}, ${mediumShort(S.medium)}${errs ? `; ${errs} ${errs === 1 ? 'check' : 'checks'} to fix` : ''}`));
+  announce(L(cj('Now ', styleName(S.style), ', ', mediumShort(S.medium), '', errs ? `; ${errs} ${errs === 1 ? 'check' : 'checks'} to fix` : ''), `Now ${styleName(S.style)}, ${mediumShort(S.medium)}${errs ? `; ${errs} ${errs === 1 ? 'check' : 'checks'} to fix` : ''}`));
 }
 
 function endResolve(r) {
@@ -885,7 +885,7 @@ function startResolve(key, est) {
   const r = { key, est, t0: performance.now(), raf: 0 };
   S.resolving = r;
   S.sheetEl.classList.add('resolving');
-  const label = L(cj('正在按', mediumShort(medium), style !== S.style ? `、${styleName(style)}` : '', '重排，', secs(est)),
+  const label = L(cj('Laying out for ', mediumShort(medium), style !== S.style ? ` in ${styleName(style)}` : '', ', ', secs(est)),
     `Laying out for ${mediumShort(medium)}${style !== S.style ? ` in ${styleName(style)}` : ''}, ${secs(est)}`);
   r.label = label;
   setStatus(label);
@@ -897,17 +897,17 @@ function startResolve(key, est) {
     if (!endResolve(r)) return;
     if (!view.svg) {
       const d = (view.diagnostics ?? []).find((x) => x.severity === 'error');
-      toast(L(cj('排不出', styleName(style), ' × ', mediumShort(medium)), `Could not lay out ${styleName(style)} × ${mediumShort(medium)}`), d?.message ?? '');
+      toast(L(cj('Could not lay out ', styleName(style), ' × ', mediumShort(medium)), `Could not lay out ${styleName(style)} × ${mediumShort(medium)}`), d?.message ?? '');
       return;
     }
     if (!ready(key) && S.fig === OVERVIEW && ROOT.combos[key]) { await leaveOverviewFor(key); return; }
-    if (!ready(key)) { toast(L('这一层没有这个组合', 'This level has no figure for that combination'), L('回到上一层再换。', 'Go back up a level to change it.')); return; }
+    if (!ready(key)) { toast(L('This level has no figure for that combination', 'This level has no figure for that combination'), L('Go back up a level to change it.', 'Go back up a level to change it.')); return; }
     await reproofTo(key);
   }, (err) => {
     if (!endResolve(r)) return;
     if (err?.cancelled) return;
     if (!canSolve()) { showUnavailable(style, medium); if (S.panelOpen) renderPanel(); return; }
-    toast(L('重排没有完成', 'The layout did not finish'), String(err?.message ?? err));
+    toast(L('The layout did not finish', 'The layout did not finish'), String(err?.message ?? err));
   });
 }
 function cancelResolve(silent = false) {
@@ -915,7 +915,7 @@ function cancelResolve(silent = false) {
   if (!r) return;
   endResolve(r);
   RT?.cancel('cancelled');
-  if (!silent) { announce(L('已取消重排', 'Layout cancelled')); toast(L('已取消重排', 'Layout cancelled'), L('样张保持原来的组合。', 'The sheet keeps its current combination.')); }
+  if (!silent) { announce(L('Layout cancelled', 'Layout cancelled')); toast(L('Layout cancelled', 'Layout cancelled'), L('The sheet keeps its current combination.', 'The sheet keeps its current combination.')); }
 }
 // The engine reports no progress; the line eases towards the estimate and
 // never claims to be done before it is.
@@ -929,7 +929,7 @@ function resolveProgress() {
 function confirmBig(n, est) {
   return new Promise((resolve) => {
     const d = $('confirm');
-    $('confirm-d').textContent = L(`这张图有 ${n} 个节点，重排${secs(est)}。重排期间可以继续浏览当前的样张。`, `This figure has ${n} nodes; laying it out takes ${secs(est)}. You can keep browsing the current sheet meanwhile.`);
+    $('confirm-d').textContent = L(`This figure has ${n} nodes; laying it out takes ${secs(est)}. You can keep browsing the current sheet meanwhile.`, `This figure has ${n} nodes; laying it out takes ${secs(est)}. You can keep browsing the current sheet meanwhile.`);
     d.classList.add('open');
     const prev = document.activeElement;
     $('confirm-yes').focus();
@@ -988,7 +988,7 @@ function syncSide() {
     const el = $(id);
     if (!w) {
       el.style.left = '';
-      // With 流光 the bar is wider; when the scale bar is long (fixed formats at
+      // With the flow toggle the bar is wider; when the scale bar is long (fixed formats at
       // 1024 px) keep the bar clear of it, as with a side panel open.
       if (id === 'viewbar' && wide) {
         const min = $('scalebar').getBoundingClientRect().right + 8 + el.offsetWidth / 2;
@@ -1075,7 +1075,7 @@ function readableCam() {
   const y = rect.h * k <= H ? i.t + (H - rect.h * k) / 2 - rect.y * k : clamp(i.t + H * 0.4 - fy * k, i.t + H - (rect.y + rect.h) * k, i.t - rect.y * k);
   if (!S._readNoted) {
     S._readNoted = true;
-    setTimeout(() => toast(L('已放大到可读尺寸', 'Zoomed to a readable size'), L('按 0 看全图', 'Press 0 to see it all'), L('看全图', 'See all'), () => seeAll()), 400);
+    setTimeout(() => toast(L('Zoomed to a readable size', 'Zoomed to a readable size'), L('Press 0 to see it all', 'Press 0 to see it all'), L('See all', 'See all'), () => seeAll()), 400);
   }
   return { k, x, y };
 }
@@ -1121,7 +1121,7 @@ function actualSize(on = !S.actual) {
   animateCam(targetCam());
   if (S.panelOpen) syncPanelChecks();
   updateReadout();
-  announce(on ? L('实际尺寸：样张按 1:1 显示', 'Actual size: the sheet is shown at 1:1') : L('已适应窗口', 'Fitted to window'));
+  announce(on ? L('Actual size: the sheet is shown at 1:1', 'Actual size: the sheet is shown at 1:1') : L('Fitted to window', 'Fitted to window'));
 }
 function zoomToIds(ids, pad = 1.6) {
   const boxes = ids.map((id) => geomById(id)).filter(Boolean);
@@ -1152,7 +1152,7 @@ function nodeScreenRect(id, combo = S.combo, cam = S.cam) {
 
 // --------------------------------------------------------- journal page --
 
-// "放进版面看": the sheet set into a page drawn at true size, with grey text
+// "Place on the page": the sheet set into a page drawn at true size, with grey text
 // lines, the caption under it and the journal's columns.
 function pageSpec(mid) {
   const m = mediumOf(mid);
@@ -1188,8 +1188,8 @@ function layoutPage() {
   const capFont = 7 * 96 / 72;
   const capLines = cap ? Math.max(1, Math.ceil((cap.length * capFont * 0.98) / capW)) : 2;
   parts.push(cap
-    ? `<div class="cap" style="left:${left}px;top:${capTop}px;width:${capW}px;font-size:${capFont}px;line-height:${capFont * 1.3}px"><b>${L('图 1 | ', 'Fig. 1 | ')}</b>${esc(cap)}</div>`
-    : `<div class="cap" style="left:${left}px;top:${capTop}px;width:${capW}px;font-size:${capFont}px"><b>${L('图 1 | ', 'Fig. 1 | ')}</b><span style="color:#5D646E">${L('图注', 'Caption')}</span></div>`);
+    ? `<div class="cap" style="left:${left}px;top:${capTop}px;width:${capW}px;font-size:${capFont}px;line-height:${capFont * 1.3}px"><b>${L('Fig. 1 | ', 'Fig. 1 | ')}</b>${esc(cap)}</div>`
+    : `<div class="cap" style="left:${left}px;top:${capTop}px;width:${capW}px;font-size:${capFont}px"><b>${L('Fig. 1 | ', 'Fig. 1 | ')}</b><span style="color:#5D646E">${L('Caption', 'Caption')}</span></div>`);
   const capBottom = capTop + capLines * capFont * 1.3 + 4 * mm;
   // Body text: grey bars in each column, around the figure.
   const cols = [[left, sp.colW * mm], [left + (sp.colW + sp.gutter) * mm, sp.colW * mm]];
@@ -1323,7 +1323,7 @@ function renderOverlay(anim = null) {
     parts.push(`<line class="progress-track" x1="${x0}" y1="${y}" x2="${x1}" y2="${y}"/>`);
     parts.push(`<line class="progress" x1="${x0}" y1="${y}" x2="${x0 + (x1 - x0) * resolveProgress()}" y2="${y}"/>`);
   }
-  if (S.previewing && !anim) parts.push(`<text class="preview-tag" x="${r.x}" y="${r.y - 12}">${L(`预览：${esc(styleName(S.combo.style))}，点按换成这种画风`, `Preview: ${esc(styleName(S.combo.style))}. Click to use this style`)}</text>`);
+  if (S.previewing && !anim) parts.push(`<text class="preview-tag" x="${r.x}" y="${r.y - 12}">${L(`Preview: ${esc(styleName(S.combo.style))}. Click to use this style`, `Preview: ${esc(styleName(S.combo.style))}. Click to use this style`)}</text>`);
   if (!anim) {
     // Selection / keyboard focus ring: 2 px, outside the node.
     const selId = S.sel;
@@ -1356,7 +1356,7 @@ function renderOverlay(anim = null) {
     const y = clamp(r.y + r.h / 2, 80, innerHeight - 80);
     hd.style.left = `${x}px`; hd.style.top = `${y}px`;
     const tl = $('split-l'); const tr = $('split-r');
-    tl.textContent = L('正常', 'Normal'); tr.textContent = cvdList().find((c) => c[0] === S.cvd)[1];
+    tl.textContent = L('Normal', 'Normal'); tr.textContent = cvdList().find((c) => c[0] === S.cvd)[1];
     tl.style.left = `${Math.max(r.x, 8)}px`; tl.style.top = `${Math.max(r.y - 34, 64)}px`;
     tr.style.left = `${Math.min(r.x + r.w, innerWidth - 8) - tr.offsetWidth}px`; tr.style.top = `${Math.max(r.y - 34, 64)}px`;
   }
@@ -1368,51 +1368,51 @@ const lerpRect = (a, b, t) => ({ x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, t), w: 
 function pairNames(ev) {
   return (ev?.pairs ?? []).map((p) => {
     const names = (p.pair ?? []).map((k) => pick(KIND_PAIR[k]) ?? nodeById(k)?.label ?? k);
-    return L(names.join('和'), andList(names));
-  }).join(L('，', '; '));
+    return L(andList(names), andList(names));
+  }).join(L('; ', '; '));
 }
 // Author-facing wording for each check, with the suggested fix.
 function diagText(d, combo) {
   const ev = d.evidence ?? {};
-  const unit = combo.unit === 'pt' ? 'pt' : L('像素', 'px');
+  const unit = combo.unit === 'pt' ? 'pt' : L('px', 'px');
   const m = mediumOf(combo.medium);
   const mName = mediumName(combo.medium);
   const styleNames = (d.fixes ?? []).filter((f) => f.op === 'style' && f.value).map((f) => styleName(f.value));
   const orStyles = styleNames.length
-    ? L(`换成${styleNames.slice(0, 3).join('、')}`, `switch to ${styleNames.slice(0, 3).join(', ').replace(/, ([^,]*)$/, ' or $1')}`)
-    : L('换一种画风', 'switch to another style');
+    ? L(`switch to ${styleNames.slice(0, 3).join(', ').replace(/, ([^,]*)$/, ' or $1')}`, `switch to ${styleNames.slice(0, 3).join(', ').replace(/, ([^,]*)$/, ' or $1')}`)
+    : L('switch to another style', 'switch to another style');
   const cap = (t) => t[0].toUpperCase() + t.slice(1);
   switch (d.code) {
     case 'color/cvd-collision': {
-      const v = pick(VISION[ev.pairs?.[0]?.vision]) ?? L('色盲', 'color-blind');
+      const v = pick(VISION[ev.pairs?.[0]?.vision]) ?? L('color-blind', 'color-blind');
       return L(
-        { t: `在${v}读者眼里，${pairNames(ev)}几乎是同一种颜色`, f: `形状和标记还能区分它们。要更稳妥，可以给其中一类换一种形状，或者${orStyles}。` },
+        { t: `To ${v} readers, ${pairNames(ev)} look almost the same color`, f: `Shapes and marks still tell them apart. To be safe, give one of them another shape, or ${orStyles}.` },
         { t: `To ${v} readers, ${pairNames(ev)} look almost the same color`, f: `Shapes and marks still tell them apart. To be safe, give one of them another shape, or ${orStyles}.` });
     }
     case 'color/gray-collision':
       return L(
-        { t: `印成灰度后，${pairNames(ev)}几乎一样深`, f: `形状和标记还能区分它们。要黑白印刷，可以${orStyles}。` },
+        { t: `In grayscale, ${pairNames(ev)} come out almost equally dark`, f: `Shapes and marks still tell them apart. For black-and-white print, ${orStyles}.` },
         { t: `In grayscale, ${pairNames(ev)} come out almost equally dark`, f: `Shapes and marks still tell them apart. For black-and-white print, ${orStyles}.` });
     case 'color/graphic-contrast':
       return L(
-        { t: `分组边框和底色的对比度只有 ${ev.ratio}:1，图形至少要 ${ev.required ?? 3}:1`, f: '加深分组边框，或者换一种画风。' },
+        { t: `Group borders reach only ${ev.ratio}:1 against the background; graphics need ${ev.required ?? 3}:1`, f: 'Darken the group borders, or switch to another style.' },
         { t: `Group borders reach only ${ev.ratio}:1 against the background; graphics need ${ev.required ?? 3}:1`, f: 'Darken the group borders, or switch to another style.' });
     case 'medium/dark-paper':
       return L(
-        { t: cj(styleName(combo.style), '是深色底，', mName, '不印深色底'), f: `${orStyles}。` },
+        { t: `${styleName(combo.style)} has a dark background; ${mName} does not print dark backgrounds`, f: `${cap(orStyles)}.` },
         { t: `${styleName(combo.style)} has a dark background; ${mName} does not print dark backgrounds`, f: `${cap(orStyles)}.` });
     case 'type/font-not-allowed':
       return L(
-        { t: cj(mName, `不接受手写字体${m.fontNames?.length ? `，要求 ${m.fontNames.join(' 或 ')}` : ''}`), f: `${orStyles}。` },
+        { t: `${mName} does not accept handwritten fonts${m.fontNames?.length ? `; it asks for ${m.fontNames.join(' or ')}` : ''}`, f: `${cap(orStyles)}.` },
         { t: `${mName} does not accept handwritten fonts${m.fontNames?.length ? `; it asks for ${m.fontNames.join(' or ')}` : ''}`, f: `${cap(orStyles)}.` });
     case 'type/too-small':
     case 'type/min-size':
       return L(
-        { t: `${mName} 要求字号不小于 ${m.minType} ${unit}，这张图要缩到 ${ev.measured ?? ev.size ?? '更小'} ${unit} 才放得下`, f: '拆成总览和细节两页，或者缩短标签。' },
+        { t: `${mName} needs text of at least ${m.minType} ${unit}; this figure only fits at ${ev.measured ?? ev.size ?? 'a smaller size'} ${unit}`, f: 'Split it into an overview and a detail page, or shorten the labels.' },
         { t: `${mName} needs text of at least ${m.minType} ${unit}; this figure only fits at ${ev.measured ?? ev.size ?? 'a smaller size'} ${unit}`, f: 'Split it into an overview and a detail page, or shorten the labels.' });
     case 'type/below-floor':
       return L(
-        { t: `${mName} 要求字号不小于 ${ev.floor} ${ev.unit ?? unit}，这张图要缩到 ${ev.finalSize} ${ev.unit ?? unit} 才放得下`, f: '拆成总览和细节两页，或者缩短最长的标签。' },
+        { t: `${mName} needs text of at least ${ev.floor} ${ev.unit ?? unit}; this figure only fits at ${ev.finalSize} ${ev.unit ?? unit}`, f: 'Split it into an overview and a detail page, or shorten the longest labels.' },
         { t: `${mName} needs text of at least ${ev.floor} ${ev.unit ?? unit}; this figure only fits at ${ev.finalSize} ${ev.unit ?? unit}`, f: 'Split it into an overview and a detail page, or shorten the longest labels.' });
     case 'medium/physical-capacity':
     case 'medium/overflow': {
@@ -1420,34 +1420,34 @@ function diagText(d, combo) {
       const mw = Math.round(ev.allowedWidth ?? ev.maxWidth ?? 0); const mh = Math.round(ev.allowedHeight ?? ev.maxHeight ?? 0);
       const u = ev.unit ?? unit;
       return L(
-        { t: `按最小字号排出来是 ${w} × ${h} ${u}，${mName} 只有 ${mw} × ${mh} ${u}`, f: '改成从上往下排，缩短最长的标签，或者拆成总览和细节两张图。' },
+        { t: `At the smallest allowed text the figure is ${w} × ${h} ${u}; ${mName} has ${mw} × ${mh} ${u}`, f: 'Lay it out top to bottom, shorten the longest labels, or split it into an overview and a detail figure.' },
         { t: `At the smallest allowed text the figure is ${w} × ${h} ${u}; ${mName} has ${mw} × ${mh} ${u}`, f: 'Lay it out top to bottom, shorten the longest labels, or split it into an overview and a detail figure.' });
     }
     case 'geom/near-miss': {
       const p = ev.pairs?.[0];
       const a = p && nodeById(p.pair[0])?.label; const b = p && nodeById(p.pair[1])?.label;
       return L(
-        { t: `${p ? `${a}和${b}` : '两个节点'}只差 ${p?.off ?? 1} ${unit}没有对齐`, f: '让对齐的节点标签长度接近一些。' },
+        { t: `${p ? `${a} and ${b}` : 'Two nodes'} miss alignment by ${p?.off ?? 1} ${unit}`, f: 'Make the labels of aligned nodes closer in length.' },
         { t: `${p ? `${a} and ${b}` : 'Two nodes'} miss alignment by ${p?.off ?? 1} ${unit}`, f: 'Make the labels of aligned nodes closer in length.' });
     }
     case 'geom/parallel-overlap':
       return L(
-        { t: `两条连线叠在一起走了 ${Math.round(ev.length ?? 0)} ${unit}`, f: '删掉其中一条，或者把它们合并成一条。' },
+        { t: `Two edges run on top of each other for ${Math.round(ev.length ?? 0)} ${unit}`, f: 'Remove one of them, or merge them into one.' },
         { t: `Two edges run on top of each other for ${Math.round(ev.length ?? 0)} ${unit}`, f: 'Remove one of them, or merge them into one.' });
     case 'geom/crossings':
       return L(
-        { t: `连线交叉 ${ev.count} 处，这种图建议不超过 ${ev.budget} 处`, f: '按主线顺序排列节点，或者拆成总览和细节两张图。' },
+        { t: `Edges cross ${ev.count} times; this kind of figure should stay at ${ev.budget} or fewer`, f: 'Order the nodes along the main path, or split it into an overview and a detail figure.' },
         { t: `Edges cross ${ev.count} times; this kind of figure should stay at ${ev.budget} or fewer`, f: 'Order the nodes along the main path, or split it into an overview and a detail figure.' });
     case 'geom/too-many-bends':
       return L(
-        { t: `一条连线拐了 ${ev.bends} 次`, f: '调整节点顺序或连线的出入方向。' },
+        { t: `An edge bends ${ev.bends} times`, f: 'Reorder the nodes or change where the edge enters and leaves.' },
         { t: `An edge bends ${ev.bends} times`, f: 'Reorder the nodes or change where the edge enters and leaves.' });
     case 'geom/short-segment':
       return L(
-        { t: `一条连线上有 ${ev.length} ${unit}长的小折`, f: '调整节点顺序，让连线走直。' },
+        { t: `An edge has a ${ev.length} ${unit} jog`, f: 'Reorder the nodes so the edge runs straight.' },
         { t: `An edge has a ${ev.length} ${unit} jog`, f: 'Reorder the nodes so the edge runs straight.' });
     default:
-      return L({ t: `${gateName(d.gate)}检查没有通过`, f: d.message }, { t: `${gateName(d.gate)} check failed`, f: d.message });
+      return L({ t: `${gateName(d.gate)} check failed`, f: d.message }, { t: `${gateName(d.gate)} check failed`, f: d.message });
   }
 }
 function qualityItems(combo = S.combo) {
@@ -1463,10 +1463,10 @@ function qualityItems(combo = S.combo) {
   const items = [...folded.values()];
   for (const it of items) if (it.list.length > 1) {
     const n = it.list.length;
-    if (it.code === 'geom/too-many-bends') { const most = Math.max(...it.list.map((d) => d.evidence?.bends ?? 0)); it.t = L(`${n} 条连线拐弯太多，最多的拐了 ${most} 次`, `${n} edges bend too often, the worst ${most} times`); }
-    else if (it.code === 'geom/parallel-overlap') { it.t = L(`${n} 处连线叠在一起走`, `${n} places where edges run on top of each other`); }
-    else if (it.code === 'geom/short-segment') { it.t = L(`${n} 条连线上有很短的小折`, `${n} edges have short jogs`); }
-    else it.t = L(`${it.t}（${n} 处）`, `${it.t} (${n} places)`);
+    if (it.code === 'geom/too-many-bends') { const most = Math.max(...it.list.map((d) => d.evidence?.bends ?? 0)); it.t = L(`${n} edges bend too often, the worst ${most} times`, `${n} edges bend too often, the worst ${most} times`); }
+    else if (it.code === 'geom/parallel-overlap') { it.t = L(`${n} places where edges run on top of each other`, `${n} places where edges run on top of each other`); }
+    else if (it.code === 'geom/short-segment') { it.t = L(`${n} edges have short jogs`, `${n} edges have short jogs`); }
+    else it.t = L(`${it.t} (${n} places)`, `${it.t} (${n} places)`);
   }
   items.sort((a, b) => (a.sev === b.sev ? 0 : a.sev === 'error' ? -1 : 1));
   return items;
@@ -1530,7 +1530,7 @@ function selectNode(id, { open = true, center = false } = {}) {
   if (open) openCard(id);
   if (center || (open && layoutMode() !== 'wide')) ensureVisible(id);
   const n = nodeById(id);
-  announce(`${n.label}${L('，', ', ')}${roleName(n.role)}`);
+  announce(`${n.label}${L(', ', ', ')}${roleName(n.role)}`);
 }
 function clearSelection() {
   S.sel = null; S.reach = null; S._leader = null;
@@ -1541,12 +1541,12 @@ function clearSelection() {
 function roleLine(n) {
   const bits = [roleName(n.role)];
   if (n.state && STATE[n.state]) bits.push(pick(STATE[n.state]));
-  if (n.focal) bits.push(L('重点', 'key'));
-  return bits.filter(Boolean).join(L('，', ', '));
+  if (n.focal) bits.push(L('key', 'key'));
+  return bits.filter(Boolean).join(L(', ', ', '));
 }
 function noteHtml(note) {
   if (!note) return '';
-  if (/\$[^$]+\$/.test(note)) return `<p class="note"><span class="muted">${L('公式', 'Formula')}</span> <code>${esc(note.replace(/^\$|\$$/g, ''))}</code></p>`;
+  if (/\$[^$]+\$/.test(note)) return `<p class="note"><span class="muted">${L('Formula', 'Formula')}</span> <code>${esc(note.replace(/^\$|\$$/g, ''))}</code></p>`;
   return `<p class="note">${esc(note)}</p>`;
 }
 function highlight(code) {
@@ -1563,19 +1563,19 @@ function highlight(code) {
 }
 function codeBlock(src, startLine, maxLines = Infinity) {
   const lines = src.snippet.split('\n').slice(0, maxLines);
-  return `<pre class="code" tabindex="0" aria-label="${esc(src.path)} ${L('源码', 'source')}">${lines.map((l, i) => `<span class="ln" data-n="${startLine + i}">${highlight(l) || ' '}</span>`).join('')}</pre>`;
+  return `<pre class="code" tabindex="0" aria-label="${esc(src.path)} ${L('source', 'source')}">${lines.map((l, i) => `<span class="ln" data-n="${startLine + i}">${highlight(l) || ' '}</span>`).join('')}</pre>`;
 }
 function cardHtml(n) {
   const g = graph();
   const ups = (g.rev[n.id] ?? []).map((s) => s.from);
   const downs = (g.adj[n.id] ?? []).map((s) => s.to);
   const parts = [];
-  parts.push(`<div class="card-head"><div style="flex:1;min-width:0"><h2 id="card-title">${esc(n.label)}</h2><div class="role">${esc(roleLine(n))}</div></div><button class="btn icon quiet" data-act="close" type="button" aria-label="${L('关闭详情', 'Close details')}">${icon('close')}</button></div>`);
+  parts.push(`<div class="card-head"><div style="flex:1;min-width:0"><h2 id="card-title">${esc(n.label)}</h2><div class="role">${esc(roleLine(n))}</div></div><button class="btn icon quiet" data-act="close" type="button" aria-label="${L('Close details', 'Close details')}">${icon('close')}</button></div>`);
   parts.push(noteHtml(n.note));
-  if (n.metrics && Object.keys(n.metrics).length) parts.push(`<div class="section"><h3>${L('关键指标', 'Key metrics')}</h3><dl>${Object.entries(n.metrics).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>`);
+  if (n.metrics && Object.keys(n.metrics).length) parts.push(`<div class="section"><h3>${L('Key metrics', 'Key metrics')}</h3><dl>${Object.entries(n.metrics).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>`);
   if (n.spanInfo) {
     const si = n.spanInfo; const u = si.unit ?? 'ms';
-    parts.push(`<div class="section"><h3>${L('耗时', 'Timing')}</h3><dl><dt>${L('开始', 'Start')}</dt><dd>${esc(si.start)} ${esc(u)}</dd><dt>${L('时长', 'Duration')}</dt><dd>${esc(si.duration)} ${esc(u)}</dd>${si.service ? `<dt>${L('服务', 'Service')}</dt><dd>${esc(si.service)}</dd>` : ''}${si.critical ? `<dt>${L('关键路径', 'Critical path')}</dt><dd>${L('在关键路径上', 'On the critical path')}</dd>` : ''}</dl></div>`);
+    parts.push(`<div class="section"><h3>${L('Timing', 'Timing')}</h3><dl><dt>${L('Start', 'Start')}</dt><dd>${esc(si.start)} ${esc(u)}</dd><dt>${L('Duration', 'Duration')}</dt><dd>${esc(si.duration)} ${esc(u)}</dd>${si.service ? `<dt>${L('Service', 'Service')}</dt><dd>${esc(si.service)}</dd>` : ''}${si.critical ? `<dt>${L('Critical path', 'Critical path')}</dt><dd>${L('On the critical path', 'On the critical path')}</dd>` : ''}</dl></div>`);
   }
   // Tables and classes: their fields, folded to a few rows on the floating card.
   const rows = Array.isArray(n.columns) && n.columns.length
@@ -1583,21 +1583,21 @@ function cardHtml(n) {
     : Array.isArray(n.members) ? n.members.flatMap((sec) => (sec.rows ?? []).map((r) => [`${r.keyBadge ? `${r.keyBadge} ` : ''}${r.rawLeft ?? ''}`, r.rawRight ?? ''])) : [];
   if (rows.length) {
     const max = S.cardExpanded ? rows.length : 6;
-    parts.push(`<div class="section"><h3>${L(`字段（${rows.length}）`, `Fields (${rows.length})`)}</h3><dl class="fields">${rows.slice(0, max).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>${rows.length > max ? `<div class="small">${L(`还有 ${rows.length - max} 个，展开查看`, `${rows.length - max} more; expand to see them`)}</div>` : ''}</div>`);
+    parts.push(`<div class="section"><h3>${L(`Fields (${rows.length})`, `Fields (${rows.length})`)}</h3><dl class="fields">${rows.slice(0, max).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>${rows.length > max ? `<div class="small">${L(`${rows.length - max} more; expand to see them`, `${rows.length - max} more; expand to see them`)}</div>` : ''}</div>`);
   }
-  if (S.fig.expand?.[n.id]) parts.push(`<div class="section"><button class="btn solid" type="button" data-act="drill">${icon('expand', 'sm')}${L(`展开「${esc(n.label)}」`, `Open ${esc(n.label)}`)}</button></div>`);
-  if (n.drilldown && SUBS[n.drilldown]) parts.push(`<div class="section"><button class="btn solid" type="button" data-act="drill">${icon('expand', 'sm')}${L(`进入「${esc(SUBS[n.drilldown].title)}」`, `Open ${esc(SUBS[n.drilldown].title)}`)}</button></div>`);
+  if (S.fig.expand?.[n.id]) parts.push(`<div class="section"><button class="btn solid" type="button" data-act="drill">${icon('expand', 'sm')}${L(`Open ${esc(n.label)}`, `Open ${esc(n.label)}`)}</button></div>`);
+  if (n.drilldown && SUBS[n.drilldown]) parts.push(`<div class="section"><button class="btn solid" type="button" data-act="drill">${icon('expand', 'sm')}${L(`Open ${esc(SUBS[n.drilldown].title)}`, `Open ${esc(SUBS[n.drilldown].title)}`)}</button></div>`);
   // The floating card stays short (it has to find room beside the node):
   // neighbours and actions share one row, and the source preview is folded.
   // The expanded panel has room for the neighbour list and the full code.
   if (ups.length || downs.length) {
     if (S.cardExpanded) {
       const chip = (id, dir) => `<button class="chip" type="button" data-go="${esc(id)}"><span class="dir">${dir}</span>${esc(nodeById(id)?.label ?? id)}</button>`;
-      parts.push(`<div class="section"><h3>${L('上下游', 'Neighbours')}</h3><div class="chips">${ups.map((id) => chip(id, L('上游', 'In'))).join('')}${downs.map((id) => chip(id, L('下游', 'Out'))).join('')}</div>
-        <div class="acts">${ups.length ? `<button class="btn solid" type="button" data-act="up">${L('只看上游', 'Upstream only')}</button>` : ''}${downs.length ? `<button class="btn solid" type="button" data-act="down">${L('只看下游', 'Downstream only')}</button>` : ''}<button class="btn solid" type="button" data-act="probe">${L('从这里探路', 'Probe from here')}</button></div></div>`);
+      parts.push(`<div class="section"><h3>${L('Neighbours', 'Neighbours')}</h3><div class="chips">${ups.map((id) => chip(id, L('In', 'In'))).join('')}${downs.map((id) => chip(id, L('Out', 'Out'))).join('')}</div>
+        <div class="acts">${ups.length ? `<button class="btn solid" type="button" data-act="up">${L('Upstream only', 'Upstream only')}</button>` : ''}${downs.length ? `<button class="btn solid" type="button" data-act="down">${L('Downstream only', 'Downstream only')}</button>` : ''}<button class="btn solid" type="button" data-act="probe">${L('Probe from here', 'Probe from here')}</button></div></div>`);
     } else {
-      const names = (ids) => ids.map((id) => nodeById(id)?.label ?? id).join(L('、', ', '));
-      parts.push(`<div class="section flowrow">${ups.length ? `<button class="btn solid" type="button" data-act="up" title="${L('只看上游：', 'Upstream only: ')}${esc(names(ups))}">${L('上游', 'Upstream')} <span class="num">${ups.length}</span></button>` : ''}${downs.length ? `<button class="btn solid" type="button" data-act="down" title="${L('只看下游：', 'Downstream only: ')}${esc(names(downs))}">${L('下游', 'Downstream')} <span class="num">${downs.length}</span></button>` : ''}<button class="btn solid" type="button" data-act="probe">${L('从这里探路', 'Probe from here')}</button></div>`);
+      const names = (ids) => ids.map((id) => nodeById(id)?.label ?? id).join(L(', ', ', '));
+      parts.push(`<div class="section flowrow">${ups.length ? `<button class="btn solid" type="button" data-act="up" title="${L('Upstream only: ', 'Upstream only: ')}${esc(names(ups))}">${L('Upstream', 'Upstream')} <span class="num">${ups.length}</span></button>` : ''}${downs.length ? `<button class="btn solid" type="button" data-act="down" title="${L('Downstream only: ', 'Downstream only: ')}${esc(names(downs))}">${L('Downstream', 'Downstream')} <span class="num">${downs.length}</span></button>` : ''}<button class="btn solid" type="button" data-act="probe">${L('Probe from here', 'Probe from here')}</button></div>`);
     }
   }
   const src = (n.sources ?? []).find((s) => s.verified && s.snippet);
@@ -1605,10 +1605,10 @@ function cardHtml(n) {
     const file = src.path.split('/').pop();
     const l0 = src.lines?.[0] ?? 1; const l1 = src.lines?.[1] ?? l0;
     if (S.cardExpanded) {
-      parts.push(`<div class="section"><h3>${L('源码', 'Source')}</h3><div class="src-file"><span class="f">${esc(src.path)}</span><span class="muted">${L(`第 ${l0}–${l1} 行`, `lines ${l0}–${l1}`)}</span></div>${codeBlock(src, l0)}
-        <div class="acts"><button class="btn solid" type="button" data-act="repo">${icon('link', 'sm')}${L('在仓库中打开', 'Open in repository')}</button><button class="btn solid" type="button" data-act="copy-src">${icon('copy', 'sm')}${L('复制代码', 'Copy code')}</button></div></div>`);
+      parts.push(`<div class="section"><h3>${L('Source', 'Source')}</h3><div class="src-file"><span class="f">${esc(src.path)}</span><span class="muted">${L(`lines ${l0}–${l1}`, `lines ${l0}–${l1}`)}</span></div>${codeBlock(src, l0)}
+        <div class="acts"><button class="btn solid" type="button" data-act="repo">${icon('link', 'sm')}${L('Open in repository', 'Open in repository')}</button><button class="btn solid" type="button" data-act="copy-src">${icon('copy', 'sm')}${L('Copy code', 'Copy code')}</button></div></div>`);
     } else {
-      parts.push(`<details class="section src-peek"${S.srcPeek ? ' open' : ''}><summary class="src-file"><span class="f">${esc(file)}</span><span class="muted">${L(`第 ${l0}–${l1} 行`, `lines ${l0}–${l1}`)}</span>${src.symbol ? `<span class="muted">${esc(src.symbol)}</span>` : ''}</summary>${codeBlock(src, l0, 3)}</details>`);
+      parts.push(`<details class="section src-peek"${S.srcPeek ? ' open' : ''}><summary class="src-file"><span class="f">${esc(file)}</span><span class="muted">${L(`lines ${l0}–${l1}`, `lines ${l0}–${l1}`)}</span>${src.symbol ? `<span class="muted">${esc(src.symbol)}</span>` : ''}</summary>${codeBlock(src, l0, 3)}</details>`);
     }
   }
   return parts.join('');
@@ -1618,8 +1618,8 @@ function openCard(id) {
   const card = $('card');
   $('card-body').innerHTML = cardHtml(n);
   $('card-foot').innerHTML = S.cardExpanded
-    ? `<span class="small">${L('按 Esc 收回', 'Esc to collapse')}</span><button class="btn" type="button" data-act="collapse">${icon('collapse', 'sm')}${L('收回', 'Collapse')}</button>`
-    : `<span class="small">${(n.sources ?? []).some((s) => s.snippet) ? L('展开看完整源码', 'Full source in the side panel') : L('展开成整高面板', 'More in the side panel')}</span><button class="btn" type="button" data-act="expand" aria-keyshortcuts="Enter">${icon('expand', 'sm')}${L('展开', 'Expand')} <kbd>Enter</kbd></button>`;
+    ? `<span class="small">${L('Esc to collapse', 'Esc to collapse')}</span><button class="btn" type="button" data-act="collapse">${icon('collapse', 'sm')}${L('Collapse', 'Collapse')}</button>`
+    : `<span class="small">${(n.sources ?? []).some((s) => s.snippet) ? L('Full source in the side panel', 'Full source in the side panel') : L('More in the side panel', 'More in the side panel')}</span><button class="btn" type="button" data-act="expand" aria-keyshortcuts="Enter">${icon('expand', 'sm')}${L('Expand', 'Expand')} <kbd>Enter</kbd></button>`;
   card.setAttribute('aria-labelledby', 'card-title');
   card.classList.add('open');
   card.classList.toggle('expanded', S.cardExpanded);
@@ -1729,7 +1729,7 @@ $('card').addEventListener('click', (e) => {
   else if (act === 'probe') { const a = S.sel; setTool('probe'); probePick(a); }
   else if (act === 'repo') openSource((nodeById(S.sel).sources ?? []).find((x) => x.snippet));
   else if (act === 'drill') drillInto(S.sel);
-  else if (act === 'copy-src') { const src = nodeById(S.sel).sources.find((s) => s.snippet); copyText(src.snippet).then((ok) => (ok ? toast(L('已复制代码', 'Code copied'), src.path) : toast(L('没能复制代码', 'Could not copy the code'), L('浏览器没有允许写入剪贴板，可以在源码里选中后手动复制。', 'The browser did not allow clipboard access. Select the code and copy it by hand.')))); }
+  else if (act === 'copy-src') { const src = nodeById(S.sel).sources.find((s) => s.snippet); copyText(src.snippet).then((ok) => (ok ? toast(L('Code copied', 'Code copied'), src.path) : toast(L('Could not copy the code', 'Could not copy the code'), L('The browser did not allow clipboard access. Select the code and copy it by hand.', 'The browser did not allow clipboard access. Select the code and copy it by hand.')))); }
 });
 
 function showReach(id, dir) {
@@ -1739,7 +1739,7 @@ function showReach(id, dir) {
   while (q.length) { const cur = q.shift(); for (const s of table[cur] ?? []) { edges.add(s.edgeId); const nx = dir === 'upstream' ? s.from : s.to; if (!seen.has(nx)) { seen.add(nx); q.push(nx); } } }
   S.reach = { nodes: [...seen], edges: [...edges], dir };
   applyFocus();
-  setHint(L(`${dir === 'upstream' ? '上游' : '下游'}：${seen.size - 1} 个节点，${edges.size} 条连线`, `${dir === 'upstream' ? 'Upstream' : 'Downstream'}: ${seen.size - 1} nodes, ${edges.size} edges`), L('清除', 'Clear'), () => { S.reach = null; applyFocus(); setHint(); });
+  setHint(L(`${dir === 'upstream' ? 'Upstream' : 'Downstream'}: ${seen.size - 1} nodes, ${edges.size} edges`, `${dir === 'upstream' ? 'Upstream' : 'Downstream'}: ${seen.size - 1} nodes, ${edges.size} edges`), L('Clear', 'Clear'), () => { S.reach = null; applyFocus(); setHint(); });
 }
 
 // ------------------------------------------------------ tip on hover --
@@ -1785,9 +1785,9 @@ function setView(id) {
   $('view-select-t').textContent = v.label;
   applyFocus();
   if (v.focus.length) zoomToIds(v.focus, 1.4); else fitNow();
-  setHint(v.note ? `${v.label}：${v.note}` : null);
+  setHint(v.note ? `${v.label}: ${v.note}` : null);
   if (S.presenting) $('pr-view').textContent = v.label;
-  announce(L(`视角：${v.label}`, `View: ${v.label}`));
+  announce(L(`View: ${v.label}`, `View: ${v.label}`));
 }
 $('view-tabs').addEventListener('click', (e) => { const b = e.target.closest('[data-view]'); if (b) setView(b.dataset.view); });
 
@@ -1808,20 +1808,20 @@ function setTool(tool) {
   $('tool-lens').setAttribute('aria-pressed', String(S.tool === 'lens'));
   $('table').classList.toggle('probing', S.tool === 'probe');
   $('viewbar').dataset.tool = S.tool ?? '';
-  if (S.tool === 'probe') { S.sel = null; closeCard(); setHint(L('探针：点选起点', 'Probe: pick a start node'), L('退出', 'Exit'), () => setTool(null)); }
+  if (S.tool === 'probe') { S.sel = null; closeCard(); setHint(L('Probe: pick a start node', 'Probe: pick a start node'), L('Exit', 'Exit'), () => setTool(null)); }
   else if (S.tool === 'lens') openLens();
   else setHint();
   applyFocus();
 }
 function probePick(id) {
   const p = S.probe; if (!p) return;
-  if (!p.a || p.path) { S.probe = { a: id, b: null, path: null }; setHint(L(`已选起点「${nodeById(id).label}」，再点选终点`, `Start: ${nodeById(id).label}. Now pick the end node`), L('退出', 'Exit'), () => setTool(null)); applyFocus(); return; }
+  if (!p.a || p.path) { S.probe = { a: id, b: null, path: null }; setHint(L(`Start: ${nodeById(id).label}. Now pick the end node`, `Start: ${nodeById(id).label}. Now pick the end node`), L('Exit', 'Exit'), () => setTool(null)); applyFocus(); return; }
   p.b = id;
   const path = findPath(p.a, p.b) ?? findPath(p.b, p.a) ?? findPath(p.a, p.b, true);
-  if (!path) { setHint(L(`「${nodeById(p.a).label}」和「${nodeById(id).label}」之间没有通路`, `No path between ${nodeById(p.a).label} and ${nodeById(id).label}`), L('重新选', 'Pick again'), () => { S.probe = { a: null, b: null, path: null }; setHint(L('探针：点选起点', 'Probe: pick a start node'), L('退出', 'Exit'), () => setTool(null)); applyFocus(); }); S.probe = { a: null, b: null, path: null }; applyFocus(); return; }
+  if (!path) { setHint(L(`No path between ${nodeById(p.a).label} and ${nodeById(id).label}`, `No path between ${nodeById(p.a).label} and ${nodeById(id).label}`), L('Pick again', 'Pick again'), () => { S.probe = { a: null, b: null, path: null }; setHint(L('Probe: pick a start node', 'Probe: pick a start node'), L('Exit', 'Exit'), () => setTool(null)); applyFocus(); }); S.probe = { a: null, b: null, path: null }; applyFocus(); return; }
   p.path = path;
   applyFocus();
-  setHint(L(`从「${nodeById(path.nodes[0]).label}」到「${nodeById(path.nodes.at(-1)).label}」，经过 ${path.edges.length} 段连线`, `From ${nodeById(path.nodes[0]).label} to ${nodeById(path.nodes.at(-1)).label} over ${path.edges.length} edges`), L('重新选', 'Pick again'), () => { S.probe = { a: null, b: null, path: null }; setHint(L('探针：点选起点', 'Probe: pick a start node'), L('退出', 'Exit'), () => setTool(null)); applyFocus(); });
+  setHint(L(`From ${nodeById(path.nodes[0]).label} to ${nodeById(path.nodes.at(-1)).label} over ${path.edges.length} edges`, `From ${nodeById(path.nodes[0]).label} to ${nodeById(path.nodes.at(-1)).label} over ${path.edges.length} edges`), L('Pick again', 'Pick again'), () => { S.probe = { a: null, b: null, path: null }; setHint(L('Probe: pick a start node', 'Probe: pick a start node'), L('Exit', 'Exit'), () => setTool(null)); applyFocus(); });
   playAlong(path.nodes);
 }
 function findPath(a, b, undirected = false) {
@@ -1852,7 +1852,7 @@ function openLens() {
   pop.dataset.mode = 'lens';
   placePop(pop, $('tool-lens'));
   pop.classList.add('open');
-  setHint(L('透镜：选一种角色，只看这一类', 'Lens: pick a role to see only that kind'), L('退出', 'Exit'), () => setTool(null));
+  setHint(L('Lens: pick a role to see only that kind', 'Lens: pick a role to see only that kind'), L('Exit', 'Exit'), () => setTool(null));
 }
 function placePop(pop, anchor) {
   const a = anchor.getBoundingClientRect();
@@ -1866,11 +1866,11 @@ $('lens-pop').addEventListener('click', (e) => {
   for (const r of $('lens-pop').children) r.setAttribute('aria-pressed', String(r.dataset.role === S.lens));
   applyFocus();
   const n = graph().nodes.filter((x) => x.role === S.lens).length;
-  setHint(S.lens ? L(`透镜：${roleName(S.lens)}（${n} 个）`, `Lens: ${roleName(S.lens)} (${n})`) : L('透镜：选一种角色，只看这一类', 'Lens: pick a role to see only that kind'), L('退出', 'Exit'), () => setTool(null));
+  setHint(S.lens ? L(`Lens: ${roleName(S.lens)} (${n})`, `Lens: ${roleName(S.lens)} (${n})`) : L('Lens: pick a role to see only that kind', 'Lens: pick a role to see only that kind'), L('Exit', 'Exit'), () => setTool(null));
 });
 $('tool-probe').onclick = () => setTool('probe');
 
-// 连线流光 is on unless the system asks for reduced motion; once the reader
+// Edge flow is on unless the system asks for reduced motion; once the reader
 // switches it (button, M, command palette) the choice is remembered.
 const FLOW_KEY = 'fs-reader-flow';
 const flowDefault = () => !reduced();
@@ -1882,7 +1882,7 @@ function setFlow(on, { remember = true, quiet = false } = {}) {
   b.classList.toggle('on', S.flow);
   b.setAttribute('aria-checked', String(S.flow));
   flowSync();
-  if (!quiet) announce(S.flow ? L('连线流光已开启', 'Edge flow on') : L('连线流光已关闭', 'Edge flow off'));
+  if (!quiet) announce(S.flow ? L('Edge flow on', 'Edge flow on') : L('Edge flow off', 'Edge flow off'));
 }
 $('tool-flow').onclick = () => setFlow(!S.flow);
 // Follow the system setting until the reader has chosen.
@@ -1950,19 +1950,19 @@ function sizeText(c = S.combo) {
 function updateChrome(animate) {
   const g = graph();
   $('tb-name').textContent = S.fig.title;
-  document.title = L(`${S.fig.title}，Figure Studio`, `${S.fig.title}, Figure Studio`);
+  document.title = L(`${S.fig.title}, Figure Studio`, `${S.fig.title}, Figure Studio`);
   // Up goes to the parent figure, or from a large figure to its overview, and
   // from the overview to the full figure.
   const up = S.fig === ROOT && overviewHere() ? OVERVIEW : S.fig.parent;
   $('tb-up').hidden = !up;
   $('tb-up-t').textContent = up?.title ?? '';
-  $('tb-up').title = up ? (up === OVERVIEW ? L('看分组概览', 'See the grouped overview') : S.fig === OVERVIEW ? L(`看完整的「${up.title}」`, `See the full ${up.title}`) : L(`回到「${up.title}」`, `Back to ${up.title}`)) : '';
+  $('tb-up').title = up ? (up === OVERVIEW ? L('See the grouped overview', 'See the grouped overview') : S.fig === OVERVIEW ? L(`See the full ${up.title}`, `See the full ${up.title}`) : L(`Back to ${up.title}`, `Back to ${up.title}`)) : '';
   const rev = (g.repository ?? ROOT.graph.repository)?.revision;
   $('tb-rev').hidden = !rev;
   $('tb-rev').textContent = rev ? rev.slice(0, 7) : '';
-  $('tb-rev').title = rev ? L(`已核验源码的提交 ${rev.slice(0, 7)}，点按打开仓库`, `Source verified at commit ${rev.slice(0, 7)}. Click to open the repository`) : '';
+  $('tb-rev').title = rev ? L(`Source verified at commit ${rev.slice(0, 7)}. Click to open the repository`, `Source verified at commit ${rev.slice(0, 7)}. Click to open the repository`) : '';
   $('tb-medium').textContent = mediumShort(S.combo.medium);
-  $('titleblock').title = L(`${g.nodes.length} 个节点，${g.edges.length} 条连线`, `${g.nodes.length} nodes, ${g.edges.length} edges`);
+  $('titleblock').title = L(`${g.nodes.length} nodes, ${g.edges.length} edges`, `${g.nodes.length} nodes, ${g.edges.length} edges`);
   updateReadout(animate);
   // Quality mark next to the scale bar only when a check fails.
   const items = qualityItems();
@@ -1971,8 +1971,8 @@ function updateChrome(animate) {
   qm.classList.toggle('on', errs > 0);
   qm.classList.toggle('err', errs > 0);
   $('quality-n').textContent = errs ? String(errs) : '';
-  qm.setAttribute('aria-label', errs ? L(`质量检查：${errs} 项需要处理`, `Checks: ${errs} to fix`) : L('质量检查', 'Checks'));
-  qm.title = errs ? L(`这个版面下有 ${errs} 项需要处理`, `${errs} ${errs === 1 ? 'issue' : 'issues'} to fix for this format`) : '';
+  qm.setAttribute('aria-label', errs ? L(`Checks: ${errs} to fix`, `Checks: ${errs} to fix`) : L('Checks', 'Checks'));
+  qm.title = errs ? L(`${errs} ${errs === 1 ? 'issue' : 'issues'} to fix for this format`, `${errs} ${errs === 1 ? 'issue' : 'issues'} to fix for this format`) : '';
   positionCardsToggle();
   $('minimap').style.display = '';
   syncSide();
@@ -1998,7 +1998,7 @@ function updateReadout(animate = false) {
     ruler.querySelectorAll('line')[2].setAttribute('x2', String(w));
     $('ruler-t').textContent = `${L} mm`;
   }
-  $('readout').setAttribute('aria-label', fixed ? L(`样张 ${sizeText()}，缩放 ${pct}`, `Sheet ${sizeText()}, zoom ${pct}`) : L(`缩放 ${pct}`, `Zoom ${pct}`));
+  $('readout').setAttribute('aria-label', fixed ? L(`Sheet ${sizeText()}, zoom ${pct}`, `Sheet ${sizeText()}, zoom ${pct}`) : L(`Zoom ${pct}`, `Zoom ${pct}`));
 }
 // The scale readout rolls to its new value, digit by digit.
 function setRoll(el, text, animate) {
@@ -2026,10 +2026,10 @@ function buildCards() {
   const cards = graph().cards ?? [];
   const t = $('cards-toggle');
   t.classList.toggle('on', cards.length > 0);
-  t.innerHTML = `${icon('page', 'sm')}${L(`这张图的结论（${cards.length}）`, `Takeaways (${cards.length})`)}`;
+  t.innerHTML = `${icon('page', 'sm')}${L(`Takeaways (${cards.length})`, `Takeaways (${cards.length})`)}`;
   t.setAttribute('aria-expanded', 'false');
   $('cards-sheet').classList.remove('open');
-  $('cards-sheet').innerHTML = `<h3>${L('这张图的结论', 'Takeaways')}</h3>${cards.map((c) => `<div class="card-item"><b>${esc(c.title)}</b><p>${esc(c.body)}</p></div>`).join('')}`;
+  $('cards-sheet').innerHTML = `<h3>${L('Takeaways', 'Takeaways')}</h3>${cards.map((c) => `<div class="card-item"><b>${esc(c.title)}</b><p>${esc(c.body)}</p></div>`).join('')}`;
   positionCardsToggle();
 }
 function positionCardsToggle() {
@@ -2042,7 +2042,7 @@ $('cards-toggle').onclick = () => {
   $('cards-sheet').classList.toggle('open', open);
   $('cards-toggle').setAttribute('aria-expanded', String(open));
 };
-$('tb-rev').onclick = () => { const r = ROOT.graph.repository; const u = repoUrl(r); if (u) window.open(u, '_blank', 'noopener'); else if (r) toast(L(`已核验源码的提交 ${r.revision.slice(0, 7)}`, `Source verified at commit ${r.revision.slice(0, 7)}`), r.url); };
+$('tb-rev').onclick = () => { const r = ROOT.graph.repository; const u = repoUrl(r); if (u) window.open(u, '_blank', 'noopener'); else if (r) toast(L(`Source verified at commit ${r.revision.slice(0, 7)}`, `Source verified at commit ${r.revision.slice(0, 7)}`), r.url); };
 $('tb-up').onclick = () => drillOut();
 // A link to the verified revision, when the repository is a public web address.
 function repoUrl(r, src = null) {
@@ -2055,7 +2055,7 @@ function repoUrl(r, src = null) {
 function openSource(src) {
   const u = src?.href ?? repoUrl(ROOT.graph.repository, src);
   if (u) window.open(u, '_blank', 'noopener');
-  else toast(L('这段源码没有可以打开的仓库地址', 'This source has no repository address to open'), src ? src.path : '');
+  else toast(L('This source has no repository address to open', 'This source has no repository address to open'), src ? src.path : '');
 }
 
 // -------------------------------------------------------------- minimap --
@@ -2078,7 +2078,7 @@ function updateMinimap(rebuild = false) {
 function setMinimap(on) {
   $('minimap').classList.toggle('expanded', on);
   $('mm-toggle').setAttribute('aria-expanded', String(on));
-  $('mm-toggle').setAttribute('aria-label', on ? L('收起小地图', 'Hide minimap') : L('展开小地图', 'Show minimap'));
+  $('mm-toggle').setAttribute('aria-label', on ? L('Hide minimap', 'Hide minimap') : L('Show minimap', 'Show minimap'));
   updateMinimapView();
 }
 function updateMinimapView() {
@@ -2149,11 +2149,11 @@ function thumbHtml(id) {
   const cur = id === S.style;
   const fail = c && c.status === 'fail';
   const isRec = id === ROOT.recommended.style;
-  const na = L('这个页面只能看已经排好的组合，换画风请用命令行', 'This page only shows combinations made at build time; use the command line for others');
-  return `<button class="thumb${can ? '' : ' na'}" type="button" data-style="${esc(id)}" aria-pressed="${cur}" aria-label="${esc(styleName(id))}${isRec ? L('，推荐', ', recommended') : ''}${cur ? L('，当前', ', current') : ''}${fail ? L('，这个版面下有问题需要处理', ', has issues for this format') : ''}"${can ? '' : ` title="${na}"`}>
+  const na = L('This page only shows combinations made at build time; use the command line for others', 'This page only shows combinations made at build time; use the command line for others');
+  return `<button class="thumb${can ? '' : ' na'}" type="button" data-style="${esc(id)}" aria-pressed="${cur}" aria-label="${esc(styleName(id))}${isRec ? L(', recommended', ', recommended') : ''}${cur ? L(', current', ', current') : ''}${fail ? L(', has issues for this format', ', has issues for this format') : ''}"${can ? '' : ` title="${na}"`}>
     <span class="pic${c ? '' : ' placeholder'}"><img alt="" data-src="${c ? `combo:${key}` : `style:${id}`}"></span>
-    ${fail ? `<span class="fail" title="${L('这个版面下有问题需要处理', 'Has issues for this format')}"></span>` : ''}
-    <span class="cap">${esc(styleName(id))}${isRec ? `<span class="rec">${L('推荐', 'Recommended')}</span>` : ''}<span class="id">${esc(id)}</span></span></button>`;
+    ${fail ? `<span class="fail" title="${L('Has issues for this format', 'Has issues for this format')}"></span>` : ''}
+    <span class="cap">${esc(styleName(id))}${isRec ? `<span class="rec">${L('Recommended', 'Recommended')}</span>` : ''}<span class="id">${esc(id)}</span></span></button>`;
 }
 // A thumbnail whose proof just arrived from the background lane.
 function hydrateThumb(style) {
@@ -2168,8 +2168,8 @@ function hydrateThumb(style) {
   img.dataset.src = `combo:${key}`;
   imgUrl('combo', key).then((u) => { img.src = u; });
   if (c.status === 'fail' && !btn.querySelector('.fail')) {
-    btn.insertAdjacentHTML('beforeend', `<span class="fail" title="${L('这个版面下有问题需要处理', 'Has issues for this format')}"></span>`);
-    btn.setAttribute('aria-label', `${btn.getAttribute('aria-label')}${L('，这个版面下有问题需要处理', ', has issues for this format')}`);
+    btn.insertAdjacentHTML('beforeend', `<span class="fail" title="${L('Has issues for this format', 'Has issues for this format')}"></span>`);
+    btn.setAttribute('aria-label', `${btn.getAttribute('aria-label')}${L(', has issues for this format', ', has issues for this format')}`);
   }
 }
 function outlineSvg(mid) {
@@ -2192,15 +2192,15 @@ function mediumSize(mid) {
   const m = mediumOf(mid);
   const toMm = (v) => Math.round(m.unit === 'pt' ? v * 25.4 / 72 : v);
   const inch = (v) => (v / 72).toFixed(2).replace(/\.?0+$/, '');
-  if (m.unbounded) return L(`${m.width} px 宽，不限高`, `${m.width} px wide, any height`);
-  if (m.page) return L(`页面 ${inch(m.page.w)} × ${inch(m.page.h)} 英寸`, `Page ${inch(m.page.w)} × ${inch(m.page.h)} in`);
+  if (m.unbounded) return L(`${m.width} px wide, any height`, `${m.width} px wide, any height`);
+  if (m.page) return L(`Page ${inch(m.page.w)} × ${inch(m.page.h)} in`, `Page ${inch(m.page.w)} × ${inch(m.page.h)} in`);
   if (m.canvas) return `${m.canvas.w} × ${m.canvas.h} px`;
-  if (m.unit === 'pt') return L(`${toMm(m.width)} mm 宽${m.maxHeight ? `，最高 ${toMm(m.maxHeight)} mm` : ''}`, `${toMm(m.width)} mm wide${m.maxHeight ? `, up to ${toMm(m.maxHeight)} mm tall` : ''}`);
-  return L(`${m.width} px 宽${m.maxHeight ? `，最高 ${m.maxHeight} px` : ''}`, `${m.width} px wide${m.maxHeight ? `, up to ${m.maxHeight} px tall` : ''}`);
+  if (m.unit === 'pt') return L(`${toMm(m.width)} mm wide${m.maxHeight ? `, up to ${toMm(m.maxHeight)} mm tall` : ''}`, `${toMm(m.width)} mm wide${m.maxHeight ? `, up to ${toMm(m.maxHeight)} mm tall` : ''}`);
+  return L(`${m.width} px wide${m.maxHeight ? `, up to ${m.maxHeight} px tall` : ''}`, `${m.width} px wide${m.maxHeight ? `, up to ${m.maxHeight} px tall` : ''}`);
 }
 function stepText(i, n) {
   const label = i ? nodeById(order()[i - 1])?.label ?? '' : '';
-  return L(`第 ${i} 步，共 ${n} 步${label ? `：${label}` : ''}`, `Step ${i} of ${n}${label ? `: ${label}` : ''}`);
+  return L(`Step ${i} of ${n}${label ? `: ${label}` : ''}`, `Step ${i} of ${n}${label ? `: ${label}` : ''}`);
 }
 function renderPanel() {
   const rec = S.fig.recommended;
@@ -2220,7 +2220,7 @@ function renderPanel() {
     return `<div class="mgroup" data-group="${g}" data-open="${open}"><button class="gh" type="button" aria-expanded="${open}">${icon('chev', 'sm')}${label}<span class="n">${ids.length}</span></button>
       <div class="mlist">${ids.map((id) => {
         const avail = canMake(S.style, id);
-        return `<button class="mrow${avail ? '' : ' na'}" type="button" data-medium="${esc(id)}" aria-pressed="${id === S.medium}"${avail ? '' : ` title="${L('这个页面只能看已经排好的组合', 'This page only shows combinations made at build time')}"`}><span class="outline" aria-hidden="true">${outlineSvg(id)}</span><span class="mtext"><span class="mname">${esc(mediumName(id))}</span><span class="msize">${esc(mediumSize(id))}</span></span></button>`;
+        return `<button class="mrow${avail ? '' : ' na'}" type="button" data-medium="${esc(id)}" aria-pressed="${id === S.medium}"${avail ? '' : ` title="${L('This page only shows combinations made at build time', 'This page only shows combinations made at build time')}"`}><span class="outline" aria-hidden="true">${outlineSvg(id)}</span><span class="mtext"><span class="mname">${esc(mediumName(id))}</span><span class="msize">${esc(mediumSize(id))}</span></span></button>`;
       }).join('')}</div></div>`;
   }).join('');
   const noWorker = !canSolve();
@@ -2228,41 +2228,41 @@ function renderPanel() {
     <div class="psec" id="ps-current">
       <div class="current">
         <span>${esc(styleName(S.style))} <span class="id">${esc(S.style)}</span></span>
-        ${isRec ? `<span class="small">${L('推荐', 'Recommended')}</span>` : `<button class="btn solid" type="button" data-act="back" style="height:28px;font-size:12px">${icon('back', 'sm')}${L('回到推荐', 'Back to recommended')}</button>`}
-        <span class="k">${esc(mediumName(S.medium))}${L('，', ', ')}${esc(sizeText())}</span>
+        ${isRec ? `<span class="small">${L('Recommended', 'Recommended')}</span>` : `<button class="btn solid" type="button" data-act="back" style="height:28px;font-size:12px">${icon('back', 'sm')}${L('Back to recommended', 'Back to recommended')}</button>`}
+        <span class="k">${esc(mediumName(S.medium))}${L(', ', ', ')}${esc(sizeText())}</span>
       </div>
-      <div class="status-line" id="status-line"><span class="t" id="status-t"></span><button class="btn solid" type="button" data-act="cancel">${L('取消', 'Cancel')}</button></div>
-      ${noWorker ? `<div class="notice">${RT?.reason === 'no-engine' ? L('这个页面是浏览版，没有内嵌排版引擎，这里只有生成时排好的组合。换画风请用命令行：', 'This page is browse-only, with no layout engine, so only the combinations made at build time are here. Change the style on the command line:') : L('这个浏览器不能在后台重排，这里只保留生成时已有的组合。换画风请用命令行：', 'This browser cannot lay out in the background, so only the combinations made at build time are here. Change the style on the command line:')}<div style="margin-top:6px"><button class="btn solid" type="button" data-act="copy" style="height:28px;font-size:12px">${icon('copy', 'sm')}${L('复制参数', 'Copy command')}</button></div></div>` : ''}
+      <div class="status-line" id="status-line"><span class="t" id="status-t"></span><button class="btn solid" type="button" data-act="cancel">${L('Cancel', 'Cancel')}</button></div>
+      ${noWorker ? `<div class="notice">${RT?.reason === 'no-engine' ? L('This page is browse-only, with no layout engine, so only the combinations made at build time are here. Change the style on the command line:', 'This page is browse-only, with no layout engine, so only the combinations made at build time are here. Change the style on the command line:') : L('This browser cannot lay out in the background, so only the combinations made at build time are here. Change the style on the command line:', 'This browser cannot lay out in the background, so only the combinations made at build time are here. Change the style on the command line:')}<div style="margin-top:6px"><button class="btn solid" type="button" data-act="copy" style="height:28px;font-size:12px">${icon('copy', 'sm')}${L('Copy command', 'Copy command')}</button></div></div>` : ''}
     </div>
     <div class="psec">
-      <h3>${L('打样册', 'Proof book')}<span class="aside">${esc(L(`${cj('适合', mediumShort(S.medium), '的')} ${suited.length} 种`, `${suited.length} suited to ${mediumShort(S.medium)}`))}</span></h3>
+      <h3>${L('Proof book', 'Proof book')}<span class="aside">${esc(L(`${suited.length} suited to ${mediumShort(S.medium)}`, `${suited.length} suited to ${mediumShort(S.medium)}`))}</span></h3>
       <div class="book" id="book">${suited.map(thumbHtml).join('')}</div>
-      <button class="btn quiet more-toggle" type="button" data-act="more" aria-expanded="${S.moreStyles}">${icon('chev', 'sm')}${L(`更多画风（${more.length}）`, `More styles (${more.length})`)}</button>
+      <button class="btn quiet more-toggle" type="button" data-act="more" aria-expanded="${S.moreStyles}">${icon('chev', 'sm')}${L(`More styles (${more.length})`, `More styles (${more.length})`)}</button>
       ${S.moreStyles ? `<div class="book" style="margin-top:8px">${more.map(thumbHtml).join('')}</div>` : ''}
     </div>
-    <div class="psec"><h3>${L('版面', 'Format')}</h3>${groups}</div>
+    <div class="psec"><h3>${L('Format', 'Format')}</h3>${groups}</div>
     <div class="psec" id="ps-checks">
-      <h3>${L('检查', 'Inspect')}</h3>
-      <div class="ctl"><span class="lbl">${icon('ruler', 'sm')} ${L('实际尺寸', 'Actual size')}</span><button class="switch" role="switch" type="button" data-act="actual" aria-checked="${S.actual}" aria-label="${L('实际尺寸', 'Actual size')}" aria-keyshortcuts="1"></button></div>
-      ${S.actual ? `<div class="small" style="margin:-4px 0 4px">${L('按 96 dpi 屏幕换算，屏幕像素密度不同会有偏差', 'Assumes a 96 dpi screen; other pixel densities will differ')}</div>` : ''}
-      <div class="ctl" style="margin-top:4px"><span class="lbl">${icon('eye', 'sm')} ${L('色觉', 'Color vision')}</span></div>
-      <div class="seg" role="group" aria-label="${L('色觉模拟', 'Color vision simulation')}">${cvdList().map(([id, l]) => `<button type="button" data-cvd="${id}" aria-pressed="${S.cvd === id}">${l}</button>`).join('')}</div>
-      <div class="ctl"><span class="lbl">${L('并排对比', 'Side by side')}${S.cvd === 'none' ? `<span class="small">${L('，先选一种色觉', '. Pick a color vision first')}</span>` : `<span class="small">${L(`，左边正常，右边${cvdName}`, `. Normal left, ${cvdName.toLowerCase()} right`)}</span>`}</span><button class="switch" role="switch" type="button" data-act="split" aria-checked="${S.split}" aria-label="${L('并排对比', 'Side by side')}" ${S.cvd === 'none' ? 'disabled' : ''}></button></div>
-      <div class="ctl" style="margin-top:4px"><span class="lbl">${icon('steps', 'sm')} ${L('逐步显示', 'Step through')}</span><button class="switch" role="switch" type="button" data-act="steps" aria-checked="${S.steps != null}" aria-label="${L('逐步显示', 'Step through')}"></button></div>
-      ${S.steps != null ? `<input type="range" min="1" max="${nSteps}" value="${S.steps}" id="steps-range" aria-label="${L('逐步显示，第几步', 'Step')}"><div class="small" id="steps-t">${stepText(S.steps, nSteps)}</div>` : ''}
-      ${paper ? `<div class="ctl" style="margin-top:4px"><span class="lbl">${icon('page', 'sm')} ${L('放进版面看', 'Place on the page')}</span><button class="switch" role="switch" type="button" data-act="page" aria-checked="${S.pageView}" aria-label="${L('放进版面看', 'Place on the page')}"></button></div>${S.pageView ? (() => { const sp = pageSpec(S.medium); const nat = sp.name === 'paper.nature'; return `<div class="small">${L(`按${nat ? ' Nature ' : '期刊'}页面 ${sp.pageW} × ${sp.pageH} mm 绘制，栏宽 ${Math.round(sp.colW)} mm`, `Drawn on a ${nat ? 'Nature' : 'journal'} page of ${sp.pageW} × ${sp.pageH} mm, ${Math.round(sp.colW)} mm columns`)}</div>`; })() : ''}` : ''}
+      <h3>${L('Inspect', 'Inspect')}</h3>
+      <div class="ctl"><span class="lbl">${icon('ruler', 'sm')} ${L('Actual size', 'Actual size')}</span><button class="switch" role="switch" type="button" data-act="actual" aria-checked="${S.actual}" aria-label="${L('Actual size', 'Actual size')}" aria-keyshortcuts="1"></button></div>
+      ${S.actual ? `<div class="small" style="margin:-4px 0 4px">${L('Assumes a 96 dpi screen; other pixel densities will differ', 'Assumes a 96 dpi screen; other pixel densities will differ')}</div>` : ''}
+      <div class="ctl" style="margin-top:4px"><span class="lbl">${icon('eye', 'sm')} ${L('Color vision', 'Color vision')}</span></div>
+      <div class="seg" role="group" aria-label="${L('Color vision simulation', 'Color vision simulation')}">${cvdList().map(([id, l]) => `<button type="button" data-cvd="${id}" aria-pressed="${S.cvd === id}">${l}</button>`).join('')}</div>
+      <div class="ctl"><span class="lbl">${L('Side by side', 'Side by side')}${S.cvd === 'none' ? `<span class="small">${L('. Pick a color vision first', '. Pick a color vision first')}</span>` : `<span class="small">${L(`. Normal left, ${cvdName.toLowerCase()} right`, `. Normal left, ${cvdName.toLowerCase()} right`)}</span>`}</span><button class="switch" role="switch" type="button" data-act="split" aria-checked="${S.split}" aria-label="${L('Side by side', 'Side by side')}" ${S.cvd === 'none' ? 'disabled' : ''}></button></div>
+      <div class="ctl" style="margin-top:4px"><span class="lbl">${icon('steps', 'sm')} ${L('Step through', 'Step through')}</span><button class="switch" role="switch" type="button" data-act="steps" aria-checked="${S.steps != null}" aria-label="${L('Step through', 'Step through')}"></button></div>
+      ${S.steps != null ? `<input type="range" min="1" max="${nSteps}" value="${S.steps}" id="steps-range" aria-label="${L('Step', 'Step')}"><div class="small" id="steps-t">${stepText(S.steps, nSteps)}</div>` : ''}
+      ${paper ? `<div class="ctl" style="margin-top:4px"><span class="lbl">${icon('page', 'sm')} ${L('Place on the page', 'Place on the page')}</span><button class="switch" role="switch" type="button" data-act="page" aria-checked="${S.pageView}" aria-label="${L('Place on the page', 'Place on the page')}"></button></div>${S.pageView ? (() => { const sp = pageSpec(S.medium); const nat = sp.name === 'paper.nature'; return `<div class="small">${L(`Drawn on a ${nat ? 'Nature' : 'journal'} page of ${sp.pageW} × ${sp.pageH} mm, ${Math.round(sp.colW)} mm columns`, `Drawn on a ${nat ? 'Nature' : 'journal'} page of ${sp.pageW} × ${sp.pageH} mm, ${Math.round(sp.colW)} mm columns`)}</div>`; })() : ''}` : ''}
     </div>
     <div class="psec" id="ps-quality">
-      <h3>${L('质量检查', 'Checks')}</h3>
-      ${items.length ? `<button class="qsum" type="button" data-act="qtoggle" aria-expanded="${S.qOpen}">${icon('chev', 'sm chev')}<span>${errs ? `<span style="color:var(--red)">${L(`${errs} 项需要处理`, `${errs} to fix`)}</span>` : ''}${errs && warns ? L('，', ', ') : ''}${warns ? L(`${warns} 项提醒`, `${warns} ${warns === 1 ? 'note' : 'notes'}`) : ''}</span></button>
-        ${S.qOpen ? `<ul class="qlist">${items.map((it, i) => `<li><button class="qitem ${it.sev === 'error' ? 'err' : 'warn'}" type="button" data-q="${i}" aria-pressed="${S.qActive === i}"><svg class="i qm" aria-hidden="true"><use href="#i-${it.sev === 'error' ? 'proofmark' : 'warnmark'}"/></svg><span><span class="qt">${esc(it.t)}</span><span class="qf">${esc(it.f)}</span><span class="qg">${it.sev === 'error' ? L('需要处理', 'To fix') : L('提醒', 'Note')}${L('，', ', ')}${esc(gateName(it.gate))}</span></span></button></li>`).join('')}</ul>` : ''}`
-        : `<div class="qnone">${L('这个版面下没有需要处理的问题', 'Nothing to fix for this format')}</div>`}
+      <h3>${L('Checks', 'Checks')}</h3>
+      ${items.length ? `<button class="qsum" type="button" data-act="qtoggle" aria-expanded="${S.qOpen}">${icon('chev', 'sm chev')}<span>${errs ? `<span style="color:var(--red)">${L(`${errs} to fix`, `${errs} to fix`)}</span>` : ''}${errs && warns ? L(', ', ', ') : ''}${warns ? L(`${warns} ${warns === 1 ? 'note' : 'notes'}`, `${warns} ${warns === 1 ? 'note' : 'notes'}`) : ''}</span></button>
+        ${S.qOpen ? `<ul class="qlist">${items.map((it, i) => `<li><button class="qitem ${it.sev === 'error' ? 'err' : 'warn'}" type="button" data-q="${i}" aria-pressed="${S.qActive === i}"><svg class="i qm" aria-hidden="true"><use href="#i-${it.sev === 'error' ? 'proofmark' : 'warnmark'}"/></svg><span><span class="qt">${esc(it.t)}</span><span class="qf">${esc(it.f)}</span><span class="qg">${it.sev === 'error' ? L('To fix', 'To fix') : L('Note', 'Note')}${L(', ', ', ')}${esc(gateName(it.gate))}</span></span></button></li>`).join('')}</ul>` : ''}`
+        : `<div class="qnone">${L('Nothing to fix for this format', 'Nothing to fix for this format')}</div>`}
     </div>
     <div class="psec">
-      <h3>${L('复制参数', 'Copy command')}</h3>
-      <div class="small" style="margin-bottom:8px">${L('给 Agent 或终端，用同样的参数出投稿用的 PDF 和高 DPI PNG。', 'For an agent or a terminal: the same settings give the submission PDF and high-DPI PNG.')}</div>
+      <h3>${L('Copy command', 'Copy command')}</h3>
+      <div class="small" style="margin-bottom:8px">${L('For an agent or a terminal: the same settings give the submission PDF and high-DPI PNG.', 'For an agent or a terminal: the same settings give the submission PDF and high-DPI PNG.')}</div>
       <pre class="code" style="padding:8px 10px;white-space:pre-wrap;word-break:break-all">${esc(paramsText())}</pre>
-      <button class="btn solid" type="button" data-act="copy" style="margin-top:8px">${icon('copy', 'sm')}${L('复制参数', 'Copy command')}</button>
+      <button class="btn solid" type="button" data-act="copy" style="margin-top:8px">${icon('copy', 'sm')}${L('Copy command', 'Copy command')}</button>
     </div>`;
   hydrateImgs($('panel-body'));
   if (S.resolving) setStatus(S.resolving.label);
@@ -2284,7 +2284,7 @@ $('panel-body').addEventListener('click', (e) => {
   const gh = t.closest('.gh');
   if (gh) { const g = gh.parentElement.dataset.group; S.mOpen[g] = !S.mOpen[g]; gh.parentElement.dataset.open = String(S.mOpen[g]); gh.setAttribute('aria-expanded', String(S.mOpen[g])); return; }
   const cv = t.closest('[data-cvd]');
-  if (cv) { S.cvd = cv.dataset.cvd; if (S.cvd === 'none') S.split = false; applyCvd(); syncPanelChecks(); announce(L(`色觉：${cv.textContent}`, `Color vision: ${cv.textContent}`)); return; }
+  if (cv) { S.cvd = cv.dataset.cvd; if (S.cvd === 'none') S.split = false; applyCvd(); syncPanelChecks(); announce(L(`Color vision: ${cv.textContent}`, `Color vision: ${cv.textContent}`)); return; }
   const q = t.closest('[data-q]');
   if (q) { const i = +q.dataset.q; S.qActive = S.qActive === i ? null : i; syncPanelChecks(); renderOverlay(); return; }
   const act = t.closest('[data-act]')?.dataset.act;
@@ -2344,7 +2344,7 @@ function setStatus(text) {
   const line = $('status-line');
   if (line) { line.classList.toggle('on', !!text); if (text) $('status-t').textContent = text; }
   if (!S.panelOpen) {
-    if (text) setHint(text, L('取消', 'Cancel'), () => cancelResolve());
+    if (text) setHint(text, L('Cancel', 'Cancel'), () => cancelResolve());
     else if (S._hintFromStatus) setHint();
     S._hintFromStatus = !!text;
   }
@@ -2354,15 +2354,15 @@ function paramsText(style = S.style, medium = S.medium) {
   const c = S.fig.combos[keyOf(style, medium)];
   const items = c ? qualityItems(c) : [];
   const errs = items.filter((i) => i.sev === 'error').length;
-  const q = !c ? L('质量检查还没跑', 'checks not run yet') : errs ? L(`质量检查有 ${errs} 项需要处理`, `${errs} ${errs === 1 ? 'check' : 'checks'} to fix`) : items.length ? L(`质量检查通过，${items.length} 项提醒`, `checks pass with ${items.length} ${items.length === 1 ? 'note' : 'notes'}`) : L('质量检查全部通过', 'all checks pass');
-  return `${L(`画风 ${style}，版面 ${medium}，${q}。`, `Style ${style}, format ${medium}, ${q}.`)}\nfig export ${S.fig.file} --style ${style} --medium ${medium} --to pdf,svg,png`;
+  const q = !c ? L('checks not run yet', 'checks not run yet') : errs ? L(`${errs} ${errs === 1 ? 'check' : 'checks'} to fix`, `${errs} ${errs === 1 ? 'check' : 'checks'} to fix`) : items.length ? L(`checks pass with ${items.length} ${items.length === 1 ? 'note' : 'notes'}`, `checks pass with ${items.length} ${items.length === 1 ? 'note' : 'notes'}`) : L('all checks pass', 'all checks pass');
+  return `${L(`Style ${style}, format ${medium}, ${q}.`, `Style ${style}, format ${medium}, ${q}.`)}\nfig export ${S.fig.file} --style ${style} --medium ${medium} --to pdf,svg,png`;
 }
 function copyParams(style, medium, silent = false) {
   const text = paramsText(style, medium);
   return copyText(text).then((ok) => {
     if (silent) return ok;
-    if (ok) toast(L('已复制参数', 'Command copied'), L('贴给 Agent 或在终端里运行，出投稿用的 PDF 和 PNG。', 'Paste it to an agent or run it in a terminal for the submission PDF and PNG.'));
-    else toast(L('没能复制参数', 'Could not copy the command'), L(`浏览器没有允许写入剪贴板，请手动复制这行命令：${text.split('\n').pop()}`, `The browser did not allow clipboard access. Copy this command by hand: ${text.split('\n').pop()}`));
+    if (ok) toast(L('Command copied', 'Command copied'), L('Paste it to an agent or run it in a terminal for the submission PDF and PNG.', 'Paste it to an agent or run it in a terminal for the submission PDF and PNG.'));
+    else toast(L('Could not copy the command', 'Could not copy the command'), L(`The browser did not allow clipboard access. Copy this command by hand: ${text.split('\n').pop()}`, `The browser did not allow clipboard access. Copy this command by hand: ${text.split('\n').pop()}`));
     return ok;
   });
 }
@@ -2411,34 +2411,34 @@ function exportSizes() {
   const exact = pre ? { pptx: Math.floor(pre.pptxBase64.length * 3 / 4), drawio: new Blob([pre.drawioXml]).size, excal: new Blob([pre.excalidrawJson]).size } : null;
   return { dpi, pw, ph, pxScale, png: pw * ph * 0.09, pptx: exact?.pptx ?? 28000 + n * 1400 + e * 700, drawio: exact?.drawio ?? 3000 + n * 520 + e * 380, excal: exact?.excal ?? 4000 + n * 1600 + e * 900, exact: !!exact };
 }
-const exported = (file) => L(`已导出 ${file}`, `Exported ${file}`);
+const exported = (file) => L(`Exported ${file}`, `Exported ${file}`);
 // Office files follow the combination on screen: the recommended one is in the
 // page, any other is built by the background engine.
 function officeState() {
   const k = keyOf(S.combo.style, S.combo.medium);
-  if (S.fig !== ROOT) return { ok: false, why: L('Office 文件按整张图生成，回到上一层再导出', 'Office files are made for the whole figure; go back up a level to export them') };
+  if (S.fig !== ROOT) return { ok: false, why: L('Office files are made for the whole figure; go back up a level to export them', 'Office files are made for the whole figure; go back up a level to export them') };
   if (DATA.exports?.key === k) return { ok: true };
   if (canSolve()) return { ok: true };
-  return { ok: false, why: L('这个页面只带推荐组合的 Office 文件，其他组合请用命令行导出', 'This page carries Office files for the recommended combination only; export other combinations on the command line') };
+  return { ok: false, why: L('This page carries Office files for the recommended combination only; export other combinations on the command line', 'This page carries Office files for the recommended combination only; export other combinations on the command line') };
 }
 function renderExport() {
   const c = S.combo; const sz = exportSizes();
   const hasCyl = graph().nodes.some((n) => ['store', 'database', 'cache'].includes(n.kind) || ['store', 'database', 'cache'].includes(n.role));
   const office = officeState();
-  $('export-head').textContent = L(cj(styleName(c.style), '，', mediumShort(c.medium), '版面，', sizeText(c)), `${styleName(c.style)}, ${mediumShort(c.medium)}, ${sizeText(c)}`);
+  $('export-head').textContent = L(cj(`${styleName(c.style)}, `, mediumShort(c.medium), ', ', sizeText(c)), `${styleName(c.style)}, ${mediumShort(c.medium)}, ${sizeText(c)}`);
   const row = (name, desc, meta, btn, warn = '') => `<div class="xrow"><span class="xn">${name}</span><span class="xd">${desc}</span><span class="xm">${meta}</span>${btn}${warn ? `<span class="xw">${warn}</span>` : ''}</div>`;
   const b = (fmt, label, primary = false, off = false) => `<button class="btn ${primary ? 'primary' : 'solid'}" type="button" data-fmt="${fmt}"${off ? ' disabled' : ''}>${icon(fmt === 'params' ? 'copy' : 'download', 'sm')}${label}</button>`;
   const slide = mediumOf(c.medium).group === 'slide';
   // Files already in the page have an exact size; the rest are estimates.
-  const about = (b) => (sz.exact ? fmtBytes(b) : L(`约 ${fmtBytes(b)}`, `about ${fmtBytes(b)}`));
+  const about = (b) => (sz.exact ? fmtBytes(b) : L(`about ${fmtBytes(b)}`, `about ${fmtBytes(b)}`));
   const offWhy = office.ok ? '' : office.why;
   $('export-rows').innerHTML = [
-    row('SVG', L('矢量，和命令行导出的逐字节一致', 'Vector, byte-identical to the command line'), `${sizeText(c)}${L('，', ', ')}${fmtBytes(c.svgBytes)}`, b('svg', L('导出 SVG', 'Export SVG'), true)),
-    row('PNG', L(`位图，按版面的 ${sz.dpi} dpi`, `Bitmap at the format's ${sz.dpi} dpi`), L(`${sz.pw} × ${sz.ph} px，约 ${fmtBytes(sz.png)}`, `${sz.pw} × ${sz.ph} px, about ${fmtBytes(sz.png)}`), b('png', L('导出 PNG', 'Export PNG'))),
-    row('PPTX', L('形状可编辑，连线吸附', 'Editable shapes, connected edges'), L(`${slide ? '幻灯片版心' : '一页，按版心缩放'}，${about(sz.pptx)}`, `${slide ? 'Slide content area' : 'One slide, scaled to fit'}, ${about(sz.pptx)}`), b('pptx', L('导出 PPTX', 'Export PPTX'), false, !office.ok), offWhy),
-    row('draw.io', L('在 diagrams.net 里继续编辑', 'Keep editing in diagrams.net'), about(sz.drawio), b('drawio', L('导出 draw.io', 'Export draw.io'), false, !office.ok)),
-    row('Excalidraw', L('手绘白板，可以继续画', 'Hand-drawn whiteboard you can keep drawing on'), about(sz.excal), b('excalidraw', L('导出 Excalidraw', 'Export Excalidraw'), false, !office.ok), office.ok && hasCyl ? L('图里的圆柱形在 Excalidraw 里会变成矩形', 'Cylinders become rectangles in Excalidraw') : ''),
-    row('PDF', L('投稿用 PDF 由命令行生成，页面尺寸和内嵌字体按期刊要求', "Submission PDFs come from the command line, with the journal's page size and embedded fonts"), L('浏览器里做不到同样精确', 'A browser cannot match that precisely'), b('params', L('复制参数', 'Copy command'))),
+    row('SVG', L('Vector, byte-identical to the command line', 'Vector, byte-identical to the command line'), `${sizeText(c)}${L(', ', ', ')}${fmtBytes(c.svgBytes)}`, b('svg', L('Export SVG', 'Export SVG'), true)),
+    row('PNG', L(`Bitmap at the format's ${sz.dpi} dpi`, `Bitmap at the format's ${sz.dpi} dpi`), L(`${sz.pw} × ${sz.ph} px, about ${fmtBytes(sz.png)}`, `${sz.pw} × ${sz.ph} px, about ${fmtBytes(sz.png)}`), b('png', L('Export PNG', 'Export PNG'))),
+    row('PPTX', L('Editable shapes, connected edges', 'Editable shapes, connected edges'), L(`${slide ? 'Slide content area' : 'One slide, scaled to fit'}, ${about(sz.pptx)}`, `${slide ? 'Slide content area' : 'One slide, scaled to fit'}, ${about(sz.pptx)}`), b('pptx', L('Export PPTX', 'Export PPTX'), false, !office.ok), offWhy),
+    row('draw.io', L('Keep editing in diagrams.net', 'Keep editing in diagrams.net'), about(sz.drawio), b('drawio', L('Export draw.io', 'Export draw.io'), false, !office.ok)),
+    row('Excalidraw', L('Hand-drawn whiteboard you can keep drawing on', 'Hand-drawn whiteboard you can keep drawing on'), about(sz.excal), b('excalidraw', L('Export Excalidraw', 'Export Excalidraw'), false, !office.ok), office.ok && hasCyl ? L('Cylinders become rectangles in Excalidraw', 'Cylinders become rectangles in Excalidraw') : ''),
+    row('PDF', L("Submission PDFs come from the command line, with the journal's page size and embedded fonts", "Submission PDFs come from the command line, with the journal's page size and embedded fonts"), L('A browser cannot match that precisely', 'A browser cannot match that precisely'), b('params', L('Copy command', 'Copy command'))),
   ].join('');
 }
 const MAX_CANVAS = 16384; const MAX_AREA = 16384 * 16384 / 4;
@@ -2446,9 +2446,9 @@ async function exportPng(c, base) {
   const sz = exportSizes();
   let w = sz.pw; let h = sz.ph;
   if (w > MAX_CANVAS || h > MAX_CANVAS || w * h > MAX_AREA) {
-    toast(L('PNG 没有导出：图太大', 'PNG not exported: the figure is too large'),
-      L(`按 ${sz.dpi} dpi 是 ${w} × ${h} px，超过浏览器画布的上限。可以导出 SVG，或者用命令行出 PNG。`, `At ${sz.dpi} dpi it is ${w} × ${h} px, over the browser canvas limit. Export SVG instead, or make the PNG on the command line.`),
-      L('复制参数', 'Copy command'), () => copyParams());
+    toast(L('PNG not exported: the figure is too large', 'PNG not exported: the figure is too large'),
+      L(`At ${sz.dpi} dpi it is ${w} × ${h} px, over the browser canvas limit. Export SVG instead, or make the PNG on the command line.`, `At ${sz.dpi} dpi it is ${w} × ${h} px, over the browser canvas limit. Export SVG instead, or make the PNG on the command line.`),
+      L('Copy command', 'Copy command'), () => copyParams());
     return;
   }
   const img = new Image();
@@ -2459,7 +2459,7 @@ async function exportPng(c, base) {
   const ctx = cv.getContext('2d');
   ctx.fillStyle = c.paper; ctx.fillRect(0, 0, w, h);
   ctx.drawImage(img, 0, 0, w, h);
-  await new Promise((res) => cv.toBlob((blob) => { if (blob) { download(blob, `${base}.png`); toast(exported(`${base}.png`), `${w} × ${h} px`); announce(exported(`${base}.png`)); } else toast(L('PNG 没有导出', 'PNG not exported'), L('浏览器没能生成位图，可以导出 SVG，或者用命令行出 PNG。', 'The browser could not make the bitmap. Export SVG instead, or make the PNG on the command line.')); res(); }, 'image/png'));
+  await new Promise((res) => cv.toBlob((blob) => { if (blob) { download(blob, `${base}.png`); toast(exported(`${base}.png`), `${w} × ${h} px`); announce(exported(`${base}.png`)); } else toast(L('PNG not exported', 'PNG not exported'), L('The browser could not make the bitmap. Export SVG instead, or make the PNG on the command line.', 'The browser could not make the bitmap. Export SVG instead, or make the PNG on the command line.')); res(); }, 'image/png'));
 }
 async function exportFile(fmt, btn = null) {
   const c = S.combo;
@@ -2468,19 +2468,19 @@ async function exportFile(fmt, btn = null) {
   if (fmt === 'svg') { download(new Blob([c.svg], { type: 'image/svg+xml' }), `${base}.svg`); toast(exported(`${base}.svg`)); announce(exported(`${base}.svg`)); return; }
   if (fmt === 'png') { await exportPng(c, base); return; }
   const office = officeState();
-  if (!office.ok) { toast(L('没有导出', 'Not exported'), office.why, L('复制参数', 'Copy command'), () => copyParams()); return; }
+  if (!office.ok) { toast(L('Not exported', 'Not exported'), office.why, L('Copy command', 'Copy command'), () => copyParams()); return; }
   const label = btn?.innerHTML;
-  if (btn) { btn.disabled = true; btn.textContent = L('正在生成', 'Making it'); }
+  if (btn) { btn.disabled = true; btn.textContent = L('Making it', 'Making it'); }
   try {
     const file = await RT.exportFile(c.style, c.medium, fmt);
     const name = `${base}.${file.ext}`;
     download(file.blob, name);
     const hasCyl = fmt === 'excalidraw' && graph().nodes.some((n) => ['store', 'database', 'cache'].includes(n.kind) || ['store', 'database', 'cache'].includes(n.role));
-    toast(exported(name), hasCyl ? L('图里的圆柱形在 Excalidraw 里变成了矩形，已照常导出。', 'Cylinders became rectangles in Excalidraw; exported anyway.') : '');
+    toast(exported(name), hasCyl ? L('Cylinders became rectangles in Excalidraw; exported anyway.', 'Cylinders became rectangles in Excalidraw; exported anyway.') : '');
     announce(exported(name));
   } catch (err) {
     if (err?.cancelled) return;
-    toast(L(`${fmt === 'pptx' ? 'PPTX' : fmt === 'drawio' ? 'draw.io' : 'Excalidraw'} 没有导出`, `${fmt === 'pptx' ? 'PPTX' : fmt === 'drawio' ? 'draw.io' : 'Excalidraw'} not exported`), String(err?.message ?? err), L('复制参数', 'Copy command'), () => copyParams());
+    toast(L(`${fmt === 'pptx' ? 'PPTX' : fmt === 'drawio' ? 'draw.io' : 'Excalidraw'} not exported`, `${fmt === 'pptx' ? 'PPTX' : fmt === 'drawio' ? 'draw.io' : 'Excalidraw'} not exported`), String(err?.message ?? err), L('Copy command', 'Copy command'), () => copyParams());
   } finally {
     if (btn?.isConnected) { btn.disabled = false; btn.innerHTML = label; }
   }
@@ -2504,33 +2504,33 @@ function paletteItems() {
   const g = graph();
   const items = [];
   for (const id of order()) { const n = nodeById(id); items.push({ g: 'node', t: n.label, s: roleLine(n), k: `${n.id} ${n.note ?? ''}`, ic: 'node', run: () => { selectNode(n.id, { center: true }); }, peek: () => peekNode(n.id) }); }
-  for (const n of g.nodes) for (const src of n.sources ?? []) if (src.verified) items.push({ g: 'source', t: `${src.path.split('/').pop()}`, s: L(`第 ${src.lines?.[0]}–${src.lines?.[1]} 行，绑定在${n.label}`, `Lines ${src.lines?.[0]}–${src.lines?.[1]}, on ${n.label}`), k: `${src.path} ${src.symbol ?? ''}`, ic: 'source', run: () => { selectNode(n.id, { center: true }); toggleExpand(true); }, peek: () => peekNode(n.id) });
+  for (const n of g.nodes) for (const src of n.sources ?? []) if (src.verified) items.push({ g: 'source', t: `${src.path.split('/').pop()}`, s: L(`Lines ${src.lines?.[0]}–${src.lines?.[1]}, on ${n.label}`, `Lines ${src.lines?.[0]}–${src.lines?.[1]}, on ${n.label}`), k: `${src.path} ${src.symbol ?? ''}`, ic: 'source', run: () => { selectNode(n.id, { center: true }); toggleExpand(true); }, peek: () => peekNode(n.id) });
   for (const v of g.views ?? []) items.push({ g: 'view', t: v.label, s: v.note ?? '', k: v.id, ic: 'views', run: () => setView(v.id) });
   for (const id of Object.keys(DATA.styles)) items.push({ g: 'style', t: styleName(id), s: id, k: `${DATA.styles[id].family ?? ''} ${DATA.styles[id].name ?? ''} ${DATA.styles[id].nameEn ?? ''}`, ic: 'adjust', run: () => commit(id, S.medium), prev: { kind: 'style', id } });
   for (const id of Object.keys(DATA.mediums)) items.push({ g: 'medium', t: mediumName(id), s: id, k: `${mediumSize(id)} ${DATA.mediums[id].name ?? ''} ${DATA.mediums[id].nameEn ?? ''}`, ic: 'page', run: () => commit(S.style, id), prev: { kind: 'medium', id } });
   const base = S.fig.base || 'figure';
   const A = (t, s, run, ic = 'cmd', k = '') => items.push({ g: 'action', t, s, run, ic, k });
-  A(L('导出 SVG', 'Export SVG'), `${base}.svg`, () => exportFile('svg'), 'export');
-  A(L('导出 PNG', 'Export PNG'), `${base}.png`, () => exportFile('png'), 'export');
-  A(L('导出 PPTX', 'Export PPTX'), `${base}.pptx`, () => exportFile('pptx'), 'export', 'powerpoint');
-  A(L('导出 draw.io', 'Export draw.io'), `${base}.drawio`, () => exportFile('drawio'), 'export');
-  A(L('导出 Excalidraw', 'Export Excalidraw'), `${base}.excalidraw`, () => exportFile('excalidraw'), 'export');
-  A(L('复制参数', 'Copy command'), L('给 Agent 或终端', 'For an agent or a terminal'), () => copyParams(), 'copy', 'pdf 命令行 cli command params');
-  A(L('深色台面', 'Dark tabletop'), S.tabletop === 'dark' ? L('现在是开', 'On') : L('现在是关', 'Off'), () => setTabletop(S.tabletop === 'dark' ? 'light' : 'dark', true), 'lamp', 'dark theme 主题');
-  A(L('适应窗口', 'Fit to window'), '0', () => seeAll(), 'fit');
-  A(L('实际尺寸', 'Actual size'), '1', () => actualSize(), 'ruler');
-  A(L('调整', 'Adjust'), 'A', () => openPanel(true), 'adjust', '画风 版面 打样 style format proof');
-  A(L('演示', 'Present'), 'F', () => present(true), 'present');
-  A(L('路径探针', 'Path probe'), 'R', () => setTool('probe'), 'probe');
-  A(L('角色透镜', 'Role lens'), 'L', () => setTool('lens'), 'lens');
-  A(S.flow ? L('关闭连线流光', 'Turn edge flow off') : L('开启连线流光', 'Turn edge flow on'), 'M', () => setFlow(!S.flow), 'flow', '流光 动画 动效 flow animation motion');
-  A(L('快捷键一览', 'Keyboard shortcuts'), '?', () => openKeys(true), 'keys');
-  if ((S.style !== S.fig.recommended.style && S.style !== twinOf(S.fig.recommended.style)) || S.medium !== S.fig.recommended.medium) A(L('回到推荐', 'Back to recommended'), `${styleName(S.fig.recommended.style)}${L('，', ', ')}${mediumShort(S.fig.recommended.medium)}`, () => commit(S.fig.recommended.style, S.fig.recommended.medium), 'back');
-  if (isPaper(S.medium)) A(L('放进版面看', 'Place on the page'), L('期刊页面预览', 'Journal page preview'), () => { S.pageView = true; layoutPage(); fitNow(); syncPanelChecks(); }, 'page');
-  for (const [id, l] of cvdList().slice(1)) A(L(`色觉：${l}`, `Color vision: ${l}`), L('模拟', 'Simulate'), () => { S.cvd = id; applyCvd(); syncPanelChecks(); }, 'eye');
-  if (S.fig === ROOT && overviewHere()) A(L('分组概览', 'Grouped overview'), OVERVIEW.title, () => openOverview(), 'back');
-  else if (S.fig === OVERVIEW) A(L('看完整的图', 'See the full figure'), ROOT.title, () => drillOut(), 'back');
-  else if (S.fig.parent) A(L('回到上一层', 'Back up a level'), S.fig.parent.title, () => drillOut(), 'back');
+  A(L('Export SVG', 'Export SVG'), `${base}.svg`, () => exportFile('svg'), 'export');
+  A(L('Export PNG', 'Export PNG'), `${base}.png`, () => exportFile('png'), 'export');
+  A(L('Export PPTX', 'Export PPTX'), `${base}.pptx`, () => exportFile('pptx'), 'export', 'powerpoint');
+  A(L('Export draw.io', 'Export draw.io'), `${base}.drawio`, () => exportFile('drawio'), 'export');
+  A(L('Export Excalidraw', 'Export Excalidraw'), `${base}.excalidraw`, () => exportFile('excalidraw'), 'export');
+  A(L('Copy command', 'Copy command'), L('For an agent or a terminal', 'For an agent or a terminal'), () => copyParams(), 'copy', 'pdf cli command params');
+  A(L('Dark tabletop', 'Dark tabletop'), S.tabletop === 'dark' ? L('On', 'On') : L('Off', 'Off'), () => setTabletop(S.tabletop === 'dark' ? 'light' : 'dark', true), 'lamp', 'dark theme');
+  A(L('Fit to window', 'Fit to window'), '0', () => seeAll(), 'fit');
+  A(L('Actual size', 'Actual size'), '1', () => actualSize(), 'ruler');
+  A(L('Adjust', 'Adjust'), 'A', () => openPanel(true), 'adjust', 'style format proof');
+  A(L('Present', 'Present'), 'F', () => present(true), 'present');
+  A(L('Path probe', 'Path probe'), 'R', () => setTool('probe'), 'probe');
+  A(L('Role lens', 'Role lens'), 'L', () => setTool('lens'), 'lens');
+  A(S.flow ? L('Turn edge flow off', 'Turn edge flow off') : L('Turn edge flow on', 'Turn edge flow on'), 'M', () => setFlow(!S.flow), 'flow', 'flow animation motion');
+  A(L('Keyboard shortcuts', 'Keyboard shortcuts'), '?', () => openKeys(true), 'keys');
+  if ((S.style !== S.fig.recommended.style && S.style !== twinOf(S.fig.recommended.style)) || S.medium !== S.fig.recommended.medium) A(L('Back to recommended', 'Back to recommended'), `${styleName(S.fig.recommended.style)}${L(', ', ', ')}${mediumShort(S.fig.recommended.medium)}`, () => commit(S.fig.recommended.style, S.fig.recommended.medium), 'back');
+  if (isPaper(S.medium)) A(L('Place on the page', 'Place on the page'), L('Journal page preview', 'Journal page preview'), () => { S.pageView = true; layoutPage(); fitNow(); syncPanelChecks(); }, 'page');
+  for (const [id, l] of cvdList().slice(1)) A(L(`Color vision: ${l}`, `Color vision: ${l}`), L('Simulate', 'Simulate'), () => { S.cvd = id; applyCvd(); syncPanelChecks(); }, 'eye');
+  if (S.fig === ROOT && overviewHere()) A(L('Grouped overview', 'Grouped overview'), OVERVIEW.title, () => openOverview(), 'back');
+  else if (S.fig === OVERVIEW) A(L('See the full figure', 'See the full figure'), ROOT.title, () => drillOut(), 'back');
+  else if (S.fig.parent) A(L('Back up a level', 'Back up a level'), S.fig.parent.title, () => drillOut(), 'back');
   return items;
 }
 function openPalette(on = true) {
@@ -2563,7 +2563,7 @@ function matchScore(it, q) {
 function renderPalette() {
   const q = $('pal-input').value.trim();
   const groups = ['node', 'source', 'view', 'style', 'medium', 'action'];
-  const groupName = { node: L('节点', 'Nodes'), source: L('源码', 'Source'), view: L('视角', 'Views'), style: L('画风', 'Styles'), medium: L('版面', 'Formats'), action: L('操作', 'Actions') };
+  const groupName = { node: L('Nodes', 'Nodes'), source: L('Source', 'Source'), view: L('Views', 'Views'), style: L('Styles', 'Styles'), medium: L('Formats', 'Formats'), action: L('Actions', 'Actions') };
   const limit = q ? { node: 8, source: 4, view: 6, style: 6, medium: 6, action: 6 } : { node: 5, source: 3, view: 6, style: 4, medium: 4, action: 6 };
   const res = [];
   for (const g of groups) {
@@ -2575,7 +2575,7 @@ function renderPalette() {
   const hl = (t) => { if (!q) return esc(t); const tok = q.split(/\s+/)[0]; const i = t.toLowerCase().indexOf(tok.toLowerCase()); return i < 0 ? esc(t) : `${esc(t.slice(0, i))}<mark>${esc(t.slice(i, i + tok.length))}</mark>${esc(t.slice(i + tok.length))}`; };
   let idx = 0;
   $('pal-list').innerHTML = res.length ? res.map(([g, l]) => `<div class="pg" role="presentation">${groupName[g]}</div>${l.map((it) => `<button class="pr" role="option" type="button" id="pr-${idx}" data-i="${idx++}" aria-selected="false">${icon(it.ic)}<span class="pt">${hl(it.t)}</span><span class="ps">${esc(it.s)}</span></button>`).join('')}`).join('')
-    : `<div class="pempty">${L(`没有叫“${esc(q)}”的节点或命令。可以搜节点名、源码文件、画风或版面。`, `No node or command called “${esc(q)}”. Search node names, source files, styles or formats.`)}</div>`;
+    : `<div class="pempty">${L(`No node or command called "${esc(q)}". Search node names, source files, styles or formats.`, `No node or command called "${esc(q)}". Search node names, source files, styles or formats.`)}</div>`;
   selectPal(0, false);
 }
 function selectPal(i, preview = true) {
@@ -2595,7 +2595,7 @@ function selectPal(i, preview = true) {
     const has = ready(key);
     const src = has ? `combo:${key}` : it.prev.kind === 'style' ? `style:${it.prev.id}` : null;
     pv.innerHTML = `<div class="pic">${src ? `<img alt="" data-src="${src}">` : `<span class="outline">${outlineSvg(it.prev.id)}</span>`}</div>
-      <div><b>${esc(it.t)}</b><div class="small">${esc(it.prev.kind === 'style' ? L(cj(`${it.prev.id}，`, mediumShort(S.medium), '版面'), `${it.prev.id}, ${mediumShort(S.medium)}`) : mediumSize(it.prev.id))}</div>${has ? '' : `<div class="small">${canSolve() ? L('按 Enter 在后台排出这个组合', 'Enter lays this combination out in the background') : L('这个页面只能看已经排好的组合', 'This page only shows combinations made at build time')}</div>`}</div>`;
+      <div><b>${esc(it.t)}</b><div class="small">${esc(it.prev.kind === 'style' ? L(cj(`${it.prev.id}, `, mediumShort(S.medium)), `${it.prev.id}, ${mediumShort(S.medium)}`) : mediumSize(it.prev.id))}</div>${has ? '' : `<div class="small">${canSolve() ? L('Enter lays this combination out in the background', 'Enter lays this combination out in the background') : L('This page only shows combinations made at build time', 'This page only shows combinations made at build time')}</div>`}</div>`;
     pv.classList.add('on');
     hydrateImgs(pv);
     // Lay the previewed combination out in the background, so the thumbnail is
@@ -2646,11 +2646,11 @@ function present(on = !S.presenting) {
     $('cards-sheet').classList.remove('open');
     document.documentElement.dataset.tabletop = 'dark';
     const v = graph().views ?? [];
-    $('pr-view').textContent = v[0]?.label ?? L('全景', 'Overview');
+    $('pr-view').textContent = v[0]?.label ?? L('Overview', 'Overview');
     $('pr-prev').disabled = $('pr-next').disabled = v.length < 2;
     $('present-bar').classList.add('show');
     setTimeout(() => $('present-bar').classList.remove('show'), 1800);
-    announce(L('演示模式。左右键切换视角，P 播放数据流向，Esc 退出。', 'Presentation. Left and right switch views, P plays the data flow, Esc exits.'));
+    announce(L('Presentation. Left and right switch views, P plays the data flow, Esc exits.', 'Presentation. Left and right switch views, P plays the data flow, Esc exits.'));
   } else {
     document.documentElement.dataset.tabletop = S._tabletopBefore ?? S.tabletop;
     cancelAnimationFrame(flowRaf); S.flowDot = null;
@@ -2725,13 +2725,13 @@ function setHint(text = null, actLabel = '', act = null) {
 // ------------------------------------------------------------ keyboard --
 
 const keysList = () => [
-  [IS_MAC ? L('⌘K 或 /', '⌘K or /') : L('Ctrl K 或 /', 'Ctrl K or /'), L('命令面板', 'Command palette')], ['Esc', L('退出当前状态', 'Leave the current mode')], ['0', L('适应窗口', 'Fit to window')], ['1', L('实际尺寸', 'Actual size')],
-  ['A', L('调整', 'Adjust')], ['F', L('演示', 'Present')], ['R', L('路径探针', 'Path probe')], ['L', L('角色透镜', 'Role lens')], ['M', L('连线流光', 'Edge flow')], ['T', L('深色台面', 'Dark tabletop')], ['?', L('快捷键一览', 'Keyboard shortcuts')],
-  [L('+ 和 −', '+ and −'), L('放大和缩小', 'Zoom in and out')], ['Tab', L('进入画布', 'Enter the canvas')], [L('方向键', 'Arrows'), L('沿连线移到相邻节点', 'Move along edges to a neighbour')], ['Enter', L('打开详情，再按展开', 'Open details; again to expand')],
-  [L('← 和 →', '← and →'), L('演示中切换视角', 'Switch views while presenting')], ['P', L('演示中播放数据流向', 'Play the data flow while presenting')],
+  [IS_MAC ? L('⌘K or /', '⌘K or /') : L('Ctrl K or /', 'Ctrl K or /'), L('Command palette', 'Command palette')], ['Esc', L('Leave the current mode', 'Leave the current mode')], ['0', L('Fit to window', 'Fit to window')], ['1', L('Actual size', 'Actual size')],
+  ['A', L('Adjust', 'Adjust')], ['F', L('Present', 'Present')], ['R', L('Path probe', 'Path probe')], ['L', L('Role lens', 'Role lens')], ['M', L('Edge flow', 'Edge flow')], ['T', L('Dark tabletop', 'Dark tabletop')], ['?', L('Keyboard shortcuts', 'Keyboard shortcuts')],
+  [L('+ and −', '+ and −'), L('Zoom in and out', 'Zoom in and out')], ['Tab', L('Enter the canvas', 'Enter the canvas')], [L('Arrows', 'Arrows'), L('Move along edges to a neighbour', 'Move along edges to a neighbour')], ['Enter', L('Open details; again to expand', 'Open details; again to expand')],
+  [L('← and →', '← and →'), L('Switch views while presenting', 'Switch views while presenting')], ['P', L('Play the data flow while presenting', 'Play the data flow while presenting')],
 ];
 function openKeys(on = true) {
-  $('keys-list').innerHTML = keysList().map(([k, v]) => `<dt>${k.split(/ (或|和|or|and) /).map((x, i) => (i % 2 ? ` ${x} ` : `<kbd>${esc(x)}</kbd>`)).join('')}</dt><dd>${esc(v)}</dd>`).join('');
+  $('keys-list').innerHTML = keysList().map(([k, v]) => `<dt>${k.split(/ (\u6216|\u548c|or|and) /).map((x, i) => (i % 2 ? ` ${x} ` : `<kbd>${esc(x)}</kbd>`)).join('')}</dt><dd>${esc(v)}</dd>`).join('');
   $('keys').classList.toggle('open', on);
   if (on) $('keys-close').focus();
 }
@@ -2801,7 +2801,7 @@ function kbdMove(key) {
   if (best) selectNode(best, { open: $('card').classList.contains('open'), center: true });
 }
 function buildA11yList() {
-  $('a11y-nodes').innerHTML = order().map((id) => { const n = nodeById(id); return `<li><button type="button" tabindex="-1" data-id="${esc(id)}">${esc(n.label)}${L('，', ', ')}${esc(roleLine(n))}</button></li>`; }).join('');
+  $('a11y-nodes').innerHTML = order().map((id) => { const n = nodeById(id); return `<li><button type="button" tabindex="-1" data-id="${esc(id)}">${esc(n.label)}${L(', ', ', ')}${esc(roleLine(n))}</button></li>`; }).join('');
 }
 $('a11y-nodes').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (b) selectNode(b.dataset.id, { center: true }); });
 
@@ -2951,7 +2951,7 @@ function syncUrl() {
   // have no overview (a view with no focus), one is added in front.
   for (const f of [ROOT, ...Object.values(SUBS)]) {
     const views = (f.graph.views ?? []).filter((v) => v && v.id).map((v) => ({ ...v, label: v.label ?? v.id, focus: Array.isArray(v.focus) ? v.focus : [] }));
-    if (views.length && !views.some((v) => !v.focus.length)) views.unshift({ id: '__all', label: L('全景', 'Overview'), focus: [] });
+    if (views.length && !views.some((v) => !v.focus.length)) views.unshift({ id: '__all', label: L('Overview', 'Overview'), focus: [] });
     f.graph = { ...f.graph, views };
   }
   const theme = q.get('theme');
@@ -2997,7 +2997,7 @@ function syncUrl() {
     }
   }
   if (q.get('view')) setView(q.get('view'));
-  else if (q.get('lens') && graph().nodes.some((n) => n.role === q.get('lens'))) { setTool('lens'); $('lens-pop').classList.remove('open'); S.lens = q.get('lens'); applyFocus(); setHint(L(`透镜：${roleName(S.lens)}`, `Lens: ${roleName(S.lens)}`), L('退出', 'Exit'), () => setTool(null)); }
+  else if (q.get('lens') && graph().nodes.some((n) => n.role === q.get('lens'))) { setTool('lens'); $('lens-pop').classList.remove('open'); S.lens = q.get('lens'); applyFocus(); setHint(L(`Lens: ${roleName(S.lens)}`, `Lens: ${roleName(S.lens)}`), L('Exit', 'Exit'), () => setTool(null)); }
   else if (q.get('route')?.includes('~')) { const [a, b] = q.get('route').split('~'); if (nodeById(a) && nodeById(b)) { setTool('probe'); probePick(a); probePick(b); } }
   else if (q.get('focus') && nodeById(q.get('focus'))) selectNode(q.get('focus'), { center: true });
   if (q.get('panel') === '1') openPanel(true);

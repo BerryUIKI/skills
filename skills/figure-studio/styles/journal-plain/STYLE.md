@@ -1,48 +1,48 @@
-# 期刊·朴素线条（journal-plain）
+# Journal plain (journal-plain)
 
-> 黑色细线、黑色文字、很浅的色盲安全填充。排进期刊版面不显眼，缩到单栏还读得清。
-> 参照（只学语法）：Nature 的图表指南；Okabe 和 Ito 的色盲安全配色。
+> Black hairlines, black text, very light colorblind-safe fills. Unobtrusive in a journal layout, still legible shrunk to a single column.
+> Reference (grammar only): Nature's figure guidelines; the Okabe and Ito colorblind-safe palette.
 
-## 本质 / 不是什么
+## What it is / what it is not
 
-- 本质：墨水几乎都花在内容上。颜色只是给类别一个很轻的底，去掉颜色图仍然成立。
-- 不是「没设计」的默认图。线宽、间距、字号是按 89 mm 栏宽和 5 到 7 pt 的字号定的。
+- Essence: nearly all the ink goes to content. Color only gives categories a very light backing; remove the color and the figure still holds.
+- Not an un-designed default figure. Line widths, spacing, and font sizes are set for an 89 mm column and 5 to 7 pt type.
 
-## 辨识信号
+## Recognition signals
 
-| 信号 | 长什么样 |
+| Signal | What it looks like |
 |---|---|
-| 黑线黑字 | 轮廓、连线、文字都是纯黑，没有彩色文字 |
-| 淡底 | 填充是 Okabe-Ito 色相的极浅色 |
-| 直角 | 节点圆角很小，连线拐角是直角 |
-| 流程图形状 | `data` 是平行四边形，`decision` 是菱形，`store` 是圆柱 |
-| 实线分组 | 分组是细实线框，不填色，标题黑色粗体 |
-| 紧凑 | 内边距和间距都比别的画风小，为窄栏留地方 |
-| 朱红描边 | 重点节点只换描边颜色并加粗 |
+| Black lines, black text | Outlines, edges, and text are pure black; no colored text |
+| Light backing | Fill is an extremely pale Okabe-Ito hue |
+| Right angles | Small node radius; edge corners are right angles |
+| Flowchart shapes | `data` parallelogram, `decision` diamond, `store` cylinder |
+| Solid group | Groups are thin solid frames, unfilled, titles bold black |
+| Compact | Padding and spacing are smaller than other styles, leaving room for narrow columns |
+| Crimson outline | Focal node only changes and boldens its stroke color |
 
-## 最俗的版本
+## Tasteless version
 
-把每个类别填成饱和的原色，再给文字配上同样的颜色。期刊指南明确说避免彩色文字和红绿搭配。
+Fill each category with a saturated primary and match the text to the same color. Journal guidelines explicitly advise against colored text and red-green pairings.
 
-## 适配
+## Fit
 
-- 去处：`paper.nature.*`、`paper.science.*`、`paper.cell.*`、`paper.ieee.*`，以及任何要求 Arial 或 Helvetica、文字可编辑的期刊。
-- 内容：实验流程、方法总览、机制示意。
-- 用在幻灯片上会显得单薄，那里换 `ml-paper-pastel` 或 `editorial-hairline`。
+- Destinations: `paper.nature.*`, `paper.science.*`, `paper.cell.*`, `paper.ieee.*`, and any journal requiring Arial or Helvetica and editable text.
+- Content: experiment flow, method overview, mechanism sketches.
+- On slides it looks thin; use `ml-paper-pastel` or `editorial-hairline` there.
 
-## 规则
+## Rules
 
-- 字体只用无衬线，文字全部是可编辑的真文字。
-- 批注用黑色，不用强调色。小字上的彩色文字过不了对比度要求。
-- 类别色按 Okabe-Ito 取色相，在色盲模拟下保持可分。
-- 节点数没有硬上限；栏宽放不下时回执报 `medium/physical-capacity`，按建议拆图或换通栏。
+- Sans-serif only; all text is real, editable text.
+- Notes are black, no accent color. Colored text on small type fails contrast.
+- Category hues follow Okabe-Ito and stay separable under color-blind simulation.
+- No hard node limit; when the column cannot fit, the receipt reports `medium/physical-capacity`, split or switch to full width as suggested.
 
-## 可以改的
+## What you may change
 
-- 分组想要淡底，把 `group.fill` 设为 `tint`。
-- 投稿期刊要求衬线字体时，把各文字角色的 `font` 换成 `serif`。
+- For a light group backing, set `group.fill` to `tint`.
+- If the target journal requires serif, swap the `font` of each text role to `serif`.
 
-## 坑
+## Pitfalls
 
-- 单栏只有 89 mm。七个以上的节点排成一行会被折行，先想清楚要不要用通栏。
-- 状态角标很小。图注里要写明火焰和雪花的含义。
+- A single column is only 89 mm. More than seven nodes in a row will wrap; decide up front whether to go full width.
+- State badges are small. State the meaning of the flame and snowflake in the caption.

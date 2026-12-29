@@ -1,6 +1,6 @@
 {
   "id": "chalkboard",
-  "name": "黑板粉笔",
+  "name": "Chalkboard",
   "nameEn": "Chalkboard",
   "extends": "_base-hand",
   "family": "hand",

@@ -124,7 +124,7 @@ kbd {
 .sheet svg.has-focus .fig-note { opacity: 0.35; transition: opacity 90ms; }
 .sheet svg.has-focus .is-lit { opacity: 1; }
 .sheet svg .step-off { opacity: 0.07 !important; }
-/* 连线流光: comets drawn on one screen-sized canvas above the sheet (viewer.js, flowFrame).
+/* Flow comets: comets drawn on one screen-sized canvas above the sheet (viewer.js, flowFrame).
    The SVG itself is never touched, so exports stay clean. */
 #flow { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
 
@@ -566,7 +566,7 @@ body.presenting #present-bar.show { opacity: 1; }
   #scalebar { left: 8px; bottom: 8px; }
   #scalebar .zoomin, #scalebar .zoomout, #scalebar .ruler { display: none !important; }
   #viewbar { right: 8px; bottom: 8px; }
-  /* Like the primary actions below 1280 px: the tools keep their icons (with aria-label) so 流光 fits. */
+  /* Like the primary actions below 1280 px: the tools keep their icons (with aria-label) so the flow toggle fits. */
   #viewbar .tool .t { display: none; }
   #viewbar .tool { width: var(--hit); padding: 0; }
   #hint { bottom: 56px; max-width: calc(100vw - 16px); white-space: normal; }

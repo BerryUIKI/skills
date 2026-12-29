@@ -1,46 +1,46 @@
-# 深色终端（console-dark）
+# Console dark (console-dark)
 
-> 近黑的底、等宽字、彩色细描边。放在开发者文档和深色幻灯片里不突兀。
-> 参照（只学语法）：代码编辑器的深色主题和开发者文档的配图。
+> Near-black ground, monospace lettering, colored hairline strokes. Unobtrusive in developer docs and dark slides.
+> Reference (grammar only): dark editor themes and the illustrations in developer documentation.
 
-## 本质 / 不是什么
+## What it is / what it is not
 
-- 本质：方块是比底色略亮的暗面，颜色只出现在一像素的描边上。字是等宽的，像终端里的输出。
-- 不是青紫渐变加发光。这里没有渐变、没有光晕、没有阴影。
+- Essence: boxes are a dark face slightly lighter than the ground, and color appears only on a one-pixel stroke. The lettering is monospace, like terminal output.
+- Not a purple-blue gradient with glow. There is no gradient, no halo, no shadow here.
 
-## 辨识信号
+## Recognition signals
 
-| 信号 | 长什么样 |
+| Signal | What it looks like |
 |---|---|
-| 近黑底 | 底色 `#0d1117` |
-| 等宽字 | 所有文字都是等宽字体 |
-| 彩色描边 | 每类节点一种描边色，填充是同色相的很暗的一档 |
-| 大写标题 | 分组标题是加宽字距的大写小字 |
-| 直角线 | 灰色细线，小圆角拐弯，实心箭头 |
-| 琥珀重点 | 重点节点填充和描边都更亮，用琥珀色 |
+| Near-black ground | Background `#0d1117` |
+| Monospace lettering | All text uses a monospace face |
+| Colored outline | One stroke color per node category; the fill is a very dark step of the same hue |
+| Uppercase title | Group titles are small uppercase with wide tracking |
+| Right-angle lines | Gray hairlines, small-radius corners, solid arrows |
+| Amber focal | Focal node fill and stroke are both brighter, in amber |
 
-## 最俗的版本
+## Tasteless version
 
-霓虹色描边加外发光，底上铺一层网格，标题用渐变字。看着「科技」，其实哪里都没在做决定。
+Neon strokes with outer glow, a grid laid over the ground, and gradient title lettering. It looks "tech" but makes no actual decision.
 
-## 适配
+## Fit
 
-- 去处：`doc.readme`、`doc.inline`、深色主题的幻灯片。
-- 内容：系统结构、请求链路、工具调用流程。
-- 不能用于任何要印刷的去处，引擎会报 `medium/dark-paper`。节点数没有硬上限；固定尺寸的去处放不下时回执报 `medium/physical-capacity`。
+- Destinations: `doc.readme`, `doc.inline`, dark-themed slides.
+- Content: system structure, request chains, tool-call flow.
+- Not for any printable destination; the engine raises `medium/dark-paper`. There is no hard node limit; when a fixed-size destination cannot fit, the receipt reports `medium/physical-capacity`.
 
-## 规则
+## Rules
 
-- 等宽字比无衬线字宽，同样的标签方块会更宽。标签更要写短，尽量用英文术语或缩写。
-- 描边色的明度固定在 0.74 左右，保证在深底上对比足够。
-- 中文用系统黑体，和等宽西文混排。
+- Monospace is wider than sans-serif, so the same label makes a wider box. Keep labels short, preferring English terms or abbreviations.
+- Stroke lightness is fixed around 0.74 to keep enough contrast on a dark ground.
+- Chinese text uses the system sans, mixed with the monospace Western face.
 
-## 可以改的
+## What you may change
 
-- 底色 `color.paper`。改浅了要同时调 `color.node` 的两档明度，否则对比度过不了。
-- 各类的色相在 `color.roles` 里。
+- Ground color `color.paper`. If you lighten it, adjust both lightness steps in `color.node` at the same time, or contrast will fail.
+- Hue for each category lives in `color.roles`.
 
-## 坑
+## Pitfalls
 
-- 贴进浅色页面时，图周围会有一块深色矩形。浅色页面用 `editorial-hairline`。
-- 导出 PPTX 时页面背景也是深色的，和浅色模板放在一起要留意。
+- Embedded in a light page, a dark rectangle surrounds the figure. Use `editorial-hairline` for light pages.
+- When exporting PPTX, the page background is dark as well; watch how it sits next to a light template.

@@ -80,20 +80,20 @@ const pct = (x) => (x === null || x === undefined ? '—' : `${(x * 100).toFixed
 const num = (x) => (x === null || x === undefined ? '—' : String(x));
 
 export function markdown(summary, { targets = { firstPass: 0.9, repairs: 0.25 } } = {}) {
-  const lines = ['# Figure Studio 评测汇总', ''];
+  const lines = ['# Figure Studio \u8bc4\u6d4b\u6c47\u603b', ''];
   const cfgs = Object.keys(summary);
-  lines.push('| 配置 | 运行数 | 首次 finalize 通过率 | 平均修复轮数 | 最终通过率 | 自动断言通过率 | 平均词元 | 平均耗时 (s) |', '|---|---|---|---|---|---|---|---|');
+  lines.push('| \u914d\u7f6e | \u8fd0\u884c\u6570 | \u9996\u6b21 finalize \u901a\u8fc7\u7387 | \u5e73\u5747\u4fee\u590d\u8f6e\u6570 | \u6700\u7ec8\u901a\u8fc7\u7387 | \u81ea\u52a8\u65ad\u8a00\u901a\u8fc7\u7387 | \u5e73\u5747\u8bcd\u5143 | \u5e73\u5747\u8017\u65f6 (s) |', '|---|---|---|---|---|---|---|---|');
   for (const c of cfgs) {
     const s = summary[c];
     lines.push(`| ${c} | ${s.runs} | ${pct(s.firstFinalizePassRate)} | ${num(s.meanRepairRounds)} | ${pct(s.finalPassRate)} | ${pct(s.autoAssertionPassRate)} (${s.autoAssertions.p}/${s.autoAssertions.t}) | ${num(s.meanTokens && Math.round(s.meanTokens))} | ${s.meanDurationMs ? (s.meanDurationMs / 1000).toFixed(1) : '—'} |`);
   }
-  lines.push('', `目标（v2 规划）：首次 finalize 通过率 ≥ ${pct(targets.firstPass)}，平均修复轮数 ≤ ${targets.repairs}。`, '');
+  lines.push('', `\u76ee\u6807（v2 \u89c4\u5212）：\u9996\u6b21 finalize \u901a\u8fc7\u7387 ≥ ${pct(targets.firstPass)}，\u5e73\u5747\u4fee\u590d\u8f6e\u6570 ≤ ${targets.repairs}。`, '');
   for (const c of cfgs) {
     const s = summary[c];
-    lines.push(`## ${c}`, '', '| 类别 | 运行数 | 首次通过率 | 修复轮数 | 自动断言通过率 |', '|---|---|---|---|---|');
+    lines.push(`## ${c}`, '', '| \u7c7b\u522b | \u8fd0\u884c\u6570 | \u9996\u6b21\u901a\u8fc7\u7387 | \u4fee\u590d\u8f6e\u6570 | \u81ea\u52a8\u65ad\u8a00\u901a\u8fc7\u7387 |', '|---|---|---|---|---|');
     for (const [k, b] of Object.entries(s.byCategory)) lines.push(`| ${k} | ${b.runs} | ${pct(b.firstFinalizePassRate)} | ${num(b.meanRepairRounds)} | ${pct(b.autoAssertionPassRate)} |`);
-    lines.push('', 'Top 10 错误码：', '');
-    if (!s.topErrorCodes.length) lines.push('- （无）');
+    lines.push('', 'Top 10 \u9519\u8bef\u7801：', '');
+    if (!s.topErrorCodes.length) lines.push('- （\u65e0）');
     for (const e of s.topErrorCodes) lines.push(`- \`${e.code}\` × ${e.count}`);
     lines.push('');
   }

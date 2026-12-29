@@ -1,73 +1,73 @@
 {
   "schema": 1,
-  "title": "技术路线图",
+  "title": "Technical roadmap",
   "pattern": "layers",
   "nodes": [
     {
       "id": "p",
       "kind": "data",
-      "label": "科学问题：长文档问答中的证据定位与可验证生成"
+      "label": "Research question: evidence localization and verifiable generation in long-document QA"
     },
     {
       "id": "c1",
-      "label": "研究内容一",
-      "note": "证据检索机理"
+      "label": "Research topic 1",
+      "note": "Evidence retrieval mechanism"
     },
     {
       "id": "c2",
-      "label": "研究内容二",
-      "note": "多粒度重排模型"
+      "label": "Research topic 2",
+      "note": "Multi-granularity reranking model"
     },
     {
       "id": "c3",
-      "label": "研究内容三",
-      "note": "引用约束生成"
+      "label": "Research topic 3",
+      "note": "Citation-constrained generation"
     },
     {
       "id": "t1",
       "kind": "module",
-      "label": "稠密检索"
+      "label": "Dense retrieval"
     },
     {
       "id": "t2",
       "kind": "module",
-      "label": "对比学习"
+      "label": "Contrastive learning"
     },
     {
       "id": "t3",
       "kind": "module",
-      "label": "交叉编码重排",
+      "label": "Cross-encoder reranking",
       "focal": true
     },
     {
       "id": "t4",
       "kind": "module",
-      "label": "约束解码"
+      "label": "Constrained decoding"
     },
     {
       "id": "v1",
       "kind": "module",
-      "label": "公开基准评测"
+      "label": "Public benchmark evaluation"
     },
     {
       "id": "v2",
       "kind": "module",
-      "label": "法律、医疗场景验证"
+      "label": "Legal and medical scenario validation"
     },
     {
       "id": "o1",
       "kind": "artifact",
-      "label": "开源评测基准"
+      "label": "Open-source evaluation benchmark"
     },
     {
       "id": "o2",
       "kind": "artifact",
-      "label": "原型系统"
+      "label": "Prototype system"
     },
     {
       "id": "o3",
       "kind": "artifact",
-      "label": "高水平论文"
+      "label": "High-quality papers"
     }
   ],
   "edges": [
@@ -91,7 +91,7 @@
   "groups": [
     {
       "id": "content",
-      "label": "研究内容",
+      "label": "Research topics",
       "members": [
         "c1",
         "c2",
@@ -100,7 +100,7 @@
     },
     {
       "id": "tech",
-      "label": "关键技术",
+      "label": "Key technologies",
       "members": [
         "t1",
         "t2",
@@ -110,7 +110,7 @@
     },
     {
       "id": "verify",
-      "label": "实验验证",
+      "label": "Experimental validation",
       "members": [
         "v1",
         "v2"
@@ -118,7 +118,7 @@
     },
     {
       "id": "out",
-      "label": "预期成果",
+      "label": "Expected outcomes",
       "members": [
         "o1",
         "o2",

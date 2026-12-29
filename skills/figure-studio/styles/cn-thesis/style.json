@@ -1,6 +1,6 @@
 {
   "id": "cn-thesis",
-  "name": "学位论文·宋黑",
+  "name": "Chinese thesis",
   "nameEn": "Chinese thesis",
   "extends": "print-grayscale",
   "family": "science",
@@ -17,12 +17,12 @@
     "song": {
       "class": "serif", "metrics": "serif", "mode": "live", "generic": "serif",
       "stack": ["Times New Roman", "Times", "Liberation Serif", "Tinos"],
-      "cjk": ["SimSun", "宋体", "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC"]
+      "cjk": ["SimSun", "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC"]
     },
     "hei": {
       "class": "sans", "metrics": "sans", "mode": "live", "generic": "sans-serif",
       "stack": ["Arial", "Helvetica", "Liberation Sans", "Arimo"],
-      "cjk": ["SimHei", "黑体", "Heiti SC", "STHeiti", "Noto Sans CJK SC", "Source Han Sans SC"]
+      "cjk": ["SimHei", "Heiti SC", "STHeiti", "Noto Sans CJK SC", "Source Han Sans SC"]
     }
   },
   "fill": { "mode": "pattern", "gap": 5, "weight": 0.45 },

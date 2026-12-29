@@ -1,199 +1,199 @@
-# 按回执修
+# Fixing per the receipt
 
-回执里每条诊断都有规则码、量到的数值和可选的修法。修法只动内容，不动位置。找到规则码对应的那一段，改 `fig.json`，再跑同一条 `finalize`。
+Each diagnosis in the receipt carries a rule code, measured value, and optional fix. Fixes change content only, not position. Find the section for the rule code, edit `fig.json`, and rerun the same `finalize`.
 
-`errors` 必须修完才能交付。`warnings` 不挡交付，看情况处理，交付时如实告诉用户哪些没处理。
+`errors` must all be fixed before delivery. `warnings` do not block delivery; handle them as appropriate, and tell the user truthfully which were left at delivery.
 
-最多修两轮。两轮还不过，多半是一张图装了太多东西，建议用户拆图或换去处。
+Fix at most two rounds. If it still does not pass after two, the figure likely carries too much; suggest splitting it or switching destination.
 
-## 目录
+## Contents
 
-- [放不下：type/below-floor、medium/overflow](#放不下)
-- [太密：struct/too-dense、struct/too-many-edges](#太密)
-- [连线：geom/crossings、geom/edge-through-node、geom/parallel-overlap、geom/too-many-bends、geom/short-segment、geom/edge-unrouted](#连线)
-- [标签和批注：geom/label-clearance、geom/label-ownership、geom/note-clearance](#标签和批注)
-- [文字：type/long-label、type/ragged-wrap、type/overflow、type/hierarchy-flat](#文字)
-- [字体：type/font-not-allowed、type/outlined-text、type/font-fallback](#字体)
-- [颜色：color/text-contrast、color/graphic-contrast、color/cvd-collision、color/gray-collision、color/too-many-hues](#颜色)
-- [去处：medium/dark-paper、medium/hairline、medium/underfill、screen/first-screen-legibility、screen/first-screen-measured](#去处)
-- [结构：struct/* 其余各条](#结构)
-- [画风和成套：style/*、set/*](#画风和成套)
+- [It does not fit: type/below-floor, medium/overflow](#it-does-not-fit)
+- [Too dense: struct/too-dense, struct/too-many-edges](#too-dense)
+- [Edges: geom/crossings, geom/edge-through-node, geom/parallel-overlap, geom/too-many-bends, geom/short-segment, geom/edge-unrouted](#edges)
+- [Labels and notes: geom/label-clearance, geom/label-ownership, geom/note-clearance](#labels-and-notes)
+- [Text: type/long-label, type/ragged-wrap, type/overflow, type/hierarchy-flat](#text)
+- [Fonts: type/font-not-allowed, type/outlined-text, type/font-fallback](#fonts)
+- [Color: color/text-contrast, color/graphic-contrast, color/cvd-collision, color/gray-collision, color/too-many-hues](#color)
+- [Destinations: medium/dark-paper, medium/hairline, medium/underfill, screen/first-screen-legibility, screen/first-screen-measured](#destinations)
+- [Structure: the rest of struct/*](#structure)
+- [Style and set: style/*, set/*](#style-and-set)
 
-修法里的动作：
+Actions in a fix:
 
-| `op` | 做什么 |
+| `op` | What it does |
 |---|---|
-| `shorten` | 把标签缩短到 `maxUnits` 以内。一个汉字算一个单位，一个英文词约等于两个 |
-| `move-to-note` | 把标签里的解释挪到节点的 `note` |
-| `move-to-caption` | 把这段文字从图里拿掉，写进图注。告诉用户图注里要补什么 |
-| `split-figure` | 拆成两张图：一张总览，一张细节 |
-| `merge-nodes` | 总是一起出现的两个节点合成一个 |
-| `remove-edge` `remove-label` `remove-node` | 去掉从位置就能看出来的线、多余的标签、不属于这个结论的节点 |
-| `reorder` | 调整 `nodes` 的先后，让它和主线走向一致 |
-| `set-side` | 用 `side` 指定某个分支放在哪一侧 |
-| `set-kind` | 换一个 `kind`，让两类节点形状不同 |
-| `flow` `medium` `style` | 换主轴方向、换去处、换画风。换去处和画风要先问用户 |
-| `layout-intent` | 写一个排版意图而不是删内容：`"layout": { "wrap": 2 }` 折行、`"near": "<id>"` 放到旁边、`"side": "below"` 放到某一侧（架构图）、时间轴 `"axis": { "breaks": "auto" }` 截掉空闲段 |
-| `add-views` | 加 `views`：一个总览，加每个区域一个视角 |
-| `add-element` | 补画用户要求过、图里漏掉的元素 |
-| `add-brand` | 执行 `command` 里的 `fig brands add <名字>`，把品牌标志取进 `fig-brands.json` |
+| `shorten` | Shorten the label within `maxUnits`. One CJK character counts as one unit; one English word about two. |
+| `move-to-note` | Move the explanation from the label to the node's `note` |
+| `move-to-caption` | Remove this text from the figure and write it in the caption. Tell the user what to add to the caption. |
+| `split-figure` | Split into two figures: one overview, one detail |
+| `merge-nodes` | Merge two nodes that always appear together |
+| `remove-edge` `remove-label` `remove-node` | Remove the edge obvious from position, the extra label, or nodes that do not belong to this conclusion |
+| `reorder` | Adjust `nodes` order to match the main-path direction |
+| `set-side` | Use `side` to place a branch on a chosen side |
+| `set-kind` | Switch a `kind` so two classes of node have different shapes |
+| `flow` `medium` `style` | Change the main-axis direction, destination, or style. Changing destination or style requires asking the user first. |
+| `layout-intent` | Write a layout intent instead of deleting content: `"layout": { "wrap": 2 }` to wrap, `"near": "<id>"` to place beside, `"side": "below"` to place on a side (architecture), timeline `"axis": { "breaks": "auto" }` to cut idle stretches |
+| `add-views` | Add `views`: one overview plus one view per region |
+| `add-element` | Add the element the user required but the figure missed |
+| `add-brand` | Run `fig brands add <name>` from `command` to fetch the brand mark into `fig-brands.json` |
 
-## 放不下
+## It does not fit
 
-**`type/below-floor`**：要把图塞进这个去处，字得缩到规范允许的最小字号以下。`evidence.finalSize` 是缩到多小才塞得进，`floor` 是下限，`tried` 是引擎已经试过的办法（收紧、各档字号、折行、转向）。
+**`type/below-floor`**: to fit the figure into this destination, the text must shrink below the minimum size the spec allows. `evidence.finalSize` is how small it must get to fit; `floor` is the lower limit; `tried` lists what the engine already tried (tighten, each size tier, wrap, turn).
 
-**`medium/overflow`**：出来的图比去处允许的宽或高。
+**`medium/overflow`**: the produced figure is wider or taller than the destination allows.
 
-这两条常一起出现。按这个顺序试：
+These two often appear together. Try in this order:
 
-1. 缩短最长的几个标签。节点宽度由最长的标签决定，改一两个往往就够。
-2. 把 `note` 和边标签移到图注。边标签会撑开节点间距。
-3. 给分组设 `arrange` 和 `cols`，或者换 `flow`，让图的长宽比接近去处。
-4. 换更宽的去处：单栏换通栏。这要问用户。
-5. 拆图。
+1. Shorten the longest few labels. Node width follows the longest label; changing one or two often suffices.
+2. Move `note` and edge labels to the caption. Edge labels widen the spacing between nodes.
+3. Give the group an `arrange` and `cols`, or switch `flow`, so the figure's aspect ratio matches the destination.
+4. Switch to a wider destination: single column to full width. Ask the user first.
+5. Split the figure.
 
-`finalSize` 离 `floor` 很近（差一成以内）时，第 1、2 步通常能解决。差得多就直接考虑第 4、5 步。
+When `finalSize` is close to `floor` (within ten percent), steps 1 and 2 usually resolve it. A wider gap points straight at steps 4 and 5.
 
-## 太密
+## Too dense
 
-**`struct/too-dense`**：节点数超过了这种画风的上限。各画风上限在 12 到 16 之间，手绘画风更低，因为笔迹占地方。
+**`struct/too-dense`**: the node count exceeds this style's limit. Style limits run 12 to 16; hand-drawn styles are lower because strokes take room.
 
-- 拆成总览和细节两张图。总览里把一个阶段画成一个节点，细节图展开它。
-- 合并总是成对出现的节点。
-- 不属于这张图结论的节点，移到图注或正文。
+- Split into overview and detail figures. In the overview, one stage is one node; the detail figure expands it.
+- Merge nodes that always appear in pairs.
+- Nodes not belonging to this figure's conclusion move to the caption or body.
 
-不要为了过这一条去换上限高的画风。
+Do not switch to a higher-limit style just to pass this check.
 
-**`struct/too-many-edges`**（警告）：线比节点多出一倍以上。相邻、同组这类关系从位置就能看出来，线可以去掉。
+**`struct/too-many-edges`** (warning): edges outnumber nodes by more than twice. Adjacent, same-group relations are obvious from position; those edges can be removed.
 
-## 连线
+## Edges
 
-**`geom/crossings`**（警告）：线交叉的次数超过预算。
+**`geom/crossings`** (warning): edges cross more times than the budget.
 
-- 按主线经过的顺序重排 `nodes`，并写上 `mainPath`。交叉多半是因为节点出场顺序和连线方向不一致。
-- 用 `side` 把一个分支换到另一侧。
-- 去掉一条不那么重要的线。
-- 图本身就是网状的话，交叉避免不了，拆图。
+- Reorder `nodes` in the order the main path passes through them, and write `mainPath`. Crossings mostly come from node entry order disagreeing with edge direction.
+- Use `side` to move a branch to the other side.
+- Remove one less important edge.
+- If the figure is a mesh by nature, crossings are unavoidable; split it.
 
-**`geom/edge-through-node`**：一条线穿过了不相干的节点。引擎已经试过绕行。把被穿过的节点在 `nodes` 里换个位置，让它不在这条线的两个端点之间，或者用 `side` 挪开。
+**`geom/edge-through-node`**: an edge passes through an unrelated node. The engine already tried routing around. Move the passed node elsewhere in `nodes` so it is not between the edge's two endpoints, or shift it with `side`.
 
-**`geom/parallel-overlap`**：两条线叠在一起。两条线是同一个意思就合并成一条，否则去掉次要的那条。
+**`geom/parallel-overlap`**: two edges lie on top of each other. If the two mean the same thing, merge into one; otherwise remove the secondary one.
 
-**`geom/too-many-bends`**（警告）：一条线拐了四次以上。用 `side` 把它的一个端点挪到更近的一侧，或者调整节点顺序。
+**`geom/too-many-bends`** (warning): an edge bends more than four times. Use `side` to move one endpoint to a nearer side, or adjust node order.
 
-**`geom/short-segment`**（警告）：线上有一小段很短的折线。通常调整顺序后就没了，不影响交付。
+**`geom/short-segment`** (warning): the edge has one very short kink. Usually disappears after reordering; does not block delivery.
 
-**`geom/edge-unrouted`**：找不到干净的走法，画成了一条直线。去掉这条线，或者调整顺序，或者拆图。
+**`geom/edge-unrouted`**: no clean route was found and it drew as a straight line. Remove the edge, adjust order, or split the figure.
 
-## 标签和批注
+## Labels and notes
 
-**`geom/label-clearance`**：边标签碰到了别的东西，`evidence.touching` 列出碰到了什么。
+**`geom/label-clearance`**: an edge label touches something else; `evidence.touching` lists what it touches.
 
-- 把标签缩短到四个单位以内。
-- 这条线一看就懂的话，去掉标签。
-- 把标签内容写进图注。
+- Shorten the label within four units.
+- If the edge is obvious at a glance, remove the label.
+- Write the label content in the caption.
 
-**`geom/label-ownership`**（警告）：一个连线标签离别的线和离自己的线差不多近，读者分不清它说的是哪条线。`evidence` 里有标签、它自己的线、离它近的那条线和两段距离。走同一条总线、标签又相同的线不算。
+**`geom/label-ownership`** (warning): an edge label sits about equally close to another edge and its own, so the reader cannot tell which it describes. `evidence` holds the label, its own edge, the nearby edge, and the two distances. Edges sharing one bus with the same label do not count.
 
-- 先用排版意图拉开两条线：`near`、`side`、`layout.wrap`，或调 `mainPath`。
-- 缩短标签，让它能贴着自己的线放。
-- 这条线一看就懂的话，去掉标签，或者把内容写进图注。
+- First pull the two edges apart with layout intent: `near`, `side`, `layout.wrap`, or adjust `mainPath`.
+- Shorten the label so it can hug its own edge.
+- If the edge is obvious at a glance, remove the label, or write the content in the caption.
 
-**`geom/note-clearance`**（警告）：批注找不到完全空着的地方。缩短批注，或者把它写进图注。
+**`geom/note-clearance`** (warning): the note finds no fully empty spot. Shorten it, or write it in the caption.
 
-## 文字
+## Text
 
-**`type/long-label`**（警告）：标签折成了三行。标签应该是一个名字。把解释挪到 `note`，再长就进图注。
+**`type/long-label`** (warning): the label wraps to three rows. A label should be a name. Move the explanation to `note`; longer still goes to the caption.
 
-**`type/ragged-wrap`**（警告）：标签折行后最后一行太短。增减一两个字让两行差不多长，或者缩短到一行。
+**`type/ragged-wrap`** (warning): after wrapping, the last row is too short. Add or remove a character so the two rows are about even, or shorten to one row.
 
-**`type/overflow`**：文字比它的框宽。多见于分组标题比分组本身宽，缩短 `label`。
+**`type/overflow`**: text is wider than its box. Common when a group title is wider than the group itself; shorten `label`.
 
-**`type/hierarchy-flat`**（警告）：副标签被抬到了去处的最小字号，和主标签一样大了，层次没了。把 `note` 的内容移到图注，或者换更宽的去处让主标签能大一号。
+**`type/hierarchy-flat`** (warning): the secondary label has been raised to the destination's minimum size, same as the main label; hierarchy is lost. Move the `note` content to the caption, or switch to a wider destination so the main label can be one size larger.
 
-## 字体
+## Fonts
 
-**`type/font-not-allowed`**：这个去处不接受这类字体。最常见的是手绘画风用在期刊上。换成回执 `fixes` 里列出的画风。用户就是想要手绘感的话，说明期刊要求文字可编辑，手绘画风的字是轮廓，过不了审。
+**`type/font-not-allowed`**: this destination does not accept this kind of font. Most often a hand-drawn style on a journal. Switch to a style listed in the receipt's `fixes`. If the user really wants a hand-drawn feel, explain that journals require editable text and hand-drawn-style text is outlined and cannot pass review.
 
-**`type/outlined-text`**：去处要求文字可编辑，这个画风把字转成了轮廓。同上，换画风。
+**`type/outlined-text`**: the destination requires editable text, but this style outlined the glyphs. Same as above: switch style.
 
-**`type/font-fallback`**（警告）：没装中文手写字体，中文用了系统楷体类字体。图能用，只是手写感弱一些。要装的话先问用户：
+**`type/font-fallback`** (warning): no Chinese handwriting font is installed, so Chinese uses a system kai-style font. The figure works, just with a weaker handwritten feel. To install, ask the user first:
 
 ```bash
 node scripts/fig.mjs fonts install xiaolai --yes
 ```
 
-## 颜色
+## Color
 
-**`color/text-contrast`**：文字和背景的对比度不到 4.5:1（大字 3:1）。这是画风的问题，换画风。项目里的派生画风出这个错，就去改它的 `style.json`。
+**`color/text-contrast`**: text-to-background contrast is below 4.5:1 (3:1 for large text). This is a style problem; switch style. If a derived style in this project reports it, edit its `style.json`.
 
-**`color/graphic-contrast`**：线条或轮廓和背景的对比度不到 3:1。同上。分组边框只报警告。
+**`color/graphic-contrast`**: line or outline contrast against the background is below 3:1. Same as above. Group borders warn only.
 
-**`color/cvd-collision`**：两类节点在色盲读者眼里分不开。`evidence.pairs` 列出是哪几对，`colourOnly` 是其中只靠颜色区分的对数。
+**`color/cvd-collision`**: two classes of node cannot be separated by a colorblind reader. `evidence.pairs` lists which pairs; `colourOnly` is how many of them are distinguished by color alone.
 
-- `colourOnly` 为 0 时是警告：形状或角标还能区分，可以不管。
-- 否则给其中一类换一个形状不同的 `kind`，或者换 `journal-plain`、`print-grayscale`。
+- When `colourOnly` is 0 it is a warning: shape or badge still separates them; ignore it.
+- Otherwise give one class a differently shaped `kind`, or switch to `journal-plain` or `print-grayscale`.
 
-**`color/gray-collision`**：两类节点印成黑白后是同一种灰。学位论文和基金申请书这类去处要求灰度可分，只靠颜色区分时是错误。换 `print-grayscale` 最省事。
+**`color/gray-collision`**: two classes of node print as the same gray in black and white. Destinations such as theses and grant applications require grayscale separability; distinguishing by color alone is an error. Switching to `print-grayscale` is the easiest fix.
 
-**`color/too-many-hues`**（警告）：用到的颜色种类太多。把不需要区分的 `kind` 合并成同一种。
+**`color/too-many-hues`** (warning): too many color classes are used. Merge `kind`s that do not need to be distinguished.
 
-## 去处
+## Destinations
 
-**`medium/dark-paper`**：深色底的画风用在了要印刷的去处。换画风。
+**`medium/dark-paper`**: a dark-background style is used on a destination that prints. Switch style.
 
-**`medium/hairline`**：线比去处要求的最细线宽还细。正常不会出现；出现了说明派生画风的线宽设得太小。
+**`medium/hairline`**: an edge is thinner than the destination's required minimum width. Should not occur normally; if it does, the derived style's line width is set too small.
 
-**`medium/underfill`**（警告）：固定画布（小红书、公众号封面）上图只占了很小一块。换 `flow` 让图的方向和画布一致，或者内容确实太少，加上 `title` 和 `subtitle`。
+**`medium/underfill`** (warning): on a fixed canvas (XHS, public-account cover), the figure occupies only a small block. Switch `flow` so the figure's direction matches the canvas, or, if the content is genuinely sparse, add a `title` and `subtitle`.
 
-**`screen/first-screen-legibility`**（警告，只在屏幕去处）：整张图缩到一屏（约 1500×800）时，标签小于 11 px。查看器会先放大到可读尺寸、停在主线起点，读者按 `0` 看全图，所以不挡交付。想让首屏就看全：
+**`screen/first-screen-legibility`** (warning, screen destinations only): once the whole figure fits one screen (about 1500×800), labels are under 11 px. The viewer first zooms to a readable size and stops at the main-path start, and the reader presses `0` to see the whole figure, so it does not block delivery. To make it readable on first paint:
 
-1. 主线是一条长链时写 `"layout": { "wrap": 2 }`，折成两行。
-2. 有个方块离它的伙伴很远时，给它写 `"near": "<伙伴 id>"`。
-3. 时间轴上有长段空闲时写 `"axis": { "breaks": "auto" }`。
-4. 内容确实多：加 `views`（一个总览，每个区域一个视角），或拆图。
+1. When the main chain is a long chain, write `"layout": { "wrap": 2 }` to wrap into two rows.
+2. When a box sits far from its partner, write `"near": "<partner id>"` for it.
+3. When the timeline has a long idle stretch, write `"axis": { "breaks": "auto" }`.
+4. When the content is genuinely many: add `views` (one overview, one view per region), or split the figure.
 
-不要为了消掉这条警告删掉用户要求过的元素。
+Do not delete an element the user required just to clear this warning.
 
-**`screen/first-screen-measured`**（警告，只在屏幕去处）：`finalize` 用本机 Chrome 按 1600×1000 真打开页面，量首屏上节点文字的实际像素。小于 11 px，或首屏只看得到不到一半的图，就报这条。`evidence` 有量到的字号、首屏看到的比例。修法同上一条。回执的 `firstScreen` 记着量到的数；没装 Chrome 或加了 `--no-browser-check`（环境变量 `FIG_NO_BROWSER_CHECK=1`）时写 `skipped` 和原因，这时只有上一条按估算报。
+**`screen/first-screen-measured`** (warning, screen destinations only): `finalize` opens the page in local Chrome at 1600×1000 for real and measures the actual pixels of node text on first paint. This fires when text is under 11 px, or less than half the figure is visible on first paint. `evidence` holds the measured size and the visible ratio. Fixes are the same as the check above. The receipt's `firstScreen` records the measured numbers; without Chrome installed, or with `--no-browser-check` (env var `FIG_NO_BROWSER_CHECK=1`), it writes `skipped` and the reason, and only the estimate-based check above applies.
 
-## 结构
+## Structure
 
-这些在排版之前就会报，改 `fig.json` 的写法即可。
+These fire before layout; fix the `fig.json` form.
 
-| 规则码 | 原因 | 修法 |
+| Code | Cause | Fix |
 |---|---|---|
-| `struct/presentational-field` | 写了 `x`、`color`、`fontSize` 这类外观字段 | 删掉。外观由画风和去处决定 |
-| `struct/dangling-edge` | 边指向了不存在的 id | 改正 id，或删掉这条边 |
-| `struct/multi-group` | 一个节点同时在两个分组里 | 只留一个。一个方块只能有一个父容器 |
-| `struct/too-many-focal` | 重点节点超过两个 | 只留最重要的一两个 |
-| `struct/isolated-node`（警告） | 节点没有连线 | 补上关系，或移到图注 |
-| `struct/main-path-gap`（警告） | `mainPath` 上相邻两个节点之间没有边 | 补一条边，或改 `mainPath` |
-| `struct/duplicate-id` `struct/node-id` | id 重复或不合法 | id 以字母开头，只用字母、数字、`_`、`-`、`.` |
-| `struct/node-kind` `struct/node-state` `struct/node-glyph` `struct/edge-kind` | 取值不在允许范围内 | `evidence.allowed` 里是可选值 |
-| `struct/pattern` | 版式不存在或还没实现 | 用五种已有版式之一。时序图、泳道图暂不支持，直接告诉用户 |
-| `struct/hint` | `break`、`side` 的写法不对 | `"break": "after:<id>"`，`"side": { "<id>": "below:<id>" }` |
-| `struct/empty-label` `struct/empty-group` `struct/no-nodes` | 缺内容 | 补上 |
-| `struct/unknown-field`（警告） | 有不认识的字段 | 检查拼写。它会被忽略 |
-| `struct/panels`（警告） | 用了 `panels` | 分图还没实现，每个分图单独画 |
-| `struct/unknown-near`（警告） | `near` 指向不存在的 id | 改正 id；不改就当没写 |
-| `struct/unknown-side`（警告） | `side` 不是 `left` `right` `above` `below` | 改成这四个之一；不改就当没写 |
-| `struct/dropped-requirement`（警告） | `requirements` 里某条要求没有元素画它，或 `by` 写的 id 不在图里 | 补上元素；放不下就先用排版意图（见上表 `layout-intent`）；确实要拿掉，写 `"dropped": "理由"` |
-| `struct/requirement-dropped`（提示） | 某条要求写了 `dropped` | 不用修。交付时把理由告诉用户；没写理由会升成警告 |
-| `brand/not-found`（警告） | `brand` 写的名字没有对应的标志，这个框先显示角色图标 | 有 `suggestions` 时改成其中一个；确实是别的产品，执行 `fig brands add <名字>`（离线时用 `--brands-from`）；Simple Icons 也没有的，在 `fig-brands.json` 里自己加，见 `references/brands.md` |
-| `brand/invalid-mark`（警告） | `fig-brands.json` 或 `brandMarks` 里某个标志格式不对 | `path` 只写一条路径数据，`hex` 写六位颜色 |
-| `struct/requirements-shape`（警告） | `requirements` 不是数组 | 写成 `[{ "need": "…", "by": ["<id>"] }]` |
+| `struct/presentational-field` | Appearance field such as `x`, `color`, `fontSize` written | Remove it. Appearance is decided by style and destination. |
+| `struct/dangling-edge` | Edge points at a nonexistent id | Correct the id or delete the edge |
+| `struct/multi-group` | A node sits in two groups at once | Keep one only. A box can have one parent container. |
+| `struct/too-many-focal` | More than two emphasized nodes | Keep the one or two most important |
+| `struct/isolated-node` (warning) | The node has no edges | Add the relation or move it to the caption |
+| `struct/main-path-gap` (warning) | Two adjacent nodes on `mainPath` have no edge between them | Add an edge or change `mainPath` |
+| `struct/duplicate-id` `struct/node-id` | Repeated or illegal id | Ids start with a letter and use only letters, digits, `_`, `-`, `.` |
+| `struct/node-kind` `struct/node-state` `struct/node-glyph` `struct/edge-kind` | Value outside the allowed range | `evidence.allowed` lists the allowed values |
+| `struct/pattern` | The layout does not exist or is not implemented yet | Use one of the five existing layouts. Sequence and swimlane figures are not supported yet; tell the user directly. |
+| `struct/hint` | Bad `break` or `side` form | `"break": "after:<id>"`, `"side": { "<id>": "below:<id>" }` |
+| `struct/empty-label` `struct/empty-group` `struct/no-nodes` | Missing content | Add it |
+| `struct/unknown-field` (warning) | Unrecognized field | Check the spelling. It will be ignored. |
+| `struct/panels` (warning) | `panels` used | Multipanel is not implemented yet; draw each panel separately |
+| `struct/unknown-near` (warning) | `near` points at a nonexistent id | Correct the id; otherwise treat as omitted |
+| `struct/unknown-side` (warning) | `side` is not `left` `right` `above` `below` | Change to one of the four; otherwise treat as omitted |
+| `struct/dropped-requirement` (warning) | A `requirements` item has no element drawing it, or the `by` id is not in the figure | Add the element; if it does not fit, first try layout intent (see `layout-intent` above); if it must be removed, write `"dropped": "reason"` |
+| `struct/requirement-dropped` (note) | A requirement writes `dropped` | No fix. Tell the user the reason at delivery; without a reason it escalates to a warning. |
+| `brand/not-found` (warning) | The `brand` name has no matching mark; this box shows the role icon first | When `suggestions` exist, switch to one; if it is genuinely another product, run `fig brands add <name>` (use `--brands-from` offline); for marks absent from Simple Icons too, add one yourself in `fig-brands.json`; see `references/brands.md` |
+| `brand/invalid-mark` (warning) | A mark in `fig-brands.json` or `brandMarks` is malformed | `path` writes one path string only; `hex` writes a six-digit color |
+| `struct/requirements-shape` (warning) | `requirements` is not an array | Write it as `[{ "need": "...", "by": ["<id>"] }]` |
 
-## 画风和成套
+## Style and set
 
-**`style/displacement`**、**`style/tip-gap`**：手绘笔迹偏离骨架太远，或箭头没落在目标上。内置画风不会出现；派生画风出现时，把它的 `pen.roughness`、`pen.overshoot` 调小。
+**`style/displacement`**, **`style/tip-gap`**: hand-drawn strokes drift too far from the skeleton, or the arrow does not land on the target. Built-in styles do not produce these; for a derived style, lower its `pen.roughness` and `pen.overshoot`.
 
-**`style/lock-drift`**：这张图和 `style.lock.json` 锁定的不一致，比如换了画风，或者锁定时装了手写字体而现在没装。要么按锁文件来，要么和用户确认后重新 `lock`。
+**`style/lock-drift`**: this figure disagrees with what `style.lock.json` locks — for example the style changed, or a handwriting font was installed when locked but is not now. Either follow the lock file, or re-`lock` after confirming with the user.
 
-**`style/lock-size`**（警告）：这张图排不下，字号比锁定的小了。缩短标签让它在锁定字号下排得下，或者拆图。
+**`style/lock-size`** (warning): this figure does not fit and the size is smaller than locked. Shorten labels so it fits at the locked size, or split the figure.
 
-**`set/label-size`**：一组图的字号不一样。用字号最小的那张重新 `lock`，其余的图会跟着用同一个字号。
+**`set/label-size`**: a set of figures uses different sizes. Re-`lock` with the smallest-size figure; the others follow the same size.
 
-**`set/kind-mismatch`**（警告）：同一个东西在两张图里用了不同的 `kind`，形状或颜色会变。统一成一种。
+**`set/kind-mismatch`** (warning): the same thing uses a different `kind` in two figures, so shape or color changes. Unify to one.
 
-**`set/no-lock`**：还没有锁文件。先选一张定稿的图跑 `lock`。
+**`set/no-lock`**: there is no lock file yet. First pick one finalized figure and run `lock`.

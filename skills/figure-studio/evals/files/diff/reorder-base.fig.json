@@ -1,43 +1,43 @@
 {
   "schema": 1,
-  "title": "检索增强生成的方法总览",
+  "title": "Retrieval-augmented generation method overview",
   "pattern": "pipeline",
   "flow": "right",
   "nodes": [
     {
       "id": "q",
       "kind": "data",
-      "label": "用户问题"
+      "label": "User question"
     },
     {
       "id": "enc",
       "kind": "module",
-      "label": "查询编码器",
+      "label": "Query encoder",
       "state": "frozen"
     },
     {
       "id": "idx",
       "kind": "store",
-      "label": "向量索引",
-      "note": "1.2 亿条"
+      "label": "Vector index",
+      "note": "120M passages"
     },
     {
       "id": "rr",
       "kind": "module",
-      "label": "重排器",
+      "label": "Reranker",
       "state": "trainable",
       "focal": true
     },
     {
       "id": "llm",
       "kind": "module",
-      "label": "生成模型",
+      "label": "Generator",
       "glyph": "stack"
     },
     {
       "id": "a",
       "kind": "data",
-      "label": "带引用的回答"
+      "label": "Cited answer"
     }
   ],
   "edges": [
@@ -48,7 +48,7 @@
     [
       "enc",
       "idx",
-      "向量"
+      "vector"
     ],
     [
       "idx",
@@ -68,13 +68,13 @@
       "from": "q",
       "to": "llm",
       "kind": "skip",
-      "label": "原问题"
+      "label": "question"
     }
   ],
   "groups": [
     {
       "id": "retr",
-      "label": "检索阶段",
+      "label": "Retrieval",
       "members": [
         "enc",
         "idx",
@@ -83,7 +83,7 @@
     },
     {
       "id": "gen",
-      "label": "生成阶段",
+      "label": "Generation",
       "members": [
         "llm"
       ]
@@ -100,7 +100,7 @@
   "notes": [
     {
       "at": "rr",
-      "text": "本文贡献",
+      "text": "our contribution",
       "kind": "callout"
     }
   ]

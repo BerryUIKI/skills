@@ -31,7 +31,7 @@ export function viewerLang(langHint, rawText) {
   const code = String(langHint || '').trim().toLowerCase();
   if (code === 'zh' || code.startsWith('zh-')) return 'zh';
   if (code) return 'en';
-  return !/[぀-ヿ가-힯]/.test(rawText) && /[一-鿿]/.test(rawText) ? 'zh' : 'en';
+  return !/[぀-ヿ가-힯]/.test(rawText) && /[\u4e00-\u9fff]/.test(rawText) ? 'zh' : 'en';
 }
 
 const RUNTIME_SLOT = '<!--__RUNTIME__-->';

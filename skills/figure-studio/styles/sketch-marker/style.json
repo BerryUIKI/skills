@@ -1,6 +1,6 @@
 {
   "id": "sketch-marker",
-  "name": "马克笔手绘",
+  "name": "Marker sketch",
   "nameEn": "Marker sketch",
   "extends": "_base-hand",
   "family": "hand",

@@ -1,49 +1,49 @@
-# compare：并排比较
+# compare: side-by-side comparison
 
-两三个方案逐项对照用它：方法对比、改造前后、选型。每个分组是一列，成员按行对齐，格子一样大。
+Use it for item-by-item comparison of two or three options: method comparison, before/after, selection. Each group is a column; members align by row, cells equal in size.
 
-## 最小写法
+## Minimal example
 
 ```json
 {
   "schema": 1,
-  "title": "位图方案与结构化方案",
+  "title": "Bitmap vs Structured",
   "pattern": "compare",
-  "rows": ["产物", "改动", "字号"],
+  "rows": ["Output", "Change", "Size"],
   "nodes": [
-    { "id": "a1", "kind": "data", "label": "位图" },
-    { "id": "a2", "label": "重新生成" },
-    { "id": "a3", "label": "不可控" },
-    { "id": "b1", "kind": "data", "label": "矢量，可编辑" },
-    { "id": "b2", "label": "改一行结构" },
-    { "id": "b3", "label": "按去处验收", "focal": true }
+    { "id": "a1", "kind": "data", "label": "Bitmap" },
+    { "id": "a2", "label": "Regenerate" },
+    { "id": "a3", "label": "Uncontrolled" },
+    { "id": "b1", "kind": "data", "label": "Vector, editable" },
+    { "id": "b2", "label": "One-line schema change" },
+    { "id": "b3", "label": "Validate per destination", "focal": true }
   ],
   "groups": [
-    { "id": "ga", "label": "图像模型", "members": ["a1", "a2", "a3"] },
-    { "id": "gb", "label": "结构化方案", "members": ["b1", "b2", "b3"] }
+    { "id": "ga", "label": "Image Model", "members": ["a1", "a2", "a3"] },
+    { "id": "gb", "label": "Structured", "members": ["b1", "b2", "b3"] }
   ]
 }
 ```
 
-## 引擎怎么排
+## How the engine lays out
 
-- `groups` 的顺序是列的顺序，分组标题是列标题，居中放在框顶。
-- 每个分组的第一个成员在第一行，第二个在第二行，依此类推。同一行的格子等高，所有格子等宽。
-- `rows` 是每一行的行标题，写在最左边，可以不写。
-- 不属于任何分组的节点：在 `nodes` 里排在所有分组成员前面的，放在表的上方；排在后面的，放在下方。共同的输入放上面，共同的结论放下面。
-- 可以连线，比如 `["a2", "b2"]` 表示这一行从左边变成了右边。线不要多，一两条足够。
+- `groups` order is column order; the group title is the column header, centered at the top of the box.
+- The first member of each group goes in the first row, the second in the second row, and so on. Cells in one row share height; all cells share width.
+- `rows` are the row titles on the far left; optional.
+- Nodes outside any group: those listed before all group members in `nodes` sit above the table; those after sit below. Common inputs go above, common conclusions below.
+- Edges are allowed, for example `["a2", "b2"]` means this row changed from left to right. Keep edges few; one or two suffice.
 
-## 写好一张 compare 的要点
+## Points for a good compare
 
-- 每列的成员数要一样，并且同一行说的是同一件事。行对不上，这张图就不成立。
-- 两到三列，三到五行。再多，表格比图更合适。
-- 格子里写结论，不写句子：`重新生成`、`改一行结构`。
-- 想突出的那个格子标 `focal`。通常是你的方案里最关键的一项。
-- 列与列的区别靠内容体现。不要给左边一列全用 `error` 状态去丑化对手。
+- Columns have the same member count, and each row says the same thing. Rows that do not match make the figure invalid.
+- Two to three columns, three to five rows. Beyond that, a table fits better.
+- Cells state conclusions, not sentences: `Regenerate`, `One-line schema change`.
+- Mark the cell you want to emphasize with `focal`. Usually the most critical item in your approach.
+- Differences between columns come from content. Do not paint the left column entirely in `error` state to disparage the other side.
 
-## 常见回执
+## Common receipts
 
-| 规则码 | 多半是因为 | 先试 |
+| Code | Most likely because | Try first |
 |---|---|---|
-| `medium/overflow` `type/below-floor` | 列太多或格子里的字太长 | 缩短格子内容；减少列；换更宽的去处 |
-| `type/overflow` | 列标题比格子还宽 | 缩短分组的 `label` |
+| `medium/overflow` `type/below-floor` | Too many columns or over-long cell text | Shorten cell content; reduce columns; switch to a wider destination |
+| `type/overflow` | Column header wider than cells | Shorten the group `label` |

@@ -1,6 +1,6 @@
 {
   "id": "textbook-line",
-  "name": "教科书线描",
+  "name": "Textbook line",
   "nameEn": "Textbook line",
   "extends": "_base",
   "family": "science",

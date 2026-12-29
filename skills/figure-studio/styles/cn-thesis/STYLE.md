@@ -1,46 +1,46 @@
-# 学位论文·宋黑（cn-thesis）
+# Chinese thesis (cn-thesis)
 
-> 正文宋体，标题黑体，纯黑白，靠灰度和纹理区分类别。按国内学位论文和基金申请书的版式习惯画。
-> 参照（只学语法）：国内高校学位论文撰写规范里的插图要求，国自然申请书的技术路线图。
+> Body in Song serif, headings in Hei bold, pure black and white; categories are distinguished by grayscale and texture. Drawn to the layout conventions of domestic thesis and grant proposals.
+> Reference (grammar only): figure requirements in Chinese university thesis writing standards, and the technical roadmap diagrams in NSFC proposals.
 
-## 本质 / 不是什么
+## What it is / what it is not
 
-- 本质：读者手里是一份黑白打印稿。标签用宋体（小五到五号），分组标题用黑体加粗，像论文里的小标题。模块是浅灰底，存储是网格纹，数据是白底，类别在复印后依然分得开。
-- 不是 `print-grayscale` 换字体。`print-grayscale` 全部衬线、直角、虚线分组；这里方块带小圆角，分组是实线框配黑体标题，模块用浅灰网点衬底。
+- Essence: the reader holds a black-and-white printed draft. Labels use Song (small 5 to size 5), group titles use bold Hei, like subsection headings in a paper. Modules are light gray, stores are grid texture, data are white; categories stay separable after photocopying.
+- Not `print-grayscale` with a different font. `print-grayscale` is all serif, right-angled, with dashed groups; here boxes have small radii, groups are solid frames with Hei titles, and modules use a light gray dot-texture backing.
 
-## 辨识信号
+## Recognition signals
 
-| 信号 | 长什么样 |
+| Signal | What it looks like |
 |---|---|
-| 宋黑搭配 | 标签、注释宋体；分组标题、图标题黑体加粗 |
-| 纯黑白 | 只有黑、白和两档灰 |
-| 纹理分类 | `module` 浅灰底，`store` 网格纹，`actor` 点纹，`artifact` 斜线，`event` 深一档灰 |
-| 小圆角 | 节点圆角 4 个单位，分组直角 |
-| 实线分组 | 分组是黑色实线框 |
-| 加粗重点 | 重点节点黑色粗边框，不用颜色 |
+| Song/Hei pairing | Labels and notes in Song; group and figure titles in bold Hei |
+| Pure black and white | Only black, white, and two gray steps |
+| Texture by category | `module` light gray, `store` grid, `actor` dots, `artifact` diagonal, `event` a darker gray step |
+| Small radius | Node radius 4 units; groups right-angled |
+| Solid group | Groups are black solid frames |
+| Bold focal | Focal node gets a thick black border, no color |
 
-## 最俗的版本
+## Tasteless version
 
-彩色 SmartArt 截图、立体箭头、艺术字标题。打印出来全是灰块，评审看不清。
+Color SmartArt screenshots, 3D arrows, and fancy title lettering. Printed, they all turn to gray blocks reviewers cannot read.
 
-## 适配
+## Fit
 
-- 去处：`thesis.cn`、`grant.nsfc`，以及任何要求黑白可印的中文材料。期刊单栏、通栏也能过。
-- 内容：技术路线图、研究框架、系统结构、实验流程。
-- 不适合屏幕上的讲解图和社交平台，太素。
+- Destinations: `thesis.cn`, `grant.nsfc`, and any material that must print in black and white. Also passes journal single-column and full-width layouts.
+- Content: technical roadmap, research framework, system structure, experiment flow.
+- Not for on-screen explainers or social platforms; too plain.
 
-## 规则
+## Rules
 
-- 字体：宋体（SimSun、Songti SC）配 Times New Roman；黑体（SimHei、Heiti SC）配 Arial。两种都是真文字，Word 和 PPT 里能直接改。
-- 颜色：灰度要求为「必须可分」，纹理代替颜色。
-- 线宽不低于 0.5 pt，箭头实心。
+- Fonts: Song (SimSun, Songti SC) with Times New Roman; Hei (SimHei, Heiti SC) with Arial. Both are real text, editable directly in Word and PPT.
+- Colors: grayscale must be separable; texture stands in for color.
+- Line width no less than 0.5 pt, solid arrows.
 
-## 可以改的
+## What you may change
 
-- 各 `kind` 的纹理在 `color.patterns` 里，可选 `none` `tone-1` `tone-2` `dots` `diag` `anti` `grid`。
-- 学校模板要求全部宋体时，把 `type.group` 和 `type.title` 的 `font` 改成 `song`。
+- Texture per `kind` lives in `color.patterns`: `none` `tone-1` `tone-2` `dots` `diag` `anti` `grid`.
+- If the school template requires all Song, set the `font` of `type.group` and `type.title` to `song`.
 
-## 坑
+## Pitfalls
 
-- 纹理很密的方块里放长标签，字会压在纹理上。标签下面有白色衬底，但仍要写短。
-- 学校模板的版心宽度各不相同，`thesis.cn` 的宽度是估的，回执会提醒，交付前对照模板。
+- Putting long labels in densely textured boxes makes the text sit on the texture. There is a white backing under the label, but keep it short anyway.
+- School templates vary in text-body width; the `thesis.cn` width is estimated. The receipt reminds you; check against the template before delivery.

@@ -1,77 +1,77 @@
-# workflow：泳道流程
+# workflow: swimlane flow
 
-谁在什么时候做哪一步：审批流、CI/CD、上线 Runbook、应急预案。每个角色或系统一条泳道，步骤按列从左往右推进，跨泳道的交接一眼能看出来。
+Who does which step when: approval flow, CI/CD, release runbook, incident response. Each role or system is a lane, steps advance left to right by column, and cross-lane handoffs show at a glance.
 
-只有一条线、没有「谁来做」的区分，用 v1 的 `pipeline`。
+For a single line with no "who does it" distinction, use the v1 `pipeline`.
 
-## 最小写法
+## Minimal example
 
 ```json
 {
   "schema": 2,
   "kind": "workflow",
-  "title": "报销审批",
+  "title": "Expense Approval",
   "lanes": [
-    { "id": "emp", "label": "员工" },
-    { "id": "mgr", "label": "经理" },
-    { "id": "fin", "label": "财务" }
+    { "id": "emp", "label": "Employee" },
+    { "id": "mgr", "label": "Manager" },
+    { "id": "fin", "label": "Finance" }
   ],
   "nodes": [
-    { "id": "submit", "lane": "emp", "label": "提交报销", "type": "start" },
-    { "id": "review", "lane": "mgr", "label": "审核" },
-    { "id": "ok",     "lane": "mgr", "label": "预算内？", "type": "decision" },
-    { "id": "fix",    "lane": "emp", "label": "补充票据" },
-    { "id": "pay",    "lane": "fin", "label": "打款" },
-    { "id": "done",   "lane": "fin", "label": "结束", "type": "end" }
+    { "id": "submit", "lane": "emp", "label": "Submit expense", "type": "start" },
+    { "id": "review", "lane": "mgr", "label": "Review" },
+    { "id": "ok",     "lane": "mgr", "label": "Within budget?", "type": "decision" },
+    { "id": "fix",    "lane": "emp", "label": "Attach receipts" },
+    { "id": "pay",    "lane": "fin", "label": "Pay" },
+    { "id": "done",   "lane": "fin", "label": "End", "type": "end" }
   ],
   "edges": [
     ["submit", "review"], ["review", "ok"],
-    { "from": "ok", "to": "pay", "label": "是" },
-    { "from": "ok", "to": "fix", "label": "否" },
-    { "from": "fix", "to": "review", "kind": "feedback", "label": "重新提交" },
+    { "from": "ok", "to": "pay", "label": "Yes" },
+    { "from": "ok", "to": "fix", "label": "No" },
+    { "from": "fix", "to": "review", "kind": "feedback", "label": "Resubmit" },
     ["pay", "done"]
   ],
   "mainPath": ["submit", "review", "ok", "pay", "done"]
 }
 ```
 
-## 字段
+## Fields
 
-| 字段 | 取值 | 说明 |
+| Field | Values | Description |
 |---|---|---|
-| `lanes` | 数组，元素是字符串或 `{ id, label }` | 泳道，按顺序从上到下（`flow: "down"` 时从左到右）。不写时整张图一条泳道 |
-| `nodes` 或 `steps` | 数组 | 步骤。必填 |
-| `nodes[].lane` | 泳道 id | 不写放第一条泳道；写了不存在的报 `workflow/unknown-lane` |
-| `nodes[].type` | 见下表 | 步骤种类，决定形状 |
-| `nodes[].col` | 整数，从 0 起 | 钉在第几列。不写由引擎按连线先后分列 |
-| `nodes[].label` `note` `tag` | 文本 | 同 `architecture.md` |
-| `nodes[].state` `brand` `focal` `sources` | | 同 `README.md` |
-| `edges` | `[from, to, 标签?]` 或对象 | 端点只能是步骤 |
-| `edges[].kind` | `flow` `emphasis` `async` `security` `feedback` `skip` | 线型，含义同 `architecture.md`。`feedback` 是退回、重做 |
-| `phases` | `[{ "label": "准备", "fromCol": 0, "toCol": 1 }]` | 阶段带，画在泳道上方，跨越第 `fromCol` 到 `toCol` 列。只在横向流程里画 |
-| `mainPath` | 步骤 id 数组 | 正常路径，尽量拉直 |
-| `flow` | `right` `down` | 默认 `right`：泳道横排，步骤从左往右 |
+| `lanes` | Array; items are strings or `{ id, label }` | Lanes, top to bottom in order (left to right when `flow: "down"`). One whole figure when omitted. |
+| `nodes` or `steps` | Array | Steps. Required. |
+| `nodes[].lane` | Lane id | Falls into the first lane when omitted; a nonexistent one reports `workflow/unknown-lane`. |
+| `nodes[].type` | See below | Step kind; determines shape |
+| `nodes[].col` | Integer, from 0 | Pinned to which column. When omitted, the engine splits columns by edge order. |
+| `nodes[].label` `note` `tag` | Text | As in `architecture.md` |
+| `nodes[].state` `brand` `focal` `sources` | | As in `README.md` |
+| `edges` | `[from, to, label?]` or object | Endpoints are steps only |
+| `edges[].kind` | `flow` `emphasis` `async` `security` `feedback` `skip` | Line type, same meaning as in `architecture.md`. `feedback` is send-back, redo. |
+| `phases` | `[{ "label": "Prepare", "fromCol": 0, "toCol": 1 }]` | Phase band drawn above the lanes, spanning columns `fromCol` to `toCol`. Drawn only for horizontal flows. |
+| `mainPath` | Step id array | Normal path; straightened as much as possible |
+| `flow` | `right` `down` | Default `right`: lanes horizontal, steps left to right |
 
-## 步骤种类 `type`
+## Step kinds `type`
 
-| `type` | 形状 |
+| `type` | Shape |
 |---|---|
-| `step`（默认），或任意 `role` | 圆角矩形 |
-| `start` `end` `terminator` | 胶囊。`end` 自动标重点 |
-| `decision` `gateway` `condition` | 菱形 |
-| `fork` `join` | 窄条，表示并行分叉、合流 |
-| `security` | 判断类配色的矩形 |
-| `error` | 带错误角标 |
+| `step` (default), or any `role` | Rounded rectangle |
+| `start` `end` `terminator` | Capsule. `end` is emphasized automatically. |
+| `decision` `gateway` `condition` | Diamond |
+| `fork` `join` | Thin bar, for parallel fork and merge |
+| `security` | Rectangle in the decision-class color |
+| `error` | With an error badge |
 
-## 引擎怎么排
+## How the engine lays out
 
-- **列**：没钉 `col` 的步骤按连线拓扑分列，同一列的步骤上下对齐；有环路时先断开回边再分列。要让两个泳道里的步骤并排，给它们写同一个 `col`。
-- **交接**：跨泳道的线走泳道之间的空隙，退回线从外侧绕。
-- **退回线走泳道缝**：屏幕上，跨泳道的 `feedback` 线优先沿两条泳道之间的缝横着走，不贴着别的步骤穿过泳道内部；同一条缝要走几条退回线时，引擎把这条缝按条数加宽，线和线之间留出间距。菱形一个角已经有线进出时，另一条线不再挤同一个角。
-- 判断节点的出边写上 `是`/`否` 这类标签，读者才知道每条路的条件。
-- 横排放不下时，泳道名先移到泳道上方让出宽度，还不够就整张图转成竖排泳道。
-- **屏幕上长流程会折段**：步骤列太多、首屏读不清时，引擎会试把流程切成两三段上下堆叠，每段有自己的一组泳道，重复出现的泳道名后加「（续）」，按交叉和首屏可读性挑最好的一种。想固定段数，顶层写 `"layout": { "wrap": 2 }`。写了 `phases` 时不折段。
-- **返工步骤放在回流处**：只被退回线连到、又只连回去的步骤（「补充材料」这种），屏幕上放在它退回到的那一列后面，不再排到流程末尾、让回路线横跨整张图。
-- **同名退回线并成一条**：屏幕上几条 `feedback` 线退回到同一个步骤、标签也相同（几处的「驳回」）时，从同一侧进入的会在入口前汇成一条。从不同方向回来的线各走各的，不为了合并而绕路。
+- **Columns**: steps without a pinned `col` split columns by edge topology, aligned vertically within a column; with cycles, back edges are cut first before splitting. To put steps from two lanes side by side, write the same `col` for them.
+- **Handoffs**: cross-lane edges run through the gap between lanes; send-back edges route around the outside.
+- **Send-back edges run along lane gaps**: on screen, a cross-lane `feedback` edge prefers running horizontally along the gap between two lanes, not crossing another step through a lane's interior; when several send-back edges share one gap, the engine widens that gap by count, leaving spacing between edges. When a diamond already has an edge in and out of one corner, another edge does not crowd the same corner.
+- Write a `Yes`/`No` label on a decision node's outgoing edges, so the reader knows the condition on each path.
+- When a row does not fit, lane names first move above the lanes to free width; if still not enough, the whole figure turns vertical.
+- **Long flows segment on screen**: with too many step columns to read on first paint, the engine tries splitting the flow into two or three stacked segments, each with its own set of lanes; a repeated lane name gets "(cont.)" after it, and the best one is picked by crossings and first-paint legibility. To fix the number of segments, write `"layout": { "wrap": 2 }` at top level. No segmentation when `phases` are written.
+- **Rework steps sit at the reflow point**: a step reached only by a send-back edge and connected only back (an "attach material" type) sits on screen after the column it returns to, instead of at the end of the flow, so the return edge does not span the whole figure.
+- **Same-name send-back edges merge into one**: on screen, when several `feedback` edges return to the same step with the same label ("rejected" at several spots), those entering from the same side converge into one before the entry. Edges returning from different directions keep their own routes; they do not detour just to merge.
 
-`end` 会自动标重点，再手动标重点时注意一张图最多两个。
+`end` is emphasized automatically; when emphasizing manually, keep to at most two per figure.
