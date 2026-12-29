@@ -1,0 +1,15 @@
+{
+  "name": "mcp-builder",
+  "version": "0.1.0",
+  "category": "Developer / MCP",
+  "description": "Build high-quality MCP (Model Context Protocol) servers in Python (FastMCP) or Node/TypeScript (MCP SDK) that expose external APIs as well-designed tools.",
+  "homepage": "https://github.com/anthropics/skills/tree/main/skills/mcp-builder",
+  "compat": [
+    "claude-code",
+    "claude-ai",
+    "cursor",
+    "codex-cli",
+    "gemini-cli",
+    "opencode"
+  ]
+}
