@@ -1,114 +1,114 @@
 ---
 name: figure-studio
-description: 用代码画图，一份结构文件出三种交付物：可点击探索的单文件交互 HTML、按期刊栏宽/幻灯片/小红书排好版的出版图（SVG、PDF、PNG），以及连线吸附在形状上、能直接改的 PPTX、draw.io、Excalidraw。覆盖系统架构图、C4、泳道流程、时序图、数据流、状态机、ER 图、UML 类图、目录树、思维导图、故障时间线、调用耗时瀑布、四象限、论文方法图与 (a)(b)(c) 多子图、技术路线图、手绘讲解图；读代码仓库画架构时把节点绑定到核验过的源码行号；还能出改动对比页（改前、改动、改后）。十七种画风（科研、手绘、工程）换画风自动重排，检查字号、对比度、色盲和灰度，公式用 $...$ 直接写。用户说「画个图」「架构图」「时序图」「ER 图」「流程图」「方法图」「技术路线图」「手绘风」「论文配图」「要能在 PPT 里改」「画一下这个仓库的结构」「这次改了什么画出来」「换个画风」，或贴来 Mermaid、draw.io、Excalidraw、Archify 想重画时使用。不用于柱状图、折线图这类数据统计图和照片级插画。
+description: Draw diagrams as code — one structure file yields three deliverables: a single-file interactive HTML you can click through, publication figures laid out for journal column widths / slides / Xiaohongshu (SVG, PDF, PNG), and directly editable PPTX, draw.io and Excalidraw whose connectors stay attached to shapes. Covers system architecture diagrams, C4, swimlane workflows, sequence diagrams, data flows, state machines, ER diagrams, UML class diagrams, directory trees, mind maps, incident timelines, latency waterfalls, quadrants, paper method figures with (a)(b)(c) multi-panel layouts, technical roadmaps, and hand-drawn explainers; when diagramming an architecture from a code repository it binds nodes to verified source line ranges; it can also produce a before/changes/after diff page. Seventeen styles (research, hand-drawn, engineering) re-flow automatically on style change, checking font size, contrast, color-blindness and grayscale; formulas can be written directly as $...$. Use when the user says "draw a diagram", "architecture diagram", "sequence diagram", "ER diagram", "flowchart", "method figure", "technical roadmap", "hand-drawn style", "paper figure", "I want to edit it in PPT", "draw the structure of this repo", "draw what changed this time", "switch the style", or pastes Mermaid, draw.io, Excalidraw or Archify to redraw. Not for statistical charts like bar or line charts, nor for photo-realistic illustration.
 ---
 
 # Figure Studio
 
-把一件事画成图，交到它要去的地方：发给同事点开就能探索的 HTML，塞进论文和幻灯片的矢量图，或者别人还要接着改的 PPTX。
+Turn an idea into a diagram and deliver it where it's going: an HTML coworkers can click through, a vector figure for papers and slides, or a PPTX someone will keep editing.
 
-**原理**：你只写结构文件 `fig.json`：有哪些东西、它们怎么连、怎么分组、先后顺序。没有坐标、颜色和字号。引擎按选定的画风量字、排版、走线，再按去处检查。所以同一份文件换画风不用重画，换去处会重新排，改一行只动那一处。
+**Principle**: you only write the structure file `fig.json`: what exists, how it connects, how it groups, what order things come in. No coordinates, colors or font sizes. The engine measures text, lays out and routes edges for the chosen style, then checks against the destination. So the same file can change style without redrawing, re-flows when the destination changes, and a one-line edit only touches that spot.
 
-**你的分工**：读懂内容，决定这张图要说明哪一句话，选图种，写结构，看图，按回执改结构。位置和配色交给引擎。回执不会要你挪某个方块，你也不要写坐标。
+**Your job**: understand the content, decide which single sentence the diagram must convey, pick the diagram kind, write the structure, look at the figure, and fix the structure from the receipt. Position and color belong to the engine. The receipt never asks you to nudge a box, and you never write coordinates.
 
 ---
 
-## 适用范围
+## Scope
 
-| 用户想要 | 怎么做 |
+| The user wants | How to do it |
 |---|---|
-| 系统架构、部署拓扑、信任边界、C4、泳道流程、时序、数据流、状态机、ER、类图、目录树、思维导图、时间线、调用瀑布、四象限、多子图 | `schema: 2` 加对应 `kind`，见 `references/families/` |
-| 论文方法图、框架图、技术路线图、分类树、循环图、方案对比 | `pattern` 版式（`schema: 1` 或 `2` 都行），见 `references/patterns/` |
-| 读一个代码仓库，画出它的结构，点节点能看到源码 | `architecture` / `c4` 等图种 + `sources` + `--repo-root`，见「源码绑定」 |
-| 手绘风讲解图、知识卡片，发公众号、小红书、放课件 | 任意图种 + 手绘画风 + `social.*` 去处 |
-| 要一份能改的 PPTX、draw.io、Excalidraw | `--to pptx,drawio,excalidraw` |
-| 同一张图改了一版，要让人看出改了什么 | `fig diff` |
-| 已有 Mermaid（流程/时序/ER/类/状态/甘特）、draw.io、Excalidraw、Archify 图 | 先 `fig import`，再照常出图 |
-| 柱状图、折线图、散点图 | ❌ 用 matplotlib、ECharts |
-| 照片级插画、封面图 | ❌ 用 `gpt-image-2` |
-| 图文混排的说明页、复盘文档 | ❌ 这里只出图：`fig finalize` 出好图，再放进文档或幻灯片 |
-| 分子结构、电路、机械制图 | ❌ 有专业制图规范 |
+| System architecture, deployment topology, trust boundaries, C4, swimlane workflows, sequence, data flow, state machine, ER, class diagram, directory tree, mind map, timeline, latency waterfall, quadrant, multi-panel | `schema: 2` plus the matching `kind`, see `references/families/` |
+| Paper method figures, framework diagrams, technical roadmaps, taxonomy trees, cycle diagrams, option comparison | `pattern` layouts (`schema: 1` or `2` both work), see `references/patterns/` |
+| Read a code repository and draw its structure; click nodes to see source | `architecture` / `c4` etc. plus `sources` plus `--repo-root`, see "Source binding" |
+| Hand-drawn explainer, knowledge cards for WeChat, Xiaohongshu, courseware | Any kind plus the hand-drawn style plus `social.*` destinations |
+| An editable PPTX, draw.io or Excalidraw | `--to pptx,drawio,excalidraw` |
+| A revised version of the same diagram, showing what changed | `fig diff` |
+| Existing Mermaid (flow/sequence/ER/class/state/gantt), draw.io, Excalidraw or Archify diagrams | `fig import` first, then render as usual |
+| Bar, line, scatter charts | ❌ Use matplotlib, ECharts |
+| Photo-realistic illustration, cover images | ❌ Use `gpt-image-2` |
+| Illustrated explainer pages, retrospective documents | ❌ This only makes figures: produce the figure with `fig finalize`, then place it in the document or slide |
+| Molecular structures, circuits, mechanical drawings | ❌ They have dedicated drafting standards |
 
-图的规模不设上限：屏幕去处（交互 HTML）一百多个节点也能排。只有印刷和幻灯片这类固定尺寸的去处会算面积，装不下时报 `medium/physical-capacity`，那就拆成总览加细节，或者改交付交互 HTML。
+Diagram size is not capped: screen destinations (interactive HTML) can lay out 100+ nodes. Only fixed-size destinations like print and slides compute area and report `medium/physical-capacity` when it doesn't fit — split into an overview plus details, or deliver interactive HTML instead.
 
 ---
 
-## 工作流
+## Workflow
 
 ```
-1 读需求 ── 一句话、去处、读者 → 决定交付轨道
-2 写结构 ── 选图种，只读那一页说明，写 fig.json
-3 出图 ──── finalize 一条命令
-4 按回执修 ─ 最多两轮，只改 fig.json
-5 定画风 ── 用户在页面里换画风和版面挑；看不了 HTML 时给对照图
-6 交付 ──── 文件路径、怎么读、做过哪些检查
+1 Read the request ── one sentence, destination, audience → pick the track
+2 Write the structure ── pick the kind, read only that page, write fig.json
+3 Render ──── one finalize command
+4 Fix by receipt ─ at most two rounds, only edit fig.json
+5 Pick a style ── the user switches style and layout on the page; if they can't open HTML, give a contact sheet
+6 Deliver ──── file paths, how to read it, which checks ran
 ```
 
-脚本在 Skill 目录的 `scripts/` 下，下面写作 `fig`，即 `node <skill>/scripts/fig.mjs`。不需要装任何依赖，Node 18 以上直接跑。
+Scripts live in the skill directory's `scripts/`; below `fig` means `node <skill>/scripts/fig.mjs`. No dependencies to install — runs on Node 18+.
 
-### 第 1 步：读需求，选交付轨道
+### Step 1: read the request, pick the track
 
-先确定三件事：
+Settle three things first:
 
-- **一句话**：读者看完记住什么。说不出这句话，图就画不清楚。
-- **去处**：屏幕上看（发链接、贴 Wiki、技术评审）、印刷（哪个期刊、单栏还是通栏、学位论文、基金书）、幻灯片、README、公众号、小红书。
-- **读者**：同行、评审、新人还是大众，决定标签用术语还是白话。
+- **One sentence**: what the reader should remember after looking. If you can't say it, the diagram won't be clear.
+- **Destination**: on screen (share a link, paste in a wiki, engineering review), print (which journal, single or double column, thesis, grant), slides, README, WeChat, Xiaohongshu.
+- **Audience**: peers, reviewers, newcomers or a general audience — decides whether labels use jargon or plain language.
 
-去处决定交付轨道：
+The destination picks the delivery track:
 
-| 轨道 | 什么时候 | 去处 | 默认产物 |
+| Track | When | Destination | Default output |
 |---|---|---|---|
-| **屏幕** | 工程评审、读代码、排查报告、文档里的大图、没说去处的工程类图 | `web.interactive`（不写 `--medium` 时 `schema: 2` 的默认） | 查看器 `<名字>.html`：缩放、搜索、节点详情、上下游、路径探针、核验过的源码；页面里能换画风和版面，导出跟随当前选择 |
-| **出版** | 论文、学位论文、基金书、幻灯片、README、社交平台 | `paper.*` `thesis.cn` `grant.nsfc` `slide.*` `doc.*` `social.*` | 同一个查看器 `<名字>.html`（推荐画风 × 指定版面）加 `<名字>.svg`。用户在页面右上角「调整」里换画风和版面、看质量检查结果，挑定后点「复制参数」发回来，你按参数出投稿用的 PDF/PNG |
+| **Screen** | Engineering review, reading code, troubleshooting reports, big figures in docs, engineering diagrams with no stated destination | `web.interactive` (the default for `schema: 2` when `--medium` is omitted) | Viewer `<name>.html`: zoom, search, node details, upstream/downstream, path probe, verified source; lets you switch style and layout on the page, export follows the current choice |
+| **Publication** | Papers, theses, grants, slides, README, social platforms | `paper.*` `thesis.cn` `grant.nsfc` `slide.*` `doc.*` `social.*` | The same viewer `<name>.html` (recommended style × given layout) plus `<name>.svg`. The user switches style and layout under "Adjust" at the top right, reads the quality checks, then clicks "Copy parameters" and sends them back so you can export submission PDF/PNG with those parameters |
 
-两条轨道可以同一份文件都走。从用户的话里推得出去处就直接用；推不出、猜错代价又大时才问，比如只说「论文配图」没说投哪里。拿不准先跑：
+Both tracks can apply to the same file. If the destination can be inferred from the user's words, use it; only ask when it can't be inferred and guessing wrong is costly — e.g. "a figure for my paper" without naming where it's submitted. When unsure, run first:
 
 ```bash
-fig guide "梳理订单服务的下单和清结算链路，要能点开看源码"
+fig guide "trace the order and settlement path through the order service; must be clickable to source"
 ```
 
-它返回推荐的图种（`kind`）或版式、去处、画风，要读哪一页说明，以及要不要向用户确认（`ask`）。
+It returns the recommended kind or pattern, destination, style, which reference page to read, and whether to confirm with the user (`ask`).
 
-排版和出图很快：**先出图，再让用户对着图做选择**，不要在动手前问一长串问题。
+Layout and rendering are fast: **render first, then let the user choose against the figure** — don't ask a long list of questions up front.
 
-### 第 2 步：写结构
+### Step 2: write the structure
 
-先选图种，然后**只读命中的那一页**：
+Pick the kind first, then **read only the matching page**:
 
-| 要画的东西 | 写法 | 说明 |
+| What you're drawing | How to write it | Reference |
 |---|---|---|
-| 系统、服务、部署、信任边界 | `"kind": "architecture"` | `references/families/architecture.md` |
-| 人、系统、容器，能下钻到组件 | `"kind": "c4"` | `c4.md` |
-| 带泳道的流程、审批、CI/CD | `"kind": "workflow"` | `workflow.md` |
-| 一次调用里谁先谁后 | `"kind": "sequence"` | `sequence.md` |
-| 按阶段分列的数据管线、血缘 | `"kind": "dataflow"` | `dataflow.md` |
-| 状态和状态之间的迁移 | `"kind": "lifecycle"` | `lifecycle.md` |
-| 表、字段、主外键 | `"kind": "erd"` | `erd.md` |
-| 类、接口、继承和组合 | `"kind": "class"` | `class.md` |
-| 目录树、能力拆解、组织架构 | `"kind": "tree"` | `tree.md` |
-| 中心发散的知识图、大纲 | `"kind": "mindmap"` | `mindmap.md` |
-| 按真实时间排开的事件 | `"kind": "timeline"` | `timeline.md` |
-| 一次请求的耗时拆解 | `"kind": "waterfall"` | `waterfall.md` |
-| 2×2 优先级、选型 | `"kind": "quadrant"` | `quadrant.md` |
-| 论文的 (a)(b)(c) 分图 | `"kind": "multipanel"` | `multipanel.md` |
-| 方法图、框架图、从输入到输出的主线 | `"pattern": "pipeline"` | `references/patterns/pipeline.md` |
-| 技术路线图、分层架构 | `"pattern": "layers"` | `references/patterns/layers.md` |
-| 分类、拆解 | `"pattern": "tree"` | `references/patterns/tree.md` |
-| 飞轮、迭代闭环 | `"pattern": "cycle"` | `references/patterns/cycle.md` |
-| 方案并排比较 | `"pattern": "compare"` | `references/patterns/compare.md` |
+| Systems, services, deployment, trust boundaries | `"kind": "architecture"` | `references/families/architecture.md` |
+| People, systems, containers that drill down to components | `"kind": "c4"` | `c4.md` |
+| Swimlane processes, approvals, CI/CD | `"kind": "workflow"` | `workflow.md` |
+| Who calls whom in one request | `"kind": "sequence"` | `sequence.md` |
+| Staged data pipelines, lineage | `"kind": "dataflow"` | `dataflow.md` |
+| States and transitions | `"kind": "lifecycle"` | `lifecycle.md` |
+| Tables, fields, primary/foreign keys | `"kind": "erd"` | `erd.md` |
+| Classes, interfaces, inheritance and composition | `"kind": "class"` | `class.md` |
+| Directory trees, capability breakdowns, org charts | `"kind": "tree"` | `tree.md` |
+| Central-topic knowledge maps, outlines | `"kind": "mindmap"` | `mindmap.md` |
+| Events laid out on real time | `"kind": "timeline"` | `timeline.md` |
+| Latency breakdown of one request | `"kind": "waterfall"` | `waterfall.md` |
+| 2×2 prioritization, option selection | `"kind": "quadrant"` | `quadrant.md` |
+| Paper (a)(b)(c) sub-figures | `"kind": "multipanel"` | `multipanel.md` |
+| Method figures, framework diagrams, input-to-output spine | `"pattern": "pipeline"` | `references/patterns/pipeline.md` |
+| Technical roadmaps, layered architecture | `"pattern": "layers"` | `references/patterns/layers.md` |
+| Taxonomy, breakdown | `"pattern": "tree"` | `references/patterns/tree.md` |
+| Flywheels, iterative loops | `"pattern": "cycle"` | `references/patterns/cycle.md` |
+| Side-by-side comparison of options | `"pattern": "compare"` | `references/patterns/compare.md` |
 
-`schema: 2` 的各图种还共用一套外壳字段（`role`、`focal`、`brand`、`sources`、`metrics`、`views`、`cards`），`brand` 写常见叫法就行，标志在第一次 `finalize` 时取到同目录的 `fig-brands.json`（`references/brands.md`），在 `references/families/README.md`，第一次写 `schema: 2` 时读一遍。别把时序、状态机、ER 硬凑成流程图，专门的图种画得对、查得严。
+`schema: 2` kinds share a common shell of fields (`role`, `focal`, `brand`, `sources`, `metrics`, `views`, `cards`); for `brand` just write the common product name — the logo is fetched on the first `finalize` into `fig-brands.json` in the same directory (`references/brands.md`). All of this is in `references/families/README.md`; read it once when first writing `schema: 2`. Don't force sequence diagrams, state machines or ER into a flowchart — dedicated kinds draw better and check more strictly.
 
-一个最小的例子：
+A minimal example:
 
 ```json
 {
   "schema": 2,
   "kind": "architecture",
-  "title": "下单链路",
+  "title": "Checkout path",
   "nodes": [
     { "id": "web",   "role": "frontend", "label": "Web / App" },
-    { "id": "gw",    "role": "gateway",  "label": "API Gateway", "note": "JWT + 限流" },
+    { "id": "gw",    "role": "gateway",  "label": "API Gateway", "note": "JWT + rate limit" },
     { "id": "order", "role": "service",  "label": "Order Service", "focal": true },
     { "id": "pg",    "role": "database", "label": "Orders DB", "brand": "postgresql" },
     { "id": "mq",    "role": "queue",    "label": "order.events", "brand": "apache-kafka" }
@@ -117,52 +117,52 @@ fig guide "梳理订单服务的下单和清结算链路，要能点开看源码
   "edges": [
     { "from": "web", "to": "gw", "label": "HTTPS" },
     { "from": "gw", "to": "order", "label": "gRPC" },
-    { "from": "order", "to": "pg", "label": "写订单" },
+    { "from": "order", "to": "pg", "label": "write order" },
     { "from": "order", "to": "mq", "label": "Outbox", "kind": "async" }
   ],
   "mainPath": ["web", "gw", "order", "pg"]
 }
 ```
 
-写结构时守这几条，图的好坏大半取决于它们：
+Follow these rules when writing the structure — most of the diagram's quality depends on them:
 
-- **一张图一个结论**。两个结论就画两张，或者用 `views` 给同一张大图定几个命名视角。
-- **数组的先后就是阅读顺序**。引擎照这个顺序摆，不替你重排。主线上的东西按出场顺序写。
-- **标签写短**。一个名字，最好不超过八个字或三个英文词。解释放 `note`，再长放图注或 `metrics`。
-- **角色按含义选**（`role`、`kind`），不要为了某个形状去选。
-- **重点只标一两个**。
-- **只画真有的东西**。模块名、表名、调用关系以用户材料或你读过的代码为准，缺了就问，不要补全想象中的组件。
-- **补出来的要标出来**。为了让图读得通、你推测补上的节点或边界（材料没提，但「应该有个网关」），写 `"assumed": true`：画成虚线框加问号，图例里列「待确认」。交付时逐个告诉用户。不标就等于声称它真的存在。
-- **用户点名要看到的，记进 `requirements`**。「要体现幂等」「标出重试」「把第三方支付画出来」这类要求，逐条写 `{ "need": "幂等键", "by": ["idem"] }`（`by` 写 id、`from->to` 或标签）。确实不画的写 `"dropped": "原因"`。引擎核对每条都落在图上，漏了报 `struct/dropped-requirement`，回执里列出画了几条、漏了哪条、放弃了哪条。
-- **需求按层描述时写 `tiers`**。「整体分为 A 层、B 层、C 层」这种说法，用 `tiers` 把各层的顶层边界从上到下列出来（见 `architecture.md`「分层」）；不写的话区域会一字横排，连线多时又宽又难读。
-- **不写任何外观**。`x`、`color`、`fontSize` 这类字段会被拒绝。要影响排版，写各页列出的意图：分组、泳道、`mainPath`、`flow`、`break`、`side`、网格格子，以及三个通用意图：`"near": "<id>"`（架构图里让一个节点或边界挨着某个元素所在的框摆）、顶层 `"layout": { "wrap": 2 }`（长链分成几段折行）、时间线的 `"axis": { "breaks": "auto" }`（剪掉长时间的空白，默认就是 auto）。
+- **One conclusion per diagram**. Two conclusions → two diagrams, or use `views` to define several named views over one large diagram.
+- **Array order is reading order**. The engine lays out in that order and won't rearrange for you. Write main-path items in appearance order.
+- **Keep labels short**. One name, ideally ≤8 Chinese characters or ≤3 English words. Explanations go in `note`; longer text goes in the caption or `metrics`.
+- **Pick roles by meaning** (`role`, `kind`), never for a particular shape.
+- **Highlight only one or two things**.
+- **Draw only what really exists**. Module names, table names, call relations come from the user's material or code you've read; ask when something is missing — don't invent components.
+- **Mark anything you inferred**. Nodes or boundaries you added by inference ("there should be a gateway") get `"assumed": true`: drawn as a dashed box with a question mark, listed under "to confirm" in the legend. Tell the user about each at delivery. Not marking it claims it really exists.
+- **Record what the user asked to see in `requirements`**. For requests like "show idempotency", "mark retries", "include the third-party payment", write `{ "need": "idempotency key", "by": ["idem"] }` (`by` is an id, a `from->to` or a label). If it's really not drawn, write `"dropped": "reason"`. The engine checks each one lands on the diagram; missing ones raise `struct/dropped-requirement`, and the receipt lists how many were drawn, which were missed, which were dropped.
+- **When requirements are described in layers, use `tiers`**. For statements like "overall it has layers A, B, C", list the top-level boundary of each layer from top to bottom with `tiers` (see "layers" in `architecture.md`); otherwise regions line up in one horizontal row and get very wide and hard to read when there are many edges.
+- **Write no appearance**. Fields like `x`, `color`, `fontSize` are rejected. To influence layout, use the intents each page lists: grouping, swimlanes, `mainPath`, `flow`, `break`, `side`, grid cells, plus three generic intents: `"near": "<id>"` (in architecture diagrams, place a node or boundary next to the box containing an element), top-level `"layout": { "wrap": 2 }` (break a long chain into rows), and timeline `"axis": { "breaks": "auto" }` (cut long empty gaps, auto by default).
 
-标签里可以写公式：`"$\\mathcal{L}_{\\text{CE}}$"`、`"$\\sigma(QK^\\top/\\sqrt{d_k})V$"`，支持的写法见 `references/math.md`。
+Formulas can appear in labels: `"$\\mathcal{L}_{\\text{CE}}$"`, `"$\\sigma(QK^\\top/\\sqrt{d_k})V$"` — supported syntax in `references/math.md`.
 
-### 第 3 步：出图
+### Step 3: render
 
 ```bash
-fig finalize arch.fig.json --json                                    # 屏幕轨道：查看器
-fig finalize method.fig.json --medium paper.nature.double --json      # 出版轨道：查看器 + SVG
+fig finalize arch.fig.json --json                                    # screen track: viewer
+fig finalize method.fig.json --medium paper.nature.double --json      # publication track: viewer + SVG
 ```
 
-一条命令跑完校验、排版、全部质量门和渲染：
+One command runs validation, layout, all quality gates and rendering:
 
-- **两条轨道都产同一种 HTML**：`out/<名字>.html` 是单文件查看器，断网能开。打开就是排好的图，界面只有三个常驻按钮：调整、演示、导出。「调整」面板里的打样册是这张图在各画风下的缩略图（适合当前版面的在前，推荐的有标记），版面按网页、文档、论文、幻灯片、社交分组；换了以后在浏览器后台重排，不卡页面，样张会被「重新打样」过去。没过质量检查时，比例尺旁有一个红色记号和条数，点开能在图上看到圈注。导出 SVG、PNG、PPTX、draw.io、Excalidraw 都跟随当前选择，「调整」和「导出」面板里都有「复制参数」。
-- **屏幕轨道**：不写 `--medium` 的 `schema: 2` 图默认 `web.interactive`，只出 `<名字>.html`。默认画风 `product-light`（按含义着色、类别图标、靛蓝主线标 ①②③、图下自动图例），读者系统是深色时页面自动换成孪生的 `product-dark`，位置不变。图例只列这张图用到的类别和线型；不要图例写顶层 `"legend": false`。整张图缩到窗口里字小于 11 px 时，页面先按可读尺寸从主线起点打开，提示可按 0 看全图，回执有 `screen/first-screen-legibility` 提醒，考虑拆图或折行。本机有 Chrome 时，`finalize` 还会按 1600×1000 真打开页面量首屏字号，回执的 `firstScreen` 记着量到的数，不够读报 `screen/first-screen-measured` 警告；不想开浏览器加 `--no-browser-check`（或环境变量 `FIG_NO_BROWSER_CHECK=1`）。超过 30 个组件、有多个顶层边界的架构图，页面先开分组概览（每个边界一个框），点框展开到完整的图，链接带 `?overview=0` 直接看全图。
-- **出版轨道**：不写 `--style` 时，引擎按版面适合的画风依次试，用第一种通过的（回执里 `styleChoice` 写着试了哪些），产 `<名字>.html` 和 `<名字>.svg`。用户挑定后从页面「复制参数」拿到一行 `fig export` 命令。用户说了画风就 `--style <画风>`，先读 `styles/<画风>/STYLE.md`。
-- **对照图**：`--styles auto3` 出三种画风拼成的 `out/<名字>.sheet.png`。只在用户看不了 HTML（比如只能在对话里看图），或你自己要并排看几种画风时用。
-- **要几种格式**：`--to html,svg,pdf,png,pptx,drawio,excalidraw`。`--to studio` 是旧名字，现在等于 `html`，下个版本去掉。
-- **体积**：查看器带着排版引擎，示例图约 630 KB，40 节点的图约 880 KB。只要浏览、不用换画风时加 `--no-engine`，体积约减半（示例图约 290 KB），页面里只能看推荐的那一版，换画风要复制参数回命令行。
-- 模板宽度不在表里时加 `--width 120mm`；全部去处 `fig mediums`，常用的见 `references/mediums.md`。
+- **Both tracks produce the same kind of HTML**: `out/<name>.html` is a single-file viewer that opens offline. It opens on the laid-out diagram; the UI has only three persistent buttons: Adjust, Present, Export. The swatch book in "Adjust" shows thumbnails of this diagram under every style (fits-current-layout first, recommended ones marked); layouts are grouped into web, document, paper, slide, social. Switching re-lays out in the background without blocking, and thumbnails re-render. When a quality check fails, a red mark and count sit next to the scale bar; clicking shows the annotations on the diagram. Export to SVG, PNG, PPTX, draw.io, Excalidraw all follow the current choice; both "Adjust" and "Export" panels have "Copy parameters".
+- **Screen track**: `schema: 2` without `--medium` defaults to `web.interactive`, producing only `<name>.html`. Default style is `product-light` (color by meaning, category icons, indigo main line marked ①②③, automatic legend below the diagram); if the reader's system is dark, the page switches to the twin `product-dark` keeping positions. The legend lists only the categories and line types used in this diagram; disable with top-level `"legend": false`. When the whole diagram shrinks to fit the window and text drops below 11 px, the page opens at a readable size from the start of the main line and hints that 0 shows the full diagram; the receipt raises `screen/first-screen-legibility` — consider splitting or wrapping. If Chrome is available locally, `finalize` also opens the page at 1600×1000 to measure first-screen text size; the receipt's `firstScreen` records the measured value, and too-small text raises `screen/first-screen-measured`; disable with `--no-browser-check` (or `FIG_NO_BROWSER_CHECK=1`). Architecture diagrams with more than 30 components and multiple top-level boundaries open first on a group overview (one box per boundary); clicking a box expands to the full diagram; links with `?overview=0` open the full diagram directly.
+- **Publication track**: without `--style`, the engine tries styles suited to the layout in order and uses the first that passes (the receipt's `styleChoice` lists what it tried), producing `<name>.html` and `<name>.svg`. After the user picks, "Copy parameters" gives a `fig export` command line. If the user named a style, pass `--style <style>` and read `styles/<style>/STYLE.md` first.
+- **Contact sheet**: `--styles auto3` builds `out/<name>.sheet.png` with three styles side by side. Only when the user cannot view HTML (e.g. images only in chat), or when you want to compare styles side by side yourself.
+- **Multiple formats**: `--to html,svg,pdf,png,pptx,drawio,excalidraw`. `--to studio` is the old name; it now equals `html` and will be removed next version.
+- **Size**: the viewer carries the layout engine — about 630 KB for the sample, about 880 KB for a 40-node diagram. If you only need browsing and no style switching, add `--no-engine` to roughly halve the size (sample ~290 KB); the page then shows only the recommended style, and switching requires copying parameters back to the command line.
+- If a template width isn't listed, add `--width 120mm`; `fig mediums` lists all destinations, common ones in `references/mediums.md`.
 
-产物在结构文件旁边的 `out/`：`<名字>.html` 或 `.svg`、`<名字>.receipt.json`（回执）、`<名字>.scene.json`（排好的骨架）。退出码 0 表示至少一种画风通过；`--json` 的输出就是精简回执，直接读它。
+Output goes to `out/` next to the structure file: `<name>.html` or `.svg`, `<name>.receipt.json` (receipt), `<name>.scene.json` (laid-out skeleton). Exit code 0 means at least one style passed; with `--json` the output is the slim receipt — read that directly.
 
-边改边看用 `fig preview arch.fig.json`：只监听 `127.0.0.1`，保存后自动重编；没过门禁时页面保留上一份好图，角落浮层给出规则码和修法。
+For edit-and-see, use `fig preview arch.fig.json`: listens only on `127.0.0.1`, recompiles on save; when a gate fails the page keeps the last good diagram and an overlay in the corner shows the rule code and fixes.
 
-### 第 4 步：按回执修
+### Step 4: fix by receipt
 
-回执里的 `errors` 必须修完，`warnings` 看情况。每条带规则码、量到的数值和可选修法：
+`errors` in the receipt must all be fixed; `warnings` as appropriate. Each carries a rule code, the measured values and optional fixes:
 
 ```json
 { "code": "medium/physical-capacity", "subject": "fig",
@@ -170,55 +170,55 @@ fig finalize method.fig.json --medium paper.nature.double --json      # 出版�
   "fixes": [{ "op": "flow", "value": "down" }, { "op": "shorten", "maxUnits": 6 }, { "op": "move-to-caption" }, { "op": "split-figure" }, { "op": "medium", "value": "web.interactive" }] }
 ```
 
-修法都在内容层面：缩短标签、细节移到 `note` 或图注、拆图、换去处、调顺序、换角色。**先用排版意图，最后才删内容**：太宽太挤先试 `layout.wrap`、`near`、`axis.breaks`（回执的 `fixes` 里 `op: "layout-intent"` 就是这个意思）；要删东西前看一眼 `requirements`，用户点名要的不能删，真放不下就记成 `dropped` 并告诉用户。读 `references/repair.md` 里对应规则码的一段，改 `fig.json`，再跑同一条命令。
+All fixes are content-level: shorten labels, move detail into `note` or caption, split the figure, change destination, reorder, change roles. **Try layout intents first, delete content last**: when too wide or crowded, try `layout.wrap`, `near`, `axis.breaks` first (the receipt's `fixes` with `op: "layout-intent"` means this); before deleting anything check `requirements` — what the user explicitly asked for cannot be dropped; if it truly doesn't fit, record it as `dropped` and tell the user. Read the section for that rule code in `references/repair.md`, edit `fig.json`, and run the same command again.
 
-精简回执里的 `layoutNote` 是一句「已自动尝试 X，还差 Y」：引擎已经试过的排法（转向、折行、换列数、截轴……）和还没解决的几条。上面列过的排法不用再手写一遍；`fixes` 已按「排版意图在前、拆图在后」排好，从第一条往下试。
+The slim receipt's `layoutNote` is one sentence: "already tried X, short by Y": which layouts the engine already tried (rotate, wrap, change column count, break the axis…) and what remains unresolved. Don't re-write layouts listed there; `fixes` is already ordered "layout intents first, splitting later" — try from the first.
 
-最多修两轮。还过不了，通常是这张图装得太多，把情况告诉用户，建议拆图、换去处或改交互 HTML，不要硬调。没过的产物不会覆盖上一次通过的文件，只留 `<名字>.failed.svg` 供你查看。
+At most two fix rounds. If it still fails, the diagram usually holds too much — tell the user, suggest splitting, changing destination or switching to interactive HTML rather than forcing it. A failed run never overwrites the last passing output; it leaves `<name>.failed.svg` for inspection.
 
-### 第 5 步：定画风
+### Step 5: pick a style
 
-十七种画风分科研、手绘、工程三组，怎么挑见 `references/styles/INDEX.md`。去处会排除一部分：期刊只接受科研组（手绘的字是轮廓，过不了「文字可编辑」）；深色画风不能印刷。引擎会拦下不合规的组合。
+Seventeen styles in three groups — research, hand-drawn, engineering; how to choose is in `references/styles/INDEX.md`. The destination rules some out: journals accept only the research group (hand-drawn text is outlines and fails "editable text"); dark styles can't print. The engine blocks non-compliant combinations.
 
-让用户打开 HTML，点右上角「调整」（或按 `A`），在打样册里挑：每种画风都是这张图本身排出来的缩略图，适合当前版面的排在前面，推荐的那种带「推荐」标记，悬停能在样张上预览，点击才换上；换上后比例尺旁会标出没过的质量检查。用户把「复制参数」的内容发回来，就按里面的画风和版面出终稿。用户看不了 HTML 时才出对照图，每种画风一句话说气质和适合场合。同一项目后面还有图，就锁定，让整套图一个样：
+Have the user open the HTML, click "Adjust" top right (or press `A`), and browse the swatch book: each style's thumbnail is this diagram laid out in that style, fitting the current layout first, recommended ones flagged, hover previews on the thumbnail, click applies it; after switching, failing quality checks appear next to the scale bar. When the user sends back the "Copy parameters" contents, export the final files with that style and layout. Only when the user can't view HTML, produce a contact sheet and describe each style's character and best-fit occasion in one line. If more diagrams follow in the same project, lock the choice so the set matches:
 
 ```bash
 fig lock method.fig.json --style ml-paper-pastel --medium paper.nature.double
-fig set check figures/*.fig.json        # 检查一组图的字号、配色、形状是否一致
+fig set check figures/*.fig.json        # check a group for consistent font size, palette and shapes
 ```
 
-用户给了一张喜欢的参考图，想要同样的画风：读 `references/style-extract.md`。
+If the user gives a reference image and wants the same style: read `references/style-extract.md`.
 
-### 第 6 步：交付
+### Step 6: deliver
 
 ```bash
 fig export method.fig.json --style ml-paper-pastel --medium paper.nature.double --to pdf,pptx,drawio
 ```
 
-| 格式 | 能改到什么程度 |
+| Format | How editable it is |
 |---|---|
-| `html` | 单文件查看器，断网能开，没有外链。能浏览，也能换画风和版面再导出。流光动效只是叠加层，导出的图里没有 |
-| `svg` | 真文字、按语义分层、id 稳定。手绘画风的字是轮廓，另有一份看不见的真文字供搜索和读屏 |
-| `pdf` `png` | 矢量 PDF，页面等于画布；PNG 按去处分辨率。需要本机有 Chrome、Edge 或 Chromium |
-| `pptx` | 原生形状和文本框，连接线粘在连接点上，拖动方块连线跟着走 |
-| `drawio` `excalidraw` | 边带 `source`/`target` 或绑定，分组是容器 |
+| `html` | Single-file viewer, opens offline, no external links. Can browse, or switch style and layout and re-export. Moving-light effects are an overlay only — not in exported figures |
+| `svg` | Real text, semantic layers, stable ids. Hand-drawn style uses outlines plus an invisible copy of real text for search and screen readers |
+| `pdf` `png` | Vector PDF, page equals canvas; PNG at the destination's resolution. Needs local Chrome, Edge or Chromium |
+| `pptx` | Native shapes and text boxes; connectors stick to connection points and follow when shapes are dragged |
+| `drawio` `excalidraw` | Edges carry `source`/`target` or bindings; groups become containers |
 
-细节见 `references/export.md`。回复用户时写三件事，用用户的语言，尽量短：
+Details in `references/export.md`. When replying to the user, say three things, in the user's language, as briefly as possible:
 
-1. 文件路径。
-2. 一句话说明这张图怎么读，再加一句怎么用页面：点节点看详情，`/` 或 `⌘K` 搜索；右上角「调整」可以换画风和版面，「导出」出 PPTX、draw.io 等。出版轨道还要说：挑定后点「复制参数」把内容发回来，你按它出投稿用的 PDF 和 PNG（浏览器里不出 PDF）。
-3. 做过哪些检查。**自动检查通过和你亲眼看过图是两回事，要分开说**。想看终稿效果时出一张复查图 `fig review <fig.json> --style S --medium M`（原大、局部放大、灰度、三种色盲模拟），看完有问题仍然只改 `fig.json`。
+1. The file path.
+2. One sentence on how to read the diagram, plus one on using the page: click a node for details, `/` or `⌘K` to search; "Adjust" top right switches style and layout, "Export" gives PPTX, draw.io, etc. On the publication track also add: after choosing, click "Copy parameters" and send the contents back — you'll export the submission PDF and PNG from it (browsers don't export PDF).
+3. Which checks ran. **Automated checks passing and you having looked at the diagram are two different things — say them separately**. To see the final look, produce a review sheet `fig review <fig.json> --style S --medium M` (full size, close-up crops, grayscale, three color-blindness simulations); if you spot problems, still only edit `fig.json`.
 
-去处的数字不是出自官方页面时，回执里有 `note`，原样转告用户，比如学位论文版心宽度是估的。
+If a destination's numbers don't come from official pages, the receipt carries a `note` — relay it verbatim to the user, e.g. that the thesis text-block width is an estimate.
 
 ---
 
-## 源码绑定：读仓库画架构
+## Source binding: diagram a repo from code
 
-画一个真实仓库时，节点可以带 `sources`，查看器里点节点就能看到对应代码：
+When diagramming a real repository, nodes can carry `sources`, and clicking a node in the viewer shows the code:
 
 ```json
-"repository": { "url": "https://github.com/org/repo", "revision": "<git rev-parse HEAD 的 40 位>" },
+"repository": { "url": "https://github.com/org/repo", "revision": "<the 40-char git rev-parse HEAD>" },
 "nodes": [{ "id": "auth", "role": "security", "label": "Auth", "sources": [{ "path": "src/auth/jwt.ts", "lines": [12, 58], "symbol": "verify" }] }]
 ```
 
@@ -226,65 +226,65 @@ fig export method.fig.json --style ml-paper-pastel --medium paper.nature.double 
 fig finalize arch.fig.json --repo-root . --json
 ```
 
-- 先读代码再画。`sources` 只写你真的打开看过的文件和行号；关系只画你在代码里看到的调用、引用、读写。
-- 引擎在那个 commit 下核对文件存在、行号不越界、URL 里没有凭证，**有一处不过整张图不出**（`stage: "repo"`）。改对路径和行号，不要删掉 `sources` 来绕过。
-- 只有核验过的路径和片段进查看器；SVG、PDF、PPTX 里没有源码标记。
-- 查看器里的上下游和路径只沿你声明的边走，是图上的可达关系，不是线上真实调用链，向用户转述时别说成后者。
+- Read the code before drawing. `sources` lists only files and line ranges you actually opened; relations only show calls, references, reads/writes you saw in the code.
+- The engine verifies at that commit that files exist, line ranges are in bounds and the URL contains no credentials — **one failure means no diagram at all** (`stage: "repo"`). Fix the path and lines; don't delete `sources` to get past it.
+- Only verified paths and snippets enter the viewer; SVG, PDF and PPTX carry no source markers.
+- Upstream/downstream and paths in the viewer follow only the edges you declared — reachability on the diagram, not real production call chains; don't describe it to the user as the latter.
 
 ---
 
-## 改图和对比
+## Editing and comparing
 
-**小改**：用户说「加一个缓存」「把重排器标成重点」，只改 `fig.json` 对应的几行，再跑 `finalize`。上次通过的排版记在 `<名字>.layout.json`，小改动会沿用；想让引擎重挑方案加 `--relayout`。
+**Small edits**: when the user says "add a cache" or "mark the rescheduler as the focus", edit only the relevant few lines of `fig.json` and run `finalize` again. The last passing layout is recorded in `<name>.layout.json` and reused for small changes; add `--relayout` to make the engine re-choose.
 
-**给人审改动**：
+**Showing changes for review**:
 
 ```bash
-fig diff old.fig.json new.fig.json      # → <新名>.diff.html（Before / Changes / After）、.diff.svg、.diff.json
+fig diff old.fig.json new.fig.json      # → <newname>.diff.html (Before / Changes / After), .diff.svg, .diff.json
 ```
 
-元素按 `id` 对齐，所以改动前后 `id` 不要变。说改了什么以回执为准，不要自己数。CI 里加 `--exit-code`。细节见 `references/diff.md`。
+Elements align by `id`, so don't change ids between versions. Base what you say about the changes on the receipt, don't count yourself. Add `--exit-code` in CI. Details in `references/diff.md`.
 
-**旧图**：`fig import mermaid|drawio|excalidraw|archify <文件> --out x.fig.json`，导入后补上 `title` 再出图。见 `references/import.md`。
+**Existing diagrams**: `fig import mermaid|drawio|excalidraw|archify <file> --out x.fig.json`, then add `title` and render. See `references/import.md`.
 
 ---
 
-## 什么时候读什么
+## When to read what
 
-| 时机 | 读什么 |
+| When | Read |
 |---|---|
-| 写 `schema: 2` 图种 | `references/families/README.md`，再加命中的 `references/families/<kind>.md` 一页 |
-| 用版式画方法图、路线图 | `references/patterns/<版式>.md`，只读这一个 |
-| 标签里要写公式 | `references/math.md` |
-| 用户点名画风，或要改造画风 | `styles/<画风>/STYLE.md`，最多两个 |
-| 没定画风，想知道怎么挑 | `references/styles/INDEX.md` |
-| 回执有错误 | `references/repair.md` 里对应规则码的一段 |
-| 去处拿不准，或要自定义宽度 | `references/mediums.md` |
-| 要用张量、矩阵、词元、文档、用户这些零件 | `references/parts.md` |
-| 要导出可编辑格式，或者查看器的细节 | `references/export.md` |
-| 对比两个版本 | `references/diff.md` |
-| 用户给了参考图要同样画风 | `references/style-extract.md` |
-| 用户给了旧图 | `references/import.md` |
-| 要画技术栈标志（`brand`），或离线、内网出图 | `references/brands.md` |
+| Writing a `schema: 2` kind | `references/families/README.md`, plus the one matching `references/families/<kind>.md` |
+| Using a pattern for method figures or roadmaps | `references/patterns/<pattern>.md` — just that one |
+| Formulas in labels | `references/math.md` |
+| The user names a style, or wants to customize one | `styles/<style>/STYLE.md`, at most two |
+| No style chosen yet, want to know how to choose | `references/styles/INDEX.md` |
+| Receipt has errors | the section for that rule code in `references/repair.md` |
+| Destination unclear, or custom width | `references/mediums.md` |
+| Need parts like tensors, matrices, tokens, documents, users | `references/parts.md` |
+| Exporting editable formats, or viewer details | `references/export.md` |
+| Comparing two versions | `references/diff.md` |
+| User gave a reference image and wants that style | `references/style-extract.md` |
+| User gave an existing diagram | `references/import.md` |
+| Tech-stack logos (`brand`), or offline/intranet rendering | `references/brands.md` |
 
-`style.json`、`metrics.json`、`scripts/` 是给引擎的，不用读。
-
----
-
-## 中文和手写字体
-
-- 中文换行遵守避头尾，中西文之间自动留空，`模型 A` 和 `模型A` 效果一样。
-- 手绘画风的拉丁字母用随包的 Patrick Hand。中文手写字体「小赖」有 22 MB，不随包；没装时中文用系统楷体类字体、以真文字输出，回执有 `type/font-fallback` 提醒。
-- 用户要正宗手写中文，先征得同意再下载（OFL 许可，校验哈希，放用户缓存目录）：`fig fonts install xiaolai` 看说明，用户同意后加 `--yes`。
-
-除了这一条命令，Skill 不联网，也不收集任何数据。
+`style.json`, `metrics.json` and `scripts/` are for the engine — no need to read them.
 
 ---
 
-## 底线
+## Chinese and handwritten fonts
 
-- **不交付没过质量门的图。** 退出码非 0、回执 `status` 是 `fail`，都不算完成。用户坚持要，可以 `export --force`，并明说哪条没过。
-- **不编内容。** 组件、表、调用、数字、流程以用户材料或你读过的代码为准；源码位置只写看过的。
-- **手绘画风不用于要求文字可编辑的期刊，深色画风不用于印刷。** 引擎会拦。
-- **不把图说成「已核对符合某期刊规范」。** 可以说按 `fig mediums` 记录的规范检查过，并说明核对情况。
-- **环境有问题先自检。** `fig doctor` 列出能出哪些格式、缺什么。
+- Chinese line breaking follows kinsoku rules; spacing between Chinese and Latin text is automatic — `模型 A` and `模型A` render the same.
+- The hand-drawn style uses the bundled Patrick Hand for Latin letters. The Chinese handwriting font "Xiaolai" is 22 MB and not bundled; when missing, Chinese falls back to a system Kai-style font output as real text, and the receipt raises `type/font-fallback`.
+- If the user wants genuinely handwritten Chinese, get consent before downloading (OFL license, hash-verified, stored in the user cache): `fig fonts install xiaolai` shows instructions; add `--yes` after the user agrees.
+
+Apart from this command, the skill makes no network calls and collects no data.
+
+---
+
+## Bottom line
+
+- **Never deliver a diagram that failed the quality gates.** A non-zero exit code or a receipt `status` of `fail` is not done. If the user insists, `export --force` and state clearly which check failed.
+- **Don't invent content.** Components, tables, calls, numbers and flows follow the user's material or code you read; source locations only for what you looked at.
+- **Hand-drawn style is not for journals requiring editable text; dark styles are not for print.** The engine blocks them.
+- **Don't call a diagram "verified to comply with journal X's spec".** You may say it was checked against the spec recorded in `fig mediums`, and explain how the check was done.
+- **When the environment is off, self-check first.** `fig doctor` lists which formats can be produced and what's missing.
