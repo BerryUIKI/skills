@@ -1,0 +1,13 @@
+{
+  "name": "figma",
+  "version": "0.1.0",
+  "category": "Design / Figma",
+  "description": "Build Figma plugins, export selected frames, audit components, and map variables to design tokens using the Plugin and REST APIs.",
+  "homepage": "https://github.com/Major-AI-Skills/tree/master/skills/figma",
+  "compat": [
+    "claude-code",
+    "cursor",
+    "codex-cli",
+    "gemini-cli"
+  ]
+}
