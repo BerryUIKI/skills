@@ -16,6 +16,7 @@ Skills/
     ├── beautiful-article/
     ├── brand-guidelines/
     ├── canvas-design/
+    ├── claude-api/
     ├── figure-studio/
     ├── gpt-image-2/
     ├── kb-retriever/
@@ -38,6 +39,7 @@ its root, so any agent that scans a skills directory can pick it up directly.
 | `beautiful-article` | Turn source material (URL, PDF, DOCX, Markdown, text, screenshots) into a beautifully designed, offline-friendly single-file HTML article. | `garden-skills` |
 | `brand-guidelines` | Apply Anthropic's official brand colors and typography to artifacts that need Anthropic's look and feel. | `anthropics/skills` |
 | `canvas-design` | Create original posters, static art, and visual designs as PNG or PDF documents using design philosophy. | `anthropics/skills` |
+| `claude-api` | Reference for the Claude API and Anthropic SDKs: model ids, pricing, parameters, streaming, tool use, MCP, agents, caching, token counting, and migration. | `anthropics/skills` |
 | `figure-studio` | One structure file, three deliverables: interactive HTML, publication figures (SVG/PDF/PNG), and editable PPTX / draw.io / Excalidraw diagrams. | `garden-skills` |
 | `gpt-image-2` | Image generation and editing with GPT Image 2 / OpenAI-compatible endpoints. Three runtime modes (local API, host-native delegation, prompt-only advisor) and 80+ structured prompt templates across 18 visual categories. | `garden-skills` |
 | `kb-retriever` | Progressive retrieval and Q&A over a local knowledge-base directory (layered index, grep / pdfplumber / pandas). | `garden-skills` |
