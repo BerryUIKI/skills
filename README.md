@@ -49,6 +49,7 @@ Skills/
     ├── sound-studio/
     ├── substance-painter/
     ├── theme-factory/
+    ├── vegas-pro/
     ├── web-artifacts-builder/
     ├── web-design-engineer/
     ├── web-video-presentation/
@@ -102,6 +103,7 @@ its root, so any agent that scans a skills directory can pick it up directly.
 | `sound-studio` | Synthesize, source, mix and deliver audio: UI sounds, transitions, stingers, loops, short music beds; loudness targets for podcast/streaming. | `garden-skills` |
 | `substance-painter` | Automate Substance 3D Painter texturing with the Python API, bake mesh maps safely, pack PBR exports for Unreal/Unity, and debug UDIM and color-space failures. | `Major-AI-Skills` |
 | `theme-factory` | Style artifacts with one of 10 preset themes (colors, fonts) or generate a new theme on the fly for slides, docs, reports, and HTML pages. | `anthropics/skills` |
+| `vegas-pro` | Automate MAGIX VEGAS Pro timelines with ScriptPortal.Vegas C# scripting, batch region renders, and NVENC/OFX crash triage. | `Major-AI-Skills` |
 | `web-artifacts-builder` | Build elaborate multi-component claude.ai HTML artifacts with React, Tailwind CSS, and shadcn/ui: state, routing, and component workflows. | `anthropics/skills` |
 | `web-design-engineer` | Build or redesign polished browser-rendered artifacts with HTML/CSS/JS/React: pages, dashboards, prototypes, slide decks, animations, mockups, data visualizations. | `garden-skills` |
 | `web-video-presentation` | Turn an article or script into a click-driven 16:9 "video-like" web presentation, with optional voice-over audio. | `garden-skills` |

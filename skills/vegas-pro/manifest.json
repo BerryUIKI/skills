@@ -1,0 +1,13 @@
+{
+  "name": "vegas-pro",
+  "version": "0.1.0",
+  "category": "Video / VEGAS Pro",
+  "description": "Automate MAGIX VEGAS Pro timelines with ScriptPortal.Vegas C# scripting, batch region renders, and NVENC/OFX crash triage.",
+  "homepage": "https://github.com/Major-AI-Skills/tree/master/skills/vegas-pro",
+  "compat": [
+    "claude-code",
+    "cursor",
+    "codex-cli",
+    "gemini-cli"
+  ]
+}
