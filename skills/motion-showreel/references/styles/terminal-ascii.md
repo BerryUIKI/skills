@@ -1,93 +1,110 @@
-# 终端 / ASCII（terminal-ascii）
+# Terminal / ASCII (terminal-ascii)
 
-> 一切由等宽字符组成：命令行在打字、ASCII 图形在流动、光标在闪，冷静又极客。
-> 参照（只学语法）：命令行界面、ASCII art、demoscene 的文本模式作品、黑客电影的终端画面（只取好的部分）。
+> Everything made of monospaced characters: command line typing, ASCII art flowing, cursor blinking, cool and geeky.
+> Reference (study grammar only): command-line interfaces, ASCII art, demoscene text-mode works, hacker-film terminal screens (take only the good parts).
 
-## 本质 / 不是什么
-- 本质：**字符网格就是像素**；图形用字符密度（` .:-=+*#%@`）表达明暗；文本真的按字符逐个出现；光标是节奏器。
-- 不是：绿色字符雨的陈词滥调；也不是满屏无意义的滚动代码。
+## What it is / What it is not
 
-## 辨识信号：每支片子挑 2–3 个
-| 信号 | 长什么样 | 适合的主题 |
+- What it is: **the character grid is the pixel**; images express light and dark through character density (` .:-=+*#%@`); text truly appears character by character; the cursor is the metronome.
+- What it is not: the cliché green character rain; nor a screenful of meaningless scrolling code.
+
+## Telltale signals: pick 2–3 per film
+
+| Signal | What it looks like | Suited themes |
 |---|---|---|
-| 逐字打出的命令 | 提示符后的字一个个出现，回车后输出 | 工具、安装、一条命令 |
-| ASCII 明暗图 | 用字符密度画出的图形或 logo | 落版、图形 |
-| 光标 | 闪烁的块光标或下划线光标 | 节奏、等待 |
-| 字符进度条 | `[#####     ] 50%` 这类进度 | 构建、下载 |
-| 日志滚动 | 带时间戳的日志一行行往上冒 | 运行、监控 |
-| TUI 面板 | 用制表符画的边框、分栏、菜单 | 仪表盘、管理工具 |
-| diff 着色 | 红色删除行、绿色新增行 | 代码变更、修复 |
-| 目录树 | ├── 和 └── 组成的树状结构 | 项目结构 |
-| 表格输出 | 对齐的列、表头分隔线 | 数据、对比 |
-| 磷光屏 | 琥珀色或绿色单色屏，带一点余辉 | 复古、硬件 |
-| 多窗格 | 几个终端窗格并排同时滚动 | 并行、协作 |
+| Command typed character by character | Text after the prompt appears one by one, then output after Enter | Tool, install, one command |
+| ASCII shading image | Figure or logo drawn with character density | End card, graphic |
+| Cursor | Blinking block cursor or underline cursor | Rhythm, waiting |
+| Character progress bar | Progress like `[#####     ] 50%` | Build, download |
+| Log scroll | Timestamped logs rising line by line | Running, monitoring |
+| TUI panel | Borders, columns, menus drawn with tab characters | Dashboard, admin tool |
+| Diff coloring | Red deleted lines, green added lines | Code change, fix |
+| Directory tree | Tree structure from ├── and └── | Project structure |
+| Table output | Aligned columns, header separator | Data, comparison |
+| Phosphor screen | Amber or green monochrome screen with a little afterglow | Retro, hardware |
+| Multiple panes | Several terminal panes side by side, scrolling at once | Parallel, collaboration |
 
-规则：
-- 每支挑 2–3 个，至少一个不在下面「最俗的版本」里。
-- 信号从主题里选，不按顺序全上。
-- 命令和输出要真实，问用户要或者用真实可运行的命令。
+Rules:
 
-## 这个风格最俗的版本
-- 画面：黑底绿字、字符雨、满屏滚动的假代码、结尾「ACCESS GRANTED」。
-- 声音：机械键盘声、低频嗡鸣、电子哔声。
-- brief 的 style 一栏写明这支片子翻掉了哪几条，或者为什么刻意保留（比如用户要的就是经典版）。保留时，把力气花在构图、镜头、节奏或一个意外的记忆点上。
+- Pick 2–3 per film, at least one not in "The most clichéd version" below.
+- Choose signals from the theme; don't deploy all of them in order.
+- Commands and output must be real; ask the user for them or use genuinely runnable commands.
 
-## 适配
-- 用途：开发者产品的宣传短片、片头、Logo 演绎、作品集的一段。
-- 内容：CLI 工具、AI agent、开源项目、安全、数据。
+## The most clichéd version of this style
 
-## 技术路线
-Canvas 2D，固定字符网格（比如 1920×1080 下 120×45 格，按字体度量计算格子宽高）。把要显示的图形先画到一块离屏画布，按格子采样亮度映射到字符。打字效果按 t 计算已显示的字符数。可选 CRT 后期（`crt-vhs.md`）。
+- Frame: black ground green text, character rain, fake code scrolling across the screen, ending on "ACCESS GRANTED."
+- Sound: mechanical keyboard, low hum, electronic beep.
+- In the brief's style field, state which clichés this film breaks, or why it deliberately keeps them (e.g., the user asked for the classic version). When keeping them, spend the effort on composition, camera, rhythm, or one unexpected memory point.
 
-## 材质与渲染
-- 字符逐格对齐，字号统一（可以有一个更大的标题网格）。
-- ASCII 图形：采样亮度 → 字符表；可以按亮度给不同的颜色深浅。
-- 光标：块状光标，按 0.53 秒的周期闪烁（用 t 计算，不用计时器）。
-- 命令输出要像真的：路径、提示符、参数都用用户产品的真实命令（问用户要，不要编）。
+## Fit
 
-## 配色
-下面的色值是示例，看思路，不要原样照抄。
-- 黑 `#0C0C0C` / 浅灰 `#D0D0D0` / 绿 `#5FD75F` / 黄 `#FFD75F`（标准终端配色的子集）
-- 暖黑 `#1C1B19` / 米白 `#E8E3D3` / 橙 `#FF8C3B`（复古琥珀屏）
-- 浅色终端：`#F6F6F2` / `#1E1E1E` / 蓝 `#2F6FEB`
-- 规则：语义配色（成功绿、警告黄、错误红），不用于装饰。
-- 推导：终端配色本身就有语义（成功绿、警告黄、错误红）；底色可以是黑、暖黑、浅色终端或品牌色的深版，强调色从品牌来。黑底绿字是最常见的那组。
+- Uses: developer product promo shorts, title cards, logo interpretation, a segment of a portfolio.
+- Content: CLI tools, AI agent, open-source projects, security, data.
 
-## 字体
-JetBrains Mono、IBM Plex Mono、Fira Code、Space Mono（OFL）。全片只用一种等宽字体。
+## Technical approach
 
-## 运动
-- 打字：每字符 20–45 毫秒，标点后稍停；命令回车后输出一次性或分块出现。
-- ASCII 图形的变化：每帧重新采样，图形本身可以平滑变化（字符是离散的，看起来会自然地「颗粒化」）。
-- 滚动：整行向上跳，不做平滑滚动（终端就是这样的）。
+Canvas 2D, fixed character grid (e.g., 120×45 cells at 1920×1080, cell width and height computed from font metrics). Draw the target image to an offscreen canvas first, sample brightness per cell, map to characters. Type effect computes displayed character count from t. Optional CRT post (`crt-vhs.md`).
 
-## 画面怎么活
-- 光标每 0.5 秒闪一次；日志在后台一行行往上冒；一个字符进度条 `[####    ]` 在走。
-- ASCII 图形里留一小块区域持续重采样流动，其余字符不动，眼睛才有落点。
+## Material and rendering
 
-## 镜头语法
-| 镜头运动 | 表达什么 | 适合哪类内容 |
+- Characters align to cells, uniform size (one larger title grid allowed).
+- ASCII art: sampled brightness → character set; different lightness shades may get different colors.
+- Cursor: block cursor blinking on a 0.53 s period (computed with t, not a timer).
+- Command output must look real: paths, prompt, and arguments use the product's real commands (ask the user; don't invent).
+
+## Color palette
+
+The values below are examples; follow the idea, don't copy them verbatim.
+
+- Black `#0C0C0C` / light gray `#D0D0D0` / green `#5FD75F` / yellow `#FFD75F` (subset of standard terminal colors)
+- Warm black `#1C1B19` / off-white `#E8E3D3` / orange `#FF8C3B` (retro amber screen)
+- Light terminal: `#F6F6F2` / `#1E1E1E` / blue `#2F6FEB`
+- Rule: semantic coloring (success green, warning yellow, error red), not decoration.
+- Derivation: terminal colors carry semantics by nature (success green, warning yellow, error red); the ground may be black, warm black, light terminal, or a dark brand color; the accent comes from the brand. Black ground green text is the most common grouping.
+
+## Typography
+
+JetBrains Mono, IBM Plex Mono, Fira Code, Space Mono (OFL). One monospace face throughout the film.
+
+## Motion
+
+- Typing: 20–45 ms per character, slight pause after punctuation; after the command's Enter, output appears at once or in blocks.
+- ASCII image change: resample every frame; the image itself may change smoothly (characters are discrete, so it naturally looks "grainy").
+- Scroll: whole lines jump up, no smooth scrolling (that's how terminals work).
+
+## How the frame stays alive
+
+- Cursor blinks every 0.5 s; logs rise line by line in the background; one character progress bar `[####    ]` fills.
+- Keep one small area of the ASCII art resampling and flowing continuously; other characters stay still, so the eye has a landing point.
+
+## Camera grammar
+
+| Camera move | What it expresses | Suited content |
 |---|---|---|
-| 固定终端窗口 | 真实的操作 | 命令演示 |
-| 推近到一个字符，它变成下一个画面 | 进入 | 转场 |
-| 拉远，一个终端变成许多终端的阵列 | 规模、并行 | agent、分布式 |
+| Locked terminal window | Real operation | Command demo |
+| Push in to one character, it becomes the next frame | Entry | Transition |
+| Pull back, one terminal becoming an array of many | Scale, parallel | Agent, distributed |
 
-## 声音调色板
-键盘声（短 `click` 不同音高随机但固定种子）、回车声、低沉的 drone、少量的 `blip`。第 1 档合成即可。
+## Sound palette
 
-律动与和声（举例，不止这些）：无拍（打字的节奏就是节奏），或者机械的十六分音符；一个和弦、持续低音、全音阶；拟音主导很合适，底下铺 `ambience({ kind: 'room' })`，要芯片味可以加 `crush`。
+Keyboard sounds (short `click` at random but fixed-seed pitches), Enter sound, low drone, a few `blip`s. Tier 1 synthesis is enough.
 
-## 原生手法
-- 一行命令运行后，ASCII 图形从输出里生长出来：适合「一条命令完成一件事」。
-- 字符网格整体变成一个 logo 的明暗图：适合结尾落版。
-- 多个终端同时滚动，再合并成一个：适合并行 / 协作。
+Groove and harmony (examples only, not exhaustive): no beat (the typing rhythm is the rhythm), or mechanical sixteenth notes; one chord, drone, whole tone; foley-led suits well, underlaid with `ambience({ kind: 'room' })`; add `crush` for chiptune feel.
 
-## 变化空间
-- 结构：一次安装到成功的过程；一个 agent 的一次任务；一个 bug 从报错到修好。
-- 开场：一个闪烁的光标；`$` 提示符后的第一个字。
-- 结尾：最后一行输出「✓」后，字符网格组成 logo。
+## Native moves
 
-## 坑
-- 编造命令和输出：命令要真实可用，问用户要。
-- 绿字符雨等陈词滥调。
-- 字号太小，手机上看不清：主要的命令行至少 28px（1080p）。
+- After one command runs, ASCII art grows out of the output: suited to "one command does one thing."
+- The character grid as a whole becomes a logo's shading image: suited to end cards.
+- Several terminals scroll at once, then merge into one: suited to parallel / collaboration.
+
+## Room to vary
+
+- Structure: an install from start to success; one agent's single task; one bug from error to fix.
+- Opening: a blinking cursor; the first character after the `$` prompt.
+- Ending: after the last output line "✓", the character grid forms the logo.
+
+## Pitfalls
+
+- Inventing commands and output: commands must be real and usable; ask the user.
+- Green character rain and other clichés.
+- Type too small to read on mobile: main command line at least 28 px (1080p).

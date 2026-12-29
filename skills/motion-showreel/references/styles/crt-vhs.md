@@ -1,92 +1,92 @@
-# 复古电视 / VHS（crt-vhs）
+# Retro TV / VHS (crt-vhs)
 
-> 显像管的弧面、扫描线、荧光点和光晕；录像带的跟踪噪声、色彩渗漏和抖动。画面像是从一台旧电视里放出来的。
-> 参照（只学语法）：80–90 年代电视台标识、录像带片头、模拟信号的失真。不照搬具体电视台的标识和节目画面。
+> CRT curvature, scanlines, phosphor dots, and halos; videotape tracking noise, color bleed, and jitter. The picture looks as if it is playing off an old television set.
+> References (learn the grammar only): 1980s–90s TV station logos, videotape opening sequences, analog signal distortion. Do not copy specific station logos or program footage.
 
-## 本质 / 不是什么
-- 本质：内容（任何风格）先画好，再经过一层**模拟信号的物理模型**：弧面变形、扫描线、RGB 荧光点、色差、亮部光晕、偶尔的跟踪条和信号抖动。
-- 不是：在画面上平铺一张扫描线图片；也不是每一帧都在剧烈故障的「赛博」滤镜。
+## Essence / What It Is Not
+- Essence: the content (any style) is drawn first, then passed through a **physical model of an analog signal**: curvature distortion, scanlines, RGB phosphor dots, chromatic aberration, highlight bloom, occasional tracking bars, and signal jitter.
+- Not: laying a scanline image flat over the picture; nor a heavy "cyber" glitch filter applied to every frame.
 
-## 辨识信号：每支片子挑 2–3 个
-| 信号 | 长什么样 | 适合的主题 |
+## Recognition Signals: Pick 2–3 per Piece
+| Signal | What It Looks Like | Suited Themes |
 |---|---|---|
-| 扫描线和荧光点 | 一行行扫描线，近看是 RGB 荧光点 | 屏幕感、质感 |
-| 弧面变形 | 画面四角向内弯，边缘暗 | 旧电视 |
-| 色差和渗色 | 红蓝通道错开，颜色溢出边缘 | 模拟信号 |
-| 跟踪噪声带 | 一条横向干扰带慢慢滚过 | 录像带、不稳定 |
-| 屏幕 OSD 字 | PLAY ▶、REC ●、时间码、频道号 | 录像、档案 |
-| 换台雪花 | 雪花噪声几帧后锁定新画面 | 段落切换 |
-| 开关机亮线 | 画面收成一条亮线再缩成一个点 | 开场、结尾 |
-| 快进撕裂 | 画面加速，横向撕开几道 | 时间流逝 |
-| 测试卡和彩条 | 彩条、测试图、台标角标 | 电视台、节目 |
-| 录像带实物 | 磁带盒、标签手写字、插入录像机 | 回忆、家庭录像 |
-| 褪色和磨损 | 饱和度低、对比偏、偶尔掉帧 | 年代感、悬疑 |
+| Scanlines and phosphor dots | Rows of scanlines, resolving into RGB phosphor dots up close | Screen feel, texture |
+| Curvature distortion | Corners of the picture bend inward, edges darken | Old TV |
+| Chromatic aberration and bleed | Red and blue channels offset, colors spill past edges | Analog signal |
+| Tracking noise band | A horizontal interference bar slowly rolls across | Videotape, instability |
+| On-screen OSD text | PLAY ▶, REC ●, timecode, channel number | Recording, archive |
+| Channel-change snow | Snow noise locks onto a new picture after a few frames | Section switch |
+| Power on/off line | The picture collapses to one bright line, then shrinks to a dot | Opening, ending |
+| Fast-forward tear | Picture speeds up, tearing apart in horizontal slashes | Time passing |
+| Test card and color bars | Color bars, test pattern, station corner bug | TV station, program |
+| Physical videotape | Cassette case, handwritten label, inserted into VCR | Memories, home video |
+| Fading and wear | Low saturation, shifted contrast, occasional dropped frames | Period feel, suspense |
 
-规则：
-- 每支挑 2–3 个，至少一个不在下面「最俗的版本」里。
-- 信号从主题里选，不按顺序全上。
-- 信号层是质感，内容是主角：信号再多，也要让内容一眼看清。
+Rules:
+- Pick 2–3 per piece, at least one of which does not appear in the "most cliché version" below.
+- Select signals from the theme; do not use them all in order.
+- The signal layer is texture, the content is the protagonist: however many signals you use, the content must read clearly at a glance.
 
-## 这个风格最俗的版本
-- 画面：全程剧烈故障、洋红和青的色差、角落一个「PLAY ▶」、开头彩条、结尾关机收成一个点。
-- 声音：合成波加磁带抖动，切换时一声电视嗡鸣。
-- brief 的 style 一栏写明这支片子翻掉了哪几条，或者为什么刻意保留（比如用户要的就是经典版）。保留时，把力气花在构图、镜头、节奏或一个意外的记忆点上。
+## The Most Cliché Version of This Style
+- Visuals: heavy glitch throughout, magenta and cyan aberration, a "PLAY ▶" in the corner, color bars at the opening, collapsing to a dot on power-off at the end.
+- Sound: synthwave with tape wobble, a TV hum on each cut.
+- In the brief's style field, state which clichés this piece breaks down, or why it deliberately keeps them (e.g., the user explicitly wants the classic version). When keeping them, spend the effort on composition, camera, pacing, or one unexpected memorable detail.
 
-## 适配
-- 用途：片头、怀旧主题的宣传片、作品集里的复古段、Logo 演绎。
-- 内容：游戏史、媒体史、复古品牌、音乐、悬疑。
+## Fit
+- Uses: opening titles, nostalgia-themed promos, vintage segments in a portfolio, Logo interpretation.
+- Content: game history, media history, retro brands, music, suspense.
 
-## 技术路线
-Canvas 画内容 → WebGL 后期（recipes.md 第 12 节的模板再加 VHS 效果）。后期在着色器里实现：弧面、扫描线、荧光点阵、色差、bloom（亮部模糊后叠加）、跟踪噪声（按 t 移动的水平噪声带）、颜色渗漏（色度水平模糊）。先渲一帧确认着色器生效。不要 `--grain`（颗粒在着色器里按帧固定种子生成）。
+## Technical Approach
+Draw content on Canvas → WebGL post-processing (add VHS effects to the template in section 12 of recipes.md). Implement post-processing in the shader: curvature, scanlines, phosphor dot grid, chromatic aberration, bloom (highlight blur then overlay), tracking noise (a horizontal noise band moving with t), color bleed (horizontal chroma blur). Render one frame first to confirm the shader works. Do not use `--grain` (grain is generated in the shader with a fixed per-frame seed).
 
-## 材质与渲染
-- 弧面：`uv` 按距离中心的平方向外推；画面四角变暗、圆角黑边。
-- 扫描线：`sin(uv.y * 行数 * π)` 调制亮度，行数 ≈ 画面高度的 1/2–1/3。
-- 荧光点：按像素列交替加强 R/G/B（很弱）。
-- VHS：色度信号水平模糊 3–6px 并右移 1–2px；顶部或底部偶尔出现一条跟踪噪声带；整体水平抖动 ±1px（低频噪声）。
-- 撞击或切换时：短暂加强色差、跳帧、画面上下滚动一次。
+## Material and Rendering
+- Curvature: push `uv` outward by the square of the distance from center; corners darken, rounded black frame.
+- Scanlines: modulate brightness with `sin(uv.y * rowCount * π)`, rowCount ≈ 1/2–1/3 of the picture height.
+- Phosphor dots: alternately strengthen R/G/B by pixel column (very weak).
+- VHS: horizontally blur chroma signal by 3–6px and shift it right 1–2px; a tracking noise band appears occasionally at top or bottom; overall horizontal jitter ±1px (low-frequency noise).
+- On impact or cut: briefly strengthen aberration, drop frames, and roll the picture up or down once.
 
-## 配色
-下面的色值是示例，看思路，不要原样照抄。
-- 内容本身的配色加上 CRT 的特性：黑不是纯黑（`#0B0D0B`），白偏暖或偏冷。
-- 电视台风：深蓝 `#0A1A6B` / 亮黄 `#FFD400` / 白 / 洋红 `#FF2E88`
-- 恐怖 / 悬疑：灰绿 `#1A2A22` / 苍白 `#C9D6C9` / 血红 `#B3001B`
-- 推导：内容本身的配色经过 CRT 处理：黑不是纯黑，白偏暖或偏冷，饱和度略高并溢出。电视台风、家庭录像的褪色暖调、监控画面的灰绿都可以；洋红加青是最常见的那组。
+## Color Palette
+The values below are examples; follow the idea, do not copy them verbatim.
+- The content's own colors plus CRT characteristics: black is not pure black (`#0B0D0B`), white leans warm or cool.
+- TV station style: Deep blue `#0A1A6B` / Bright yellow `#FFD400` / White / Magenta `#FF2E88`
+- Horror / suspense: Gray-green `#1A2A22` / Pale `#C9D6C9` / Blood red `#B3001B`
+- Derivation: the content's own colors go through CRT processing: black is not pure black, white leans warm or cool, saturation rises slightly and spills. TV station style, faded warm tones of home video, and gray-green surveillance footage all work; magenta plus cyan is the most common combination.
 
-## 字体
-等宽或像素字体做 OSD（屏幕显示，比如 PLAY ▶、时间码）：VT323、Share Tech Mono；标题可以用 80 年代感的粗斜体（Righteous、Monoton 谨慎用）。
+## Typography
+Monospace or pixel fonts for OSD (on-screen display, e.g. PLAY ▶, timecode): VT323, Share Tech Mono; titles may use a bold 1980s slanted face (Righteous, Monoton, use sparingly).
 
-## 运动
-- 内容按自己的风格运动；信号层的效果按事件触发（切台、撞击）或者缓慢漂移。
-- 换台转场：黑屏 → 雪花噪声 2–4 帧 → 新画面从中间一条亮线展开（CRT 开机）。
+## Motion
+- Content moves in its own style; signal-layer effects are triggered by events (channel change, impact) or drift slowly.
+- Channel-change transition: black screen → snow noise for 2–4 frames → new picture expands from a single bright line in the center (CRT power-on).
 
-## 画面怎么活
-- 一条滚动干扰带慢慢往上走；画面隔几秒有一次 1px 的同步抖动；REC 圆点或时间码闪烁。
-- 颗粒交给 `--grain`，不要在页面里逐帧画噪点。
+## How the Picture Comes Alive
+- A rolling interference band creeps upward; the picture has a 1px sync jitter every few seconds; the REC dot or timecode blinks.
+- Leave grain to `--grain`; do not draw noise dots frame by frame in the page.
 
-## 镜头语法
-| 镜头运动 | 表达什么 | 适合哪类内容 |
+## Camera Grammar
+| Camera Movement | Expresses | Suited Content |
 |---|---|---|
-| 推近到屏幕，看到荧光点 | 进入电视里的世界 | 开场、转场 |
-| 拉远露出电视机外壳（代码画的） | 「这是一段录像」 | 回忆、结尾 |
-| 换台 | 切换话题 | 段落切换 |
+| Push in toward the screen, phosphor dots become visible | Entering the world inside the TV | Opening, transition |
+| Pull back to reveal the TV casing (drawn in code) | "This is a recording" | Memory, ending |
+| Channel change | Switching topic | Section switch |
 
-## 声音调色板
-低保真：信号底噪（`ambience({ kind: 'tape' })`，很轻）、换台的 `glitch` 和咔哒声、合成器铺底（带一点音高抖动）。第 1 档合成即可；可以把整个音乐 bus 加 `lowpass: 6000` 模拟磁带的频响。
+## Sound Palette
+Lo-fi: signal floor noise (`ambience({ kind: 'tape' })`, very light), channel-change `glitch` and click sounds, synth pad (with a little pitch wobble). Tier 1 synthesis suffices; you can add `lowpass: 6000` to the whole music bus to mimic tape frequency response.
 
-律动与和声（举例，不止这些）：80–90 年代电视的直拍，或者无拍的信号漂移；小调、Dorian、半音下行，换台时可以整段换调。媒介感来自 music bus 的 `wow: 0.3–0.6` + `lowpass: 6000`。
+Groove and harmony (examples, not exhaustive): straight-ahead 1980s–90s TV beat, or beatless signal drift; minor key, Dorian, chromatic descent; the whole piece can change key on channel change. The medium feel comes from `wow: 0.3–0.6` on the music bus + `lowpass: 6000`.
 
-## 原生手法
-- CRT 开机 / 关机（亮线展开 / 收缩成一个点）：适合开场和结尾。
-- 换台：适合多个段落、年代切换。
-- 录像带快进（画面加速 + 横向撕裂）：适合时间流逝。
+## Native Techniques
+- CRT power on / off (bright line expanding / contracting to a dot): suits opening and ending.
+- Channel change: suits multiple sections, era switches.
+- Fast-forward videotape (picture speeding up + horizontal tear): suits time passing.
 
-## 变化空间
-- 结构：一台电视换过 6 个频道；一盘录像带从开头到结尾；一档节目的片头。
-- 开场：雪花屏 → 信号锁定；黑屏上一个「PLAY ▶」。
-- 结尾：关机收缩成一个光点；画面停在一帧暂停的录像，OSD 闪烁。
+## Variation Space
+- Structure: one TV cycling through 6 channels; a videotape from start to finish; the opening sequence of one program.
+- Opening: snowy screen → signal lock; a "PLAY ▶" on a black screen.
+- Ending: power-off contracting to a light point; the picture rests on a paused video frame with the OSD blinking.
 
-## 坑
-- 效果太重，内容看不清：信号层是质感，不是主角。
-- 每帧随机的噪声导致编码后糊成一片：噪声按帧固定种子，噪声带要有结构。
-- 着色器在软件渲染下非常慢：先测单帧耗时。
+## Pitfalls
+- Effects too heavy to read the content: the signal layer is texture, not the protagonist.
+- Per-frame random noise turning into a muddy mess after encoding: use a fixed per-frame seed for noise, and noise bands must have structure.
+- Shaders are very slow under software rendering: measure per-frame cost first.

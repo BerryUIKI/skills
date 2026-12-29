@@ -1,92 +1,92 @@
-# 等距信息图（isometric-infographic）
+# Isometric Infographic (isometric-infographic)
 
-> 等距视角下的小世界：方块、管道、小人、数据塔，一层一层搭起来，把一件复杂的事讲清楚。
-> 参照（只学语法）：等距插画、科技公司的架构插图、城市模拟游戏的视角。不照搬具体插画师作品。
+> A small world in isometric view: blocks, pipes, little people, data towers, built layer by layer, explaining a complex matter clearly.
+> References (learn the grammar only): isometric illustration, tech-company architecture diagrams, the viewpoint of city simulation games. Do not copy specific illustrators' works.
 
-## 本质 / 不是什么
-- 本质：**固定的等距投影**（30° 轴线），没有透视变形；元素是干净的几何体，三个面用三个明度；信息靠「搭建」「流动」「点亮」来讲。
-- 不是：随意的 3D 透视；也不是堆满元素的复杂插画。
+## Essence / What It Is Not
+- Essence: **fixed isometric projection** (30° axes), no perspective distortion; elements are clean geometric bodies, three faces in three lightness levels; information is told through "building", "flow", and "lighting up".
+- Not: arbitrary 3D perspective; nor a complex illustration piled with elements.
 
-## 辨识信号：每支片子挑 2–3 个
-| 信号 | 长什么样 | 适合的主题 |
+## Recognition Signals: Pick 2–3 per Piece
+| Signal | What It Looks Like | Suited Themes |
 |---|---|---|
-| 搭建 | 方块从上方落下，一层层搭成系统 | 从零到一、架构 |
-| 管道和数据流 | 数据点沿管道匀速流过 | 流程、因果、传输 |
-| 点亮 | 模块按顺序亮起强调色 | 激活、上线 |
-| 剖开的方块 | 一个方块拆开露出内部结构 | 原理、内部机制 |
-| 小人和小车 | 小世界里的居民沿路径走动 | 用户、场景 |
-| 数据塔 | 柱子从地面升起表示数量 | 规模、增长 |
-| 地块和道路 | 等距地面上划出区块和街道 | 城市、生态 |
-| 浮空图标 | 模块上方悬浮的图标和标签 | 功能说明 |
-| 连线网络 | 模块之间亮起的连线 | 集成、网络 |
-| 昼夜变化 | 同一个小世界的光照从白天变到夜晚 | 时间、运行 |
+| Building | Blocks fall from above, stacked layer by layer into a system | Zero to one, architecture |
+| Pipes and data flow | Data points flow at constant speed along pipes | Process, causality, transmission |
+| Lighting up | Modules light up in accent color in sequence | Activation, release |
+| Cut-open block | One block opened to reveal internal structure | Principle, internal mechanism |
+| Little people and carts | Residents of the small world walking along paths | Users, scene |
+| Data tower | Columns rising from the ground show quantity | Scale, growth |
+| Plots and roads | Blocks and streets marked on the isometric ground | City, ecosystem |
+| Floating icons | Icons and labels hovering above modules | Feature explanation |
+| Connection network | Lit connections between modules | Integration, network |
+| Day-night change | The same small world's light going from day to night | Time, operation |
 
-规则：
-- 每支挑 2–3 个，至少一个不在下面「最俗的版本」里。
-- 信号从主题里选，不按顺序全上。
-- 等距投影本身是这种风格的约束，全片只用一种投影；信号挑的是讲什么、怎么讲。
+Rules:
+- Pick 2–3 per piece, at least one of which does not appear in the "most cliché version" below.
+- Select signals from the theme; do not use them all in order.
+- Isometric projection itself is this style's constraint; the whole piece uses one projection only; signals choose what to tell and how.
 
-## 这个风格最俗的版本
-- 画面：浅灰底上一块地面，蓝色方块和橙色数据流，服务器、云、手机三个图标连成一条线，结尾拉远出全景。
-- 声音：轻快的 marimba 加柔和的电子拍子。
-- brief 的 style 一栏写明这支片子翻掉了哪几条，或者为什么刻意保留（比如用户要的就是经典版）。保留时，把力气花在构图、镜头、节奏或一个意外的记忆点上。
+## The Most Cliché Version of This Style
+- Visuals: one patch of ground on a light gray base, blue blocks and orange data flow, server, cloud, and phone icons linked in a line, pulling back to a panorama at the end.
+- Sound: light marimba plus soft electronic beat.
+- In the brief's style field, state which clichés this piece breaks down, or why it deliberately keeps them (e.g., the user explicitly wants the classic version). When keeping them, spend the effort on composition, camera, pacing, or one unexpected memorable detail.
 
-## 适配
-- 用途：产品宣传（讲架构、流程、生态）、讲解型短片、数据可视化。
-- 内容：SaaS 架构、物流、能源、城市、供应链、开发流程。
+## Fit
+- Uses: product promos (architecture, process, ecosystem), explainer shorts, data visualization.
+- Content: SaaS architecture, logistics, energy, city, supply chain, development process.
 
-## 技术路线
-Canvas 2D 或 SVG，自己写等距投影函数 `iso(x, y, z) → [sx, sy]`（sx = (x − y)·cos30°，sy = (x + y)·sin30° − z）。也可以用 Three.js 的正交相机，但 2D 更可控、渲染更快。画的顺序按深度排序（x + y + z 从小到大）。
+## Technical Approach
+Canvas 2D or SVG, write your own isometric projection function `iso(x, y, z) → [sx, sy]` (sx = (x − y)·cos30°, sy = (x + y)·sin30° − z). You may also use a Three.js orthographic camera, but 2D is more controllable and renders faster. Draw order sorted by depth (x + y + z ascending).
 
-## 材质与渲染
-- 每个方块三个面：顶面最亮、左面中间、右面最暗（同一色相的三个明度）。
-- 细描边可选（同色更深一档）；地面网格非常淡。
-- 小人和图标用最简几何（圆柱 + 球），不要画五官。
-- 数据流：沿管道移动的点或短线段，按时间偏移（`(t * speed + i * gap) % length`）。
+## Material and Rendering
+- Each block has three faces: top brightest, left middle, right darkest (three lightness steps of the same hue).
+- Thin outline optional (same color one shade darker); ground grid very faint.
+- Little people and icons use the simplest geometry (cylinder + sphere), no facial features.
+- Data flow: points or short line segments moving along the pipe, offset by time (`(t * speed + i * gap) % length`).
 
-## 配色
-下面的色值是示例，看思路，不要原样照抄。
-- 底 `#F3F1EC` / 方块 `#FFFFFF`·`#E4E1DA`·`#CFCAC0` / 强调 `#2F6BFF` / 数据流 `#FF7A1A`
-- 底 `#0F1626` / 方块 `#26324D`·`#1C2640`·`#141C30` / 强调 `#3EE6B0`
-- 规则：结构用中性色，只有「正在发生的事」（流动、点亮、新增）用强调色。
-- 推导：结构用三个明度的中性色（浅底或深底都可以），强调色只给正在发生的事，数据流可以用第二个颜色。强调色从品牌来；蓝加橙是最常见的组合。
+## Color Palette
+The values below are examples; follow the idea, do not copy them verbatim.
+- Base `#F3F1EC` / Blocks `#FFFFFF`·`#E4E1DA`·`#CFCAC0` / Accent `#2F6BFF` / Data flow `#FF7A1A`
+- Base `#0F1626` / Blocks `#26324D`·`#1C2640`·`#141C30` / Accent `#3EE6B0`
+- Rule: structure uses neutral colors; only "what is happening now" (flow, lighting up, addition) uses the accent color.
+- Derivation: structure uses three neutral lightness steps (light or dark base both work); accent goes only to what is happening now; data flow may use a second color. The accent comes from the brand; blue plus orange is the most common combination.
 
-## 字体
-标签用干净的无衬线体（Manrope、DM Sans），字也可以贴在等距平面上（用等距变换矩阵 `ctx.setTransform` 斜切）。
+## Typography
+Labels use a clean sans (Manrope, DM Sans); type may also sit on an isometric plane (slanted with the isometric transform matrix `ctx.setTransform`).
 
-## 运动
-- 搭建：方块从上方落下，弹簧 `{2.4, 0.7}` 落定，带一点挤压；按依赖关系错峰。
-- 点亮：面颜色渐变到强调色，加一次脉冲。
-- 流动：持续匀速的数据点（匀速在这里是对的，它表达的是「持续运行」）。
+## Motion
+- Building: blocks fall from above, landing with spring `{2.4, 0.7}`, with a little squash; staggered by dependency.
+- Lighting up: face color transitions to accent color, with one pulse.
+- Flow: continuous constant-speed data points (constant speed is correct here; it expresses "continuous operation").
 
-## 画面怎么活
-- 管道和连线里的数据点匀速流动；小机器、小屋的指示灯按拍闪；小人或小车沿路径来回走，像这个小世界里的居民。
-- 活的东西都要跟信息有关：流动的方向就是数据的方向。
+## How the Picture Comes Alive
+- Data points flow at constant speed through pipes and connections; indicator lights on small machines and huts flash on the beat; little people or carts walk back and forth along paths like residents of this small world.
+- What is alive must relate to information: the flow direction is the data direction.
 
-## 镜头语法
-| 镜头运动 | 表达什么 | 适合哪类内容 |
+## Camera Grammar
+| Camera Movement | Expresses | Suited Content |
 |---|---|---|
-| 正交相机平移 | 沿流程走 | 步骤、数据流 |
-| 缓慢放大到一个模块 | 聚焦一个环节 | 功能细节 |
-| 拉远看全景 | 生态全貌 | 总结、结尾 |
-| 绕 z 轴 90° 旋转（重新排序深度） | 换个视角 | 对比、转折 |
+| Orthographic camera pan | Walking along the process | Steps, data flow |
+| Slow zoom to one module | Focus on one stage | Feature detail |
+| Pull back for panorama | Whole ecosystem | Summary, ending |
+| 90° rotation around z axis (re-sort depth) | Another viewpoint | Comparison, turning point |
 
-## 声音调色板
-清脆的 pluck、木质感的 click（`rim`、`mallet({ material: 'wood' })`，或短 `tom` + 高通）、方块落地的轻 `boom`、流动时的轻柔铺底。第 1 档合成即可。
+## Sound Palette
+Crisp pluck, woody click (`rim`, `mallet({ material: 'wood' })`, or short `tom` + high-pass), light `boom` on block landing, gentle pad during flow. Tier 1 synthesis suffices.
 
-律动与和声（举例，不止这些）：直拍或轻 swing，十六分音符的机械感；大调、Lydian；`mallet({ material: 'wood' | 'marimba' })` 就是木质积木的声音。累加曲线（城市一块块长出来，声部一个个进来）很合适。
+Groove and harmony (examples, not exhaustive): straight beat or light swing, mechanical sixteenth notes; major key, Lydian; `mallet({ material: 'wood' | 'marimba' })` is the sound of wooden blocks. Cumulative curves (city growing block by block, voices entering one by one) suit well.
 
-## 原生手法
-- 一块地面上逐步长出整座城市（或整套系统）：适合「从零到一」。
-- 数据点沿管道流过、点亮下一个模块：适合流程和因果。
-- 一个方块拆开露出内部结构：适合讲原理。
+## Native Techniques
+- A whole city (or whole system) growing step by step on one patch of ground: suits "zero to one".
+- Data points flowing along pipes, lighting up the next module: suits process and causality.
+- One block opened to reveal internal structure: suits explaining principles.
 
-## 变化空间
-- 结构：一个请求的旅程；一天之内一座小城的变化；三个模块逐一点亮再连成一体。
-- 开场：一个方块从空中落下；一条数据流从画外流进来。
-- 结尾：拉远露出全景，系统整体脉动一次；所有模块合并成一个 logo 方块。
+## Variation Space
+- Structure: one request's journey; a small city changing within a day; three modules lighting up one by one then linking together.
+- Opening: one block falling from the air; a data flow entering from off-frame.
+- Ending: pull back to reveal the panorama, the system pulses once as a whole; all modules merge into one logo block.
 
-## 坑
-- 深度排序错了，前后遮挡穿帮：严格按 x + y + z 排序，跨格的大物体要拆开画。
-- 等距和透视混用：全片只用一种投影。
-- 元素太多、太小：在手机上看不清，宁可少而大。
+## Pitfalls
+- Wrong depth sort causing broken occlusion: sort strictly by x + y + z; large objects crossing cells must be split apart to draw.
+- Mixing isometric and perspective: use one projection only throughout.
+- Too many, too small elements: illegible on a phone; prefer fewer and larger.

@@ -1,20 +1,20 @@
-# 长片：章节、构建与审片
+# Long-form: Chapters, Building, and Review
 
-适用于超过 2 分钟、最长 20 分钟的视频。长片与短片一样，默认先打开剪辑工作区预览，用户确认后才渲染 MP4。短片仍使用单页面，长片保留原来的章节构建、缓存与验收。
+Applies to videos over 2 minutes, up to 20 minutes. Like short films, long-form defaults to opening the editing workspace for preview first; MP4 renders only after user confirmation. Short films still use a single page; long-form keeps the original chapter build, caching, and acceptance.
 
-## 先规划内容，再分章节
+## Plan the content first, then split chapters
 
-需求确认时明确总时长和是否允许浮动。口播实际时长与目标不符时先确认；超出 1200 秒也不能自动裁掉。TTS 必须使用用户原稿；没有口播时仍可用节拍驱动，保留现有全部风格和合成引擎。
+At requirement confirmation, state total duration and whether it may float. When the actual voiceover duration doesn't match the target, confirm first; exceeding 1200 s cannot be auto-cropped. TTS must use the user's original script; without voiceover, beat drive can still be used, keeping all existing styles and synthesis engines.
 
-brief 写清章节目的、时长、衔接和贯穿元素。长片可以有多个重点，不必把短片的高速变化密度持续二十分钟。字体、色彩、图形含义保持一致，变化服务于讲述。风格帧按主流程：已定风格出三帧，未定风格给三个方向；确定后可增加各章代表帧自检。制作完成后另在工作区预览，确认当前内容可以导出。
+The brief states chapter purpose, duration, connections, and recurring elements. Long-form may have multiple focal points; it need not sustain the high-speed change density of short films for twenty minutes. Fonts, colors, and graphic meanings stay consistent; variation serves the narration. Style frames follow the main flow: settled style produces three frames, unsettled style gives three directions; after locking, representative per-chapter frames can be added for self-check. After production, preview in the workspace separately and confirm the current content can be exported.
 
-按内容边界拆章，通常每个构建单元 30–90 秒；这是控制渲染和音频内存的建议，不是叙事规则。每章用独立项目目录与本地时间轴，从 `render(0)` 开始；总片时间 = 前面各章时长之和 + 章内时间。共享的设计 token、素材和构建依赖要列入各章的 `inputs`，避免缓存漏掉外部变化。
+Split chapters at content boundaries; each build unit is typically 30–90 s. This is a recommendation to control render and audio memory, not a narrative rule. Each chapter uses its own project directory and local timeline, starting from `render(0)`; whole-film time = sum of prior chapter durations + in-chapter time. Shared design tokens, assets, and build dependencies must be listed in each chapter's `inputs`, so caches don't miss external changes.
 
-构建单元不等于视觉段落。章内 `render(0)` 不意味着把主体、位置和运动重置；分片承接同一个动作时，使用共同的全片时间/轨迹或显式衔接姿态。叙事段落切换允许有意的硬切，不能让技术切片制造随机停顿和空间跳变。口播句段也不要求逐句切镜。
+A build unit is not a visual paragraph. In-chapter `render(0)` doesn't mean resetting subject, position, and motion; when segments continue the same action, use a shared whole-film time/trajectory or an explicit connecting pose. Intentional hard cuts between narrative paragraphs are allowed; technical slicing must not create random pauses and spatial jumps. Voiceover segments also don't require one cut per sentence.
 
-## 可重建的章节清单
+## Rebuildable chapter manifest
 
-在项目根写 `chapters.json`，所有路径相对此文件。时长以秒计，章节按数组顺序拼接：
+Write `chapters.json` at the project root; all paths are relative to this file. Durations are in seconds; chapters concatenate in array order:
 
 ```json
 {
@@ -31,37 +31,37 @@ brief 写清章节目的、时长、衔接和贯穿元素。长片可以有多�
 }
 ```
 
-`start` 是源页面的章内取帧起点，不是最终视频中的开始时间。也可以让多章引用同一页面并用不同 `start`，但共用源代码变更时，这些章会一起失效。章节时长应落在帧边界，总和必须等于确认时长。
+`start` is the in-chapter frame-extraction start in the source page, not the start time in the final video. Multiple chapters can also reference the same page with different `start`, but when shared source code changes, those chapters invalidate together. Chapter durations should fall on frame boundaries; the sum must equal the confirmed duration.
 
-下面命令只在用户确认预览通过、可以合成整片后运行，不能用它先生成供用户预览的 MP4：
+The command below runs only after the user confirms the preview passes and the whole film may be composed; it must not be used to first generate a preview MP4 for the user:
 
 ```bash
 node <skill>/scripts/build-long.mjs <slug>/chapters.json
 ```
 
-同一命令再次执行会复用通过校验的章节缓存；更改某章源文件或渲染规格后，只重建失效章节。保留 `.showreel-cache/`，不要把正常中断当作清空缓存的理由。内部缓存是技术产物，不代替源码、brief 和原始音频。
+Re-running the same command reuses validated chapter caches; after changing a chapter's source or render specs, only invalidated chapters are rebuilt. Keep `.showreel-cache/`; don't treat a normal interruption as a reason to clear the cache. Internal caches are technical artifacts, not a substitute for source, brief, or original audio.
 
-- 每章保留独立音轨：使用 `chapters[].audio`，缺音轨的章补等长静音。章音轨时长冲突会报错。
-- 已有整片混音：改用顶层 `audio` 指向整片音频，不再设置任何 `chapters[].audio`。它必须与确认的总时长匹配。
-- 全片无声：两种音轨字段都不设置；技术检查要求没有音轨。短片对应 `AUDIO=none`，不要把静音 WAV 当作需要通过响度检查的有声成片。
-- `--skip-qa` 只用于草稿，不能作为交付构建。最终必须用完整规格通过验收。
+- Each chapter keeps an independent track: use `chapters[].audio`; chapters without a track get equal-length silence. Conflicting chapter track durations error out.
+- Existing whole-film mix: use the top-level `audio` pointing to the whole-film audio instead; set no `chapters[].audio`. It must match the confirmed total duration.
+- Whole film silent: set neither track field; technical checks require no track. Short films correspond to `AUDIO=none`; don't treat a silent WAV as an audible final that must pass loudness checks.
+- `--skip-qa` is for drafts only, not delivery builds. The final must pass acceptance with full specs.
 
-## 音频也按章制作
+## Audio is also made per chapter
 
-内置合成器和 Tone.js 都会分配整段采样内存。不要为 20 分钟整片建立多条 Float32 bus，再试图靠增加内存完成。
+The built-in synth and Tone.js both allocate whole-segment sample memory. Don't set up multiple Float32 buses for a 20-minute whole film and then try to finish by adding memory.
 
-每章写自己的 `timeline.js`、`score.mjs` 或 `score.tone.js`，沿用原有音色、效果和卡点工具。先用 `audio.mjs build` 构建本章音乐/音效，再按 `narration.md` 与本章口播混音，得到本章 `audio/final.wav`，最后由章节构建器流式拼接。
+Each chapter writes its own `timeline.js`, `score.mjs`, or `score.tone.js`, reusing existing timbres, effects, and beat-lock tools. First build the chapter's music/SFX with `audio.mjs build`, then mix with the chapter's voiceover per `narration.md`, producing the chapter's `audio/final.wav`; the chapter builder then concatenates streams.
 
-用户提供整段口播时，先获得真实句段时间戳，再在自然停顿处分章；切分不得丢字或改变速度，所有章区间必须覆盖确认过的完整内容。原始录音保留。用户原稿很长时，TTS 自带按句段合成与缓存；按章节选择相应片段制作画面。整片音轨可以保留在顶层，避免重复编码人声。
+When the user supplies a whole voiceover, first obtain real segment timestamps, then split chapters at natural pauses; splitting must not drop words or change speed, and all chapter ranges must cover the confirmed full content. Keep the original recording. When the user's script is long, TTS synthesizes and caches per segment; select corresponding segments by chapter to build the picture. The whole-film track can stay at top level to avoid re-encoding vocals.
 
-配乐在章边界处预先设计延续、淡出或呼吸，不能把章节拼接当成任意截断音乐的理由。连续音乐可先用流式 ffmpeg 拼接处理，最终统一做母带；不要对本应安静的章节各自强行拉到同一响度。人声期间的避让与最终混音见 `narration.md`。
+Score continuity, fade-out, or breathing at chapter boundaries must be designed in advance; chapter concatenation must not serve as a reason to arbitrarily cut music. Continuous music can first be joined with streaming ffmpeg and finalized in one mastering pass; don't force every chapter that should be quiet to the same loudness. Ducking during vocals and final mix see `narration.md`.
 
-## 分章验收与全片验收
+## Per-chapter acceptance and whole-film acceptance
 
-合成前逐章打开 `editor.mjs`（见 `editor.md`），提供章节顺序和各工作区链接，复核章末与下一章开头。多个章节共用同一页面时，在该页面的工作区用播放头和循环选区定位；第一版不提供跨页面连播。无声章节同样先预览。默认等待用户确认这一版整片内容后再开始构建，不要求每章重复确认导出。
+Before composing, open `editor.mjs` per chapter (see `editor.md`), provide chapter order and each workspace link, and re-check chapter endings against the next chapter's opening. When multiple chapters share one page, use the playhead and loop selection in that page's workspace; the first version doesn't offer cross-page continuous playback. Silent chapters are previewed first too. By default, wait for the user to confirm this whole-film version before building; per-chapter export confirmation is not required.
 
-若工作区中改了声音，构建输入必须使用已确认的混音并通过对应的来源、时长和哈希检查。当前版本不自动把多章会话写回 `chapters.json` 或 `audio/mix.json`；需在导出项目中同步这些输入和校验记录、保留原文件后再构建，不能忽略编辑或关闭校验来拼片。
+If sound was changed in the workspace, build inputs must use the confirmed mix and pass the corresponding source, duration, and hash checks. The current version doesn't auto-write multi-chapter sessions back to `chapters.json` or `audio/mix.json`; sync these inputs and verification records in the export project, keep original files, then build; don't ignore edits or turn off checks to stitch the film.
 
-构建前对各章跑 `render.mjs --determinism`；每章做静帧、文字框景、运动与手机尺寸检查，材料按 `qa/<chapter-id>/` 保存。对每个切点前后看连续帧，检查重复帧、漏帧、文字跳变和音频接缝。
+Before building, run `render.mjs --determinism` on each chapter; each chapter does still frames, text framing, motion, and mobile-size checks, with materials saved under `qa/<chapter-id>/`. Look at consecutive frames before and after each cut point for duplicate frames, missed frames, text jumps, and audio seams.
 
-构建器对全片运行 `inspect.mjs qa`，检查尺寸、帧率、总时长、帧数和最终音轨。全片抽帧只是目录，不能代替逐章检查。口播另跑 `narration.mjs check` 并逐句核对原稿、声音和画面；整片听感仍交给用户终审。交付章节清单、缓存复用方式、重建命令、技术结果和已知问题，不宣称仅凭抽帧已完整观看或听过全片。
+The builder runs `inspect.mjs qa` on the whole film, checking size, frame rate, total duration, frame count, and final track. Whole-film frame extraction is only an index, not a substitute for per-chapter checks. Voiceover additionally runs `narration.mjs check` and verifies script, sound, and picture sentence by sentence; final listening remains the user's last review. Deliver the chapter manifest, cache reuse method, rebuild command, technical results, and known issues; don't claim the whole film was fully watched or heard based on frame extraction alone.

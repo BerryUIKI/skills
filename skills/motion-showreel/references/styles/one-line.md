@@ -1,121 +1,121 @@
-# 一笔线描（one-line）
+# One-line drawing (one-line)
 
-> 一条线在画面里延伸、转弯、回看，物体和关系沿着它逐渐被看见。
-> 参照（只学语法）：连续轮廓绘画、极简线描动画、以路径组织叙事的动态图形。不照搬具体肖像、线稿和标志。
+> A single thread extends, turns, and doubles back through the frame; objects and relationships come into view along it.
+> Reference (study grammar only): continuous-contour drawing, minimal line animation, motion graphics that organize narrative along a path. Do not copy specific portraits, line drafts, or logos.
 
-## 本质 / 不是什么
+## What it is / What it is not
 
-- 本质：**线的连续性承担叙事**。一条路径既勾出轮廓，也连接前后事物；哪里绕行、哪里交叉、哪里留下空白，都在说明它们的关系。
-- 不是：白板教学里一只手把许多独立小图依次画出，也不是 `flat-vector` 只去掉填色。路径必须有来处和去处，不能靠随意淡入淡出来掩盖断线。
+- What it is: **the continuity of the line carries the narrative**. One path both outlines a shape and links things before and after it; where it detours, crosses, or leaves blank space all speaks to their relationship.
+- What it is not: a whiteboard lesson where a hand draws many separate small pictures one after another, nor `flat-vector` with fills merely removed. A path must have a place it comes from and a place it goes to; random fade-ins and fade-outs must not paper over broken threads.
 
-## 辨识信号：每支片子挑 2–3 个
+## Telltale signals: pick 2–3 per film
 
-| 信号 | 长什么样 | 适合的主题 |
+| Signal | What it looks like | Suited themes |
 |---|---|---|
-| 连续轮廓 | 一条线绕过多个可辨认的形体，中途不跳点 | 旅程、关联、品牌故事 |
-| 回折共享边 | 线从一个形体的边缘折回，成为另一个形体 | 合作、相似与差异 |
-| 负形留白 | 线只围住部分边界，空白补出主体 | 极简、情绪、想象 |
-| 游走线头 | 当前生长的端点清楚，其余部分安静 | 过程、引导、寻找 |
-| 线团解开 | 绕行逐渐舒展，形成可读的轮廓或路径 | 整理、理解、解决问题 |
-| 局部回描 | 同一位置有少量有意重叠，表现强调 | 记忆、反复、手工感 |
-| 线变文字 | 物体的边线延续成短字或字下的连线 | 命名、Logo、结论 |
-| 一笔跨尺度 | 细节边缘拉远后成为更大轮廓的一段 | 微观到宏观、联系 |
-| 空间折返 | 路径走出画框，稍后在另一处重新进入 | 多地点、时间跨度 |
-| 单处色点 | 极少量实色留在线经过的关键位置 | 状态、情感重心、品牌 |
+| Continuous contour | One line winds around several recognizable forms without jumping points mid-way | Journeys, connections, brand stories |
+| Shared edge doubling back | The line folds back from one form's edge to become another's | Cooperation, similarities and differences |
+| Negative-space blank | The line encloses only part of an outline; blank space completes the subject | Minimalism, mood, imagination |
+| Wandering thread end | The currently growing endpoint is clear; everything else stays quiet | Process, guidance, searching |
+| Knotted thread unties | Detours gradually untangle into a readable contour or path | Tidying, understanding, problem solving |
+| Local redrawing | A few deliberate overlaps at one spot to emphasize | Memory, repetition, handcrafted feel |
+| Line becomes text | An object's edge continues into a short word or an underline beneath it | Naming, logo, conclusion |
+| One line across scales | A detail's edge pulls back to become a segment of a larger contour | Micro to macro, connections |
+| Spatial doubling back | The path leaves the frame and re-enters elsewhere later | Multiple locations, time spans |
+| Single color dot | A few solid-color accents stay at key spots the thread passes through | States, emotional focus, brand |
 
-规则：
+Rules:
 
-- 每支挑 2–3 个，至少一个不在下面「最俗的版本」里；信号从主题里选。
-- 可有辅助文字或少量独立线，但主路径始终能被追踪。交叉的多少由主题决定，不把「一笔」变成必须塞下所有细节的谜题。
+- Pick 2–3 per film, at least one not in "The most clichéd version" below; choose signals from the theme.
+- Auxiliary text or a few independent lines are allowed, but the main path must stay traceable throughout. How much crossing there is depends on the theme; don't turn the "one line" into a puzzle that must pack in every detail.
 
-## 这个风格最俗的版本
+## The most clichéd version of this style
 
-- 画面：米白底黑线从左画到右，依次勾出脸、心形和手，末尾绕成品牌名。
-- 声音：独奏钢琴加铅笔沙沙声，线每拐一次弯就响一个高音。
-- brief 的 style 一栏写明翻掉了哪几条，或者为什么保留经典版。可以从已有的完整路径出发，讲一段回溯、拆解或修复。
+- Frame: black line on off-white paper drawn left to right, outlining a face, a heart, and a hand in turn, then curling into a brand name at the end.
+- Sound: solo piano with pencil-scratch noise; a high note rings each time the line turns.
+- In the brief's style field, state which clichés this film breaks, or why the classic version is kept. You may start from an existing complete path and tell a story of retracing, dismantling, or repairing it.
 
-## 适配
+## Fit
 
-- 用途：品牌故事、关系讲解、Logo 演绎、概念片头、轻量循环。
-- 内容：连接、旅程、创作、人与物的关系，以及能用轮廓表达的过程。
-- 不适合：需要精确展示界面、密集数字或复杂机械装配的片子；一笔不能替代必要的结构信息。
+- Uses: brand stories, relationship explainers, logo interpretation, concept title cards, lightweight loops.
+- Content: connections, journeys, creation, human–object relationships, and processes expressible through outline.
+- Not suited to: pieces needing precise interface display, dense figures, or complex mechanical assembly; a single line cannot replace necessary structural information.
 
-## 技术路线
+## Technical approach
 
-- **路径与显现**：SVG 和 Canvas 都适合。可从手工整理的矢量路径起步，探索按弧长控制线头位置与已显现部分；不要把曲线参数均匀推进误当成匀速书写。
-- **形状转换**：Paper.js 可辅助曲线拆分、求交与整理；需要轮廓插值时可考察 Flubber，但连续线的端点、交叉和绘制方向仍须单独设计。
-- **大画幅与长路径**：Canvas 或 PixiJS 可组织分段缓存与遮罩。路径延伸到画外时，保留世界坐标中的连接关系，镜头只改变观察范围。
-- 任意时刻独立还原路径形态、线头与镜头；手工扰动固定种子。`--dpr` 用于圆滑边缘，`--subframes` 从轻，避免快速线头拖出多条灰线；通常不需额外 `--grain`。
+- **Path and reveal**: Both SVG and Canvas work. Start from hand-organized vector paths and explore controlling the thread endpoint and revealed portion by arc length; don't mistake even advancing curve parameters for steady writing.
+- **Shape morphing**: Paper.js can assist curve splitting, intersection, and cleanup; look at Flubber when contour interpolation is needed, but the endpoints, crossings, and drawing direction of the continuous line still need separate design.
+- **Large frames and long paths**: Canvas or PixiJS can organize segmented caches and masks. When the path extends off-frame, preserve the connections in world coordinates; the camera only changes the viewing range.
+- The path shape, thread end, and camera must be independently recoverable at any time; hand-authored perturbation uses a fixed seed. Use `--dpr` for smooth edges; start light on `--subframes` to avoid a fast thread leaving several gray trails; usually no extra `--grain` is needed.
 
-以上是实现方向，具体路径规划、插值与遮挡办法由 Agent 按图形选择。
+These are implementation directions; the specific path planning, interpolation, and occlusion are chosen by the Agent according to the graphic.
 
-## 材质与渲染
+## Material and rendering
 
-- 工艺依据：笔尖不离开纸面，线宽和弯曲来自手腕的速度与压力。先用干净线条验证轮廓，再决定是否加入轻微压力变化。
-- 主线宽度以最终尺寸可读为准，急转弯处圆滑连接，不出现尖刺或一团过黑的接头。
-- 交叉点要读得懂：可以按真实描画留下重叠，也可以用很小的断口说明上下关系；同一片子保持一致。
-- 负形属于构图的一部分。轮廓之间留足间距，避免一条连线误读成嘴、眼睛或零件边界。
-- 如果使用纸面，纹理固定在纸上；线宽变化沿路径稳定。主体和连接线用同一套笔触，不让人物突然变成精细插画。
+- Craft basis: the pen never leaves the paper; line width and bend come from the wrist's speed and pressure. Verify contours with clean lines first, then decide whether to add slight pressure variation.
+- Set the main line width by readability at final size; sharp turns should connect smoothly, without spikes or an over-blackened knot.
+- Crossings must be legible: you may keep overlaps as truly drawn, or use tiny breaks to indicate which line is on top; stay consistent within one film.
+- Negative space is part of the composition. Leave enough spacing between contours so a connecting line isn't misread as a mouth, eye, or part boundary.
+- If paper is used, texture stays fixed to the paper; width variation stays stable along the path. The subject and connecting lines share one stroke style; don't let a character suddenly turn into a detailed illustration.
 
-## 配色
+## Color palette
 
-下面的色值是示例，看思路，不要原样照抄。
+The values below are examples; follow the idea, don't copy them verbatim.
 
-- 纸与墨：底 `#F5F0E6` / 线 `#252A2B` / 色点 `#C35F4A`。
-- 夜色细线：底 `#202C36` / 线 `#E8E5D9` / 色点 `#CBAF69`。
-- 浅蓝与深绿：底 `#E9F0F2` / 线 `#244B47` / 色点 `#E08B55`。
-- 推导：先保证主线与底色的明度差，再从主题里取一处强调色。色块只承担定位和强调，不能把全部轮廓填满，抢走路径的作用。
+- Paper and ink: background `#F5F0E6` / line `#252A2B` / accent dot `#C35F4A`.
+- Night thin line: background `#202C36` / line `#E8E5D9` / accent dot `#CBAF69`.
+- Pale blue and deep green: background `#E9F0F2` / line `#244B47` / accent dot `#E08B55`.
+- Derivation: first ensure lightness contrast between main line and background, then pick one accent color from the theme. Color blocks only carry placement and emphasis; they must not fill all the outline and steal the path's role.
 
-## 字体
+## Typography
 
-英文可用 DM Sans、Manrope，中文用思源黑体，均自托管 OFL 版本。标题保持短，辅助文字比图形安静，但不能细到接近线稿。只有适合的短字才沿主线书写；长标题另行排版，避免为不断笔而破坏字形。
+For English, use DM Sans or Manrope; for Chinese, Source Han Sans; all self-hosted OFL builds. Keep titles short; supporting text should be quieter than the graphics but not so thin it approaches line art. Only suitable short words are written along the main path; long titles are typeset separately, so letterforms aren't broken just to keep the pen moving.
 
-## 运动
+## Motion
 
-- 线头沿路径自然推进，长直段可快，识别形体的关键转折略停。速度变化跟阅读难度走，不按每个控制点机械停顿。
-- 变形时保住端点和主要交叉关系，让观众看见同一条线怎样改成新形体；跨度过大时允许借画外空间过渡。
-- 进场可以从线头、负形或整条线的局部开始。退场可沿原路收回，也可让线头牵走整体，不必每次擦掉。
+- The thread end advances naturally along the path: long straight sections may go faster, and key turns that identify a form pause slightly. Speed changes follow reading difficulty, not mechanical pauses at every control point.
+- When morphing, preserve endpoints and major crossing relationships so viewers see how the same line becomes the new form; when the span is too large, allow transition through off-frame space.
+- Entry may begin from the thread end, a negative space, or a local part of the whole line. Exit may retract along the original path, or the endpoint may lead the whole thing away; you don't have to erase every time.
 
-## 画面怎么活
+## How the frame stays alive
 
-- 轮廓成立后以静为主，给观众补全形体的时间，避免全线持续蠕动。
-- 情感主题可让一个小线圈轻微收放，幅度只够改变松紧，不把主体拉变形。
-- 旅程主题可让未完成的线头缓慢试探一个方向；已画部分不跟着无意义地抖动。
+- Once the contour reads, stay mostly still; give viewers time to complete the form mentally, and avoid the whole thread wriggling nonstop.
+- For emotional themes, let a small coil gently expand and contract, just enough to change tightness without distorting the subject.
+- For journey themes, let the unfinished endpoint slowly probe a direction; the already drawn part doesn't jiggle meaninglessly along with it.
 
-## 镜头语法
+## Camera grammar
 
-| 镜头运动 | 表达什么 | 适合哪类内容 |
+| Camera move | What it expresses | Suited content |
 |---|---|---|
-| 跟随线头平移 | 正在经历的过程 | 旅程、创作、寻找 |
-| 停住镜头，让路径经过 | 建立稳定的观察点 | 关系、解释、循环 |
-| 拉远露出整条路径 | 局部汇成整体 | 系统、品牌、结论 |
-| 回到已画过的交叉点 | 重新理解前文 | 回忆、修订、因果 |
+| Pan following the thread end | A process in progress | Journeys, creation, searching |
+| Hold the camera still, let the path pass | Establishing a stable observation point | Relationships, explanation, loops |
+| Pull back to reveal the whole path | Parts joining into a whole | Systems, brand, conclusion |
+| Return to a crossing already drawn | Re-understanding what came before | Memory, revision, causation |
 
-## 声音调色板
+## Sound palette
 
-第 1 档可用柔和拨弦、少量钢片音和轻噪声，线条形成一个可读形体时再给声音回应。需要真实弓弦、钢琴或笔尖拟音时，用第 2 档 Tone.js 配合授权采样。书写声可按长短句出现，不能持续盖住口播，也不要给每个转角打点。
+Tier 1 may use soft plucks, a few glockenspiel notes, and light noise; let the sound respond only when the line forms a readable shape. When real bowed strings, piano, or pen foley are needed, use Tier 2 Tone.js with licensed samples. Writing sounds may follow short and long phrases; they must not cover the voiceover continuously, and shouldn't mark every corner.
 
-律动与和声（举例，不止这些）：稀疏的自由分句、轻快的拨弦切分，或一条持续音上缓慢改变和声。路径可以从容，也可以果断，不预设成感伤钢琴片。
+Groove and harmony (examples only, not exhaustive): sparse free phrasing, light pluck syncopation, or slow harmonic change over a sustained tone. The path can be leisurely or decisive; don't preset it as a sentimental piano piece.
 
-## 原生手法
+## Native moves
 
-- 线头不抬起，前一个物体延伸成下一个：适合旅程和主题关联（经典）。
-- 交叉处轻轻展开，原先的线团变成清楚的关系：适合解释复杂问题。
-- 镜头拉远，让多段局部轮廓成为一个更大的形象：适合共同目标和尺度转换。
-- 沿主线回走，只改动一个转折，后续形体随之改变：适合选择、修复和方案对比。
-- 主线绕开一块空白，最后靠负形显出标题或符号：适合含蓄揭示和记忆点。
+- The pen never lifts; the previous object extends into the next: suited to journeys and thematic associations (classic).
+- Crossings gently unfold so a former knot turns into clear relationships: suited to explaining complex problems.
+- The camera pulls back so several local contours form one larger image: suited to shared goals and scale shifts.
+- Retrace along the main line, changing one turn so later forms follow suit: suited to choices, repair, and option comparison.
+- The main line detours around a blank area, and the title or symbol appears only through negative space: suited to understated reveals and memorable hooks.
 
-## 变化空间
+## Room to vary
 
-- 结构：随线前行；从完整图形倒着找原因；围绕同一交叉点展开几个关系。
-- 开场：线已经画了一半；先看到被线包围的空白；一条松弛的线突然被某处牵动。
-- 结尾：停在未闭合但可识别的轮廓；拉远看到整个连接；首尾接好形成自然循环。
+- Structure: follow the line forward; work backward from a complete graphic to its cause; unfold several relationships around the same crossing.
+- Opening: the line is already half drawn; first see the blank enclosed by the line; a slack line is suddenly tugged at some point.
+- Ending: stop at an unclosed but recognizable contour; pull back to see the whole connection; close head and tail into a natural loop.
 
-## 坑
+## Pitfalls
 
-- 每个图形各自淡入，连接线只是装饰：先在静态路径上验证是否真能连续走通。
-- 用最短连线穿过主体：绕开语义关键部位，宁可多留空白。
-- 变形中交叉关系乱跳：减少同时变化的区段，先保住识别点。
-- 线头速度忽快忽慢：检查实际路径长度，关键停顿另行安排。
-- 过度追求一笔导致形体无法辨认：删细节，或明确采用主线加辅助线的变体。
-- 字和线一样细、一样密：用字号、字重和留白区分阅读与观看。
+- Each graphic fades in separately and the connecting line is just decoration: first verify on the static path that it truly runs continuously.
+- The shortest line crosses through the subject: detour around semantically key parts; leave blank space rather than crowding.
+- Crossing relationships jump around during morphing: reduce the sections changing at once; preserve recognition points first.
+- The thread endpoint speeds up and slows down erratically: check the actual path length and arrange key pauses separately.
+- Chasing a single line at the cost of legible forms: remove details, or explicitly adopt a main-line-plus-auxiliary-lines variant.
+- Text is as thin and dense as the line: use font size, weight, and white space to separate reading from viewing.

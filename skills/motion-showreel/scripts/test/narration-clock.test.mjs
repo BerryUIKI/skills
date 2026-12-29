@@ -8,8 +8,8 @@ import { importNarration, validateSegments } from '../lib/narration.mjs';
 import { pcmWav } from '../lib/narration-providers.mjs';
 
 const measured = () => ({ duration: 4, segments: [{
-  id: 's1', text: '模型，开始推理。', start: 0.4, end: 3.4, wordTimingSource: 'asr',
-  words: [{ text: '模型', start: 0.4, end: 0.9 }, { text: '开始', start: 1.3, end: 1.8 }, { text: '推理', start: 2.6, end: 3.4 }],
+  id: 's1', text: 'Model, start reasoning.', start: 0.4, end: 3.4, wordTimingSource: 'asr',
+  words: [{ text: 'Model', start: 0.4, end: 0.9 }, { text: 'start', start: 1.3, end: 1.8 }, { text: 'reasoning', start: 2.6, end: 3.4 }],
 }] });
 
 test('sentence-only narration remains usable, but cannot fabricate keyword timing', () => {
@@ -22,20 +22,20 @@ test('sentence-only narration remains usable, but cannot fabricate keyword timin
 
 test('measured words preserve real gaps and serve identical picture/SFX start/end queries', () => {
   const clock = narrationClock(measured());
-  assert.equal(clock.at('s1', '模型'), 0.4);
-  assert.equal(clock.end('s1', '模型'), 0.9);
-  const range = clock.range('s1', '开始推理');
+  assert.equal(clock.at('s1', 'Model'), 0.4);
+  assert.equal(clock.end('s1', 'Model'), 0.9);
+  const range = clock.range('s1', 'start reasoning');
   assert.equal(range.start, 1.3); assert.equal(range.end, 3.4); assert.equal(range.source, 'asr-words');
-  assert.equal(clock.at('s1', '推理'), 2.6, 'do not distribute the sentence duration equally');
-  assert.throws(() => clock.at('s1', '型'), /splits an ASR word/);
-  assert.throws(() => clock.at('s1', '不存在'), /not found/);
+  assert.equal(clock.at('s1', 'reasoning'), 2.6, 'do not distribute the sentence duration equally');
+  assert.throws(() => clock.at('s1', 'odel'), /splits an ASR word/);
+  assert.throws(() => clock.at('s1', 'nonexistent'), /not found/);
 });
 
 test('repeated keywords require an explicit one-based occurrence', () => {
-  const clock = narrationClock({ duration: 3, segments: [{ id: 'a', text: '再试，再试。', start: 0, end: 3, wordTimingSource: 'asr', words: [{ text: '再试', start: 0.2, end: 0.7 }, { text: '再试', start: 2.1, end: 2.7 }] }] });
-  assert.throws(() => clock.at('a', '再试'), /ambiguous/);
-  assert.equal(clock.at('a', '再试', { occurrence: 2 }), 2.1);
-  for (const occurrence of [0, 3, 1.5, '2']) assert.throws(() => clock.at('a', '再试', { occurrence }), /occurrence/);
+  const clock = narrationClock({ duration: 3, segments: [{ id: 'a', text: 'Retry, retry.', start: 0, end: 3, wordTimingSource: 'asr', words: [{ text: 'retry', start: 0.2, end: 0.7 }, { text: 'retry', start: 2.1, end: 2.7 }] }] });
+  assert.throws(() => clock.at('a', 'retry'), /ambiguous/);
+  assert.equal(clock.at('a', 'retry', { occurrence: 2 }), 2.1);
+  for (const occurrence of [0, 3, 1.5, '2']) assert.throws(() => clock.at('a', 'retry', { occurrence }), /occurrence/);
 });
 
 test('manual anchors permit precise marked subwords without claiming ASR measurements', () => {
@@ -49,7 +49,7 @@ test('manual anchors permit precise marked subwords without claiming ASR measure
 test('word provenance and full text coverage are required; misspelling is not interpolated', () => {
   const noSource = measured(); delete noSource.segments[0].wordTimingSource;
   assert.throws(() => narrationClock(noSource), /wordTimingSource/);
-  const mismatch = measured(); mismatch.segments[0].words[1].text = '结束';
+  const mismatch = measured(); mismatch.segments[0].words[1].text = 'end';
   assert.throws(() => narrationClock(mismatch), /do not exactly cover/);
   const missingWord = measured(); missingWord.segments[0].words.splice(1, 1);
   assert.throws(() => narrationClock(missingWord), /do not exactly cover/);
@@ -75,11 +75,11 @@ test('Unicode and whitespace tokenization keep measured boundaries without chang
 });
 
 test('validateSegments preserves measured word/anchor fields while keeping sentence JSON compatible', () => {
-  const input = measured(); input.segments[0].anchors = [{ text: '模型', start: 0.45, end: 0.85 }];
+  const input = measured(); input.segments[0].anchors = [{ text: 'Model', start: 0.45, end: 0.85 }];
   const result = validateSegments(input.segments, input.duration);
   assert.deepEqual(result[0].words, input.segments[0].words);
   assert.equal(result[0].wordTimingSource, 'asr'); assert.deepEqual(result[0].anchors, input.segments[0].anchors);
-  assert.equal(narrationClock({ duration: 4, segments: result }).at('s1', '模型'), 0.45);
+  assert.equal(narrationClock({ duration: 4, segments: result }).at('s1', 'Model'), 0.45);
   assert.deepEqual(validateSegments([{ id: 'a', text: 'plain', start: 0, end: 1 }], 1), [{ id: 'a', text: 'plain', start: 0, end: 1 }]);
   const invalid = measured(); invalid.segments[0].words[0].end = 9;
   assert.throws(() => validateSegments(invalid.segments, 4), /inside/);
@@ -89,7 +89,7 @@ test('clock reads immutable snapshots and does not mutate caller data', () => {
   const input = measured(), before = structuredClone(input), clock = narrationClock(input);
   assert.deepEqual(input, before);
   input.segments[0].words[0].start = 0.8;
-  assert.equal(clock.at('s1', '模型'), 0.4);
+  assert.equal(clock.at('s1', 'Model'), 0.4);
   assert.throws(() => { clock.segment('s1').start = 12; }, TypeError);
 });
 

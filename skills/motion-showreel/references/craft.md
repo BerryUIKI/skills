@@ -1,261 +1,255 @@
-# 惊艳手法库
+# Standout techniques library
 
-这份文件回答一个问题：**为什么有的代码视频让人「哇」，有的只是「能动」？**
+This file answers one question: **why do some code videos make people go "wow", while others merely "move"?**
 
-> 这里写的是**默认做法**，不是每支片子都要遵守的规定。所选风格（`styles/<slug>.md`）和内容优先：瑞士编辑风不用回弹弹簧，生成抽象可以固定机位、匀速旋转，安静的片子变化本来就少。全局底线只有 SKILL.md 里那几条。内容来自对 Opus 5.5 发布后公开传播的代码视频（动效作品集、UI 变形、游戏史短片、产品宣传片、像素动画等）的拆解，再加上动态设计行业的通用方法。
+> What follows are **default practices**, not rules every piece must obey. The chosen style (`styles/<slug>.md`) and content take priority: Swiss editorial doesn't use recoil springs, generative abstract can hold a fixed camera and steady rotation, and quiet pieces naturally change less. The only global bottom lines are those in SKILL.md. Content comes from teardowns of code videos circulated publicly after Opus 5.5 (motion reels, UI morphs, game-history shorts, product promos, pixel animation, etc.) plus common motion-design industry methods.
 
-目录：
-1. 惊艳公式
-2. 节奏结构：时长模板
-3. 变化密度与呼吸
-4. 运动质感
-5. 转场语法
-6. 镜头
-7. 动态排版
-8. 配色
-9. 质感层
-10. 签名时刻菜单
-11. 禁止清单：AI 默认味及替代方案
+TOC:
+1. Standout formula
+2. Rhythm structure: duration templates
+3. Change density and breathing
+4. Motion quality
+5. Transition grammar
+6. Camera
+7. Kinetic typography
+8. Color
+9. Texture layers
+10. Signature moment menu
+11. Forbidden list: AI default clichés and alternatives
 
 ---
 
-## 连续叙事：让内容在镜头里发生
+## Continuous narrative: let content happen in the frame
 
-适用于讲解、产品演示和叙事片；Logo、动态排版、循环、刻意静止的风格按自身语法制作。风格库只决定画面语言，不决定每段的故事或版式。
+Applies to explainers, product demos, and narrative pieces; Logo, kinetic typography, loops, and deliberately static styles follow their own grammar. The style library only decides the visual language, not each segment's story or layout.
 
-分镜先解决以下问题，再选择转场和特效：
+Resolve the following in the storyboard before choosing transitions and effects:
 
-- **变化**：这一段要让观众看懂什么变化？用对象的移动、形变、组合、拆分、关系或数量变化呈现；文字用来命名和解释，避免只有标题卡换页。
-- **承接**：下一镜从上一镜继承哪个主体、位置、方向或图形关系？在场景需要时保留对象身份与空间线索，别每句清空舞台重摆一遍。
-- **运动**：主动作有起因、过程与结果。跨句或跨镜延续的轨迹使用统一时间，不重启动画；接缝要看位置、尺度、方向和速度是否意外跳变。涉及接触或释放时，再检查接触点、轮廓与旋转是否衔接。自然停顿可以落定，不要求全片匀速漂浮。
-- **同步**：一个关键变化、相应镜头和音效引用同一个事件。口播句段只是锚点，不是切镜表；词级事件须有真实词时间或人工锚点，缺少时明确降级为句级。
+- **Change**: what change should the audience understand in this segment? Present it through movement, morphing, combination, splitting, relationship, or count change of objects; text names and explains it, avoid only title-card page turns.
+- **Continuity**: which subject, position, direction, or graphic relation does the next shot inherit from the previous? Keep object identity and spatial cues when the scene needs them; don't clear the stage and re-pose every sentence.
+- **Motion**: the main action has cause, process, and result. Trajectories continuing across sentences or shots use unified time and do not restart animation; at seams check whether position, scale, direction, or speed jump unexpectedly. Where contact or release is involved, also check whether contact point, outline, and rotation connect. Natural pauses may settle; the whole film need not drift at a steady speed.
+- **Sync**: a key change, its shot, and the SFX reference the same event. Voiceover segments are only anchors, not a shot list; word-level events need real word times or manual anchors, and when missing explicitly degrade to segment level.
 
-示意数据、物理类比或机制动画必须忠实于用户内容，不从参考作品搬用主题、角色、文案、配色或场景。涉及事实时，图形不能暗示原稿没有的结论。
+Schematic data, physical analogies, or mechanism animations must stay faithful to the user's content; do not borrow themes, characters, copy, colors, or scenes from reference work. Where facts are involved, graphics must not imply conclusions the draft doesn't contain.
 
-连续动作核心的项目，在风格确认时连同静帧交一段 6–10 秒动作预演（短于 6 秒的片子用全片）；制作时用同一个 `render(t)` 做带声音预览，检查实际变化、主体承接和节奏。抽帧用于构图、连续小样用于运动，两者都要看。暂时隐藏字幕后检查对象的行为是否还能被理解，可帮助发现只有文字换页的问题；这只是讲解片的审片方法，不对动态排版或静态风格强制使用。
+For projects centered on continuous action, deliver a 6–10 second action preview along with still frames when confirming style (for pieces shorter than 6 s, use the whole film); in production, preview with sound using the same `render(t)`, checking actual change, subject continuity, and rhythm. Frame sampling for composition, continuous sample for motion — both are viewed. Temporarily hiding subtitles to check whether the object's behavior is still understandable helps spot the text-page-turn problem; this is an explainer review method only, not forced on kinetic typography or static styles.
 
-**别用伪运动补空白**：背景噪声、粒子、呼吸光和无目的推镜不能替代信息发展；加模糊或改成 60fps 也不能修复静态卡片轮播。先改分镜与对象状态，再调整缓动、跟随、拖影和帧率。
+**Don't fill blank space with pseudo-motion**: background noise, particles, breathing glow, and aimless push-ins can't replace information development; adding blur or 60fps doesn't fix a static card carousel. Fix the storyboard and object states first, then tune easing, follow-through, motion blur, and frame rate.
 
-## 1. 惊艳公式
+## 1. The standout formula
 
-**上限来自对标，不来自规则。**动笔前先为这支片子挑 1–2 个对标作品，写下学什么、不学什么（SKILL.md 第 2 步）。下面的公式和手法是帮你把对标的水准落到代码里的工具。
+**The ceiling comes from benchmarks, not rules.** Before writing, pick 1–2 benchmark works for this piece and write what to learn and what not to (SKILL.md step 2). The formulas and techniques below are tools to land the benchmark level in code.
 
+The audience gives you 1 second in the feed. What keeps them is **unexpected but reasonable** motion. Broken down, it usually has four factors (weights vary by style; density can be low in quiet styles):
 
-观众在信息流里给你 1 秒。留住他们的，是**意外但合理**的运动。拆开看通常有四个因素（权重随风格变化，安静的风格里密度可以很低）：
-
-| 乘数 | 0 分的样子 | 10 分的样子 |
+| Multiplier | Looks like 0 | Looks like 10 |
 |---|---|---|
-| 变化密度 | 一个画面放 3 秒，元素慢慢淡入 | 每一拍都有东西变形、进场、切换，眼睛一直有事可做 |
-| 运动质感 | 匀速平移、所有元素同时出现 | 弹簧落定、预备动作、过冲、错峰跟随、快速运动带拖影 |
-| 签名时刻 | 每段的强度都差不多 | 有一个瞬间让人想倒回去看：「这是怎么做到的？」 |
-| 音画同步 | 背景音乐和画面各走各的 | 撞击、切点、重拍、音效都在同一帧上 |
+| Change density | One frame held 3 s, elements fading in slowly | Something morphs, enters, or switches every beat; the eye always has something to do |
+| Motion quality | Steady pan, all elements appear at once | Spring settle, anticipation, overshoot, staggered follow-through, motion blur on fast moves |
+| Signature moment | Every segment about the same intensity | One instant makes people rewind: "how was that done?" |
+| Audio-picture sync | Music and picture going their own ways | Hits, cut points, downbeats, SFX all on the same frame |
 
-**统一性是隐藏的第五项**：手法再多，只要颜色、字体、运动性格保持一致，看起来就是「一个作品」；一旦不统一，就成了「模板合集」。
+**Unity is the hidden fifth factor**: however many techniques, as long as color, type, and motion character stay consistent, it reads as "one piece"; once inconsistent, it becomes a "template collection".
 
 ---
 
-## 2. 节奏结构：时长模板
+## 2. Rhythm structure: duration templates
 
-无口播的音乐片先定 BPM，再把结构排在小节上。120 BPM 下 1 拍 = 0.5 秒，1 小节 = 2 秒；128 BPM 下 1 小节 = 1.875 秒。有口播时先定语义动作和真实时间，音乐配合讲述；下列小节模板不约束口播镜头。
+For music-led pieces without voiceover, set BPM first, then place structure on bars. At 120 BPM 1 beat = 0.5 s, 1 bar = 2 s; at 128 BPM 1 bar = 1.875 s. With voiceover, semantic actions and real times come first, music supports the narration; the bar templates below don't constrain voiceover shots.
 
-### 15 秒（8 小节 @ 128 BPM ≈ 15 秒，或 8 小节 @ 120 BPM = 16 秒）
+### 15 seconds (8 bars @ 128 BPM ≈ 15 s, or 8 bars @ 120 BPM = 16 s)
 
-| 小节 | 段落 | 做什么 |
+| Bar | Segment | What to do |
 |---|---|---|
-| 1 | **Hook** | 第 0 帧就在动。一个强烈的图形动作（点炸开成线、字砸进画面、形状变形） |
-| 2–3 | **建立** | 视觉系统亮相：配色、字体、运动性格。每拍一个变化 |
-| 4–5 | **加速** | 切点变密（每拍 → 每半拍），镜头开始推，元素变多 |
-| 5 末 | **吸气** | 最后一拍留空或降速（riser 声上升、画面缩成一个点或停住） |
-| 6–7 | **Drop / 签名时刻** | 全片最强的一下：反色、撞击、镜头急推、粒子组字、大变形 |
-| 8 | **落版** | 定格到 logo 或一句话，或者无缝回到第 0 帧 |
+| 1 | **Hook** | Moving from frame 0. A strong graphic action (dots burst into lines, type slams into frame, shape morphs) |
+| 2–3 | **Build** | Visual system debuts: palette, type, motion character. One change per beat |
+| 4–5 | **Acceleration** | Cut points denser (per beat → per half beat), camera starts pushing in, elements multiply |
+| End of 5 | **Inhale** | Last beat empty or slowed (riser rises, picture shrinks to a point or holds) |
+| 6–7 | **Drop / signature moment** | Strongest hit of the film: inversion, impact, hard camera push, particles forming type, big morph |
+| 8 | **Closing** | Hold on logo or a sentence, or seamless return to frame 0 |
 
-### 6 秒（Logo sting / 社交平台 bumper）
-预备（0–1 秒）→ 爆发（1–2.5 秒）→ 形成（2.5–4.5 秒）→ 定格（4.5–6 秒）。整个片子只有一个想法。
+### 6 seconds (Logo sting / social bumper)
+Anticipation (0–1 s) → burst (1–2.5 s) → formation (2.5–4.5 s) → hold (4.5–6 s). One single idea for the whole piece.
 
-### 30 秒（16 小节 @ 128 BPM）
-Hook（1 小节）→ 第一段（4 小节）→ 小高潮（1 小节）→ 第二段（换一种视觉手法，4 小节）→ 吸气（1 小节）→ Drop（3 小节）→ 落版（2 小节）。一定要有**两种不同的速度**，30 秒全程同一个速度会让人疲劳。
+### 30 seconds (16 bars @ 128 BPM)
+Hook (1 bar) → first segment (4 bars) → mini-climax (1 bar) → second segment (different visual approach, 4 bars) → inhale (1 bar) → Drop (3 bars) → closing (2 bars). There must be **two different speeds**; one speed throughout 30 s tires the viewer.
 
-### 加速：段落变短，速度不变
-想让片子越来越急，不用提 BPM。BPM 不动，每段占的拍数一段比一段少，比如 6 → 4 → 4 → 3 → 2 → 1 → 1（单位是八分音符或拍），最后一段放长，给落版或笑点留位置。转场时长、计数器的滚动时长也跟着缩。音乐从头到尾是同一个速度，听感和看感却一路收紧。排法：先列出每段想要的时长，取整到网格，再整体调成有规律的递减。拿参考片跑 `inspect.mjs grid`，输出里 `segment lengths in steps` 那一行就是它的段长序列。
+### Acceleration: segments shorten, speed stays
+To make the piece feel increasingly urgent, don't raise BPM. BPM fixed, each segment occupies fewer beats than the last, e.g. 6 → 4 → 4 → 3 → 2 → 1 → 1 (unit eighth note or beat), last segment lengthened to leave room for closing or punchline. Transition duration and counter roll length shrink too. Music stays one speed from start to end, yet the listening and viewing feel tighten throughout. Method: first list desired per-segment durations, round to the grid, then adjust overall into a regular descending sequence. Run `inspect.mjs grid` on a reference piece; the `segment lengths in steps` line in the output is its segment-length sequence.
 
-### 循环（Loop，4–12 秒）
-没有开头和结尾，最后一帧 = 第一帧（位置、速度、方向都一样）。结构是「一次完整的呼吸」：聚 → 散 → 聚。
-
----
-
-## 3. 变化密度与呼吸
-
-- **作品集、宣传短片这类快节奏用途**：默认每 0.5–1 拍有一个可见变化；叙事感强或安静的风格可以放宽到每 1–2 小节。没有设计意图却超过 1 秒完全不动的段落，就是「空拍」。`inspect.mjs motion` 会把它找出来。
-- **变化有大小之分**：重拍放大变化（切镜头、变形、反色），拍点放中变化（元素进场、位移），八分 / 十六分音符放微变化（闪烁、小抖动、计数器跳字）。三层叠在一起，画面才有层次，而不是一直在「闹」。
-- **呼吸是刻意设计的例外**：drop 前的半拍到一拍空白、签名时刻之后的一次慢镜头，都是为了让下一个冲击更强。没有呼吸的片子，听起来就像一直开着最大音量。
-- **一次只突出一件事**：同一时刻最多一个主运动，其他元素要么静止，要么跟随。眼睛追不过来的运动等于没有运动。
-- **停留的镜头也可以是活的**：主过程仍在发展时保留必要运动；风格需要时可加少量材质或状态循环，幅度比主动作低一档。循环要有作用，不为凑运动指标添加漂浮、光点或噪声。每个风格文件的「画面怎么活」可作参考；安静的风格允许静止，`HOLDS` 里声明意图即可。
-- **量一下**：`inspect.mjs motion`（`qa` 也会带上）按镜头报出画面变化的比例、完全不动的帧步占比和突然的跳变。数字只是线索：瑞士编辑风的落版本来就不动，像素风本来就一帧动一帧停。
+### Loop (4–12 s)
+No opening or ending; last frame = first frame (same position, speed, direction). Structure is "one full breath": gather → scatter → gather.
 
 ---
 
-## 4. 运动质感
+## 3. Change density and breathing
 
-### 4.1 弹簧和缓动（默认）
-默认情况下，尺寸、位置、圆角的变化用闭式弹簧（`motion.js` 的 `spring` / `springTo`），参数一旦定下就是这支片子的「运动性格」：
+- **Fast-paced uses (reel, promo short)**: by default one visible change every 0.5–1 beat; strongly narrative or quiet styles can relax to every 1–2 bars. A segment over 1 s with no design intent and completely still is an "empty shot". `inspect.mjs motion` finds it.
+- **Changes have sizes**: downbeats take big changes (cut, morph, inversion), beat points medium changes (element entry, displacement), eighth / sixteenth notes micro changes (flicker, small jitter, counter digit jump). Layer the three sizes so the picture has depth rather than being continuously "noisy".
+- **Breathing is a deliberate designed exception**: the half-beat to one beat blank before the drop, a slow-mo after the signature moment, all make the next hit stronger. A piece without breathing sounds like maximum volume always on.
+- **Highlight one thing at a time**: at most one main motion per instant; other elements are either still or following. Motion the eye can't follow equals no motion.
+- **Still shots can still be alive**: keep necessary motion while the main process develops; add a small amount of material or state loop when style needs it, one amplitude notch below the main action. Loops must serve a purpose; don't add drifting, light spots, or noise to fill a motion metric. Each style file's "how the picture stays alive" is a reference; quiet styles allow stillness, declare intent in `HOLDS`.
+- **Measure it**: `inspect.mjs motion` (also carried by `qa`) reports per shot the proportion of picture change, still frame-step ratio, and sudden jumps. Numbers are only clues: Swiss editorial closing is naturally still, pixel style naturally alternates moving/holding frames.
 
-| 用途 | 手感 | `{ freq, damp }` |
+---
+
+## 4. Motion quality
+
+### 4.1 Springs and easing (default)
+By default, size, position, and corner-radius changes use closed-form springs (`spring` / `springTo` in `motion.js`); once set, the params are this piece's "motion character":
+
+| Use | Feel | `{ freq, damp }` |
 |---|---|---|
-| 按钮、开关、指示条前沿 | 快、利落 | `{ 3.6, 0.8 }` |
-| 卡片、容器、镜头 | 默认 | `{ 2.4, 0.75 }` |
-| 大字、3D 物体、Logo 定版 | 沉稳，几乎不回弹 | `{ 1.6, 0.95 }` |
-| 吉祥物、贴纸、俏皮元素 | 明显回弹 | `{ 2.8, 0.45 }` |
+| Button, switch, indicator leading edge | Fast, crisp | `{ 3.6, 0.8 }` |
+| Card, container, shot | Default | `{ 2.4, 0.75 }` |
+| Large type, 3D object, Logo lockup | Calm, almost no recoil | `{ 1.6, 0.95 }` |
+| Mascot, sticker, playful element | Clear recoil | `{ 2.8, 0.45 }` |
 
-同类元素用同一档。例外：瑞士编辑风用 `snap`、不回弹；像素风按步进；生成抽象和循环里的匀速旋转是对的。一个值要多次改变目标时用 `springTo` 的叠加写法，不要重启弹簧，这样动作是连续的，任意一帧也能单独算出来。
+Same-type elements use the same tier. Exceptions: Swiss editorial uses `snap`, no recoil; pixel style steps; steady rotation in generative abstract and loops is correct. When one value changes target multiple times, use the `springTo` stacking form, don't restart the spring, so the action is continuous and any single frame can be computed on its own.
 
-### 4.2 缓动曲线
-不用弹簧的地方也别用 `linear` 或者到处 `inOutCubic`。常用三条：`snap`（硬起步、长滑行：版式跳变、擦除）、`glide`（≈ outExpo：到达、镜头落定）、`whip`（甩镜、硬切过渡）。**离场比进场快**：进场 0.4–0.6 秒，离场 0.2–0.3 秒。
+### 4.2 Easing curves
+Where springs aren't used, don't use `linear` or `inOutCubic` everywhere. Three common: `snap` (hard start, long glide: layout jump, wipe), `glide` (≈ outExpo: arrival, camera settle), `whip` (whip pan, hard cut transition). **Exit faster than entry**: entry 0.4–0.6 s, exit 0.2–0.3 s.
 
-### 4.3 动画的十二法则，挑最有用的四条
-- **预备（anticipation）**：大动作之前先往反方向收一点（缩小 5%、后退几像素），时长约主动作的 1/4。
-- **过冲与落定（overshoot / settle）**：交给弹簧去做。
-- **跟随与重叠（follow-through / overlap）**：一组元素错峰出发（`stagger`，30–60 毫秒一个），从中心向外或者沿着阅读方向。
-- **挤压与拉伸（squash & stretch）**：快速移动的条状元素，前沿和后沿用两个不同的弹簧（前沿快、后沿慢），移动时自然就被拉长（见 recipes.md 的「前后沿」）。这是高级 UI 动效最常见的手法。
+### 4.3 Pick the four most useful of the twelve principles of animation
+- **Anticipation**: before a big action, pull slightly the opposite way (shrink 5%, back a few pixels), about 1/4 the main action's duration.
+- **Overshoot / settle**: leave to the spring.
+- **Follow-through / overlap**: a group of elements starts staggered (`stagger`, one every 30–60 ms), from center outward or along reading direction.
+- **Squash & stretch**: a fast-moving strip element uses two different springs for leading and trailing edge (leading fast, trailing slow); moving stretches it naturally (see "leading/trailing edge" in recipes.md). This is the most common technique in advanced UI motion.
 
-### 4.4 运动模糊与拖影
-快速运动没有模糊会显得「卡」，像幻灯片。两种做法：
-- 渲染参数 `--subframes 4`（每帧 4 个子帧混合，180° 快门），对所有运动都生效，代价是渲染时间 × 4。
-- 只在快速运动的元素上画「拖影」：沿速度方向复制 3–5 份递减透明度，或者在形变时临时拉长。成本低，可控性更强。
+### 4.4 Motion blur and trailing
+Fast motion without blur looks "choppy", like slides. Two approaches:
+- Render param `--subframes 4` (4 subframe blends per frame, 180° shutter), applies to all motion, cost render time × 4.
+- Draw "trailing" only on fast-moving elements: copy 3–5 copies with decreasing opacity along velocity direction, or temporarily lengthen on morph. Low cost, more control.
 
-### 4.5 步进动画（on twos）
-像素、赛璐璐、定格、手绘风格：角色姿势用 `stepped(t, 12)` 量化到每秒 8–12 张，**但镜头和光照保持每帧平滑**。镜头也步进的话，看起来就是掉帧。
+### 4.5 Stepped animation (on twos)
+Pixel, cel, stop-motion, hand-drawn styles: quantize character poses with `stepped(t, 12)` to 8–12 frames per second, **but keep camera and lighting smooth every frame**. If the camera also steps, it looks like dropped frames.
 
 ---
 
-## 5. 转场语法
+## 5. Transition grammar
+Transitions are where reel videos show craft most. **Rule: the next picture should "grow out of" some element in the previous one.** Pick 2–3 transitions for the whole piece, unified into one grammar.
 
-转场是作品集类视频最见功力的地方。**规则：下一个画面要从上一个画面里的某个元素「长」出来。**整支片子选 2–3 种转场，统一成一套语法。
-
-| 转场 | 怎么做 | 适合 |
+| Transition | How | Suited to |
 |---|---|---|
-| **形状变形**（morph） | 同一个元素改变尺寸、圆角、颜色，变成下一个状态（按钮 → 加载圈 → 对勾 → 卡片） | UI 动效、产品功能串联，「一镜到底」 |
-| **匹配剪辑**（match cut） | 上一镜的圆 = 下一镜的太阳 / 镜头 / 句号；上一镜的线 = 下一镜的地平线 | 叙事和比喻 |
-| **穿越**（zoom-through） | 镜头急推进一个字母的孔、一个按钮、一个像素，里面就是下一个场景 | 能量很强，适合放在 drop |
-| **遮罩擦除**（shape wipe） | 用场景里的形状（大字、色块、斜线）当遮罩，扫过画面露出下一镜 | 排版类、品牌类 |
-| **甩镜**（whip pan） | 镜头在 4–6 帧内横甩，叠加方向性运动模糊，落到下一镜 | 快节奏、换段落 |
-| **色块淹没**（color flood） | 强调色从一个点扩散铺满画面，再退开露出下一镜 | 反色 drop、切换色调 |
-| **切片 / 百叶**（slice） | 画面切成 N 条，错峰滑走 | 编辑感、杂志感 |
-| **文字即窗口**（type as window） | 巨大的字里面是下一镜的画面，字放大到出画 | 片头、标题 |
-| **像素化 / 溶解**（shader dissolve） | 着色器按噪声阈值溶解，或者像素块放大后再缩回 | 复古、科技、故障风 |
-| **无限缩放**（infinite zoom） | 每一层画面的某个细节就是下一层的全景 | 签名时刻 |
+| **Shape morph** (morph) | Same element changes size, corner radius, color into the next state (button → loader ring → checkmark → card) | UI motion, product feature chain, "one continuous shot" |
+| **Match cut** | Previous circle = next sun / lens / period; previous line = next horizon | Narrative and metaphor |
+| **Zoom-through** | Camera pushes hard into a letter's hole, a button, a pixel; inside is the next scene | High energy, good on the drop |
+| **Shape wipe** | Use a scene shape (large type, color block, diagonal) as mask, sweep across to reveal the next shot | Typography, brand |
+| **Whip pan** | Camera whips horizontally in 4–6 frames with directional motion blur, lands on the next shot | Fast pace, segment change |
+| **Color flood** | Accent spreads from a point to fill the frame, then recedes to reveal the next shot | Inversion drop, tone switch |
+| **Slice / blinds** | Picture cut into N strips, sliding off staggered | Editorial, magazine feel |
+| **Type as window** | Inside the huge type is the next shot's picture; type enlarges out of frame | Opener, title |
+| **Pixelate / dissolve** (shader dissolve) | Shader dissolves by noise threshold, or pixel blocks enlarge then shrink back | Retro, tech, glitch |
+| **Infinite zoom** | A detail of each layer is the next layer's whole view | Signature moment |
 
-避免把交叉淡化当作所有镜头的默认衔接。音乐卡点片可让硬切落在重拍；口播片按语义和注意力转移决定切点，硬切不必配撞击声，不在每个句号后强行转场。
+Avoid crossfade as the default connective for every shot. Music beat-sync pieces can land hard cuts on downbeats; voiceover pieces decide cut points by semantics and attention shift; hard cuts needn't pair with a hit, don't force a transition after every period.
 
-**揭开的那一帧落在拍上。**转场从拍点开始的话，新画面往往要过几帧才露出来，观众会觉得声音先到、画面后到。所以要倒着排：先看新画面在转场进行到多少时第一次露出来（擦除几乎是 0，光圈展开可能是 0.3），转场起点等于拍点减去这段时间，用 `timeline.js` 的 `revealOn(hit, dur, reveal)` 算（recipes.md 第 14 节）。拍点那一帧要有整屏看得出的变化。镜头冲击（放大 2–4% 再弹回）加在整个舞台上，新旧两层一起冲；只冲新层的话，新层还没露出来，那一下就落空了。
+**The revealing frame lands on the beat.** If the transition starts on the beat, the new picture often appears several frames late, so the audience feels sound first, picture after. So arrange backwards: first see at what transition progress the new picture first appears (wipe almost 0, iris expand maybe 0.3); transition start = beat minus this time, computed with `revealOn(hit, dur, reveal)` in `timeline.js` (recipes.md section 14). The beat frame must have a visible whole-screen change. Camera impact (zoom 2–4% then bounce back) applies to the whole stage, old and new layers hit together; if only the new layer hits, the hit lands before it appears and is wasted.
 
-**复杂转场给够时长。**缓入缓出的两头几乎看不出变化，0.3 秒的签名转场，观众只读到中间那 0.2 秒，会当成普通擦除。形状越复杂，时长越长（0.45–0.6 秒），渲完用 `inspect.mjs strip --at` 看连续帧确认。
+**Give complex transitions enough duration.** The eased in/out ends show almost no change; a 0.3 s signature transition, the viewer only reads the middle 0.2 s and treats it as an ordinary wipe. More complex shape, longer duration (0.45–0.6 s); after render, confirm with continuous frames via `inspect.mjs strip --at`.
 
-**换风格、换媒介的转场，借下一个风格自己的材料。**年代回顾、媒介混搭这类片子里，转场的样子最好由下一个风格「怎么出现」来定：墨会洇开，纸会被扫进来，像素会一格格点亮，胶片会烧边，霓虹灯管会通电闪两下。做法：
-1. 找到新风格里负责出现、点亮或铺开的那个物理过程；
-2. 先用这个过程侵蚀旧画面（旧画被墨吃掉、被扫描线压暗、被纸边盖住）；
-3. 新画面从这个过程的形状里露出来，起点放在画面里某个物体上（主角、一个点、一个字母）；
-4. 揭开那一帧对拍，加一下短暂的高亮或过冲。
-这样一个转场同时告别了旧风格、预告了新风格，通用擦除做不到这一点。每个风格文件「原生手法」里写的转场，就是这条的现成答案。
+**Transitions that switch style or medium borrow the next style's own material.** In era retrospectives and media-mixing pieces, the transition's look is best set by how the next style "appears": ink bleeds, paper sweeps in, pixels light up cell by cell, film burns at edges, neon tubes flash on twice. Method:
+1. Find the physical process in the new style that appears, lights up, or spreads;
+2. First use this process to erode the old picture (old image eaten by ink, darkened by scan lines, covered by paper edge);
+3. The new picture emerges from this process's shape, starting on an object in the frame (main subject, a point, a letter);
+4. The revealing frame syncs to the beat, add a brief highlight or overshoot.
+This way one transition bids farewell to the old style and previews the new, which a generic wipe can't. The transitions written in each style file's "native techniques" are ready answers to this.
 
 ---
 
-## 6. 镜头
+## 6. Camera
+2D pictures have a camera too. Control uniformly with a virtual camera matrix (`camera` in `motion.js`: center, zoom, rotation); **all subject-following effects go through the same world-to-screen-coordinate function**, don't hand-write screen coordinates.
 
-2D 画面一样有镜头。用一个虚拟相机矩阵（`motion.js` 的 `camera`：中心、缩放、旋转）统一控制，**所有跟随主体的效果都经过同一个世界坐标 → 屏幕坐标的函数**，不要手写屏幕坐标。
-
-| 运动 | 表达 | 写法要点 |
+| Motion | Expresses | Wording points |
 |---|---|---|
-| 慢推（push in） | 聚焦、紧张感上升 | 缩放 1.0 → 1.08，整段持续，`inOutSine` |
-| 急推（crash zoom） | 冲击、强调 | 4–8 帧内缩放 ×1.5–3，配撞击声和震屏 |
-| 拉远揭示（pull out） | 尺度、全貌、「原来是这样」 | 从细节拉到全景，签名时刻常用 |
-| 旋转（dutch / roll） | 动感、失衡 | 不超过 ±8°，用弹簧回正 |
-| 视差（parallax） | 深度 | 前景、中景、背景按不同系数移动（1.4 / 1.0 / 0.6） |
-| 跟随（follow） | 主体在运动 | 相机用比主体慢一档的弹簧追，带一点滞后 |
-| 震屏（shake） | 撞击 | `shake(t, hits)`，衰减 0.2–0.3 秒，幅度 8–20px |
-| 焦点转移（rack focus） | 注意力从 A 转到 B | 对非焦点层做模糊（Canvas `filter: blur()` 或 WebGL） |
+| Push in | Focus, rising tension | Zoom 1.0 → 1.08, held through the segment, `inOutSine` |
+| Crash zoom | Impact, emphasis | ×1.5–3 zoom in 4–8 frames, with hit and screen shake |
+| Pull out | Scale, whole view, "so that's how it is" | From detail to wide view, common at signature moments |
+| Dutch / roll | Dynamism, imbalance | No more than ±8°, spring back to level |
+| Parallax | Depth | Foreground, midground, background move at different factors (1.4 / 1.0 / 0.6) |
+| Follow | Subject moving | Camera follows with a spring one notch slower than subject, slight lag |
+| Shake | Hit | `shake(t, hits)`, decay 0.2–0.3 s, amplitude 8–20 px |
+| Rack focus | Attention A to B | Blur non-focus layers (Canvas `filter: blur()` or WebGL) |
 
-**快节奏用途里，主体在关键时刻通常要占画面高度的 1/3 以上。**Opus 没有镜头指令时会默认固定机位、主体偏小，所以要在分镜里写明镜头。固定机位也可以是一种风格选择（瑞士编辑、生成抽象），但要是有意为之。
-
----
-
-## 7. 动态排版
-
-- **极端的尺寸对比**：巨大的字（画面高度的 20–40%）配极小的技术注释（12–16px 等宽字），比所有字都中等大小要高级得多。
-- **一屏一句**：同一时刻最多 5–7 个词（中文约 12 个字）。每段文字至少停留：英文 字母数 ÷ 15 + 1.5 秒，中文 字数 ÷ 4.5 + 1.5 秒（在它完全显示之后才开始计时）。快节奏靠的是**减少字数**，不是压缩停留时间。
-- **逐字 / 逐词进场**：从基线下方的遮罩里弹上来（recipes.md 的「遮罩逐字」）、错峰 30–50 毫秒。中文按字或按词拆，不要按笔画。
-- **字是图形**：字可以当遮罩、当容器、当网格、被切开、被拉伸、变成粒子。可变字体可以直接动画字重（`font-variation-settings`）。
-- **左对齐 + 网格**：居中大字是 AI 默认风格的头号标志。试试左对齐、贴网格、出血（字被画面边缘裁掉一部分）。
-- **字要有自己的地盘**：字和繁忙的画面（体块、粒子、阵列）同屏时，先给字划一块禁入区，让主体避开（stack.md 第 4 节）。字故意被遮挡（字在建筑后面）也可以，但被挡住的部分不能超过一个字母，词还能一眼读出来。
-- **数字要跳**：计数器用缓动滚动，配 tick 音效，在终值上用弹簧砸一下。
-- **字体**：展示字体要有性格（Archivo、Space Grotesk、Syne、Unbounded、Instrument Serif、Fraunces 以外的衬线体、JetBrains Mono 做注释）；中文用思源黑体 / 思源宋体 / 站酷系列这类可商用字体，按用到的字做子集（见 stack.md）。
+**In fast-paced uses, the subject usually occupies over 1/3 of frame height at key moments.** Without a camera instruction, Opus defaults to fixed camera and small subject, so the shot must be specified in the storyboard. Fixed camera can be a style choice (Swiss editorial, generative abstract), but it must be intentional.
 
 ---
 
-## 8. 配色
+## 7. Kinetic typography
 
-- **2 + 1**：背景色、主色，再加一个只给「主角」用的强调色。主角是唯一带强调色的元素，所以它一出现观众就知道该看哪里。
-- **浅色背景被严重低估**：一份对上千支公开 Opus 5.5 视频的色彩统计里，动态图形 / 界面类有 57% 是深色中性、43% 是浅色中性。浅色并不少见，而且浅色（暖灰、米白、纸色）更容易做出编辑感和高级感，也更能跳出 AI 默认的「深色科技风」。
-- **反色是现成的 drop**：在重拍上让背景和前景互换 1–2 拍，几乎不花成本就有冲击力。
-- **颜色可以当节奏**：强调色随段落变化（每 4 小节换一个色相，相邻色相过渡用 OKLab 插值，即 `motion.js` 的 `mix`）。
-- **品牌色优先**。用户给了品牌色就用品牌色，需要更多颜色时在 OKLab 里推导明暗，不要凭空发明新的色相。
+- **Extreme size contrast**: huge type (20–40% of frame height) with tiny technical annotations (12–16 px monospace), far more high-end than all type medium-sized.
+- **One sentence per screen**: at most 5–7 words (about 12 Chinese characters) at a time. Each text dwells at least: English letters ÷ 15 + 1.5 s, Chinese characters ÷ 4.5 + 1.5 s (timer starts after it is fully shown). Fast pace comes from **fewer words**, not compressed dwell time.
+- **Character / word entry**: spring up from a mask below the baseline ("masked character entry" in recipes.md), staggered 30–50 ms. Chinese splits by character or word, not stroke.
+- **Type is graphic**: type can be a mask, container, grid, sliced, stretched, turned into particles. Variable fonts can animate weight directly (`font-variation-settings`).
+- **Left-align + grid**: centered large type is the No.1 mark of AI default style. Try left align, grid attachment, bleed (type clipped partly by frame edge).
+- **Type needs its own territory**: when type shares a screen with busy picture (blocks, particles, arrays), first set an exclusion zone for the type so the subject gives way (stack.md section 4). Deliberate occlusion (type behind architecture) is fine, but occluded part must not exceed one letter, the word still readable at a glance.
+- **Numbers jump**: counter rolls with easing, tick SFX, a spring slam onto the final value.
+- **Fonts**: display fonts have character (Archivo, Space Grotesk, Syne, Unbounded, Instrument Serif, serifs other than Fraunces, JetBrains Mono for annotations); for Chinese use commercial fonts such as Source Han Sans / Source Han Serif / ZCOOL series, subset by used characters (see stack.md).
 
 ---
 
-## 9. 质感层
+## 8. Color
 
-质感是「高级」的最后 10%，但用错了会很廉价。
+- **2 + 1**: background color, main color, plus one accent only for the "hero". The hero is the only element with the accent, so the audience knows where to look when it appears.
+- **Light backgrounds are severely underrated**: in a color study of over a thousand public Opus 5.5 videos, motion graphics / interface pieces are 57% dark neutral, 43% light neutral. Light isn't rare, and light (warm gray, off-white, paper) more easily reads editorial and high-end, and breaks out of the AI default "dark tech" look.
+- **Inversion is a ready-made drop**: swap background and foreground for 1–2 beats on a downbeat, impact at almost no cost.
+- **Color can be rhythm**: accent changes by segment (hue every 4 bars; adjacent hues transition with OKLab interpolation, i.e. `mix` in `motion.js`).
+- **Brand colors first**. Given a brand color, use it; when more colors are needed, derive lightness/darkness in OKLab, don't invent new hues out of thin air.
 
-| 质感 | 做法 | 什么时候用 | 代价 |
+---
+
+## 9. Texture layers
+Texture is the last 10% of "high-end", but wrong use reads cheap.
+
+| Texture | Method | When to use | Cost |
 |---|---|---|---|
-| 胶片颗粒 | `render.mjs --grain 4–8`（在 ffmpeg 里加，不画在页面上） | 编辑感、电影感、浅色背景 | 几乎没有 |
-| 运动模糊 | `--subframes 4` | 快速运动多 | 渲染时间 × 4 |
-| 超采样 | `--dpr 2` | 细线、小字、3D 边缘有锯齿 | 渲染时间约 × 3 |
-| CRT / 扫描线 / 弧面 | WebGL 后期（recipes.md） | 复古游戏、终端 | 中等 |
-| 色差（chromatic aberration） | WebGL 后期，只在撞击的 2–4 帧加强 | 冲击、故障 | 中等 |
-| 半调 / 网点 / 抖动 | WebGL 后期或 Canvas 像素操作 | 印刷感、复古 | 中等 |
-| 光晕（bloom） | Three.js 后期或 WebGL 模糊叠加 | 3D、霓虹，**只给发光体** | 中到高 |
-| 景深 | Three.js 后期或分层模糊 | 3D 产品、微距 | 高 |
+| Film grain | `render.mjs --grain 4–8` (added in ffmpeg, not drawn on the page) | Editorial, cinematic, light background | Almost none |
+| Motion blur | `--subframes 4` | Lots of fast motion | Render time × 4 |
+| Supersampling | `--dpr 2` | Thin lines, small type, 3D edge aliasing | Render time about × 3 |
+| CRT / scanlines / curved surface | WebGL post (recipes.md) | Retro game, terminal | Medium |
+| Chromatic aberration | WebGL post, strengthened only the 2–4 hit frames | Impact, glitch | Medium |
+| Halftone / dot / dither | WebGL post or Canvas pixel ops | Print feel, retro | Medium |
+| Bloom | Three.js post or WebGL blur overlay | 3D, neon, **glow bodies only** | Medium to high |
+| Depth of field | Three.js post or layered blur | 3D product, macro | High |
 
-**不要在页面里逐帧画噪点**：每一帧都不可压缩，编码又慢又糊。用 `--grain`。
-
----
-
-## 10. 签名时刻菜单
-
-短片可集中设计一个清楚的记忆点，放在情绪最高处。长片按内容设理解落点，避免每章复制同一种 drop。要选能被一句话描述的手法：
-
-- **粒子组字**：几千个点从混沌中聚成 logo 或一个词，再炸开（recipes.md 的「粒子组字」，无状态写法）。
-- **一镜到底的形变链**：一个形状连续变成 8–12 个 UI 状态，从不切镜头，每次变形都卡在拍点上（twoclipping 的 UI 变形模板就是这个思路）。
-- **无限缩放**：每一层的一个细节就是下一层。
-- **穿越进字母**：镜头冲进标题的一个孔，里面是下一个世界。
-- **媒介切换**：同一个主体，从像素 → 矢量 → 3D → 手绘，每拍换一种（游戏史短片的手法）。
-- **3D 文字挤出 / 爆炸图**：平面字在重拍上挤出成 3D，绕一圈再拍平。
-- **液态 / 着色器转场**：画面像液体一样流动着融进下一镜。
-- **数据爆点**：一个数字从 0 滚到终值，最后一位落定时整个画面反色、震屏。
-- **分屏复制**：同一个动作在 2 → 4 → 16 格里错帧重复。
-- **镜面 / 万花筒**：画面在一拍内对称复制成万花筒。
+**Don't draw noise frame by frame on the page**: every frame is incompressible, encoding slow and blurry. Use `--grain`.
 
 ---
 
-## 11. 禁止清单：AI 默认味及替代方案
+## 10. Signature moment menu
+A short can concentrate one clear memory point at the emotional peak. Long films set understanding payoffs by content; avoid copying the same drop every chapter. Pick a technique describable in one sentence:
 
-每支片子的 brief 里都要写具体的禁止项，从下面这份默认清单里挑适用的，再加上这支片子特有的：
+- **Particles forming type**: thousands of points gather from chaos into a logo or word, then burst apart ("particles forming type" in recipes.md, stateless approach).
+- **One-shot morph chain**: one shape continuously morphs into 8–12 UI states, never cutting, each morph on the beat (twoclipping's UI morph template follows this idea).
+- **Infinite zoom**: one detail of each layer is the next.
+- **Zoom into a letter**: camera rushes into a title hole, inside is the next world.
+- **Media switch**: same subject, pixel → vector → 3D → hand-drawn, switching each beat (game-history short technique).
+- **3D text extrusion / exploded view**: flat text extrudes to 3D on the downbeat, orbits, then flattens.
+- **Liquid / shader transition**: picture flows like liquid into the next shot.
+- **Data punch**: a number rolls from 0 to final, whole screen inverts and shakes as the last digit settles.
+- **Split-screen copy**: same action repeated offset in 2 → 4 → 16 grids.
+- **Mirror / kaleidoscope**: picture symmetrically copies into a kaleidoscope within one beat.
 
-| 默认味 | 为什么廉价 | 改成 |
+---
+
+## 11. Forbidden list: AI default clichés and alternatives
+Each piece's brief must state specific forbidden items; pick applicable ones from this default list, plus this piece's own:
+
+| Default cliché | Why cheap | Change to |
 |---|---|---|
-| 深色背景 + 居中大字 + 渐变 | 没有任何约束时 Opus 最容易出来的样子 | 浅色背景或品牌色背景；左对齐网格；巨大的字出血 |
-| 所有元素同时淡入淡出 | 没有层次、没有重量 | 错峰 + 遮罩进场 + 弹簧；离场比进场快 |
-| 紫 → 粉 → 蓝渐变、到处发光 | AI 科技风的训练集平均值 | 2+1 配色；光只给真正发光的东西 |
-| 通用粒子爆炸、镜头光晕 | 模板感 | 粒子必须有目的（组字、跟随、形成） |
-| 匀速平移 | 机械 | 弹簧 / glide |
-| 无意的机位固定、主体很小 | 画面空、没有能量 | 用镜头运动或版式变化制造能量；主体够大 |
-| 角落里的 HUD 标签、细边框、伪数据 | 装饰性噪音 | 删掉；注释只在有信息时出现 |
-| 满屏小字、长句 | 手机上看不清 | 一屏一句，字号 ≥ 画面高度的 4% |
-| 弹跳缓动（bounce）到处用 | 廉价、玩具感 | 弹簧的阻尼 ≥ 0.6，只给俏皮元素 |
-| emoji 当图标、SVG 画的人脸 | 业余 | 抽象图形；需要人物就走绿幕方案 |
-| Inter / Roboto / Arial 做展示字体 | 像 demo 页面 | 有性格的展示字体 |
-| 循环的接缝处跳一下 | 一眼就能看出来 | 最后一帧 = 第一帧，包括速度 |
+| Dark background + centered large type + gradient | Most likely Opus output with no constraints | Light or brand-color background; left-aligned grid; oversized type bleeding |
+| All elements fade in and out together | No layers, no weight | Stagger + mask entry + spring; exit faster than entry |
+| Purple → pink → blue gradient, glow everywhere | Training-set average of AI tech style | 2+1 palette; light only for truly glowing things |
+| Generic particle explosion, lens flare | Template feel | Particles must have purpose (form type, follow, form) |
+| Steady pan | Mechanical | Spring / glide |
+| Unintended fixed camera, tiny subject | Empty picture, no energy | Make energy with camera motion or layout change; subject large enough |
+| Corner HUD labels, thin borders, fake data | Decorative noise | Delete; annotations appear only when there's information |
+| Full-screen small type, long sentences | Unreadable on phone | One sentence per screen, size ≥ 4% of frame height |
+| Bounce easing everywhere | Cheap, toy-like | Spring damping ≥ 0.6, only for playful elements |
+| Emoji as icons, SVG-drawn faces | Amateur | Abstract shapes; if a person is needed, use the green-screen approach |
+| Inter / Roboto / Arial as display font | Looks like a demo page | A characterful display font |
+| Loop seam jumps | Noticeable at a glance | Last frame = first frame, including speed |
 
-声音也有自己的默认味（A 小调四踩、每个重拍都 impact + crash、钟声落版……），见 sound.md 第 12 节。
+Sound has its own default clichés (A minor four-on-the-floor, impact + crash on every downbeat, bell closing card…), see sound.md section 12.
 
-**例外**：品牌规范本身就这样用（比如品牌就是深色 + 霓虹），或者用户明确要求。这时候它就是品牌的签名，不是 AI 味。
+**Exception**: when brand guidelines themselves use this (e.g. brand is dark + neon), or the user explicitly asks. Then it is the brand's signature, not AI flavor.

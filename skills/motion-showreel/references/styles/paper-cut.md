@@ -1,95 +1,112 @@
-# 纸艺分层（paper-cut）
+# Layered paper cut (paper-cut)
 
-> 一层层剪好的彩色卡纸，前后错落，投下柔和的影子；画面像一个纸雕灯箱，或者一本打开的立体书。
-> 参照（只学语法）：纸雕插画、剪纸、立体书机关、纸雕灯箱。不照搬具体作品。
+> Layers of cut colored card, staggered front to back, casting soft shadows; the frame looks like a paper sculpture light box, or an open pop-up book.
+> Reference (study grammar only): paper sculpture illustration, paper cutting, pop-up book mechanisms, paper sculpture light boxes. Do not copy specific works.
 
-## 本质 / 不是什么
-- 本质：**分层**（4–8 层平面，每层是一张剪好的纸）、**层间投影**（柔和、方向一致）、**纸的质感**（细微纹理、切边）；运动是层的升起、折叠、翻开、滑动。
-- 不是：扁平矢量插画；也不是写实 3D。
+## What it is / What it is not
 
-## 辨识信号：每支片子挑 2–3 个
-| 信号 | 长什么样 | 适合的主题 |
+- What it is: **layers** (4–8 flat planes, each a cut sheet of paper), **inter-layer projection** (soft, consistent direction), and **paper texture** (fine grain, cut edges); motion is the rising, folding, opening, and sliding of layers.
+- What it is not: flat vector illustration; nor photorealistic 3D.
+
+## Telltale signals: pick 2–3 per film
+
+| Signal | What it looks like | Suited themes |
 |---|---|---|
-| 层叠纸雕 | 4–8 层纸前后错落，层间有投影 | 场景、深度 |
-| 立体书机关 | 翻开书页，场景立起来 | 开场、故事 |
-| 窗花剪纸 | 一色剪纸的镂空图案 | 节日、传统 |
-| 灯箱 | 纸层后面有光透过来 | 夜晚、温馨 |
-| 折纸 | 纸沿折线折成形状 | 变化、精巧 |
-| 纸条卷曲 | 衍纸一样卷起的纸条 | 装饰、细节 |
-| 拉条机关 | 一拉纸条，画面里的东西动起来 | 互动、揭示 |
-| 纸纹和切边 | 纸的纤维纹理、切口的白边 | 质感 |
-| 镂空透景 | 前层的洞里看到后层的世界 | 穿越、转场 |
-| 纸片飘落 | 剪下来的纸片像落叶一样飘 | 季节、结尾 |
+| Layered paper sculpture | 4–8 paper sheets staggered front to back with shadows between | Scene, depth |
+| Pop-up mechanism | Opening a page raises a scene upright | Opening, story |
+| Window-paper cut | A monochrome cut-out pattern of pierced openings | Festivals, tradition |
+| Light box | Light glows through behind the paper layers | Night, warmth |
+| Origami | Paper folds along creases into a shape | Change, ingenuity |
+| Curled paper strips | Strips rolled like quilling | Decoration, detail |
+| Pull-tab mechanism | Pulling a strip makes things in the scene move | Interaction, reveal |
+| Paper grain and cut edge | Fiber texture, the white edge of the cut | Texture |
+| Pierced through-view | The world of a back layer shows through a hole in the front | Passage, transition |
+| Falling paper scraps | Cut scraps drift like fallen leaves | Season, ending |
 
-规则：
-- 每支挑 2–3 个，至少一个不在下面「最俗的版本」里。
-- 信号从主题里选，不按顺序全上。
+Rules:
 
-## 这个风格最俗的版本
-- 画面：蓝绿色的海浪纸层或暮色山峦一层层叠起，立体书翻开，结尾书合上。
-- 声音：钢片琴、拨弦、纸张翻动声。
-- brief 的 style 一栏写明这支片子翻掉了哪几条，或者为什么刻意保留（比如用户要的就是经典版）。保留时，把力气花在构图、镜头、节奏或一个意外的记忆点上。
+- Pick 2–3 per film, at least one not in "The most clichéd version" below.
+- Choose signals from the theme; don't deploy all of them in order.
 
-## 适配
-- 用途：宣传短片、节日问候、讲解短片、Logo 演绎。
-- 内容：生活方式、节日、教育、旅游、环保、温暖的品牌。
+## The most clichéd version of this style
 
-## 技术路线
-- 2.5D：Canvas 2D，每层一个 Path2D，按层画投影（模糊 + 偏移的深色副本）再画纸面；视差平移让层有深度。
-- 立体书 / 折叠：Three.js，每层是一个平面网格，绕折线旋转；纸面用带纹理的 `MeshStandardMaterial`，柔和的方向光 + 阴影。
-- 纸纹是一张代码生成的噪声纹理，叠在每层纸面上（很淡）。
+- Frame: teal-green waves or dusk mountains stacked layer by layer, a pop-up book opens, the book closes at the end.
+- Sound: glockenspiel, pizzicato, page-turning sounds.
+- In the brief's style field, state which clichés this film breaks, or why it deliberately keeps them (e.g., the user asked for the classic version). When keeping them, spend the effort on composition, camera, rhythm, or one unexpected memory point.
 
-## 材质与渲染
-- 层间距决定投影的大小和模糊度：远的层投影大而虚，近的层小而实。
-- 切边：边缘可以有一圈很细的亮边（纸的厚度）。
-- 形状：剪纸感的轮廓（云、山、树、窗花），边缘是平滑曲线或者故意的折线。
-- 光：从一个方向来，整片一致；可以有一个「灯箱」效果（背后透光，层边缘发亮）。
+## Fit
 
-## 配色
-下面的色值是示例，看思路，不要原样照抄。
-- 由远到近的明度渐变：远层浅、近层深（或反过来）。
-  - 海：`#E8F3F1` `#BFE3DE` `#7CC6C0` `#3F9A9A` `#1F5F6B`
-  - 暮：`#FFE3C2` `#F7B48A` `#E07A5F` `#8C4B5A` `#3D2C4D`
-  - 窗花：红 `#C8102E` 一色剪纸在米白 `#F6EFE2` 上
-- 规则：同一场景用一个色相的明度阶梯，再加一个强调色。
-- 推导：同一场景用一个色相的明度阶梯（远浅近深或反过来），再加一个强调色。色相从主题来；海蓝绿和暮色橙紫是最常见的两组，一色红窗花、黑白剪影、品牌色阶梯也都成立。
+- Uses: promo shorts, holiday greetings, explainer shorts, logo interpretation.
+- Content: lifestyle, festivals, education, travel, environmentalism, warm brands.
 
-## 字体
-圆润或者剪纸感的字体：Fraunces Soft、Recoleta 风格的替代（Young Serif）、Nunito；中文用思源宋体 Heavy 或站酷庆科黄油体。字本身也可以是一层剪纸。
+## Technical approach
 
-## 运动
-- 层从下方或后方「立起来」：弹簧 `{2.2, 0.8}`，错峰 60–100 毫秒，由远到近或由近到远。
-- 翻开：绕折线旋转 90°，`inOutCubic`，0.6–0.9 秒。
-- 可以用步进（12fps）做成定格动画的质感，但镜头平滑。
+- 2.5D: Canvas 2D, one Path2D per layer; draw the projection (blurred, offset dark copy) per layer before the paper surface; parallax panning gives the layers depth.
+- Pop-up / folding: Three.js; each layer a plane mesh rotating around the fold line; paper surface with a textured `MeshStandardMaterial`, soft directional light plus shadows.
+- Paper grain is a code-generated noise texture laid over each paper surface (very faint).
 
-## 画面怎么活
-- 纸层之间的投影随一盏看不见的灯缓慢摆动；钉着的纸片被风吹得绕钉点轻晃；立体书里的一页轻轻颤。
-- 小动作可以 12fps 步进，像定格动画；镜头保持平滑。
+## Material and rendering
 
-## 镜头语法
-| 镜头运动 | 表达什么 | 适合哪类内容 |
+- Layer spacing determines projection size and blur: distant layers cast a large, soft shadow; near layers a small, crisp one.
+- Cut edge: a thin bright rim along the edge (paper thickness) is allowed.
+- Shapes: cut-out contours (clouds, mountains, trees, window patterns) with smooth curves or deliberate creases.
+- Light: comes from one direction, consistent across the whole frame; a "light box" effect (light through the back, glowing layer edges) is an option.
+
+## Color palette
+
+The values below are examples; follow the idea, don't copy them verbatim.
+
+- Lightness gradient from far to near: far layers light, near layers dark (or the reverse).
+  - Sea: `#E8F3F1` `#BFE3DE` `#7CC6C0` `#3F9A9A` `#1F5F6B`
+  - Dusk: `#FFE3C2` `#F7B48A` `#E07A5F` `#8C4B5A` `#3D2C4D`
+  - Window cut: red `#C8102E` monochrome cut on off-white `#F6EFE2`
+- Rule: one hue's lightness ladder within a scene, plus one accent color.
+- Derivation: one hue's lightness ladder per scene (far light / near dark, or reverse), plus one accent color. The hue comes from the theme; sea blue-green and dusk orange-purple are the two most common. A monochrome red window cut, black-and-white silhouette, or a brand-color ladder all work.
+
+## Typography
+
+Rounded or cut-out-feeling type: Fraunces Soft, a Recoleta-style alternative (Young Serif), Nunito; for Chinese, Source Han Serif Heavy or ZCOOL QingKe HuangYou. The lettering itself may be a cut-out layer.
+
+## Motion
+
+- Layers "stand up" from below or behind: spring `{2.2, 0.8}`, staggered 60–100 ms, far to near or near to far.
+- Opening: rotate 90° around the fold line, `inOutCubic`, 0.6–0.9 s.
+- Stepping (12 fps) may give a stop-motion feel, but the camera stays smooth.
+
+## How the frame stays alive
+
+- The shadow between paper layers sways slowly under an unseen lamp; a pinned scrap of paper tilts gently around its pin in the wind; one page in the pop-up book quivers slightly.
+- Small actions may be stepped at 12 fps like stop motion; the camera stays smooth.
+
+## Camera grammar
+
+| Camera move | What it expresses | Suited content |
 |---|---|---|
-| 视差横移 | 深度、旅程 | 场景移动 |
-| 推近穿过一层（进入下一层的世界） | 深入 | 转场 |
-| 俯视翻开的书 | 开始一个故事 | 开场 |
+| Parallax pan | Depth, journey | Scene travel |
+| Push through a layer (into the next layer's world) | Going deeper | Transition |
+| Top-down of the open book | Beginning a story | Opening |
 
-## 声音调色板
-纸张拟音（翻页、折叠：带通噪声 `swipe`、轻 `click`）、木琴 / 马林巴 / 卡林巴（`mallet`）、温暖的 keys、轻柔的铺底。第 2 档的钢琴采样合适。
+## Sound palette
 
-律动与和声（举例，不止这些）：3/4、6/8 或轻 swing；大调、Mixolydian、加六度和弦；音画同形（翻页、折叠各对应一个乐音）。小房间，不侧链。
+Paper foley (page turns, folds: band-passed noise `swipe`, light `click`), xylophone / marimba / kalimba (`mallet`), warm keys, soft bed. Tier 2 piano samples fit.
 
-## 原生手法
-- 立体书翻开，场景从书页里立起来：适合开场（经典）。
-- 拉动一根纸条，画面里的机关动起来：适合「一个动作带来变化」。
-- 镜头穿过前层的一个洞，进入后面的世界：适合转场。
-- 层层收拢合成一个 logo 形状：适合结尾。
+Groove and harmony (examples only, not exhaustive): 3/4, 6/8, or light swing; major, Mixolydian, sixth chords; sound-image isomorphism (each page turn or fold gets one note). Small room, no sidechain.
 
-## 变化空间
-- 结构：一本立体书的四页；一个窗口里四季更替；从地面到天空一层层升起。
-- 开场：一张平铺的纸慢慢立起来；一把剪刀的剪影剪开纸。
-- 结尾：书合上，封面是 logo；灯箱的灯熄灭。
+## Native moves
 
-## 坑
-- 投影方向不一致，层次就乱了。
-- 层太多、颜色太多，画面花：4–8 层、一个色相的明度阶梯。
-- 剪纸形状太细碎，手机上看不清。
+- A pop-up book opens and the scene rises from its pages: suited to openings (classic).
+- Pull a paper strip and the mechanism in the scene activates: suited to "one action brings change."
+- The camera passes through a hole in the front layer into the world behind: suited to transitions.
+- Layers gather into a logo shape: suited to endings.
+
+## Room to vary
+
+- Structure: four pages of a pop-up book; four seasons changing in one window; layers rising from ground to sky.
+- Opening: a flat sheet slowly stands up; a scissors silhouette cuts the paper.
+- Ending: the book closes, its cover the logo; the light box lamp goes out.
+
+## Pitfalls
+
+- Inconsistent projection direction, and the layering falls apart.
+- Too many layers and colors make the frame busy: 4–8 layers, one hue's lightness ladder.
+- Cut shapes too finely detailed to read on mobile.

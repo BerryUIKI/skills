@@ -1,91 +1,91 @@
-# 暗色发布会（dark-keynote）
+# Dark Keynote (dark-keynote)
 
-> 深色舞台、一束聚光、巨大的数字和一句话、产品像英雄一样登场。深色在这里是设计出来的，不是 AI 的默认。
-> 参照（只学语法）：科技公司发布会的主视觉和视频、Apple 风格的产品叙事片。不照搬任何品牌的设备外形、字体和配色模板。
+> A dark stage, a single spotlight, huge numbers and one sentence, the product entering like a hero. The darkness here is designed, not the AI default.
+> References (learn the grammar only): main visuals and videos of tech company launches, Apple-style product narrative films. Do not copy any brand's device forms, fonts, or color templates.
 
-## 本质 / 不是什么
-- 本质：**深色但有层次**（近黑的底 + 一个缓慢移动的柔光源，不是死黑）；一屏只说一件事；大数字、大短句；产品或界面在光里慢慢转出来；节奏是「静 → 揭示 → 静」。
-- 不是：深色 + 居中大字 + 紫蓝渐变 + 到处发光的 AI 默认风格。区别在于：光有方向、有来源；只有一个强调色；字有设计好的排版位置；揭示是有节奏的。
+## Essence / What It Is Not
+- Essence: **dark but layered** (near-black base + one slowly moving soft light source, not dead black); one screen says only one thing; big numbers, big short phrases; the product or interface slowly rotates out of the light; the pacing is "still → reveal → still".
+- Not: dark + centered large type + purple-blue gradient + glowing everywhere, the AI default style. The difference: light has direction and a source; only one accent color; type has a designed layout position; reveals are rhythmic.
 
-## 辨识信号：每支片子挑 2–3 个
-| 信号 | 长什么样 | 适合的主题 |
+## Recognition Signals: Pick 2–3 per Piece
+| Signal | What It Looks Like | Suited Themes |
 |---|---|---|
-| 移动的柔光源 | 近黑的底上一团缓慢移动的光，不是死黑 | 高端、情绪 |
-| 巨大的数字 | 一个参数占满画面，再缩回一句话里 | 性能、成绩 |
-| 一屏一句话 | 大号短句居中或左对齐，前后都是暗场 | 口号、承诺 |
-| 光扫出轮廓 | 一道光沿产品边缘扫过，轮廓先于实体出现 | 产品首次亮相 |
-| 产品英雄镜头 | 产品或界面在光里慢慢转出来 | 硬件、App |
-| 玻璃卡片 | 半透明的磨砂卡片装着截图或参数 | 功能介绍 |
-| 倒数和揭晓 | 3、2、1 之后画面亮起 | 发布、上线 |
-| 参数表 | 一列对齐的规格数字逐行亮起 | 对比、规格 |
-| 反射地面 | 产品下方一片微弱的倒影 | 硬件、高端 |
-| 字从模糊里浮出 | 标题从虚焦到清晰，伴随很轻的放大 | 标题、章节 |
+| Moving soft light | A slowly moving glow on a near-black base, not dead black | Premium, emotional |
+| Huge number | One parameter fills the frame, then shrinks back into a sentence | Performance, results |
+| One sentence per screen | A large short phrase centered or left-aligned, with dark fields before and after | Slogan, promise |
+| Light traces the outline | A light sweeps along the product edge, the outline appearing before the solid body | Product debut |
+| Product hero shot | The product or interface slowly rotates out of the light | Hardware, App |
+| Glass card | A translucent frosted card holding a screenshot or parameter | Feature intro |
+| Countdown and reveal | The picture lights up after 3, 2, 1 | Launch, release |
+| Spec table | A column of aligned spec numbers lighting up row by row | Comparison, specs |
+| Reflective floor | A faint reflection beneath the product | Hardware, premium |
+| Type rises from blur | Title goes from defocus to sharp with a very slight zoom | Title, chapter |
 
-规则：
-- 每支挑 2–3 个，至少一个不在下面「最俗的版本」里。
-- 信号从主题里选，不按顺序全上。
+Rules:
+- Pick 2–3 per piece, at least one of which does not appear in the "most cliché version" below.
+- Select signals from the theme; do not use them all in order.
 
-## 这个风格最俗的版本
-- 画面：黑底 + 一道蓝色光扫过 + 居中的巨大数字 + 产品慢慢旋转 + 结尾 logo 在光里定格。
-- 声音：低频 boom、上升的 riser、钢琴单音加大混响的铺底。
-- brief 的 style 一栏写明这支片子翻掉了哪几条，或者为什么刻意保留（比如用户要的就是经典版）。保留时，把力气花在构图、镜头、节奏或一个意外的记忆点上。
+## The Most Cliché Version of This Style
+- Visuals: black background + a blue light sweep + a huge centered number + the product slowly rotating + the logo freezing in the light at the end.
+- Sound: low-frequency boom, rising riser, piano single notes with heavy reverb as a pad.
+- In the brief's style field, state which clichés this piece breaks down, or why it deliberately keeps them (e.g., the user explicitly wants the classic version). When keeping them, spend the effort on composition, camera, pacing, or one unexpected memorable detail.
 
-## 适配
-- 用途：产品宣传短片、数据爆点、Logo 落版、发布倒计时。
-- 内容：硬件、AI 产品、平台、重大更新。
+## Fit
+- Uses: product promo shorts, data highlights, Logo end card, launch countdown.
+- Content: hardware, AI products, platforms, major updates.
 
-## 技术路线
-DOM / Canvas 排版 + 一层光：径向渐变光斑随时间缓慢移动；产品图用用户提供的真实图片或截图，也可以用 Three.js 做 3D 呈现（见 `glass-material.md`）。`--dpr 2` 保证细字干净；`--grain 2–3` 去掉深色背景的色带。
+## Technical Approach
+DOM / Canvas layout + one light layer: a radial gradient glow moves slowly with time; product images use real photos or screenshots provided by the user, or Three.js for a 3D presentation (see `glass-material.md`). `--dpr 2` keeps fine text clean; `--grain 2–3` removes banding on the dark background.
 
-## 材质与渲染
-- 背景：`#050506`–`#0B0B0E`，叠一个大而软的光斑（`radial-gradient`，亮度很低），随镜头缓慢漂移。
-- 文字的高光：一道斜向的光扫过大字（mask + 渐变，0.6–1 秒）。
-- 设备 / 截图：轻微反光的边框，下面一道很淡的倒影；只在关键时刻给一点边缘光。
-- 数字：超大字号，等宽数字，变化时用滚动或者逐位翻转。
+## Material and Rendering
+- Background: `#050506`–`#0B0B0E`, layered with a large soft glow (`radial-gradient`, very low brightness) drifting slowly with the camera.
+- Text highlight: a diagonal light sweeps across the large type (mask + gradient, 0.6–1 second).
+- Device / screenshot: a lightly reflective bezel, a very faint reflection below; edge light only at key moments.
+- Numbers: oversized size, tabular figures; on change use rolling or digit-by-digit flip.
 
-## 配色
-下面的色值是示例，看思路，不要原样照抄。
-- 近黑 `#07070A` / 白 `#F5F5F7` / 灰 `#86868B` / 强调（一个：冰蓝 `#5AC8FA` 或品牌色）
-- 近黑 `#0A0A0A` / 暖白 `#F2EDE4` / 金 `#C9A96E`
-- 规则：一屏最多一个强调色；渐变只能是「光」，不能是「装饰色块」。
-- 推导：近黑的底（偏冷、偏暖、偏品牌色都行）+ 白或暖白的字 + 一个强调色。强调色从品牌或产品材质来（金属色、产品配色），冰蓝是最常见的那个。
+## Color Palette
+The values below are examples; follow the idea, do not copy them verbatim.
+- Near-black `#07070A` / White `#F5F5F7` / Gray `#86868B` / Accent (one: ice blue `#5AC8FA` or brand color)
+- Near-black `#0A0A0A` / Warm white `#F2EDE4` / Gold `#C9A96E`
+- Rule: at most one accent color per screen; gradients can only be "light", never decorative color blocks.
+- Derivation: near-black base (cool-leaning, warm-leaning, or brand-leaning all work) + white or warm-white type + one accent color. The accent comes from the brand or product material (metallic tone, product colorway); ice blue is the most common.
 
-## 字体
-超细到中等字重的无衬线体，大字号、宽字距的小标题：Inter Tight（200–600）、Manrope、Space Grotesk；数字用 tabular。中文用思源黑体 Light / Medium。
+## Typography
+Ultra-thin to medium weight sans-serif, with large-size, wide-tracked small headings: Inter Tight (200–600), Manrope, Space Grotesk; figures use tabular. For Chinese, use Source Han Sans Light / Medium.
 
-## 运动
-- 慢而精确：大标题用 `{1.6, 0.95}`，揭示用 `glide`（0.8–1.2 秒）；离场比进场快。
-- 揭示的套路：先暗场 → 光扫出轮廓 → 主体完全亮起 → 文字跟上。
-- 数字滚动用 `outExpo`，落定时一次很轻的缩放脉冲。
+## Motion
+- Slow and precise: large headings use `{1.6, 0.95}`, reveals use `glide` (0.8–1.2 seconds); exits are faster than entrances.
+- Reveal routine: dark field first → light traces the outline → subject fully lights up → type follows.
+- Number rolling uses `outExpo`, with one very light scaling pulse on landing.
 
-## 画面怎么活
-- 主体表面一道高光缓慢扫过（一次 2–4 秒）；背景的光斑极慢地漂移；镜头持续很慢地推进，这本身就是活。
-- 文字落定后不动，留给观众读。
+## How the Picture Comes Alive
+- A highlight sweeps slowly across the subject's surface (2–4 seconds once); the background glow drifts extremely slowly; the camera keeps a very slow push-in, which itself is alive.
+- Once type lands, it stays still for the audience to read.
 
-## 镜头语法
-| 镜头运动 | 表达什么 | 适合哪类内容 |
+## Camera Grammar
+| Camera Movement | Expresses | Suited Content |
 |---|---|---|
-| 暗场中缓慢推近 | 期待 | 开场、揭示前 |
-| 环绕主体 | 完整、精致 | 产品亮相 |
-| 正面 + 轻推 | 宣告 | 一个数字、一个名字 |
-| 拉远进入大面积负空间 | 留出给字的位置 | slogan、结尾 |
+| Slow push-in through the dark field | Anticipation | Opening, before reveal |
+| Orbit around subject | Completeness, refinement | Product debut |
+| Frontal + slight push | Declaration | One number, one name |
+| Pull back into large negative space | Reserve room for type | Slogan, ending |
 
-## 声音调色板
-sub drone、柔和的 kick、FM 钟声 / 玻璃音色、宽铺底、精确的 tick；揭示前留一小段完全的静音。产品亮相时可以用第 2 档（Tone.js 的卷积混响、钢琴采样）让空间感更好。
+## Sound Palette
+Sub drone, soft kick, FM chime / glass timbre, wide pad, precise tick; leave a short stretch of complete silence before the reveal. At product debut, Tier 2 may be used (Tone.js convolution reverb, piano samples) for better spatial feel.
 
-律动与和声（举例，不止这些）：慢 half-time，或者只有心跳般的 sub；Lydian（产品亮相的「惊奇」）、四度叠置，或者全片一个和弦只靠密度变化。曲线常用抽空（满编 → 只剩一个钟声），不一定要 drop。干净、宽，侧链很轻或不用。
+Groove and harmony (examples, not exhaustive): slow half-time, or just a heartbeat-like sub; Lydian (the "wonder" of a product debut), fourth-voice stacking, or one chord throughout the piece driven only by density changes. Arrangements commonly strip down (full instrumentation → one bell left alone); a drop is not required. Clean, wide, sidechain very light or none.
 
-## 原生手法
-- 光扫出轮廓：适合产品首次亮相。
-- 一个数字占满画面，再缩小成一句话里的一个词：适合数据。
-- 截图里的一个元素「浮出」截图变成大字：适合功能点。
+## Native Techniques
+- Light traces the outline: suits product debut.
+- One number fills the frame, then shrinks to a word in a sentence: suits data.
+- An element in a screenshot "floats out" of the screenshot to become large type: suits feature points.
 
-## 变化空间
-- 结构：三个数字讲完一个产品；一个问题 → 一个答案；倒数 3、2、1 后揭晓。
-- 开场：全黑中一道光；一个声音先于画面出现。
-- 结尾：logo 在光里定格；光慢慢熄灭，只剩名字。
+## Variation Space
+- Structure: three numbers telling one product; one question → one answer; reveal after countdown 3, 2, 1.
+- Opening: a light in total black; a sound appears before the picture.
+- Ending: the logo freezes in the light; the light slowly dies, leaving only the name.
 
-## 坑
-- 退化成 AI 默认风格：每屏都有渐变和发光、所有元素同时淡入。回到「光有来源、一个强调色、节奏揭示」三条规则。
-- 背景太黑出现色带：加轻微颗粒。
-- 编造参数和数字：只用用户给的。
+## Pitfalls
+- Degenerating into the AI default style: gradients and glow on every screen, all elements fading in at once. Return to the three rules: light has a source, one accent color, rhythmic reveal.
+- Background too black producing banding: add light grain.
+- Fabricating parameters and numbers: use only what the user provides.

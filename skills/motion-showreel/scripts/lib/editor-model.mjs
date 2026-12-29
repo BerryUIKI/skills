@@ -48,7 +48,7 @@ export async function discoverEditorProject(root, { size, fps = 30, duration, au
   if (!files?.length) {
     // A complete existing mix is one locked track. Never pretend it can be unmixed.
     const found = [audio, config.audio, 'audio/final.wav', narration?.file, 'audio/narration.wav', 'audio/music.wav'].filter(Boolean).find(f => fs.existsSync(path.resolve(root, f)));
-    files = found ? [{ id: 'mix', kind: 'mix', name: '原始混音', file: found, gain: 1 }] : [];
+    files = found ? [{ id: 'mix', kind: 'mix', name: 'Original mix', file: found, gain: 1 }] : [];
   }
   if (files.length > 32) throw new Error('At most 32 tracks');
   const ids = new Set();
@@ -60,7 +60,7 @@ export async function discoverEditorProject(root, { size, fps = 30, duration, au
     if ((kind === 'voice' || kind === 'mix') && sourceDuration > duration + 1.5 / fps) throw new Error(`${id}: audio exceeds the picture duration; resolve the duration first`);
     const gain = s.gain ?? 1;
     if (!number(gain, 0, 4)) throw new Error('Track gain must be within 0–4');
-    return { id, kind, name: s.name || ({ voice: '口播', bgm: '背景音乐', sfx: '音效', mix: '原始混音' })[kind], file: s.file, sourceDuration,
+    return { id, kind, name: s.name || ({ voice: 'Voiceover', bgm: 'BGM', sfx: 'SFX', mix: 'Original mix' })[kind], file: s.file, sourceDuration,
       gain, mute: false, clips: [{ id: `${id}-1`, start: 0, in: 0, duration: Math.min(duration, sourceDuration), gain: 1, fadeIn: 0, fadeOut: 0 }] };
   });
   const baseline = [audio, config.audio, mix?.file, 'audio/final.wav'].filter(Boolean).find(f => fs.existsSync(path.resolve(root, f)));
@@ -73,8 +73,8 @@ export async function discoverEditorProject(root, { size, fps = 30, duration, au
     duckDb: mix?.duckDb ?? 0, intervals, notes: [],
     shots: (config.shots || timeline.SHOTS || [{ id: 'scene', t0: 0, t1: duration }]).filter(s => typeof s.id === 'string' && number(s.t0, 0, duration) && number(s.t1, s.t0, duration)).map(s => ({ id: s.id, t0: s.t0, t1: s.t1 })) };
   if (!number(project.duckDb, -80, 0)) throw new Error('Invalid ducking level');
-  if (mix?.sources?.length && !mix.gains && !config.tracks) project.notes.push('旧混音未记录各轨增益。未编辑时保留原混音；编辑后使用界面显示的增益重新混音，可在 editor.json 指定原参数。');
-  if (tracks.some(t => t.kind === 'mix')) project.notes.push('现有文件只有混音，按单轨显示。要独立编辑，请在 editor.json 提供真实 BGM、口播和音效文件。');
+  if (mix?.sources?.length && !mix.gains && !config.tracks) project.notes.push('The old mix did not record per-track gain. The original mix is kept when unchanged; after editing, the mix is rebuilt with the gains shown in the UI, and original values can be specified in editor.json.');
+  if (tracks.some(t => t.kind === 'mix')) project.notes.push('The provided file is a finished mix, shown as a single track. For independent editing, provide the real BGM, voiceover and SFX files in editor.json.');
   project.sourceSignature = digest(JSON.stringify({ size, fps, duration, tracks: tracks.map(t => ({ ...t, sha: digest(fs.readFileSync(localFile(root, t.file))) })), original: originalAudio && digest(fs.readFileSync(localFile(root, originalAudio))), duckDb: project.duckDb, intervals }));
   return project;
 }

@@ -24,7 +24,7 @@ function makeScene(root, tracks = 0) {
     fs.writeFileSync(path.join(root, 'tone.wav'), wav);
   }
   fs.writeFileSync(path.join(root, 'editor.json'), JSON.stringify({ duration: 1, size: '320x180', ...(tracks ? {
-    audio: 'tone.wav', tracks: Array.from({ length: tracks }, (_, i) => ({ id: `sound-${i}`, kind: i ? 'sfx' : 'bgm', name: `声音 ${i + 1}`, file: 'tone.wav' })),
+    audio: 'tone.wav', tracks: Array.from({ length: tracks }, (_, i) => ({ id: `sound-${i}`, kind: i ? 'sfx' : 'bgm', name: `Sound ${i + 1}`, file: 'tone.wav' })),
   } : {}) }));
   fs.writeFileSync(path.join(root, 'index.html'), `<!doctype html><style>body{margin:0}canvas{display:block}</style><canvas width="320" height="180"></canvas><script>
     window.DUR=1;window.READY=true;window.render=t=>{window.lastRendered=t;const g=document.querySelector('canvas').getContext('2d');g.fillStyle='#487a9e';g.fillRect(0,0,320,180);g.fillStyle='#ffffff';g.fillRect(30+t*50,40,40,40)};window.render(0);

@@ -1,101 +1,118 @@
-# 油画笔触（painterly）
+# Painterly brushwork (painterly)
 
-> 一幅会动的画：每一笔都有方向、厚度和颜料的颗粒，光在画布上流动，画里的东西轻轻地活着。
-> 参照（只学语法）：印象派和后印象派的笔触语言、厚涂（impasto）、外光派的光色、当代数字绘画的笔刷动画。不照搬具体画作的构图和名作的画面。
+> A painting that moves: every stroke has direction, thickness, and pigment grain; light flows across the canvas, and everything inside is gently alive.
+> Reference (study grammar only): Impressionist and Post-Impressionist brush language, impasto, plein-air light and color, contemporary digital painting brush animation. Do not copy the composition of specific paintings or the imagery of famous works.
 
-## 本质 / 不是什么
-- 本质：**画面是一笔一笔画出来的**。形状由笔触组成，笔触的方向跟着物体的结构和光走；颜色是一个区域里几种颜色的并置，不是一个平涂色加噪点；画是活的，但笔触不乱跳。
-- 不是：照片加一个油画滤镜；也不是每帧重新随机生成笔触（那是闪烁，不是生命）。
+## What it is / What it is not
 
-## 辨识信号：每支片子挑 2–3 个
-| 信号 | 长什么样 | 适合的主题 |
+- What it is: **the image is painted stroke by stroke**. Shapes are built from brushstrokes whose direction follows the object's structure and the light; color is the juxtaposition of several hues within a region, not a flat fill plus noise; the painting is alive, but strokes don't jump erratically.
+- What it is not: a photo with an oil-painting filter; nor regenerating strokes at random every frame (that flicker, not life).
+
+## Telltale signals: pick 2–3 per film
+
+| Signal | What it looks like | Suited themes |
 |---|---|---|
-| 方向场笔触 | 笔触沿物体结构排列：天空旋转、地面沿透视、墙面竖直 | 风景、空间 |
-| 短促色点 | 冷暖交错的短笔触，远看才混成颜色 | 光、空气、户外 |
-| 厚涂 | 笔触有厚度和高光，像颜料堆起来 | 质感、情感浓烈 |
-| 区域色组 | 每个区域有 5–8 种相近的颜色交错 | 一切 |
-| 可见的画布纹理 | 笔触之间露出画布的布纹 | 手工、真实 |
-| 画出来的过程 | 画面一笔一笔被画出来 | 开场、创作 |
-| 光的流动 | 光斑在水面、树叶上明灭 | 时间、情绪 |
-| 粗轮廓线 | 深色的粗线勾出物体，线本身也是笔触 | 表现力、强烈 |
-| 刮刀痕 | 大块平直的刮刀抹痕 | 现代、粗犷 |
-| 未完成的边缘 | 画面边缘留着没画完的底稿和画布 | 过程、真诚 |
+| Direction-field strokes | Strokes align with the object's structure: sky swirls, ground follows perspective, wall goes vertical | Landscapes, space |
+| Short color dabs | Warm and cool short strokes that blend into color only at a distance | Light, air, outdoors |
+| Impasto | Strokes carry thickness and highlights, like piled-up pigment | Texture, strong emotion |
+| Regional color groups | Each region interleaves 5–8 close colors | Everything |
+| Visible canvas texture | The weave shows between strokes | Handmade, real |
+| Painting process | The image is painted in stroke after stroke | Opening, creation |
+| Flow of light | Light spots flicker on water and leaves | Time, mood |
+| Bold outline | A thick dark line defines objects, and the line itself is a stroke | Expressive, strong |
+| Palette-knife marks | Broad, flat knife sweeps | Modern, rugged |
+| Unfinished edges | The edges keep the underdrawing and canvas unpainted | Process, sincerity |
 
-规则：
-- 每支挑 2–3 个，至少一个不在下面「最俗的版本」里。
-- 信号从主题里选，不按顺序全上。
-- 学的是笔触的语言，不是某一幅名画：可以「像印象派那样处理光」，但不要复刻名作的构图。
+Rules:
 
-## 这个风格最俗的版本
-- 画面：星空漩涡式的旋转天空、向日葵、黄蓝对比、一切都在打转。
-- 声音：古典钢琴或弦乐四重奏。
-- brief 的 style 一栏写明这支片子翻掉了哪几条，或者为什么刻意保留（比如用户要的就是经典版）。保留时，把力气花在构图、镜头、节奏或一个意外的记忆点上。
+- Pick 2–3 per film, at least one not in "The most clichéd version" below.
+- Choose signals from the theme; don't deploy all of them in order.
+- Study the language of brushwork, not one famous painting: you can "handle light like the Impressionists," but don't replicate a masterpiece's composition.
 
-## 适配
-- 用途：品牌情绪片、片头、文化和艺术类宣传、节日和纪念、作品集里的一段。
-- 内容：艺术、文化、美食、旅行、季节、怀旧、高端手工品牌。
-- 不适合：需要清晰传达大量信息的产品讲解；文字很多的片子（笔触会和小字打架）；渲染时间紧的项目（这种风格很慢）。
+## The most clichéd version of this style
 
-## 技术路线
-Canvas 2D 两步：先画一张平涂的底稿（离屏，决定构图和明暗），再用笔触渲染器整幅重画：在网格上撒笔触（位置用固定种子，只算一次），每一笔从底稿取色、按区域色组偏移、沿方向场取角度，画成带深色边的弯曲短条。小物件和主体单独一层、用更细的笔触画，否则会被大笔触打碎。静态部分缓存，每帧只重画会动的区域。先在 960×540 测单帧耗时，常见 50–150 毫秒。
+- Frame: a swirling Starry-Night sky, sunflowers, yellow-blue contrast, everything whirling.
+- Sound: classical piano or a string quartet.
+- In the brief's style field, state which clichés this film breaks, or why it deliberately keeps them (e.g., the user asked for the classic version). When keeping them, spend the effort on composition, camera, rhythm, or one unexpected memory point.
 
-## 材质与渲染
-- 方向场：按区域写（天空沿云的走向、水面横向、墙竖直、地面沿透视），随时间连续摆动，不按帧重新随机。
-- 区域色组：每个区域定 5–8 个相近的颜色，每一笔从组里抽一个，再混 30–40% 底稿色保留明暗。只做颜色抖动会变成「同一个颜色的噪点」。
-- 笔触：长度、宽度随区域变化（远处短细、近处粗长），每一笔有很细的深色边，厚涂时加一道高光边。
-- 画布：底下一层布纹纹理，笔触之间偶尔露出来。
-- 主体：单独一层、单独参数，最后用一圈清晰的轮廓或高光把它从背景里拉出来。
+## Fit
 
-## 配色
-下面的色值是示例，看思路，不要原样照抄。
-- 外光：天蓝 `#6FA8DC` / 草绿 `#93C47D` / 暖黄 `#F6D365` / 紫影 `#8E7CC3` / 画布 `#EFE6D2`
-- 暖室内：赭石 `#B5651D` / 深红 `#7B2D26` / 金黄 `#E1B44C` / 橄榄 `#6B6B3A` / 暗褐 `#2B1D14`
-- 冷夜：深蓝 `#1B2A49` / 群青 `#3A5BA0` / 月黄 `#F2E2A0` / 墨绿 `#1F3B2D`
-- 推导：先定光（外光、室内、夜晚），再给每个区域定色组：受光面偏暖、阴影偏冷（加一点补色），不要用黑色画阴影。黄蓝强对比是最常见的那组。
+- Uses: brand mood films, title cards, culture and art promotion, festivals and commemorations, a segment of a portfolio.
+- Content: art, culture, food, travel, seasons, nostalgia, premium handmade brands.
+- Not suited to: product explainers conveying a lot of information clearly; text-heavy pieces (strokes fight small type); projects under tight render time (this style is slow).
 
-## 字体
-笔触画面里的字要少：标题用有手写感或古典气质的衬线（Cormorant Garamond、EB Garamond、Playfair Display），或者干脆用笔刷画出来；中文用思源宋体、霞鹜文楷。字放在画面安静的区域，或者放在一块平涂的色块上。
+## Technical approach
 
-## 运动
-- 笔触的位置固定，运动来自方向场的连续摆动、光斑的移动和少数主体的动作。
-- 开场可以「画出来」：笔触按区域顺序在 0.5–1.5 秒内逐笔出现。
-- 镜头慢推慢移，笔触大小按屏幕像素定（推近时重画，笔触不跟着变粗）。
-- 主体的动作可以步进（12fps），和笔触的手工感一致。
+Two-step Canvas 2D: first paint a flat underpainting offscreen (sets composition and chiaroscuro), then repaint the whole image with a stroke renderer: scatter strokes on a grid (positions use a fixed seed, computed once), each stroke takes its color from the underpainting, offsets by the regional color group, and angles along the direction field, rendered as a bent short bar with a dark edge. Small objects and the subject get a separate layer with finer strokes, or they get shattered by big strokes. Cache static parts; repaint only the moving regions each frame. First measure single-frame time at 960×540; typically 50–150 ms.
 
-## 画面怎么活
-- 方向场随时间缓慢摇曳，笔触像被风吹动的草；水面和树叶上的光斑明灭。
-- 一两个主体的小动作：一缕炊烟、一只飞过的鸟、窗帘被风鼓起。
-- 只给方向场和光做连续变化，整屏不要换种子重画（那会读成闪烁）。
+## Material and rendering
 
-## 镜头语法
-| 镜头运动 | 表达什么 | 适合哪类内容 |
+- Direction field: written per region (sky follows cloud drift, water horizontal, wall vertical, ground follows perspective), swaying continuously over time, not re-randomized per frame.
+- Regional color groups: fix 5–8 close colors per region; each stroke draws one from the group, then mixes 30–40% underpainting to preserve light and shadow. Mere color jitter becomes "noise of a single color."
+- Strokes: length and width vary by region (short and fine far away, coarse and long up close); each stroke has a very thin dark edge, plus a highlight edge when impasto.
+- Canvas: a layer of weave texture beneath, occasionally showing between strokes.
+- Subject: separate layer, separate parameters, finally pulled off the background with a clear outline or highlight.
+
+## Color palette
+
+The values below are examples; follow the idea, don't copy them verbatim.
+
+- Plein air: sky blue `#6FA8DC` / grass green `#93C47D` / warm yellow `#F6D365` / violet shadow `#8E7CC3` / canvas `#EFE6D2`
+- Warm interior: ochre `#B5651D` / deep red `#7B2D26` / golden yellow `#E1B44C` / olive `#6B6B3A` / dark brown `#2B1D14`
+- Cold night: deep blue `#1B2A49` / ultramarine `#3A5BA0` / moon yellow `#F2E2A0` / ink green `#1F3B2D`
+- Derivation: fix the light first (outdoor, interior, night), then assign color groups to each region: lit faces warm, shadows cool (with a touch of complement); don't paint shadows in black. Strong yellow-blue contrast is the most common grouping.
+
+## Typography
+
+Keep text in painterly frames sparse: titles in a handwritten or classical serif (Cormorant Garamond, EB Garamond, Playfair Display), or drawn with a brush; for Chinese, Source Han Serif or LXGW WenKai. Place text in a quiet area of the frame, or on a flat color block.
+
+## Motion
+
+- Stroke positions stay fixed; motion comes from the continuous sway of the direction field, moving light spots, and a few subject actions.
+- The opening can be "painted out": strokes appear one by one within 0.5–1.5 s in region order.
+- Slow push and pan; stroke size is set by screen pixels (redraw when pushing in; strokes don't thicken along with the view).
+- Subject action may be stepped (12 fps), matching the handcrafted feel of brushwork.
+
+## How the frame stays alive
+
+- The direction field sways slowly over time, like grass in wind; light spots flicker on water and leaves.
+- One or two small subject actions: a wisp of smoke, a bird flying past, a curtain swelling in the wind.
+- Only the direction field and light change continuously; don't reseed and repaint the whole frame (that reads as flicker).
+
+## Camera grammar
+
+| Camera move | What it expresses | Suited content |
 |---|---|---|
-| 极慢的推近到一处笔触 | 走进画里 | 记忆点、细节 |
-| 从画框外拉进画框内 | 画活了 | 开场 |
-| 横移，像在美术馆里走过一幅长画 | 时间、旅程 | 叙事 |
-| 固定机位，只有光在变 | 一天、季节 | 情绪 |
+| Extreme slow push in to one brushstroke | Walking into the painting | Memory points, detail |
+| Pull from outside the frame into it | The painting comes alive | Opening |
+| Tracking pan, like walking past a long painting in a gallery | Time, journey | Narrative |
+| Locked-off camera, only light changes | A day, a season | Mood |
 
-## 声音调色板
-原声质感：第 2 档的钢琴采样、`pluck` 模拟拨弦、柔和的 `pad` 当弦乐铺底；环境声（风、鸟、水）很适合。混响中等偏大。
+## Sound palette
 
-律动与和声（举例，不止这些）：3/4 的圆舞曲感、慢速的分解和弦、无鼓；印象派的和声色彩（大七、九和弦、全音阶、平行和弦）；也可以反着用：笔触画面配一段现代电子乐，形成反差。
+Acoustic texture: Tier 2 piano samples, `pluck` for pizzicato, soft `pad` as string bed; ambient sound (wind, birds, water) fits well. Reverb medium to large.
 
-## 原生手法
-- 画面一笔一笔被画出来：适合开场、「创作」类主题。
-- 一个区域的笔触旋转、重组成下一镜：适合转场。
-- 画框外是现实（或另一种风格），镜头穿进画框：适合「走进作品」。
-- 光从一边扫过，画面从冷调变暖调：适合时间流逝。
-- 星空漩涡加向日葵：经典，人人都会想到。
+Groove and harmony (examples only, not exhaustive): 3/4 waltz feel, slow broken chords, no drums; Impressionist harmonic colors (major sevenths, ninths, whole-tone, parallel chords); you can also flip it: pair a painterly frame with modern electronic music for contrast.
 
-## 变化空间
-- 结构：同一个场景从清晨画到夜晚；一张空白画布被画满；一个物件在四个季节里各画一次；画家的视角，一笔一笔画出产品。
-- 开场：空白画布上落下第一笔；一个画框里先是底稿，颜色一层层铺上。
-- 结尾：镜头拉远，原来是挂在墙上的一幅画，旁边的标签是 logo；颜料干了，画面定格。
+## Native moves
 
-## 坑
-- 每帧重新随机笔触：整屏都在闪。笔触位置固定，只让方向场连续变化。
-- 只做颜色抖动，没有区域色组：画面变成「同一个颜色的噪点」。
-- 小物件和主体被大笔触打碎：单独一层、单独参数。
-- 渲染太慢：静态部分缓存，先测单帧耗时，开渲前报预计时间。
-- 字压在繁忙的笔触上读不清：字放在平涂区域，或者给字一块安静的底。
-- 复刻名作构图：只学笔触和光的语言。
+- The image is painted stroke by stroke: suited to openings and "creation" themes.
+- One region's strokes rotate and regroup into the next shot: suited to transitions.
+- Outside the frame is reality (or another style); the camera passes through the frame: suited to "stepping into the work."
+- Light sweeps across one side, the frame shifting from cool to warm: suited to time passing.
+- Swirling sky plus sunflowers: classic, and the first thing everyone reaches for.
+
+## Room to vary
+
+- Structure: the same scene painted from dawn to night; a blank canvas filled in; one object painted once in each of four seasons; the painter's viewpoint, painting the product stroke by stroke.
+- Opening: the first stroke falls on a blank canvas; a frame holds the underdrawing first, color layered on layer.
+- Ending: the camera pulls back to reveal a painting hanging on a wall, the label beside it the logo; the pigment dries, the frame holds still.
+
+## Pitfalls
+
+- Re-randomizing strokes every frame: the whole frame flickers. Fix stroke positions; let only the direction field change continuously.
+- Only color jitter, no regional color groups: the image becomes "noise of a single color."
+- Small objects and the subject shattered by big strokes: separate layer, separate parameters.
+- Rendering too slow: cache static parts, measure single-frame time first, report the estimated render time before rendering.
+- Text hard to read over busy strokes: place it on a flat region, or give it a quiet background.
+- Replicating a masterpiece's composition: study only the language of brushwork and light.

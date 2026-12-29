@@ -1,122 +1,122 @@
-# 白板手绘解说（whiteboard-explainer）
+# Whiteboard hand-drawn explainer (whiteboard-explainer)
 
-> 图在观众眼前画出来，箭头与标注把一句解释变成看得懂的关系。
-> 参照（只学语法）：RSA Animate 的全局白板、MinutePhysics 的分段手绘讲解。
+> The drawing appears before the audience's eyes; arrows and annotations turn one explanation into a readable relationship.
+> Reference (study grammar only): RSA Animate's global whiteboard, MinutePhysics's segmented hand-drawn explanation.
 
-## 本质 / 不是什么
+## What it is / What it is not
 
-- 本质：绘制顺序就是解释顺序。笔先画什么、在哪里停、何时连接旧图，都应该帮助观众理解内容。
-- 与一笔线描的区别：允许抬笔和多个独立图形，重点在解释关系；与黑板外观的区别：光有纸纹和手写字体还不够，必须让关系随绘制逐步成立。
+- What it is: the drawing order is the explanation order. What the pen draws first, where it stops, when it connects to an earlier drawing; all should help the audience understand the content.
+- Difference from one-line drawing: pen lifts and multiple independent graphics are allowed; the focus is explaining relationships. Difference from a blackboard look: paper texture and handwritten font alone aren't enough; relationships must come into being step by step as the drawing proceeds.
 
-## 辨识信号：每支片子挑 2–3 个
+## Telltale signals: pick 2–3 per film
 
-| 信号 | 长什么样 | 适合的主题 |
+| Signal | What it looks like | Suited themes |
 |---|---|---|
-| 跟得上的笔尖 | 笔尖停在当前笔迹末端，转场时抬起 | 工序、概念介绍 |
-| 分笔画图 | 轮廓、细节、标注依解释顺序出现 | 原理、流程 |
-| 因果箭头 | 箭杆先到对象，箭头最后确定方向 | 因果、决策 |
-| 一张关系地图 | 前面的图留在板上，最终能看出全局 | 系统、知识网络 |
-| 局部圈注 | 圈出已存在的细节，再添加解释 | 纠错、重点 |
-| 擦改痕迹 | 只擦掉需要修订的地方，保留上下文 | 迭代、方案对比 |
-| 少量语义色 | 一种色持续指代同一角色或状态 | 分类、责任关系 |
-| 画外空间 | 镜头跟随讲解移到板上另一处 | 长流程、发现 |
-| 手绘比喻 | 简单物体承担一个明确的概念 | 面向新手的解释 |
-| 总览停留 | 拉远后给观众时间复述关系 | 总结、回顾 |
+| Catchable pen tip | The tip rests at the current stroke's end, lifting on transition | Process, concept intro |
+| Stroke-by-stroke drawing | Outline, detail, annotation appear in explanation order | Principle, flow |
+| Causal arrow | Shaft reaches the object first, arrowhead sets direction last | Causation, decision |
+| Relationship map | Earlier drawings stay on the board, the whole visible in the end | System, knowledge network |
+| Local circle annotation | Circling an existing detail, then adding explanation | Correction, emphasis |
+| Erasure trace | Only the part needing revision is erased, context kept | Iteration, option comparison |
+| Sparse semantic color | One color consistently denotes the same role or state | Classification, responsibility |
+| Off-screen space | Camera follows the explanation to another spot on the board | Long process, discovery |
+| Hand-drawn metaphor | A simple object carrying one clear concept | Explanation for newcomers |
+| Overview hold | Pulling back, giving viewers time to retell the relationship | Summary, review |
 
-规则：每支挑 2–3 个，至少一个不在俗套里。图形服务主题；一只手并不能自动让内容变成白板解说。
+Rules: pick 2–3 per film, at least one not in the cliché set. Graphics serve the theme; a hand alone doesn't automatically make content a whiteboard explainer.
 
-## 这个风格最俗的版本
+## The most clichéd version of this style
 
-- 画面：白底、库存手掌、灯泡和齿轮，所有字由同一个横扫遮罩揭开；画完就清屏。
-- 声音：轻快尤克里里一直循环，笔声从头响到尾。
-- brief 写明保留哪些经典信号、改变哪些默认做法。可以从已有图上的矛盾开始，也可以边回顾边修订。
+- Frame: white ground, stock hand, lightbulb and gear, all text revealed by the same horizontal wipe; board cleared after drawing.
+- Sound: brisk ukulele loop throughout, pen sound from start to finish.
+- The brief states which classic signals are kept and which default practices changed. Start from a contradiction in an existing drawing, or revise while reviewing.
 
-## 适配
+## Fit
 
-- 用途：原理讲解、操作说明、方案介绍、课程片段和过程回顾。
-- 内容：需要建立关系或解释变化，能够删成少量图形与短标注的主题。
-- 密集逐字字幕、精确产品截图和纯材质宣传应选择其他主风格。口播长片须按真实音频规划，而非按固定画图速度凑时长。
+- Uses: principle explanation, operation instructions, proposal introduction, course segments, process review.
+- Content: topics needing relationships established or changes explained, reducible to a few graphics and short annotations.
+- Dense verbatim subtitles, precise product screenshots, and pure material promotion should choose another main style. Long voiceover films must be planned to the real audio, not padded to a fixed drawing speed.
 
-## 技术路线
+## Technical approach
 
-- SVG 或 Canvas 组织有明确顺序的独立路径。SVG 的路径长度接口、Paper.js 的曲线工具可辅助测长；笔迹与笔尖必须查询同一份弧长进度。
-- Rough.js 可探索稳定的手绘边缘，但其双线效果需要控制；不能每帧重新随机生成一遍。
-- 有真实书写需求时，使用可核对的字形笔画数据或手工整理的中心线。字体轮廓、横扫遮罩、锯齿遮罩均不能当成真实笔顺。
-- 大白板在世界坐标中完整排好，镜头只改变观察位置。分纸页则明确切页，不混成空间跳变。
-- 通常 `--subframes 1–2`；过多采样会把快速笔尖抹成灰影。背景纹理固定，通常不用额外 `--grain`。
+- SVG or Canvas organizes independent paths in a clear order. SVG's path-length API and Paper.js curve tools assist measuring length; stroke and pen tip must query the same arc-length progress.
+- Rough.js may be explored for stable hand-drawn edges, but its double-line effect needs control; no regenerating randomness every frame.
+- When real handwriting is needed, use verifiable glyph stroke data or hand-organized centerlines. Font outlines, horizontal wipes, and zigzag masks must not be treated as real stroke order.
+- The large whiteboard is fully laid out in world coordinates; the camera only changes viewpoint. Separate paper pages are explicitly page-cut, not mixed into spatial jumps.
+- Usually `--subframes 1–2`; too much sampling smears a fast pen tip into a gray shadow. Background texture fixed; usually no extra `--grain`.
 
-## 材质与渲染
+## Material and rendering
 
-- 工艺依据：记号笔接触白板、沿路径移动、抬起后换位置。依次处理笔迹、笔身、接触阴影和抬笔动作。
-- 线宽随压力缓慢变化，已经画出的线保持不动。回描只用于强调，不给每一根线都套双描边。
-- 记号笔的端点饱满，转角略圆；铅笔变体可以更细、更灰，整片的主体和箭头采用同一工具。
-- 白板保留轻微灰暖色，字与线要有充足对比。纸面变体可加固定纸纹，避免用重污渍削弱阅读。
-- 手或笔应从真实的连接位置出发，不能突然换手；闲置时抬起退场，不悬在结论上方挡字。
+- Craft basis: marker touches the whiteboard, moves along the path, lifts and repositions. Handle stroke, pen body, contact shadow, and lift action in that order.
+- Line width varies slowly with pressure; already drawn lines stay put. Redrawing is for emphasis only; don't double-stroke every line.
+- Marker ends are full, corners slightly round; the pencil variant may be finer and grayer; the whole film's subject and arrows use the same tool.
+- Whiteboard keeps a slight gray warmth; text and lines need ample contrast. The paper variant may add a fixed paper grain; avoid heavy stains that weaken reading.
+- Hand or pen must start from a real connection position; no sudden hand swap; idle, it lifts off and exits, not hovering above the conclusion blocking the text.
 
-## 配色
+## Color palette
 
-示例只看思路，不照抄。
+Examples show the idea only; don't copy.
 
-- 清爽白板：底 `#FAFAF5` / 墨 `#26343A` / 重点 `#D66B42`。
-- 冷白教学：底 `#F4F8F7` / 墨 `#203E4A` / 关系色 `#2C807E`。
-- 纸上笔记：底 `#F1E9D8` / 墨 `#343435` / 圈注 `#B64844`。
+- Fresh whiteboard: background `#FAFAF5` / ink `#26343A` / focus `#D66B42`.
+- Cool-white teaching: background `#F4F8F7` / ink `#203E4A` / relationship color `#2C807E`.
+- Paper note: background `#F1E9D8` / ink `#343435` / circle annotation `#B64844`.
 
-从主题选一两种语义色，先固定含义再分配图形；不要按镜头更换含义。大片填色应给轮廓和箭头留出空间。
+Pick one or two semantic colors from the theme; fix the meaning before assigning graphics; don't swap meanings by shot. Large fills should leave room for outline and arrows.
 
-## 字体
+## Typography
 
-英文短标注可用自托管 OFL 的 Caveat、Patrick Hand；中文可用有清楚授权的手写字体，或思源黑体作为排好的旁注。后者整词出现，不伪装成笔写。字形必须正常；图比正文多，最终总览也要能读到主要结论。
+English short annotations may use self-hosted OFL Caveat, Patrick Hand; for Chinese, use a handwritten font with clear licensing, or Source Han Sans as a set-aside side note. The latter appears as whole words, not disguised as handwriting. Glyphs must be normal; graphics outnumber body text, and the final overview must still read the main conclusion.
 
-## 运动
+## Motion
 
-- 绘制速度按路径长度和理解难度安排；新概念的识别部位稍慢，重复细节更快。
-- 每个笔画结束后留出抬笔和转移时间。箭头的绘制方向与语义方向一致。
-- 讲解中的停留用于阅读、比较和回想。镜头在画笔工作时少动，移动后再画下一组，减少双重追踪负担。
-- 擦除要留下明确的局部变化依据；不要在同一镜头凭空替换整幅图。
+- Drawing speed is set by path length and comprehension difficulty; recognition points of new concepts go slightly slower, repeated details faster.
+- Leave pen-lift and reposition time after each stroke. The arrow's drawing direction matches its semantic direction.
+- Pauses in explanation serve reading, comparison, and recall. The camera moves little while the pen works; move before drawing the next group, reducing dual tracking burden.
+- Erasure must leave a clear local basis for change; don't replace the whole figure out of thin air in the same shot.
 
-## 画面怎么活
+## How the frame stays alive
 
-- 以静为主：已画内容是观众的记忆支点。
-- 讲到某处时，可补一根下划线或一个小圈；强调结束后也静止。
-- 只有内容需要时，让图中的活动对象沿已经画好的关系移动。不能用全板线条抖动冒充手绘感。
+- Mostly still: drawn content is the audience's memory anchor.
+- At a mention, add one underline or small circle; it stays still after the emphasis ends.
+- Only when content needs it, let active objects in the drawing move along already drawn relationships. Don't fake hand-drawn feel by shaking every board line.
 
-## 镜头语法
+## Camera grammar
 
-| 镜头运动 | 表达什么 | 适合哪类内容 |
+| Camera move | What it expresses | Suited content |
 |---|---|---|
-| 固定近景画一组 | 集中理解一个对象 | 原理、定义 |
-| 短平移到邻近图 | 从原因走到结果 | 流程、因果 |
-| 沿连接线回访 | 新证据改变旧理解 | 反馈、修订 |
-| 拉远后停住 | 看见完整关系 | 系统、总结 |
-| 明确换纸页 | 开始新的论点 | 章节式讲解 |
+| Locked close-up drawing a group | Focused understanding of one object | Principle, definition |
+| Short pan to a neighboring graphic | Walking from cause to effect | Process, causation |
+| Revisit along a connecting line | New evidence changing old understanding | Feedback, revision |
+| Pull back and hold | Seeing the complete relationship | System, summary |
+| Explicit page turn | Beginning a new argument | Chapter-based explanation |
 
-## 声音调色板
+## Sound palette
 
-第 1 档可用轻木音、稀疏拨弦、短促的记号笔摩擦；拟音只在接触时出现，停笔必须停止。真实笔声可用第 2 档配授权采样。人声是解说版的主角，配乐降低旋律密度，笔声避开关键词。
+Tier 1 may use light wood tones, sparse plucks, short marker friction; foley appears only on contact and must stop when the pen stops. Real pen sound uses Tier 2 with licensed samples. Voice is the protagonist of the explainer version; lower the music's melodic density, keep pen sound off keywords.
 
-律动可选轻切分、一问一答或自由分句；不必用持续四拍推进。有口播时，笔迹进度、镜头与声音事件按真实语音时间安排，并通过带声预览核对。
+Groove may use light syncopation, call-and-response, or free phrasing; no need to push on a continuous four-beat. With voiceover, stroke progress, camera, and sound events follow real speech timing, checked via audio-locked preview.
 
-## 原生手法
+## Native moves
 
-- 一笔画到旧图，把前后概念连成因果链：适合过程讲解（经典）。
-- 擦掉局部假设，其余关系保留，让新结果自然成立：适合纠错。
-- 先画局部，拉远后看见它在更大关系中的位置：适合系统认知。
-- 用第二种颜色回到旧图，只补上缺少的连接：适合反馈和协作。
+- One stroke reaches an earlier drawing, linking the before and after concepts into a causal chain: suited to process explanation (classic).
+- Erase a local hypothesis, keep the rest of the relationships, and let the new result stand naturally: suited to correction.
+- Draw a local part first, then pull back to see its place in a larger relationship: suited to systems understanding.
+- Return to an earlier drawing in a second color, filling only the missing connection: suited to feedback and collaboration.
 
-## 变化空间
+## Room to vary
 
-- 结构：从问题逐步搭图；从全图定位误解；对照两种方案并修订其中一处。
-- 开场：先画关键矛盾；圈出已画图里的异常；从一个未完成的连接出发。
-- 结尾：保留可复述的总览；回到开头补上答案；留下与后续章节相连的空位。
+- Structure: build the drawing step by step from a question; locate a misunderstanding from the full image; compare two proposals and revise one spot.
+- Opening: draw the key contradiction first; circle an anomaly in an existing drawing; start from an unfinished connection.
+- Ending: keep an overview that can be retold; return to the opening and add the answer; leave a slot connecting to the next chapter.
 
-## 坑
+## Pitfalls
 
-- 笔尖和笔迹各自缓动，出现“画在前面、笔追在后面”：两者查询同一条路径和同一个进度。
-- 笔尖在长距离换笔处瞬移：明确划分接触、抬笔、移动，不能把转移也画成线。
-- 汉字由扫光出现却标为手写：改用真实笔画数据，或明确作为排版旁注。
-- 全局图没有提前排好：先验证总览，再决定局部镜头；避免末尾拉远后主文字太小。
-- 只画图标，没有发生关系变化：把箭头、比较、修订纳入叙事，而非最后一次性补齐。
-- 镜头和笔同时快跑：分配注意力，关键绘制期间固定镜头。
-- 一个 SVG 路径包含多个移动命令，采样后却连成一条折线：按独立子路径分笔；每个移动命令都要重新判断是否接触纸面。
-- 快速抬笔被多子帧采样合成两只半透明的手：先检查转移时间，再降低子帧数；笔迹边缘与手部拖影应分别取舍。
-- 用整段画图时间播放笔声：从实际接触区间生成声音事件，短暂停笔与换位置时也要留空。
+- Pen tip and stroke easing separately, producing "drawn ahead, pen chasing behind": both query the same path and the same progress.
+- Pen tip teleporting on long reposition: clearly divide contact, lift, move; the transfer mustn't be drawn as a line.
+- Chinese characters appearing by light sweep yet labeled handwritten: switch to real stroke data, or explicitly use a typeset side note.
+- Global image not laid out beforehand: verify the overview first, then decide local shots; avoid main text too small after the final pull-back.
+- Only icons drawn, no relationship change: bring arrows, comparison, revision into the narrative, rather than completing them all at the end.
+- Camera and pen both sprinting: divide attention; lock the camera during key drawing.
+- One SVG path containing multiple move commands, sampled then connected into a single polyline: stroke by independent subpath; each move command must re-judge whether it touches the paper.
+- A fast pen lift synthesized by multiple subframes into two translucent hands: check transfer time first, then lower subframe count; stroke edges and hand smear handled separately.
+- Playing pen sound over the whole drawing duration: generate sound events from actual contact intervals; leave silence during brief stops and repositioning.

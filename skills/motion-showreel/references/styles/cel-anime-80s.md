@@ -1,122 +1,122 @@
-# 80 年代赛璐璐动画（cel-anime-80s）
+# 80s Cel Anime (cel-anime-80s)
 
-> 手绘背景托住硬边色块的角色，少量关键姿态、局部动作和摄影台镜头共同完成表演。
-> 参照（只学语法）：20 世纪 80 年代赛璐璐动画的上色与合成、有限动画、手绘背景和多层摄影。不照搬具体角色、机体、标志性镜头或配乐。
+> Hand-painted backgrounds carry hard-edged color-block characters; a few key poses, local motion, and camera-table shots jointly deliver the performance.
+> References (learn the grammar only): 1980s cel animation coloring and compositing, limited animation, hand-drawn backgrounds, multilayer photography. Don't copy specific characters, mecha, signature shots, or soundtrack.
 
-## 本质 / 不是什么
+## Essence / What it is not
 
-- 本质：**角色色层、背景画和摄影运动各司其职**。角色用清楚轮廓与少数硬边阴影表达体积，背景容纳更细的色彩变化，表演依靠有分量的关键姿态。
-- 不是：`comic-pop` 的分格和拟声字，也不是给现代平滑动画套颗粒与 VHS。旧式合成质感可以轻微存在，决定风格的仍是绘画层次和动作取舍。
+- Essence: **character color layers, background painting, and camera motion each do their job**. Character uses clear outlines and a few hard-edge shadows for volume; background holds finer color variation; performance rests on weighty key poses.
+- Not: `comic-pop` panels and onomatopoeia, nor modern smooth animation with grain and VHS overlaid. Old compositing texture may exist lightly; what defines the style is still the painting layers and motion choices.
 
-## 辨识信号：每支片子挑 2–3 个
+## Identifying signals: pick 2–3 per piece
 
-| 信号 | 长什么样 | 适合的主题 |
+| Signal | What it looks like | Suitable topics |
 |---|---|---|
-| 硬边阴影 | 角色以少数明确的亮暗色面塑形 | 人物、机械、力量 |
-| 手绘背景 | 环境有笔触和色彩层次，细节比角色丰富 | 世界、情绪、地点 |
-| 保持关键姿态 | 一个姿态停住，眼神或衣摆局部变化 | 情绪、决心、对白 |
-| 多层摄影 | 前景、中景、背景以不同速度移动 | 旅程、空间、揭示 |
-| 极短冲击画 | 动作峰值出现高反差的简化姿态 | 碰撞、转折、爆点 |
-| 涂抹与拖影画 | 快动作中用变形轮廓连接关键姿态 | 速度、跳跃、转身 |
-| 摄影台推拉 | 对较大的绘制画面推近或平移 | 环境、观察、情绪 |
-| 机械高光切换 | 硬质面随转动换到新的亮暗色块 | 设备、载具、精密 |
-| 光学辉光 | 少数亮源有柔边扩散，暗部仍清楚 | 夜景、能量、氛围 |
-| 有限特效帧 | 烟、火或水由少量明确形状轮换 | 环境、动作、余波 |
+| Hard-edge shadows | Character modeled with a few clear light/dark planes | person, mecha, power |
+| Hand-painted background | Environment has brushwork and color layers, richer detail than character | world, mood, place |
+| Held key pose | A pose holds; eyes or hem change locally | emotion, resolve, dialogue |
+| Multilayer photography | Foreground, midground, background move at different speeds | journey, space, reveal |
+| Ultra-short impact frame | Action peak shows a high-contrast simplified pose | collision, turning point, burst |
+| Smear and trail frame | Deformed outline connects key poses in fast motion | speed, jump, turn |
+| Camera-table push/pull | Push in or pan across a larger painted frame | environment, observation, mood |
+| Mechanical highlight switch | Hard surface shifts to new light/dark blocks as it turns | device, vehicle, precision |
+| Optical glow | A few bright sources soften-edge diffusion, shadows stay clear | night scene, energy, atmosphere |
+| Limited effect frames | Smoke, fire, or water rotate among a few clear shapes | environment, action, aftermath |
 
-规则：
+Rules:
 
-- 每支挑 2–3 个，至少一个不在下面「最俗的版本」里；信号从主题里选。
-- 年代感不等于每个镜头都要机甲、速度线和胶片脏点。选定角色线条、色层和动作密度，跨镜头保持一致。
+- Pick 2–3 per piece, at least one not in "the most cliché version" below; choose signals from the topic.
+- Era feel doesn't mean every shot needs mecha, speed lines, and film dirt. Settle character line, color layers, and motion density, keeping consistent across shots.
 
-## 这个风格最俗的版本
+## The most cliché version of this style
 
-- 画面：红色天空、巨大机体、风吹长发，镜头推近眼睛，白闪后出现片名。
-- 声音：电吉他主旋律配密集鼓点，任何转身都有夸张破风声。
-- brief 的 style 一栏写明翻掉了哪几条，或者为什么保留经典版。日常空间、静物、交通和轻喜剧也能用赛璐璐语言。
+- Picture: red sky, giant mecha, wind-blown long hair, camera pushes into the eye, white flash then the title appears.
+- Sound: electric guitar melody over dense drums, every turn has an exaggerated whoosh.
+- The brief's style field states which were dropped, or why the classic version is kept. Everyday spaces, still life, transit, and light comedy can also use cel language.
 
-## 适配
+## Fit
 
-- 用途：动画式产品概念片、游戏预告、故事片头、角色宣传、音乐向作品。
-- 内容：明确动作、情绪转折、空间氛围，也适合把器物和机器当成主角。
-- 不适合：写实人物表演、复杂手部近景或低成本长时间连续全身动作。代码能力不足时简化角色和动作，保住关键姿态。
+- Purpose: animated product concept piece, game trailer, story intro, character promo, music-driven work.
+- Content: clear action, emotional turning points, spatial atmosphere; also suits treating objects and machines as heroes.
+- Not suitable: realistic people performance, complex close-up hands, or low-budget long continuous full-body action. If code ability is limited, simplify character and action, preserve key poses.
 
-## 技术路线
+## Technical route
 
-- **分层合成**：Canvas 或 PixiJS 可组织背景画、角色色层、特效与前景；角色可用自主绘制矢量或授权图集，背景与角色采用不同细节密度。
-- **动作**：探索关键姿态切换、局部关节运动与手工过渡帧；SVG 可处理简单形变。不要默认给所有姿态做平滑补间，绘制帧的停留本身就是节奏。
-- **机械与复杂空间**：Three.js 的卡通材质和轮廓可作为辅助方向，但需要校准阴影分区、线宽与透视，不能直接把默认三维渲染当手绘成片。
-- 指定时刻独立选取姿态与特效帧，背景位移连续可还原，纹理固定种子。`--subframes` 对保持帧从轻或关闭，避免合出多张重影；`--dpr` 保轮廓，`--grain` 只加少量摄影质感。
+- **Layered compositing**: Canvas or PixiJS can organize background painting, character color layers, effects, and foreground; character may use self-drawn vectors or authorized sprite sheets; background and character use different detail density.
+- **Motion**: explore key-pose switching, local joint motion, and hand-drawn in-between frames; SVG handles simple deformation. Don't default to smooth tweening every pose; the hold of drawn frames is itself rhythm.
+- **Mecha and complex space**: Three.js toon material and outlines can be an auxiliary direction, but shadow partitioning, line width, and perspective need calibration; default 3D rendering can't be used directly as hand-drawn final.
+- At a given moment, independently select poses and effect frames; background displacement continuously restorable; texture fixed seed. Keep `--subframes` light or off for held frames to avoid synthesizing multiple ghosts; `--dpr` preserves outlines, `--grain` adds only a little photographic texture.
 
-以上是实现方向，不规定角色引擎、绘制帧率或逐镜头动作。
+These are implementation directions; character engine, drawing frame rate, and per-shot action are not prescribed.
 
-## 材质与渲染
+## Material and rendering
 
-- 工艺依据：轮廓和颜色画在透明片上，叠放到背景前拍摄。角色表面颜色平整，背景可以保留颜料与纸面的变化，二者不必使用同一滤镜。
-- 线条顺着形体走，转折、前后遮挡和五官有明确取舍；外轮廓可稍重，内部线不能全部像黑色铁丝。
-- 阴影是设计过的色块，跟着角色体积和光向变化。单纯把照片分成三档明暗，很难得到清楚的脸和手。
-- 背景的笔触固定在环境上；透明片可有极轻的层间差异，但不要每帧随机漂移，损坏画面稳定性。
-- 光学辉光只围绕亮源；阴影和描边保留色彩。主体、载具与角色都经过同样的色层处理，避免精细三维物体突然混进画面。
+- Craft basis: outline and color are painted on cels, placed over the background and shot. Character surface color is flat; background may keep paint and paper variation; the two needn't use the same filter.
+- Lines follow the form; folds, foreground/background occlusion, and features have clear choices; outer outline may be heavier, internal lines mustn't all look like black wire.
+- Shadow is a designed color block following character volume and light direction; simply dividing a photo into three light/dark levels rarely yields a clear face and hands.
+- Background brushwork stays fixed to the environment; cels may have very slight inter-layer difference, but don't drift randomly every frame, breaking picture stability.
+- Optical glow surrounds only bright sources; shadows and outlines keep color. Subject, vehicle, and character all go through the same color-layer treatment, avoiding a fine 3D object suddenly mixing in.
 
-## 配色
+## Palette
 
-下面的色值是示例，看思路，不要原样照抄。
+The values below are examples; read the idea, don't copy verbatim.
 
-- 午后街道：背景 `#B9C8C7` / 角色 `#C97954` / 阴影 `#665C76` / 亮色 `#EBD8A8`。
-- 夜间设备：背景 `#263A56` / 主体 `#899AA7` / 阴影 `#34455F` / 亮源 `#DF9B69`。
-- 夏日室内：背景 `#E0D6B4` / 主体 `#6D9990` / 阴影 `#527274` / 强调 `#B6564D`。
-- 推导：先按场景光色确定背景，再给主体分配能分离出来的色组。阴影可以偏冷或偏暖，不能只把主色一律压黑；亮源与强调色控制数量。
+- Afternoon street: background `#B9C8C7` / character `#C97954` / shadow `#665C76` / highlight `#EBD8A8`.
+- Night device: background `#263A56` / subject `#899AA7` / shadow `#34455F` / bright source `#DF9B69`.
+- Summer interior: background `#E0D6B4` / subject `#6D9990` / shadow `#527274` / accent `#B6564D`.
+- Derivation: set background by scene light color first, then assign separable color groups to the subject. Shadow may lean cool or warm; don't just press the primary color black uniformly; control the number of bright sources and accents.
 
-## 字体
+## Type
 
-英文展示可选 Barlow Condensed、Archivo Black，辅助用 IBM Plex Sans；中文用思源黑体或思源宋体，自托管 OFL 字体。片名字体按情绪选，不强制倾斜粗字。长字幕保持稳定，放在有足够反差的区域，不套复杂描边和发光。
+Latin display: Barlow Condensed, Archivo Black; auxiliary IBM Plex Sans; CJK Source Han Sans or Source Han Serif, self-hosted OFL. Title type chosen by mood; slanted bold isn't mandatory. Long subtitles stay stable, placed in an area with enough contrast, no complex outline and glow overlaid.
 
-## 运动
+## Motion
 
-- 先设计准备、发力和停住的姿态，再决定中间需要多少绘制帧。快动作可以少帧，表情转折则留够停顿。
-- 角色保持时，镜头、背景或一个局部仍可动；不同层不必共用同一种步进节奏。
-- 冲击画和拖影画只用于动作峰值，避免连续高反差闪烁。退场可以由角色越过镜头、环境遮挡或色面切换完成。
+- Design prep, exertion, and stop poses first, then decide how many drawn in-between frames are needed. Fast action may use few frames; emotional turning points leave enough pause.
+- While the character holds, camera, background, or one local part may still move; different layers needn't share the same stepped rhythm.
+- Impact and smear frames are used only at action peaks; avoid continuous high-contrast flashing. Exit may finish by the character passing the camera, environmental occlusion, or color-block switch.
 
-## 画面怎么活
+## How the picture stays alive
 
-- 保持姿态中偶尔眨眼、轻微呼吸或衣角摆动，身体主轮廓不持续变形。
-- 背景里的窗帘、蒸汽或灯光用少量状态变化，周期不要与人物完全一致。
-- 行驶场景让背景平移、车身小幅震动，人物可以大部分静止；保持视线与支撑关系。
+- In a held pose, occasional blink, slight breathing, or hem sway; the body main outline doesn't deform continuously.
+- Curtains, steam, or lights in the background use a few state changes; their period needn't match the character exactly.
+- A driving scene: background pans, body shakes slightly, person can stay mostly still; keep gaze and support relationships.
 
-## 镜头语法
+## Shot grammar
 
-| 镜头运动 | 表达什么 | 适合哪类内容 |
+| Camera movement | What it expresses | Suitable content |
 |---|---|---|
-| 在保持姿态上缓慢推近 | 情绪逐渐明确 | 人物、决心、发现 |
-| 多层横移 | 环境与行进 | 旅行、城市、载具 |
-| 固定机位等待动作进入 | 动作的方向与重量 | 出场、碰撞、喜剧 |
-| 从环境细节拉到全景 | 地点与气氛 | 世界介绍、过渡 |
+| Slow push on held pose | Emotion clarifying gradually | person, resolve, discovery |
+| Multilayer lateral track | Environment and travel | travel, city, vehicle |
+| Fixed camera waits for action to enter | Action's direction and weight | entrance, collision, comedy |
+| Pull from environment detail to wide shot | Place and atmosphere | world intro, transition |
 
-## 声音调色板
+## Sound palette
 
-第 1 档可用 FM 贝斯、合成弦乐感铺底、鼓与短噪声动作音；需电吉他、真实鼓组或管弦乐时，用第 2 档 Tone.js 配合授权采样。动作音强调准备与落点，不给每张中间帧配声。口播或对白存在时，主旋律与破风声让位。
+Tier 1 can use FM bass, synth-string pad, drums, and short-noise action sounds; need electric guitar, real drums, or orchestra: tier 2 Tone.js with licensed samples. Action sounds emphasize prep and landing; don't voice every in-between frame. With voiceover or dialogue, melody and whooshes give way.
 
-律动与和声（举例，不止这些）：有推动力的流行节奏、温暖的日常和声，或稀疏低音支撑的悬疑氛围。年代感可以从音色来，不必借用熟悉作品的旋律。
+Groove and harmony (examples, not limited to): driving pop rhythm, warm everyday harmony, or sparse bass-supported suspense atmosphere. Era feel can come from timbre; no need to borrow familiar works' melodies.
 
-## 原生手法
+## Native techniques
 
-- 保持一张有力姿态，只让局部与镜头继续动：适合情绪和角色建立（经典）。
-- 快动作压成一张拖影画，再落到清楚的结果姿态：适合速度和力量。
-- 前景摄影层掠过，切到下一张背景画：适合行进和空间转换。
-- 灯光切换带动角色硬边阴影整体换形：适合状态变化与戏剧转折。
-- 特效形状在散去时留下下一镜的主轮廓：适合能量、余波和片头衔接。
+- Hold one strong pose, letting only local parts and camera continue moving: suited to emotion and character establishment (classic).
+- Fast action compressed into one smear frame, then lands on a clear result pose: suited to speed and power.
+- Foreground photo layer sweeps past, cutting to the next background painting: suited to travel and space transition.
+- Light switch drives the character's hard-edge shadow reshaping as a whole: suited to state change and dramatic turning point.
+- Effect shapes leave the next shot's main outline as they dissipate: suited to energy, aftermath, intro connection.
 
-## 变化空间
+## Variation space
 
-- 结构：围绕一次动作建立起因与结果；在环境中等待一个变化；以几个保持姿态串起旅程。
-- 开场：角色已在动作准备中；先看环境里不寻常的细节；从一个静物的受光变化开始。
-- 结尾：停在有余韵的姿态；动作完成后回到安静背景；角色离开，留下发生过变化的空间。
+- Structure: build cause and result around one action; wait for a change in the environment; string the journey along several held poses.
+- Opening: character already in action prep; first look at an unusual background detail; start from a still life's light change.
+- Ending: stop on a lingering pose; after action completes, return to a quiet background; character leaves, leaving a space that has changed.
 
-## 坑
+## Pitfalls
 
-- 颗粒很旧，动作却像平滑网页补间：重新安排关键姿态和停留。
-- 角色与背景细节一样密：降低角色色层复杂度，让背景承担环境信息。
-- 只做整张角色贴图平移：至少设计重心、朝向与接触点变化。
-- 阴影每帧跳到无关位置：依据体积和光向设计色块。
-- 保持帧经运动模糊后变成双影：减少子帧，明确哪些层需要步进。
-- 冲击画频繁闪白：减少次数与亮度变化，让动作本身承担冲击。
-- 默认调用熟悉角色和场景：重画主体与环境，只借媒介语法。
+- Grain very old but motion looks like smooth web tween: rearrange key poses and holds.
+- Character and background equally dense: lower character color-layer complexity, let background carry environment information.
+- Only a whole character sprite translated: at least design changes in center of gravity, orientation, and contact points.
+- Shadow jumps to an unrelated position every frame: design blocks from volume and light direction.
+- Held frames become double ghosts after motion blur: reduce sub-frames; clarify which layers need stepping.
+- Impact frames flash white too often: reduce frequency and brightness change; let the action itself carry the impact.
+- Default to familiar characters and scenes: repaint subject and environment; borrow only the medium's grammar.

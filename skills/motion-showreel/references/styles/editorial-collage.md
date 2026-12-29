@@ -1,92 +1,92 @@
-# 杂志拼贴（editorial-collage）
+# Editorial Collage (editorial-collage)
 
-> 剪下来的照片和色纸、撕边、胶带、贴纸、手写标注，层层叠叠地拼出一页会动的杂志。
-> 参照（只学语法）：时尚和音乐杂志的拼贴版式、达达拼贴、当代社交媒体的 scrapbook 风。不照搬具体作品和受版权保护的图片。
+> Cut-out photos and colored paper, torn edges, tape, stickers, handwritten annotations, layered one on another to assemble a moving magazine page.
+> References (learn the grammar only): collage layouts in fashion and music magazines, Dada collage, the contemporary social-media scrapbook style. Do not copy specific works or copyrighted images.
 
-## 本质 / 不是什么
-- 本质：**每个元素都像一张被剪下来的纸**（有白边、撕边、投影），排布有意不对齐；手写字、圈画、箭头作为第二层；元素像被一只手放上去。
-- 不是：整齐的网格版式；也不是贴满表情包的廉价贴纸风。
+## Essence / What It Is Not
+- Essence: **every element looks like a piece of cut-out paper** (white border, torn edge, drop shadow), arranged deliberately off-grid; handwriting, circles, and arrows form a second layer; elements look as if placed down by a hand.
+- Not: a tidy grid layout; nor a cheap sticker style plastered with memes.
 
-## 辨识信号：每支片子挑 2–3 个
-| 信号 | 长什么样 | 适合的主题 |
+## Recognition Signals: Pick 2–3 per Piece
+| Signal | What It Looks Like | Suited Themes |
 |---|---|---|
-| 剪纸白边 | 照片和色纸带一圈白边和轻投影 | 人物、作品 |
-| 撕边 | 纸的边缘是撕开的毛边 | 揭示、打破 |
-| 胶带 | 半透明、两端锯齿的胶带把东西贴住 | 手作、记录 |
-| 半调照片 | 照片做成单色网点再叠一张色纸 | 时尚、音乐 |
-| 手写标注 | 马克笔的圈、箭头、下划线、星号 | 强调卖点 |
-| 勒索信字母 | 每个字母剪自不同的纸 | 神秘、宣言 |
-| 色纸几何块 | 剪出来的圆、条、不规则块 | 抽象、节奏 |
-| 贴纸和标签 | 价签、圆点贴、编号标签 | 产品、清单 |
-| 订书钉和回形针 | 金属小物件把纸片钉在一起 | 档案、文件 |
-| 杂志页面元素 | 页码、栏目名、刊头、条形码 | 出版、品牌 |
-| 拍立得照片 | 底边宽的白框照片 | 回忆、人物 |
+| Cut-out white border | Photos and colored paper carry a white border and light shadow | People, works |
+| Torn edge | Paper edges are frayed tears | Reveal, breaking through |
+| Tape | Semi-transparent tape with serrated ends holds things down | Handmade, record |
+| Halftone photo | Photo turned into monochrome dots, then layered over a colored paper | Fashion, music |
+| Handwritten annotation | Marker circles, arrows, underlines, asterisks | Highlight selling points |
+| Ransom-note letters | Each letter cut from a different paper | Mystery, manifesto |
+| Colored-paper geometric blocks | Cut circles, strips, irregular shapes | Abstract, rhythm |
+| Stickers and tags | Price tags, dot stickers, numbered labels | Product, checklist |
+| Staples and paper clips | Small metal fasteners pin paper pieces together | Archive, document |
+| Magazine page elements | Page numbers, column names, masthead, barcode | Publishing, brand |
+| Polaroid photo | Photo in a white frame with a wide bottom border | Memories, people |
 
-规则：
-- 每支挑 2–3 个，至少一个不在下面「最俗的版本」里。
-- 信号从主题里选，不按顺序全上。
+Rules:
+- Pick 2–3 per piece, at least one of which does not appear in the "most cliché version" below.
+- Select signals from the theme; do not use them all in order.
 
-## 这个风格最俗的版本
-- 画面：牛皮纸底、胶带、拍立得、红色手写圈、勒索信标题，每张纸都歪着落下来。
-- 声音：纸张拟音加轻快的拨弦 shuffle。
-- brief 的 style 一栏写明这支片子翻掉了哪几条，或者为什么刻意保留（比如用户要的就是经典版）。保留时，把力气花在构图、镜头、节奏或一个意外的记忆点上。
+## The Most Cliché Version of This Style
+- Visuals: kraft paper base, tape, Polaroid, red handwritten circle, ransom-note title, every paper piece dropping down crookedly.
+- Sound: paper foley plus a light plucked shuffle.
+- In the brief's style field, state which clichés this piece breaks down, or why it deliberately keeps them (e.g., the user explicitly wants the classic version). When keeping them, spend the effort on composition, camera, pacing, or one unexpected memorable detail.
 
-## 适配
-- 用途：宣传短片、金句卡点、人物或团队介绍、活动预告。
-- 内容：潮流、生活方式、创意团队、年轻品牌、个人作品集。
+## Fit
+- Uses: promo shorts, quote beat cuts, people or team introductions, event previews.
+- Content: streetwear trends, lifestyle, creative teams, young brands, personal portfolios.
 
-## 技术路线
-Canvas 2D。素材来自用户提供的照片或产品图（裁成不规则形状），或者代码画的色纸和图形。撕边用噪声生成多边形路径作为 clip；投影用 `shadowBlur` 很小、偏移很小的投影。手写标注用 SVG 路径描边或者 Canvas 逐段画线。
+## Technical Approach
+Canvas 2D. Assets come from user-provided photos or product images (cropped into irregular shapes), or code-drawn colored paper and graphics. Torn edges use a noise-generated polygon path as the clip; shadows use a very small `shadowBlur` and offset. Handwritten annotations are stroked with SVG paths or drawn segment by segment on Canvas.
 
-## 材质与渲染
-- 剪纸：不规则多边形 clip + 2–4px 白边 + 轻投影。每张纸有一个固定的小旋转（±6°，种子决定）。
-- 胶带：半透明的矩形，两端是锯齿边，略微旋转。
-- 半调照片：照片可以做成单色半调，再叠一个色纸。
-- 手写层：马克笔质感的线（圆头、轻微抖动），圈、箭头、下划线、星号。
+## Material and Rendering
+- Cut-out paper: irregular polygon clip + 2–4px white border + light shadow. Each piece has a fixed slight rotation (±6°, decided by the seed).
+- Tape: semi-transparent rectangle with serrated ends, slightly rotated.
+- Halftone photo: the photo may be made into monochrome halftone, then layered over a colored paper.
+- Handwriting layer: marker-textured lines (round tip, slight jitter), circles, arrows, underlines, asterisks.
 
-## 配色
-下面的色值是示例，看思路，不要原样照抄。
-- 牛皮纸 `#E8DCC6` / 墨 `#1B1B1B` / 番茄红 `#E8452C` / 钴蓝 `#2A4BD7`
-- 白 `#FAFAF7` / 黑 `#111` / 荧光绿 `#B6FF3B` / 粉 `#FFB4D9`
-- 规则：底色 1 个，纸片颜色 2–3 个，手写标注只用一个颜色。
-- 推导：底色 1 个（纸色、白、深色都可以）+ 纸片 2–3 个 + 手写标注 1 个颜色，从主题或品牌来；牛皮纸加番茄红是最常见的。
+## Color Palette
+The values below are examples; follow the idea, do not copy them verbatim.
+- Kraft paper `#E8DCC6` / Ink `#1B1B1B` / Tomato red `#E8452C` / Cobalt blue `#2A4BD7`
+- White `#FAFAF7` / Black `#111` / Neon green `#B6FF3B` / Pink `#FFB4D9`
+- Rule: one base color, two to three paper-piece colors, handwritten annotations in only one color.
+- Derivation: one base color (paper tone, white, or dark all work) + two to three paper pieces + one annotation color, drawn from the theme or brand; kraft paper plus tomato red is the most common.
 
-## 字体
-- 标题：粗衬线或怪诞体剪成纸片（DM Serif Display、Archivo Black、Rubik Mono One）；可以每个字母一张纸，做成勒索信的风格（谨慎使用）。
-- 标注：手写体（Caveat、Gochi Hand、站酷快乐体）。
+## Typography
+- Titles: bold serif or grotesque cut into paper pieces (DM Serif Display, Archivo Black, Rubik Mono One); may use one piece of paper per letter in a ransom-note style (use sparingly).
+- Annotations: handwriting fonts (Caveat, Gochi Hand, ZCOOL KuaiLe).
 
-## 运动
-- 「被放上去」：纸片从画面外或上方落下，带一点旋转，弹簧 `{2.8, 0.55}` 落定，落定时投影变小（贴近纸面）。
-- 手写标注按笔画顺序画出来（`stroke-dashoffset`），速度像真的在写。
-- 可以用步进（12fps）增加手作感。
+## Motion
+- "Being placed down": paper pieces fall from off-frame or from above, with a little rotation, landing with spring `{2.8, 0.55}`; the shadow shrinks on landing (close to the paper surface).
+- Handwritten annotations draw in stroke order (`stroke-dashoffset`), at a speed like real writing.
+- Stepping (12 fps) may be used to enhance the handmade feel.
 
-## 画面怎么活
-- 胶带的一角翘起又贴回；手写的圈在关键词上补一笔；一张照片碎片慢慢下沉一点，投影跟着变小。
-- 这些小动作按 12fps 步进，和「手放上去」的质感一致。
+## How the Picture Comes Alive
+- A corner of tape peels up then presses back; a hand-drawn circle adds a stroke on a keyword; a photo fragment sinks slowly a little, its shadow shrinking along with it.
+- These small motions step at 12 fps, consistent with the "hand-placed" texture.
 
-## 镜头语法
-| 镜头运动 | 表达什么 | 适合哪类内容 |
+## Camera Grammar
+| Camera Movement | Expresses | Suited Content |
 |---|---|---|
-| 俯视平移过一张大桌面 | 翻阅、浏览 | 列表、作品墙 |
-| 推近到一张纸片 | 聚焦 | 重点信息 |
-| 一只「手」把纸片拿走 | 换页 | 段落转场 |
+| Top-down pan across a large desk | Browsing, flipping through | Lists, work wall |
+| Push in to one paper piece | Focus | Key information |
+| A "hand" takes the piece away | Page turn | Section transition |
 
-## 声音调色板
-纸张拟音（`swipe` 加 `highpass`、`click` 做胶带撕扯声）、马克笔划线声（带通噪声）；音乐用轻快的鼓、拨弦、keys。第 1 档合成即可。
+## Sound Palette
+Paper foley (`swipe` + `highpass`, `click` for tape tearing), marker scribble sound (band-pass noise); music uses light drums, plucked strings, keys. Tier 1 synthesis suffices.
 
-律动与和声（举例，不止这些）：breakbeat、shuffle 或 tresillo，带一点手工的松（`S.swing`、`S.humanize`）；大调、Mixolydian、Dorian；`rim`、`shaker`、`cowbell` 做手工打击乐。小房间，不侧链。
+Groove and harmony (examples, not exhaustive): breakbeat, shuffle, or tresillo, with a little handmade looseness (`S.swing`, `S.humanize`); major key, Mixolydian, Dorian; `rim`, `shaker`, `cowbell` for handmade percussion. Small room, no sidechain.
 
-## 原生手法
-- 撕开一张纸，后面就是下一镜：适合转场和揭示。
-- 纸片一层层盖上去，最后拼成一张完整的海报或 logo：适合结尾。
-- 手写圈出重点：适合强调数字和卖点。
+## Native Techniques
+- Tear a paper, the next shot lies behind it: suits transitions and reveals.
+- Paper pieces layer on one by one, finally assembling a complete poster or logo: suits the ending.
+- Handwritten circle around a key point: suits highlighting numbers and selling points.
 
-## 变化空间
-- 结构：一本手账一天的记录；一面情绪板逐渐贴满；一个人物的剪贴簿。
-- 开场：空桌面，第一张纸落下；一卷胶带撕开的声音和画面。
-- 结尾：所有纸片拼成标题；镜头拉远，整面墙就是一张杂志封面。
+## Variation Space
+- Structure: one day's record in a notebook; a mood board gradually covered; a person's scrapbook.
+- Opening: empty desk, the first piece falls; the sound and image of a roll of tape being torn open.
+- Ending: all pieces assemble into a title; the camera pulls back, and the whole wall is one magazine cover.
 
-## 坑
-- 元素太多太杂就成了噪音：同时最多 5–7 个纸片在画面里。
-- 用了没有授权的照片和图片：只用用户提供的素材或代码画的图形。
-- 投影太重太虚，会像廉价 PPT。
+## Pitfalls
+- Too many elements turns it into noise: at most 5–7 paper pieces on screen at once.
+- Using unauthorized photos and images: use only user-provided assets or code-drawn graphics.
+- Shadows too heavy and blurry look like cheap PPT.

@@ -1,125 +1,125 @@
-# 铜版雕刻（copperplate-engraving）
+# Copperplate Engraving (copperplate-engraving)
 
-> 细密的刻线沿着形体转折，疏密之间显出明暗；纸上的图谱可以被放大、标注，也可以一层层印出来。
-> 参照（只学语法）：铜版雕刻的排线与刻刀线、古典博物图谱、手工设色版画。不照搬具体图版、构图、标本姿态和装饰边框。
+> Fine engraved lines follow the form's folds; light and dark emerge between density and spacing; the paper plate can be magnified, annotated, and printed layer by layer.
+> References (learn the grammar only): copperplate hatching and burin strokes, classical natural-history plates, hand-colored prints. Don't copy specific plates, compositions, specimen poses, or decorative borders.
 
-## 本质 / 不是什么
+## Essence / What it is not
 
-- 本质：**用刻线的疏密和粗细表现明暗**。线条顺着物体表面弯曲，暗部增加交叉排线，亮部露出纸色；刻刀入版、加深、抬起，留下两端细、中间较厚的线。画面的体积从这些线里长出来。
-- 不是：黑底白刀痕的木刻、松散的钢笔速写，也不是照片套棕褐色滤镜。纸张做旧和古典边框只是可选装饰，不能替代随形排线。
+- Essence: **express light and dark through line density and weight**. Curves follow the object's surface; shadows add cross-hatching, highlights leave paper color exposed; the burin enters the plate, deepens, lifts, leaving a line thin at both ends and thicker in the middle. The picture's volume grows from these lines.
+- Not: woodcut with white gouges on black ground, loose pen sketch, nor a photo with a sepia filter. Paper aging and classical borders are optional decoration only; they can't replace conforming hatching.
 
-## 辨识信号：每支片子挑 2–3 个
+## Identifying signals: pick 2–3 per piece
 
-| 信号 | 长什么样 | 适合的主题 |
+| Signal | What it looks like | Suitable topics |
 |---|---|---|
-| 随形排线 | 线条沿着叶面、器物或地势弯曲，疏处亮、密处暗 | 形体、工艺、自然 |
-| 交叉排线 | 暗部叠入另一组方向不同的细线，逐渐显出体积 | 深度、揭示、变化 |
-| 刻刀线 | 一条线由细变粗再收尖，转折处有力度变化 | 精密、手艺、力量 |
-| 印版压痕 | 图版边缘留下压入纸面的浅痕，斜光下才明显 | 出版、收藏、制作过程 |
-| 放大细节圈 | 局部被放大到旁边的圆框里，引线仍指向原位置 | 微观、结构、产品细节 |
-| 编号与引线 | 小编号、细引线和短注释围绕主体排列 | 讲解、分类、组成 |
-| 透明手工淡彩 | 少量颜色铺在线刻图上，底下的刻线仍然清楚 | 重点、状态、季节 |
-| 试印层次 | 同一形体从轮廓、浅排线到完整暗部逐次显现 | 过程、积累、完善 |
-| 局部修版 | 一小块旧线被磨去，再刻出新的结构 | 修订、前后对比、演变 |
-| 图谱题签 | 衬线标题、斜体名称和留白边注组成清楚的阅读顺序 | 博物、文化、知识 |
+| Conforming hatching | Lines curve along leaf, vessel, or terrain; sparse bright, dense dark | form, craft, nature |
+| Cross-hatching | Shadows add another group of fine lines in a different direction, volume emerging gradually | depth, reveal, change |
+| Burin stroke | A line thickens then tapers; force varies at turns | precision, craft, power |
+| Plate impression | A faint pressed mark along the plate edge, visible in oblique light | publishing, collection, process |
+| Detail magnification circle | Local part enlarged into a circle beside it, leader still points to original position | micro, structure, product detail |
+| Numbering and leaders | Small numbers, thin leaders, short notes arranged around the subject | explainer, classification, composition |
+| Transparent hand tint | A little color laid over line engraving, underlying lines still clear | emphasis, state, season |
+| Proof-print layers | Same form appears from outline, light hatching to full shadows, one step at a time | process, accumulation, refinement |
+| Local revision | A patch of old lines ground away, new structure engraved | revision, before/after, evolution |
+| Plate caption | Serif title, italic name, and whitespace side notes form a clear reading order | natural history, culture, knowledge |
 
-规则：
+Rules:
 
-- 每支挑 2–3 个，至少一个不在下面「最俗的版本」里。
-- 信号从主题里选，不按顺序全上。
-- 随形排线和刻线的粗细变化始终成立；放大圈、题签、压痕和淡彩按内容取舍，不必把每支片子都做成旧书图版。
+- Pick 2–3 per piece, at least one not in "the most cliché version" below.
+- Choose signals from the topic; don't use all in order.
+- Conforming hatching and line-weight variation always hold; magnification circle, caption, impression, and tint are chosen by content; not every piece needs to be an old book plate.
 
-## 这个风格最俗的版本
+## The most cliché version of this style
 
-- 画面：泛黄纸面正中一只昆虫，周围一圈拉丁标签，羽毛笔划过，最后套上繁复花边。
-- 声音：羽管键琴从头弹到尾，每根线出现都配一下刮擦声。
-- brief 的 style 一栏写明这支片子翻掉了哪几条，或者为什么刻意保留（比如用户要的就是经典版）。保留时，把变化放在观察角度、细节选择或线条形成的过程上。
+- Picture: yellowed paper with an insect centered, a ring of Latin labels around, a quill passes over, finally an ornate lace border added.
+- Sound: harpsichord throughout, a scrape with every line appearing.
+- The brief's style field states which were dropped, or why deliberately kept (e.g. user wants the classic version). When keeping, put variation on observation angle, detail choice, or the process of line formation.
 
-## 适配
+## Fit
 
-- 用途：工艺与文化宣传片、博物讲解、产品细节展示、片头、Logo 演绎。
-- 内容：自然、建筑、地理、精密器物、知识出版；现代产品和虚构世界也可以用这种画法。
-- 不适合：密集 UI 操作演示、连续高速卡点，或小屏幕上需要同时阅读大量标签的内容。
+- Purpose: craft and culture promo, natural-history explainer, product detail showcase, intro, logo reveal.
+- Content: nature, architecture, geography, precision objects, knowledge publishing; modern products and fictional worlds can also use this drawing style.
+- Not suitable: dense UI operation demos, continuous high-speed beat-sync, or content needing many labels read on small screens at once.
 
-## 技术路线
+## Technical route
 
-- **平面线刻**：Canvas 2D 或 SVG 都可以作为起点。可以从主题的矢量轮廓出发，探索按区域安排排线方向、随明暗改变线距和粗细，再用遮罩控制显现的办法。
-- **路径处理**：曲线整理、求交和形状裁切可考虑 Paper.js；偏生成式绘图也可用 p5.js。它们提供绘图能力，刻线的组织方式仍需按本片的形体设计。
-- **大面积排线与纸墨质感**：需要处理很多线或复杂遮罩时，可探索 WebGL，或借助 PixiJS 组织纹理、遮罩与自定义滤镜。纸、刻线、可选淡彩分层处理，先确认线刻本身成立，再加材质。
-- **铜版特写**：只有内容确实需要展示印版、压痕或斜光时，再考虑 Three.js 的材质与灯光；以平面图谱为主的片子可以全程使用 2D。
-- 遵守现有的确定性渲染约定：同一时刻能独立还原线条的显现程度，纸纹和刻线扰动固定种子。先检查最终尺寸下的细线，再决定是否提高采样分辨率；运动模糊与额外颗粒从轻，避免抹掉排线。
+- **Flat line engraving**: Canvas 2D or SVG as starting point. Start from the topic's vector outline; explore arranging hatching direction by region, changing spacing and weight with shading, then controlling reveal with masks.
+- **Path processing**: curve cleanup, intersection, shape clipping: consider Paper.js; more generative drawing can use p5.js. They provide drawing capability; the engraving organization still follows this piece's form.
+- **Large-area hatching and paper-ink texture**: when many lines or complex masks are involved, explore WebGL, or use PixiJS to organize texture, masks, custom filters. Paper, engraving, optional tint layered; confirm the line engraving itself holds, then add material.
+- **Copperplate close-up**: only when content truly needs to show the plate, impression, or oblique light, consider Three.js material and lighting; flat-plate-first pieces can use 2D throughout.
+- Follow existing deterministic rendering conventions: at any moment the line reveal state restorable independently; paper grain and engraving perturbation fixed seed. Check thin lines at final size first, then decide whether to raise sampling resolution; keep motion blur and extra grain light, avoid wiping out hatching.
 
-以上是候选方向，按主题和复杂度选用；具体的排线算法、图层组织和动画实现由 Agent 探索。
+These are candidate directions; chosen by topic and complexity; the specific hatching algorithm, layer organization, and animation implementation are explored by the Agent.
 
-## 材质与渲染
+## Material and rendering
 
-- 工艺依据：刻刀在铜版上留下凹槽，凹槽存墨，压印后成为纸上的线。画面重点是线的力度和排布；铜的金属反光只属于印版，不能带到印好的纸上。
-- 排线贴着形体走：圆面有弧度，平面有方向，前后遮挡处线条自然截止。整屏覆盖同一角度的斜线会抹平结构。
-- 暗部逐步加密或交叉，亮部保留纸色。细节多的主体要留出明暗层次，别把所有区域都填满。
-- 纸面干净、略有纤维和浅压痕；纸纹随纸移动，刻线随物体移动。前景主体与背景遵守同样的线刻规则。
-- 淡彩可轻微越过轮廓，边缘偶有水痕，但保持透明，让刻线承担结构和明暗。
+- Craft basis: the burin leaves grooves in the copperplate; grooves hold ink, which becomes lines on paper after pressing. Picture focus is line force and arrangement; copper's metal reflection belongs only to the plate, not the printed paper.
+- Hatching follows the form: round surfaces curve, flat planes have direction, lines stop naturally at occlusion. A whole screen covered in one-angle diagonal flattens the structure.
+- Shadows gradually densify or cross-hatch; highlights leave paper color exposed. Detail-rich subjects leave light/dark layers; don't fill every region.
+- Paper clean, slight fiber and faint impression; paper grain moves with the paper, engraving with the object. Foreground and background follow the same line-engraving rules.
+- Tint may cross the outline slightly, occasional watermark at edges, but stays transparent; let engraving carry structure and shading.
 
-## 配色
+## Palette
 
-下面的色值是示例，看思路，不要原样照抄。
+The values below are examples; read the idea, don't copy verbatim.
 
-- 暖纸黑墨：纸 `#F2EBDD` / 墨 `#27231F` / 少量赭色淡彩 `#B88952`。
-- 冷白蓝墨：纸 `#F3F5F2` / 墨 `#293D4D` / 少量灰绿淡彩 `#91A996`。
-- 中性纸与品牌色：纸 `#EEECE5` / 墨 `#30302E` / 一处朱红淡彩 `#B85D51`。
-- 推导：先选能衬清细线的纸色，再从主题或品牌色里取足够深的单一墨色；强调色用于正在讲的局部。明暗主要靠线条，淡彩保持透明，纯单色也成立。
+- Warm paper black ink: paper `#F2EBDD` / ink `#27231F` / a little ochre tint `#B88952`.
+- Cold white blue ink: paper `#F3F5F2` / ink `#293D4D` / a little gray-green tint `#91A996`.
+- Neutral paper and brand color: paper `#EEECE5` / ink `#30302E` / one cinnabar tint `#B85D51`.
+- Derivation: choose paper color that sets off thin lines first, then a single deep enough ink from topic or brand; accent for the local being discussed. Shading mainly from lines; tint stays transparent; pure monochrome also holds.
 
-## 字体
+## Type
 
-英文标题可选 EB Garamond、Libre Baskerville，短名称可用同家族斜体；中文可选思源宋体。优先使用 OFL 字体并自托管。标题比标签明显大一档，引线与注释分开留空，不为了仿古把字号压小。文字较多时保持字面清晰，把线刻质感留给插图。
+Latin titles: EB Garamond, Libre Baskerville; short names in the same family italic; CJK Source Han Serif. Prefer OFL fonts and self-host. Titles one clear size larger than labels; leaders and notes keep separate whitespace; don't shrink font size for antique effect. With lots of text, keep letterforms clear; leave line-engraving texture to the illustration.
 
-## 运动
+## Motion
 
-- 可以按轮廓、浅排线、交叉暗部逐层显现，也可以直接从完整图像开始，逐个放大重点。顺序服务于讲述，不必每次重演制版过程。
-- 线条显现有稳定的推进感，局部收笔略慢；大幅弹性回弹会破坏刻刀的力度感。
-- 主体要运动时，排线跟随形体变化，避免像一张固定网纹盖在动图上。选择细小、清楚的动作，复杂动作先简化。
+- Can reveal layer by layer: outline, light hatching, cross shadows; or start from the full image, magnifying details one by one. Order serves the narration; no need to replay the plate-making process every time.
+- Line reveal has a steady advance; local stroke-off slightly slower; a big elastic rebound breaks the burin's force feel.
+- When the subject moves, hatching follows form change; avoid a fixed net pattern draped over a moving image. Choose small, clear motions; simplify complex action first.
 
-## 画面怎么活
+## How the picture stays alive
 
-- 图谱本身以静为主，镜头停住时留给观众阅读；刻线和纸纹不持续抖动。
-- 需要生命感时，让一小片叶面舒展、一个轮轴缓慢转过，线条跟着表面走；其余部分保持安静。
-- 制版场景可以让斜光缓慢经过压痕，或让刚铺下的淡彩边缘渐渐稳定；纸上的墨线不随灯光闪烁。
+- The plate itself is still-dominant; when the camera holds, leave reading time; engraving and paper grain don't jitter continuously.
+- When a life feel is needed, let a small leaf area unfold, a wheel turn slowly, lines following the surface; rest stays quiet.
+- Plate-making scenes can let oblique light pass slowly over impressions, or let newly laid tint edges settle gradually; ink lines on paper don't flicker with the light.
 
-## 镜头语法
+## Shot grammar
 
-| 镜头运动 | 表达什么 | 适合哪类内容 |
+| Camera movement | What it expresses | Suitable content |
 |---|---|---|
-| 从刻线局部拉远到全貌 | 细节与整体的关系 | 工艺、开场、尺度揭示 |
-| 沿纸面缓慢平移 | 有顺序地观察 | 分类、地理、连续讲解 |
-| 从主体推近到一个局部 | 集中注意力 | 结构、产品细节、微观 |
-| 固定机位，局部排线或淡彩变化 | 让变化本身清楚 | 前后对比、状态、阅读 |
+| Pull back from engraving detail to full view | Detail-to-whole relationship | craft, opening, scale reveal |
+| Slow pan across paper | Observe in order | classification, geography, continuous explainer |
+| Push in to one local part from subject | Focus attention | structure, product detail, micro |
+| Fixed camera, local hatching or tint changes | Let the change itself be clear | before/after, state, reading |
 
-## 声音调色板
+## Sound palette
 
-第 1 档可用短拨弦、轻敲击、低密度铺底，配少量干燥的刻划与纸张拟音；需要真实乐器质感时，再用第 2 档 Tone.js 配合授权明确的采样。声音按一组刻线或一个动作组织，避免每根细线都发声。有口播时，刮擦声尤其要轻，给辅音和句首留空间。
+Tier 1 can use short plucks, light taps, low-density pad, plus a little dry engraving and paper foley; need real instrument texture: tier 2 Tone.js with clearly licensed samples. Sound organized per engraving group or action; avoid every thin line voicing. With voiceover, scrapes especially light, leave room for consonants and line starts.
 
-律动与和声（举例，不止这些）：克制的室内乐式分句、慢速分解和弦，或稀疏的现代电子脉冲。自然题材可以温和，机械题材可以精确，悬疑题材可以用持续低音；不用把仿古乐器当成必选项。
+Groove and harmony (examples, not limited to): restrained chamber-music phrasing, slow broken chords, or sparse modern electronic pulse. Natural subjects gentle, mechanical subjects precise, suspense subjects can use sustained bass; antique instruments aren't mandatory.
 
-## 原生手法
+## Native techniques
 
-- 排线逐层加深，让轮廓成为有体积的物件：适合工艺过程、知识逐步展开（经典）。
-- 放大局部并移到页边，留下指回原位置的引线：适合解释结构，保留细节与整体的关系。
-- 磨去局部旧线，再刻入新线：适合方案修订、结构变化和历史演变。
-- 在单色图中只给正在讲的部分铺上淡彩：适合定位重点、说明状态。
-- 同一组曲线从一种表面的排线延续成另一种形体：适合有关联的主题之间转场，先保证两边形体都清楚。
+- Hatching deepens layer by layer, outline becomes a voluminous object: suited to craft process, knowledge unfolding step by step (classic).
+- Magnify a local part and move it to the page margin, leaving a leader pointing back to the original: suited to explaining structure while keeping detail-whole relationship.
+- Grind away local old lines, engrave new ones: suited to proposal revision, structure change, historical evolution.
+- In a monochrome figure, tint only the part being discussed: suited to locating focus, stating state.
+- Same group of curves continues from one surface's hatching into another form: suited to transitions between related topics; keep both forms clear first.
 
-## 变化空间
+## Variation space
 
-- 结构：围绕一个物件逐层解释；沿一幅长图巡视；比较同一对象的不同版本。
-- 开场：已完成的图版里先动一个细节；从极近的排线拉远；从一个需要解释的局部开始。
-- 结尾：完整图版留给观众阅读；收掉辅助标注，只留主体；让最后一个细节连接到下一张图。
+- Structure: explain layer by layer around one object; patrol along a long plate; compare different versions of the same object.
+- Opening: in the finished plate, one detail moves first; pull back from extreme-close hatching; start from a local part needing explanation.
+- Ending: full plate left for reading; remove auxiliary annotations, keep only subject; let the last detail connect to the next figure.
 
-## 坑
+## Pitfalls
 
-- 排线方向与形体无关：先明确表面朝向与光向，让线条解释体积。
-- 所有线等粗、等长、等距：加入有依据的粗细与疏密变化，但保持整片一致。
-- 缩小后变灰、移动时出现摩尔纹：减少线的密度，拉开间距，必要时提高采样分辨率；以最终编码视频和手机尺寸检查为准。
-- 线条穿过前景物体：遮挡关系随形体一起处理，别只叠一层通用纹理。
-- 把泛黄、污渍和花边当成风格本身：先去掉装饰检查线刻是否成立，再按主题决定纸面的年代感。
-- 铜色高光留在纸上：区分制版场景与印刷成品，纸上的明暗由墨线表现。
-- 小字、引线与细排线挤在一起：留出注释区，分批讲解，镜头不要在注释读完前移走。
-- 为了像图谱而编造学名、比例尺或结构：事实来自用户或可靠资料，虚构内容明确标为示意。
+- Hatching direction unrelated to form: clarify surface orientation and light direction first, let lines explain volume.
+- All lines equal weight, length, spacing: add justified weight and density variation, but keep the whole piece consistent.
+- Grays out when shrunk, moiré on move: reduce line density, open spacing, raise sampling resolution if needed; check against final encoded video and mobile size.
+- Lines pass through foreground objects: handle occlusion with the form, don't just overlay a generic texture.
+- Treat yellowing, stains, lace border as the style itself: remove decoration first and check whether engraving holds; then decide paper era feel by topic.
+- Copper-colored highlights left on paper: distinguish plate-making scene from printed final; paper light/dark expressed by ink lines.
+- Small text, leaders, fine hatching crowded together: leave annotation area, explain in batches; camera doesn't move away before notes are read.
+- Fabricate scientific names, scale bars, or structure to look like a plate: facts come from user or reliable material; fictional content marked schematic.

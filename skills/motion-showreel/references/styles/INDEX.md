@@ -1,80 +1,80 @@
-# 风格库
+# Style library
 
-每个风格一个文件，只写**这种风格不变的规则**：本质、材质、配色、字体、运动、画面怎么活、镜头语法、声音调色板、原生手法、坑。**不写任何具体的故事、分镜和时间线**，这些从用户的主题和 `formats.md` 的用途里来。
+One file per style, writing only **rules that are invariant for this style**: essence, material, palette, type, motion, how the picture stays alive, shot grammar, sound palette, native techniques, pitfalls. **No specific stories, storyboards, or timelines**; these come from the user's topic and the purpose in `formats.md`.
 
-## 怎么用（先读这一段）
+## How to use (read this section first)
 
-- **风格库是起点，不是选择题。**它的作用是给你一套具体、可执行的约束，免得落进 AI 的默认风格；它不是天花板。下面三种用法同样正当：
-  1. **直接用**：选一个风格，规则照着守，内容全部为主题重新设计。
-  2. **改造**：以一个风格为底，替换其中一两条（比如把配色换成品牌色、把运动换成步进），并在 brief 里写明改了什么。
-  3. **自定义**：主题需要的风格不在库里时，按 `_template.md` 现写一份规则放进 brief。对标作品、媒介特性、品牌资产都可以作为依据。
-- **只读你选中的那 1–2 个文件**，不要把整个风格库都读进上下文。
-- **认得出就够了，不用全上**：每个风格文件都列了 8–12 个「辨识信号」和一份「最俗的版本」。按主题挑 2–3 个信号，至少一个不在俗套里；同一个风格做第二支片子时，换一组信号。配色里的色值都是示例，按推导规则从主题和品牌重新配。
-- 风格规则和内容要分开：换一个主题时规则保留，故事、结构、镜头、开场和结尾全部重新想，**不要把上一支片子换个文案再交一次**。每个风格文件末尾的「变化空间」就是用来提醒这一点的。
+- **The style library is a starting point, not a multiple-choice quiz.** Its job is to give you a concrete, executable constraint set so you don't fall into the AI's default style; it's not a ceiling. Three uses are equally valid:
+  1. **Use directly**: pick a style, follow its rules, redesign all content for the topic.
+  2. **Adapt**: base one style, replace one or two of its rules (e.g. swap palette for brand colors, swap motion for stepping), and state what changed in the brief.
+  3. **Custom**: when the topic needs a style not in the library, write a fresh rule set per `_template.md` into the brief. Benchmark works, medium traits, brand assets can all serve as basis.
+- **Read only the 1–2 files you selected**; don't load the whole style library into context.
+- **Recognition is enough; don't use all signals**: each style file lists 8–12 "identifying signals" and a "most cliché version". Pick 2–3 signals by topic, at least one not in the cliché; when making a second piece in the same style, swap a signal group. Palette values are all examples; re-derive by the rules from topic and brand.
+- Keep style rules and content separate: switch topic and rules stay; story, structure, shots, opening, ending all re-thought; **don't swap the previous piece's copy and deliver it again**. The "variation space" at each style file's end is there to remind this.
 
-## 用户没指定风格时：挑 3 个方向
+## When the user doesn't specify a style: pick 3 directions
 
-在第 3 步风格帧确认时，给用户 3 个**拉开差距**的方向，每个方向配一张用真代码渲出来的关键帧：
-- **A 贴合**：最贴近主题、品牌或素材的风格。
-- **B 换语言**：同样的内容换一种画面语言，从**另一个分组**里选。
-- **C 大胆**：自定义风格，或者两种风格混搭，或者用一个结构上很大胆的讲法。至少要有一个方向不是库里现成的。
+At step 3 style-frame confirmation, give the user 3 **clearly differentiated** directions, each with a key frame rendered in real code:
+- **A Fit**: the style closest to the topic, brand, or assets.
+- **B New language**: same content in a different visual language, chosen from **another group**.
+- **C Bold**: a custom style, or two styles mixed, or a structurally bold telling. At least one direction isn't off-the-shelf in the library.
 
-三个方向不能来自同一个分组，也不能只是换配色。
+The three directions can't come from the same group, and can't be just a palette swap.
 
-## 混搭
+## Mixing
 
-- **一主一辅**：一个风格定全片的系统（配色、字体、运动性格），另一个只出现在一个段落或者一个签名时刻里。
-- **按段落切换媒介**：年代跨度大的主题，可以每一段换一种媒介（参见 `mixed-media-era.md`），但要有一根贯穿全片的线：同一个主角、同一种转场语法，或者同一首配乐。
-- 混搭时在 brief 里写清楚哪些规则以哪个风格为准；有冲突时以主风格为准。
+- **One primary, one auxiliary**: one style defines the whole piece's system (palette, type, motion personality); the other appears only in one segment or one signature moment.
+- **Switch medium by segment**: for topics with a large era span, each segment may switch medium (see `mixed-media-era.md`), but there must be one thread through the whole piece: same hero, same transition grammar, or same score.
+- When mixing, write clearly in the brief which rules follow which style; on conflict, the primary style wins.
 
-## 目录
+## Directory
 
-| 分组 | 文件 | 一句话 | 主要技术 | 常配用途 | 情绪 |
-| --- | --- | --- | --- | --- | --- |
-| 图形与排版 | `swiss-editorial.md` | 网格、一种字体、一个信号色，像印刷机一样精确 | Canvas / DOM | 作品集、Logo、数据 | 理性、克制 |
-|  | `kinetic-brutalist.md` | 巨字、硬切、高对比，字就是画面 | Canvas / DOM | 金句卡点、作品集 | 冲击、躁动 |
-|  | `risograph-print.md` | 孔版印刷：套色错位、半调网点、纸纹 | Canvas + WebGL | 宣传片、Logo、排版 | 温暖、手作 |
-|  | `editorial-collage.md` | 杂志拼贴：剪纸边、胶带、照片碎片、手写标注 | Canvas / DOM | 宣传片、金句 | 活泼、潮流 |
-|  | `art-deco.md` | 装饰艺术：阶梯、扇面、平行镶条，装饰组织构图与开合 | Canvas / SVG / Three.js | 品牌宣传、片头、Logo | 庄重、精致 |
-|  | `one-line.md` | 一笔线描：连续路径勾出轮廓，也串起事物之间的关系 | Canvas / SVG | 品牌故事、讲解、Logo、循环 | 简洁、轻巧 |
-|  | `concept-morph.md` | 数学／概念形变：保住对象对应关系，让推理在连续变化中可见 | Canvas / SVG / Manim | 数学讲解、科学概念、算法原理 | 清楚、专注 |
-| 界面与产品 | `minimal-ui.md` | 浅色、干净、弹簧手感的界面动效 | DOM / SVG / Canvas | UI 演示、宣传片 | 精致、友好 |
-|  | `dark-keynote.md` | 发布会：深色舞台、聚光、大数字、产品英雄镜头 | DOM / Canvas / Three.js | 宣传片、数据 | 隆重、高级 |
-|  | `isometric-infographic.md` | 等距视角的小世界，信息层层搭起来 | Canvas / SVG | 讲解、宣传片 | 清晰、俏皮 |
-|  | `data-motion.md` | 数字和图表本身就是主角 | Canvas / SVG | 数据爆点、宣传片 | 可信、利落 |
-|  | `blueprint.md` | 工程蓝图：投影、尺寸线、剖面与装配关系，逐层解释结构 | Canvas / SVG / Three.js | 原理讲解、产品结构、方案对比 | 精确、理性 |
-|  | `hologram-hud.md` | 全息空间界面：有深度的线框、扫描切面、锚定对象的标注 | Three.js + SVG / DOM | 技术概念、系统讲解、片头 | 冷静、未来感 |
-| 复古与屏幕 | `pixel-game.md` | 16-bit 像素：小画布放大、步进、调色板 | Canvas + WebGL | 作品集、循环、Logo | 怀旧、可爱 |
-|  | `pixel-diorama.md` | 像素立体场景：平面像素角色走入有光照、遮挡与纵深的布景 | Three.js + Canvas | 故事宣传、游戏概念、片头、循环 | 怀旧、沉浸 |
-|  | `crt-vhs.md` | 显像管和录像带：扫描线、色差、跟踪噪声 | Canvas + WebGL | 片头、怀旧主题 | 怀旧、诡异 |
-|  | `terminal-ascii.md` | 终端：等宽字符、光标、ASCII 图形 | Canvas | 开发者产品、片头 | 极客、冷静 |
-|  | `glitch-digital.md` | 数字故障：块状错位、像素排序、乱码重排，故障落在拍上 | Canvas + WebGL | 片头、金句卡点、电子音乐 | 叛逆、紧张 |
-|  | `synthwave-neon.md` | 合成波：80 年代想象的未来，夜色、霓虹、镀铬，信号按主题挑 | Canvas + WebGL / Three.js | 片头、音乐向 | 热烈、复古未来 |
-| 3D 与材质 | `glass-material.md` | 玻璃、金属和光，镜头在空间里慢慢运动 | Three.js | 产品宣传、Logo | 高级、精密 |
-|  | `soft-3d-toy.md` | 软萌 3D：圆润、哑光、黏土和玩具感 | Three.js | 宣传片、吉祥物、讲解 | 亲和、愉快 |
-|  | `liquid-shader.md` | 液态与流体：融球、金属液、噪声流动 | WebGL 着色器 | 片头、转场、Logo | 迷幻、流动 |
-|  | `stained-glass.md` | 彩色玻璃镶嵌：金属接缝分隔透光色片，彩光随背光落入空间 | Canvas / SVG / Three.js | 文化工艺、品牌情绪、Logo | 通透、静谧 |
-|  | `tilt-shift-miniature.md` | 移轴微缩：俯斜视角、选择性焦点和局部活动，缩小一个世界 | Three.js / 分层 Canvas | 服务流程、空间概览、循环 | 精巧、专注 |
-| 生成与抽象 | `generative-geometry.md` | 规则生成的阵列、波、对称图形 | Canvas / WebGL | 循环、作品集、片头 | 催眠、秩序 |
-|  | `particle-field.md` | 成千上万的点：流动、聚合、组字、炸开 | Canvas / WebGL / Three.js | 签名时刻、Logo | 宏大、科技 |
-|  | `soft-organic.md` | 柔光有机：颗粒渐变、慢慢变形的形状、衬线斜体 | WebGL / Canvas | 品牌情绪片、生活方式宣传 | 温暖、安静 |
-| 插画与漫画 | `comic-pop.md` | 漫画分格：粗墨线、网点、速度线、拟声大字 | Canvas | 金句卡点、游戏预告、功能演示 | 热血、幽默 |
-|  | `flat-vector.md` | 扁平插画：无描边色块的小世界，镜头在尺度之间穿行 | Canvas / SVG | 原理讲解、品牌故事 | 清晰、亲和 |
-|  | `guochao.md` | 国潮纹样：传统纹样和色彩，现代的版式和节奏 | Canvas / SVG | 节庆营销、国货宣传、Logo | 喜庆、雅致 |
-|  | `painterly.md` | 油画笔触：方向场笔触、区域色组，画是活的 | Canvas | 品牌情绪片、文化艺术、片头 | 浓烈、怀旧 |
-|  | `cel-anime-80s.md` | 80 年代赛璐璐动画：手绘背景、硬边色层、有限姿态与摄影台镜头 | Canvas / PixiJS / Three.js | 角色宣传、故事片头、预告 | 鲜明、戏剧感 |
-|  | `rubber-hose.md` | 橡皮管动画：连续曲肢、挤压伸展、蓄力与反应驱动表演 | Canvas / SVG | 吉祥物、轻喜剧讲解、Logo | 诙谐、活泼 |
-|  | `whiteboard-explainer.md` | 白板手绘解说：分笔绘制与箭头逐步说明关系，保留可回看的全局图 | Canvas / SVG | 原理讲解、流程说明、课程片段 | 亲近、清晰 |
-| 手作 | `crayon-storybook.md` | 蜡笔、彩铅、水彩的绘本 | p5.js + p5.brush | 故事向宣传、讲解 | 童趣、温暖 |
-|  | `ink-wash.md` | 水墨：晕染、飞白、留白 | Canvas / WebGL | 东方题材、片头 | 意境、沉静 |
-|  | `paper-cut.md` | 纸艺分层：剪纸、投影、纸纹、立体书 | Canvas / Three.js | 宣传片、节日、讲解 | 温暖、精巧 |
-|  | `copperplate-engraving.md` | 铜版雕刻：随形排线、交叉刻线、纸上图谱 | Canvas / SVG / WebGL | 工艺宣传、讲解、产品细节、片头 | 精细、沉静 |
-|  | `ukiyo-e.md` | 浮世绘木版：主版墨线、分版套色、局部渐层与斜向截景 | Canvas / SVG / WebGL | 文化工艺、旅行片头、品牌故事 | 平和、有力 |
-|  | `shadow-puppet.md` | 透光皮影：染色镂空、关节操纵与幕布背光，叠片加深 | Canvas / SVG / PixiJS | 文化宣传、故事讲解、Logo | 温暖、戏剧感 |
-|  | `illuminated-manuscript.md` | 泥金手抄本：羊皮纸、墨字与金饰组成书页，装饰里发生局部故事 | Canvas / SVG / Three.js | 文学片头、文化工艺、短寓言 | 珍重、静谧 |
-| 电影感 | `cinematic-title.md` | 电影片头：宽银幕、胶片颗粒、慢推、衬线大字 | Canvas / DOM + WebGL | 片头、预告、Logo | 史诗、沉稳 |
-|  | `mixed-media-era.md` | 每个年代一种媒介，一根线串起整部片 | 混合 | 历史回顾、作品集 | 史诗、动人 |
+| Group | File | One-liner | Main technique | Common purposes | Mood |
+|---|---|---|---|---|---|
+| Graphic & typography | `swiss-editorial.md` | Grid, one font, one signal color, precise as a printing press | Canvas / DOM | portfolio, logo, data | rational, restrained |
+|  | `kinetic-brutalist.md` | Huge type, hard cuts, high contrast; type is the picture | Canvas / DOM | quote beat-sync, portfolio | impact, restless |
+|  | `risograph-print.md` | Risograph: misregistration, halftone dots, paper grain | Canvas + WebGL | promo, logo, typography | warm, hand-made |
+|  | `editorial-collage.md` | Magazine collage: torn edges, tape, photo fragments, hand annotations | Canvas / DOM | promo, quote | lively, trendy |
+|  | `art-deco.md` | Art Deco: steps, fans, parallel inlays; decoration organizes composition and opening/closing | Canvas / SVG / Three.js | brand promo, intro, logo | solemn, refined |
+|  | `one-line.md` | Single-line drawing: continuous path traces outline, also connects relationships between things | Canvas / SVG | brand story, explainer, logo, loop | simple, light |
+|  | `concept-morph.md` | Math/concept morph: preserve object correspondence, make reasoning visible in continuous change | Canvas / SVG / Manim | math explainer, science concept, algorithm principle | clear, focused |
+| Interface & product | `minimal-ui.md` | Light, clean, spring-feel UI motion | DOM / SVG / Canvas | UI demo, promo | refined, friendly |
+|  | `dark-keynote.md` | Keynote: dark stage, spotlights, big numbers, product hero shot | DOM / Canvas / Three.js | promo, data | grand, premium |
+|  | `isometric-infographic.md` | Isometric small world, information built layer by layer | Canvas / SVG | explainer, promo | clear, playful |
+|  | `data-motion.md` | Numbers and charts themselves are the hero | Canvas / SVG | data punch, promo | credible, crisp |
+|  | `blueprint.md` | Engineering blueprint: projection, dimension lines, sections and assembly relationships, structure explained layer by layer | Canvas / SVG / Three.js | principle explainer, product structure, proposal comparison | precise, rational |
+|  | `hologram-hud.md` | Holographic space interface: deep wireframes, scan sections, annotations anchored to objects | Three.js + SVG / DOM | tech concept, system explainer, intro | cool, futuristic |
+| Retro & screen | `pixel-game.md` | 16-bit pixel: small canvas upscaled, stepping, palette | Canvas + WebGL | portfolio, loop, logo | nostalgic, cute |
+|  | `pixel-diorama.md` | Pixel diorama: flat pixel characters walk into a lit, occluded, deep set | Three.js + Canvas | story promo, game concept, intro, loop | nostalgic, immersive |
+|  | `crt-vhs.md` | CRT and videotape: scanlines, chromatic aberration, tracking noise | Canvas + WebGL | intro, nostalgia topic | nostalgic, eerie |
+|  | `terminal-ascii.md` | Terminal: monospaced characters, cursor, ASCII graphics | Canvas | developer product, intro | geeky, calm |
+|  | `glitch-digital.md` | Digital glitch: block offsets, pixel sorting, garbled rearrange; glitch lands on beats | Canvas + WebGL | intro, quote beat-sync, electronic music | rebellious, tense |
+|  | `synthwave-neon.md` | Synthwave: the 80s imagined future, night, neon, chrome; signals picked by topic | Canvas + WebGL / Three.js | intro, music-driven | warm, retro-futurist |
+| 3D & material | `glass-material.md` | Glass, metal, light; camera moves slowly in space | Three.js | product promo, logo | premium, precise |
+|  | `soft-3d-toy.md` | Soft cute 3D: rounded, matte, clay and toy feel | Three.js | promo, mascot, explainer | warm, cheerful |
+|  | `liquid-shader.md` | Liquid and fluid: melting blobs, molten metal, noise flow | WebGL shader | intro, transition, logo | psychedelic, flowing |
+|  | `stained-glass.md` | Stained glass: metal seams divide translucent color pieces, colored light falls into space with backlight | Canvas / SVG / Three.js | craft culture, brand mood, logo | translucent, quiet |
+|  | `tilt-shift-miniature.md` | Tilt-shift miniature: oblique top-down view, selective focus and local motion, shrinking a world | Three.js / layered Canvas | service flow, space overview, loop | delicate, focused |
+| Generative & abstract | `generative-geometry.md` | Rule-generated arrays, waves, symmetric shapes | Canvas / WebGL | loop, portfolio, intro | hypnotic, orderly |
+|  | `particle-field.md` | Tens of thousands of points: flow, converge, form type, burst | Canvas / WebGL / Three.js | signature moment, logo | grand, techy |
+|  | `soft-organic.md` | Soft organic: grainy gradients, slowly morphing shapes, serif italic | WebGL / Canvas | brand mood piece, lifestyle promo | warm, quiet |
+| Illustration & comic | `comic-pop.md` | Comic panels: bold ink lines, halftone, speed lines, big onomatopoeia | Canvas | quote beat-sync, game trailer, feature demo | hot-blooded, humorous |
+|  | `flat-vector.md` | Flat illustration: small world of un-outlined color blocks, camera passes between scales | Canvas / SVG | principle explainer, brand story | clear, friendly |
+|  | `guochao.md` | Guochao motifs: traditional patterns and colors, modern layout and rhythm | Canvas / SVG | festival marketing, domestic-brand promo, logo | festive, elegant |
+|  | `painterly.md` | Oil brushwork: direction-field strokes, regional color groups, the painting alive | Canvas | brand mood piece, culture & art, intro | intense, nostalgic |
+|  | `cel-anime-80s.md` | 80s cel anime: hand-painted backgrounds, hard-edge color layers, limited poses and camera-table shots | Canvas / PixiJS / Three.js | character promo, story intro, trailer | vivid, dramatic |
+|  | `rubber-hose.md` | Rubber-hose animation: continuous curved limbs, squash and stretch, charge and reaction drive performance | Canvas / SVG | mascot, light comedy explainer, logo | witty, lively |
+|  | `whiteboard-explainer.md` | Whiteboard hand-drawn explainer: strokes drawn in sequence, arrows explain relations step by step, a reviewable global figure kept | Canvas / SVG | principle explainer, process explanation, course clip | approachable, clear |
+| Hand-made | `crayon-storybook.md` | Crayon, colored pencil, watercolor picture book | p5.js + p5.brush | story promo, explainer | childlike, warm |
+|  | `ink-wash.md` | Ink wash: bleed, dry brush, whitespace | Canvas / WebGL | Eastern topic, intro | moodful, calm |
+|  | `paper-cut.md` | Paper layering: cutouts, projection, paper grain, pop-up book | Canvas / Three.js | promo, festival, explainer | warm, intricate |
+|  | `copperplate-engraving.md` | Copperplate engraving: conforming hatching, cross lines, paper plate | Canvas / SVG / WebGL | craft promo, explainer, product detail, intro | fine, calm |
+|  | `ukiyo-e.md` | Ukiyo-e woodblock: key-block line, separate-block color layering, local gradients and oblique cropped view | Canvas / SVG / WebGL | craft culture, travel intro, brand story | balanced, forceful |
+|  | `shadow-puppet.md` | Translucent shadow puppetry: dyed cutouts, joint manipulation and backlit cloth, layered pieces deepen | Canvas / SVG / PixiJS | culture promo, story explainer, logo | warm, dramatic |
+|  | `illuminated-manuscript.md` | Illuminated manuscript: parchment, ink and gold forming the page, local stories happen inside decoration | Canvas / SVG / Three.js | literary intro, craft culture, short fable | reverent, quiet |
+| Cinematic | `cinematic-title.md` | Film title: widescreen, film grain, slow push, large serif type | Canvas / DOM + WebGL | intro, trailer, logo | epic, steady |
+|  | `mixed-media-era.md` | One medium per era, one thread strings the whole piece together | mixed | historical retrospective, portfolio | epic, moving |
 
-## 新增风格
+## Adding a style
 
-复制 `_template.md`，以 `<slug>.md` 命名，写完后在上面的目录表里加一行。写规则的时候问自己：换三个完全不同的主题，这些规则还都成立吗？只适用于某一个主题的内容，不应该写进风格文件。
+Copy `_template.md`, name it `<slug>.md`; after writing, add a row to the directory table above. When writing rules, ask yourself: swapping three completely different topics, do these rules still hold? Content that applies to one topic shouldn't go into a style file.

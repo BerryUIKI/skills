@@ -1,94 +1,94 @@
-# 极简界面（minimal-ui）
+# Minimal UI (minimal-ui)
 
-> 干净的舞台上，真实感的界面元素在变形、点击、拖拽，每一个变化都有弹簧手感。
-> 参照（只学语法）：Dribbble 级别的界面动效、Apple / Linear / Vercel 的产品动效、公开的「界面变形」提示词模板。不照搬具体品牌的界面和图标。
+> On a clean stage, realistic interface elements morph, click, and drag; every change has a spring feel.
+> References (learn the grammar only): Dribbble-caliber interface motion, product animations of Apple / Linear / Vercel, public "interface morph" prompt templates. Do not copy specific brands' interfaces and icons.
 
-## 本质 / 不是什么
-- 本质：**界面本身是主角**，在一个干净、安静的舞台上被真实地使用：一个元素连续变成下一个状态，光标真的在点、在拖，尺寸和圆角的变化都有弹簧手感。舞台可以是浅色，也可以是品牌色或深色，只要安静、不抢界面。
-- 不是：赛博 HUD、深色加霓虹、拟物化；也不是把截图平移一下的幻灯片。
+## Essence / What It Is Not
+- Essence: **the interface itself is the protagonist**, used realistically on a clean, quiet stage: one element continuously morphs into the next state, the cursor truly clicks and drags, and every size and corner-radius change has a spring feel. The stage may be light, brand-colored, or dark, as long as it is quiet and does not compete with the interface.
+- Not: cyber HUD, dark plus neon, skeuomorphism; nor a slide where a screenshot is merely panned.
 
-## 辨识信号：每支片子挑 2–3 个
-| 信号 | 长什么样 | 适合的主题 |
+## Recognition Signals: Pick 2–3 per Piece
+| Signal | What It Looks Like | Suited Themes |
 |---|---|---|
-| 形变链 | 一个按钮连续变成加载、对勾、卡片……不切镜头 | 功能串联、流程 |
-| 光标操作 | 光标移动、悬停、按下、拖拽，带真实的加减速 | 交互、教程 |
-| 浮起的卡片 | 白卡片带柔和投影，从舞台上浮起 | 产品亮相 |
-| 前后沿拉伸 | 指示条移动时前沿快、后沿慢，被拉长 | 切换、导航 |
-| 真实截图里的推近 | 镜头推到真实产品界面的某个按钮上 | 产品宣传 |
-| 系统控件 | 开关、滑块、分段控件、键盘快捷键提示 | 工具类产品 |
-| 命令面板 / 搜索 | 一个输入框里逐字出现查询，结果列表弹出 | 效率工具、开发者 |
-| 通知和 toast | 从角落滑入的提示，几秒后收回 | 状态、提醒 |
-| 深浅色切换 | 同一个界面在亮色和暗色之间翻转 | 主题、设置 |
-| 手机或窗口外框 | 界面装在一个极简的设备或窗口框里 | 多端产品 |
+| Morph chain | One button continuously becomes loading, checkmark, card... without cutting the shot | Feature linking, process |
+| Cursor operation | Cursor moves, hovers, presses, drags, with realistic acceleration | Interaction, tutorial |
+| Floating card | White card with soft shadow lifting off the stage | Product debut |
+| Leading and trailing edge stretch | When the indicator moves, the leading edge fast, trailing edge slow, stretched out | Switch, navigation |
+| Push-in within real screenshot | Camera pushes to a button in the real product interface | Product promo |
+| System controls | Toggle, slider, segmented control, keyboard shortcut hint | Tool products |
+| Command palette / search | Query appearing character by character in an input box, result list pops up | Productivity tools, developers |
+| Notification and toast | Hint sliding in from a corner, retracting after a few seconds | Status, reminder |
+| Light/dark toggle | The same interface flipping between light and dark | Theme, settings |
+| Phone or window frame | Interface housed in a minimal device or window frame | Multi-platform product |
 
-规则：
-- 每支挑 2–3 个，至少一个不在下面「最俗的版本」里。
-- 信号从主题里选，不按顺序全上。
-- 真实产品优先用真实截图（stack.md 第 10 节），信号挑的是怎么展示它。
+Rules:
+- Pick 2–3 per piece, at least one of which does not appear in the "most cliché version" below.
+- Select signals from the theme; do not use them all in order.
+- Real products prefer real screenshots (section 10 of stack.md); signals choose how to present it.
 
-## 这个风格最俗的版本
-- 画面：浅灰底 + 正中一张白卡片 + 蓝色强调色，按钮 → 加载圈 → 对勾，结尾拉远出 logo。
-- 声音：柔和的 click、pop 加一条干净的电子 pluck 旋律。
-- brief 的 style 一栏写明这支片子翻掉了哪几条，或者为什么刻意保留（比如用户要的就是经典版）。保留时，把力气花在构图、镜头、节奏或一个意外的记忆点上。
+## The Most Cliché Version of This Style
+- Visuals: light gray base + one centered white card + blue accent, button → loading spinner → checkmark, pull back to logo at the end.
+- Sound: soft click, pop, plus a clean electronic pluck melody.
+- In the brief's style field, state which clichés this piece breaks down, or why it deliberately keeps them (e.g., the user explicitly wants the classic version). When keeping them, spend the effort on composition, camera, pacing, or one unexpected memorable detail.
 
-## 适配
-- 用途：UI 动效演示、产品宣传短片、功能介绍、作品集里的界面段。
-- 内容：App、SaaS、开发者工具、AI 产品、设计系统。
+## Fit
+- Uses: UI motion demos, product promo shorts, feature introductions, interface segments in portfolio.
+- Content: App, SaaS, developer tools, AI products, design systems.
 
-## 技术路线
-DOM / SVG（文字排版质量最好）或 Canvas。`render(t)` 里直接写样式。快速形变多时用 `--subframes 4`；有细线和小字时用 `--dpr 2`。60fps 更顺滑。
+## Technical Approach
+DOM / SVG (best text typography) or Canvas. Write styles directly in `render(t)`. Use `--subframes 4` when many quick morphs; `--dpr 2` with thin lines and small text. 60fps is smoother.
 
-## 材质与渲染
-- 圆角卡片（12–28px）、1.5–3px 细描边或无描边、柔和投影（只给浮起的那一层：`0 20px 60px rgba(0,0,0,.08)`）。
-- 图标线宽统一（1.75–2px），不用 emoji。
-- 光标：简单的矢量箭头，按下时缩到 0.88 并出现扩散圆环。
-- 可以有一层非常淡的颗粒（`--grain 2–3`）。
+## Material and Rendering
+- Rounded card (12–28px), 1.5–3px thin outline or none, soft shadow (only on the floating layer: `0 20px 60px rgba(0,0,0,.08)`).
+- Icon stroke weight uniform (1.75–2px), no emoji.
+- Cursor: simple vector arrow, scales to 0.88 on press with an expanding ring.
+- One very light grain layer optional (`--grain 2–3`).
 
-## 配色
-下面的色值是示例，看思路，不要原样照抄。
-- 背景 `#EFEDE8` / 卡片 `#FFFFFF` / 墨 `#111111` / 灰 `#8A8780` / 强调 `#3B5BFF`
-- 背景 `#F5F4F1` / 卡片 `#FFFFFF` / 墨 `#0F0F10` / 强调（品牌色）
-- 规则：强调色只给当前被操作的那个元素，或者状态成功的时刻。
-- 推导：舞台色（暖灰、冷灰、品牌色的极浅版、深色都可以）+ 卡片 + 墨 + 一个强调色。强调色优先用品牌色；蓝色是最常见的那个。
+## Color Palette
+The values below are examples; follow the idea, do not copy them verbatim.
+- Background `#EFEDE8` / Card `#FFFFFF` / Ink `#111111` / Gray `#8A8780` / Accent `#3B5BFF`
+- Background `#F5F4F1` / Card `#FFFFFF` / Ink `#0F0F10` / Accent (brand color)
+- Rule: the accent color goes only to the currently operated element, or to the moment of successful state.
+- Derivation: stage color (warm gray, cool gray, very light brand version, or dark all work) + card + ink + one accent. The accent prefers the brand color; blue is the most common.
 
-## 字体
-一款干净的界面字体加一款等宽字体：Geist、Instrument Sans、Manrope、Inter Tight；等宽用 Geist Mono 或 JetBrains Mono。中文用思源黑体 Medium / Bold。
+## Typography
+One clean interface font plus one monospace: Geist, Instrument Sans, Manrope, Inter Tight; monospace Geist Mono or JetBrains Mono. For Chinese, use Source Han Sans Medium / Bold.
 
-## 运动
-- 弹簧档位：指示条、开关 `{3.6, 0.8}`；容器 `{2.4, 0.75}`；大标题 `{1.6, 0.95}`。最多带一点回弹。
-- 前沿和后沿分开（recipes.md 第 2 节）：移动中的条被拉长。
-- 容器里的内容换状态时，旧内容先模糊淡出 0.1 秒，新内容延后 0.08 秒进场。
-- 拖拽：按住时数值由光标位置决定，松手后从当前位置弹回吸附值。
+## Motion
+- Spring presets: indicator, toggle `{3.6, 0.8}`; container `{2.4, 0.75}`; large heading `{1.6, 0.95}`. At most a little overshoot.
+- Leading and trailing edges separate (section 2 of recipes.md): the moving bar is stretched.
+- When content in a container changes state, old content blurs and fades out 0.1s first, new content enters 0.08s later.
+- Drag: while held, value follows cursor position; on release it springs back to snap to the value from the current position.
 
-## 画面怎么活
-- 光标的待机：小幅漂移或停在按钮上轻轻悬停；后台的进度条、数值继续走；一个状态点（在线、录制中）缓慢脉冲。
-- 界面以外不加装饰性动效，活的东西都应该是界面本来会有的状态。
+## How the Picture Comes Alive
+- Cursor idle: slight drift or a light hover resting on the button; background progress bars and values keep running; a status dot (online, recording) pulses slowly.
+- No decorative motion outside the interface; what is alive should all be states the interface naturally has.
 
-## 镜头语法
-| 镜头运动 | 表达什么 | 适合哪类内容 |
+## Camera Grammar
+| Camera Movement | Expresses | Suited Content |
 |---|---|---|
-| 跟随当前状态缩放 | 聚焦当前操作 | 每一个界面状态 |
-| 轻微倾斜后回正 | 状态切换的能量 | 形变的瞬间 |
-| 拉远到完整页面 | 全貌、上下文 | 结尾、总结 |
-| 推进一个按钮 | 进入下一个功能 | 段落切换 |
+| Zoom following the current state | Focus on current operation | Every interface state |
+| Slight tilt then level back | Energy of state switch | The morphing instant |
+| Pull back to the full page | Whole, context | Ending, summary |
+| Push into one button | Enter the next feature | Section switch |
 
-## 声音调色板
-界面音效在前：click、tick、pop、swipe、成功时的 `bell`。音乐退后（gain 0.3–0.4）：拨弦琶音（五声音阶）、轻底鼓、软拍手。第 1 档合成即可。
+## Sound Palette
+Interface sounds first: click, tick, pop, swipe, `bell` on success. Music steps back (gain 0.3–0.4): plucked arpeggio (pentatonic), light kick, soft clap. Tier 1 synthesis suffices.
 
-律动与和声（举例，不止这些）：直拍、轻 swing（俏皮的界面），或者 6/8；大调五声、Lydian；一问一答（操作 → 界面回应）很合适；`mallet`（marimba、kalimba）可以替代 pluck。干、短，不侧链或很轻。
+Groove and harmony (examples, not exhaustive): straight beat, light swing (playful interface), or 6/8; major pentatonic, Lydian; call-and-response (action → interface response) suits well; `mallet` (marimba, kalimba) may replace pluck. Dry, short, no sidechain or very light.
 
-## 原生手法
-- 形变链：按钮 → 加载 → 对勾 → 卡片……一镜到底。适合功能串联。
-- 拖过头被拉长：适合滑块、音量、进度。
-- 开关的圆点变成下一个组件的指示条：适合流程衔接。
+## Native Techniques
+- Morph chain: button → loading → checkmark → card... one continuous shot. Suits feature linking.
+- Over-drag stretching: suits sliders, volume, progress.
+- Toggle dot becoming the next component's indicator bar: suits process handoff.
 
-## 变化空间
-- 结构：一个用户完成一件事的完整路径；一个组件的 10 种状态；同一张卡片在亮色和暗色之间来回。
-- 开场：一个按钮被光标点下的那一帧；空白画面里一根光标进入。
-- 结尾：所有状态收回成最初的按钮（循环）；拉远露出完整产品界面和 logo。
+## Variation Space
+- Structure: the complete path of a user accomplishing one thing; 10 states of one component; the same card going back and forth between light and dark.
+- Opening: the frame the cursor presses the button; a cursor entering a blank picture.
+- Ending: all states retract to the original button (loop); pull back to reveal the complete product interface and logo.
 
-## 坑
-- 被缩放的元素加了 `will-change`，文字会糊。
-- 新旧文字叠在一起。
-- 投影太重、描边太粗，会变廉价。
-- 用 CSS 画一个假界面冒充用户的真实产品：真实产品要用真实截图。
+## Pitfalls
+- Adding `will-change` to scaled elements makes text blurry.
+- Old and new text stacked together.
+- Shadow too heavy, outline too thick, looks cheap.
+- Drawing a fake interface in CSS to impersonate the user's real product: real products need real screenshots.

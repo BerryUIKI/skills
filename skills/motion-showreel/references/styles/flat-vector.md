@@ -1,102 +1,102 @@
-# 扁平插画（flat-vector）
+# Flat Vector Illustration (flat-vector)
 
-> 用无描边的色块画出一个可以无限缩放的世界：小人、机器、星球都是简单的几何，镜头在尺度之间穿行，把复杂的事讲成一个故事。
-> 参照（只学语法）：扁平风格的科普动画频道、当代扁平商业插画、Material 时代的插画系统。不照搬具体频道的角色、配色体系和画面。
+> An infinitely scalable world drawn in borderless color blocks: little people, machines, and planets are all simple geometry; the camera travels between scales, turning a complex matter into a story.
+> References (learn the grammar only): flat-style explainer animation channels, contemporary flat commercial illustration, the illustration system of the Material era. Do not copy specific channels' characters, color systems, or imagery.
 
-## 本质 / 不是什么
-- 本质：**把一个概念画成一个能走进去的小世界**。形状简单到小孩都能画，但光影、层次、比例是精心设计的；信息靠「缩放」「拆开」「变形」讲清楚，画面一直在轻轻动。
-- 不是：图标堆砌的 PPT；也不是等距视角的工程架构图（那是 `isometric-infographic`）。
+## Essence / What It Is Not
+- Essence: **draw a concept as a small world you can walk into**. Shapes are simple enough for a child to draw, but light, layer, and proportion are carefully designed; information is made clear through "scaling", "disassembly", and "morphing", and the picture is always gently moving.
+- Not: a PPT piled with icons; nor an isometric engineering architecture diagram (that is `isometric-infographic`).
 
-## 辨识信号：每支片子挑 2–3 个
-| 信号 | 长什么样 | 适合的主题 |
+## Recognition Signals: Pick 2–3 per Piece
+| Signal | What It Looks Like | Suited Themes |
 |---|---|---|
-| 无描边色块 | 形状只靠色块分开，没有黑色轮廓线 | 一切 |
-| 同色相阴影 | 阴影是本色深一档，不是灰色 | 立体感、温度 |
-| 豆子小人 | 圆头、无五官或两个点、肢体是圆角条 | 用户、人群、角色 |
-| 尺度穿行 | 镜头从细胞推到城市、从星球推到人 | 规模、原理 |
-| 剖面图 | 一个东西切开，看到里面的层 | 内部机制 |
-| 发光的点 | 暗背景里少量发光的小东西 | 能量、数据、夜景 |
-| 层层视差 | 前中后景按不同速度移动 | 空间、旅程 |
-| 圆角几何机器 | 齿轮、管道、按钮组成的可爱机器 | 流程、系统 |
-| 弧线运动路径 | 物体沿圆弧轨迹飞行，不走直线 | 传递、流动 |
-| 一个颜色一个概念 | 每个概念固定一个颜色，全片不变 | 解释、对比 |
-| 纸质颗粒 | 平涂上叠一层极淡的颗粒 | 温暖、手作感 |
+| Borderless color blocks | Shapes are separated only by color blocks, no black outline | Everything |
+| Same-hue shadow | Shadow is the base hue one shade darker, not gray | Volume, warmth |
+| Bean people | Round head, no features or two dots, limbs as rounded bars | Users, crowd, character |
+| Scale traversal | Camera pushes from cell to city, from planet to person | Scale, principle |
+| Cross-section | A thing cut open, layers inside visible | Internal mechanism |
+| Glowing dots | A few glowing small things in a dark background | Energy, data, night scene |
+| Layered parallax | Foreground, middle, and background move at different speeds | Space, journey |
+| Rounded geometric machines | Cute machines made of gears, pipes, buttons | Process, system |
+| Arc motion paths | Objects fly along circular arcs, not straight lines | Transmission, flow |
+| One color per concept | Each concept fixed to one color, unchanged throughout | Explanation, comparison |
+| Paper grain | An extremely light grain layered over flat fills | Warmth, handmade feel |
 
-规则：
-- 每支挑 2–3 个，至少一个不在下面「最俗的版本」里。
-- 信号从主题里选，不按顺序全上。
-- 颜色就是语义：一个颜色代表一个概念，全片不换；超过 4 种语义色观众就记不住了。
+Rules:
+- Pick 2–3 per piece, at least one of which does not appear in the "most cliché version" below.
+- Select signals from the theme; do not use them all in order.
+- Color is semantics: one color represents one concept and does not change throughout; beyond 4 semantic colors the audience can no longer keep track.
 
-## 这个风格最俗的版本
-- 画面：深蓝紫的太空背景、发光的星球和小行星、豆子小人在地球上挥手、镜头从宇宙推到地球。
-- 声音：钢片琴加弦乐铺底，温柔的科普腔。
-- brief 的 style 一栏写明这支片子翻掉了哪几条，或者为什么刻意保留（比如用户要的就是经典版）。保留时，把力气花在构图、镜头、节奏或一个意外的记忆点上。
+## The Most Cliché Version of This Style
+- Visuals: deep blue-purple space background, glowing planets and asteroids, bean people waving on Earth, camera pushing from the cosmos to Earth.
+- Sound: celesta plus strings pad, gentle explainer tone.
+- In the brief's style field, state which clichés this piece breaks down, or why it deliberately keeps them (e.g., the user explicitly wants the classic version). When keeping them, spend the effort on composition, camera, pacing, or one unexpected memorable detail.
 
-## 适配
-- 用途：讲原理的产品宣传、功能讲解、品牌故事、数据背后的故事、Logo 演绎。
-- 内容：科技原理、健康、金融概念、环保、教育、「它是怎么工作的」。
-- 不适合：需要展示真实产品界面的（用 `minimal-ui`，界面用真实截图）；需要可信数据图表的（用 `data-motion`）。
+## Fit
+- Uses: product explainers for principles, feature walkthroughs, brand stories, the story behind data, Logo interpretation.
+- Content: tech principles, health, finance concepts, environmentalism, education, "how it works".
+- Not suited: pieces that need to show a real product interface (use `minimal-ui`, with real screenshots); pieces needing credible data charts (use `data-motion`).
 
-## 技术路线
-Canvas 2D 或 SVG。整个场景建成一个比画面大得多的世界坐标系，镜头是视口（中心、缩放、旋转），缩放用对数插值（每帧放大同样的倍数），推近时所有形状按矢量重画，放大 50 倍也不糊。形状用圆角矩形、圆、贝塞尔曲线；阴影是同一形状偏移后用深一档的颜色 clip 在本体里。颗粒用 `--grain 2–3`。
+## Technical Approach
+Canvas 2D or SVG. Build the whole scene in a world coordinate system far larger than the frame; the camera is the viewport (center, zoom, rotation); zoom uses logarithmic interpolation (same magnification each frame); on push-in all shapes are redrawn as vectors, staying sharp even at 50×. Shapes use rounded rectangles, circles, Bézier curves; shadows are the same shape offset and clipped inside the body in a one-shade-darker color. Grain uses `--grain 2–3`.
 
-## 材质与渲染
-- 形状：圆角为主，避免锐角；同类物体用同一套几何零件拼。
-- 光影：一个固定的光源方向；受光面浅一档、背光面深一档，都是同色相，不用灰。
-- 发光：只给少数「能量」类元素，用 2–3 层越来越大越来越淡的同色圆。
-- 层次：远景饱和度和对比低，近景高；最前景可以有一层虚化的大形状做框。
-- 小人：豆子形身体、圆头，没有嘴或只有一条弧线；靠姿势和动作表达情绪，不靠表情。
+## Material and Rendering
+- Shapes: rounded by default, avoid sharp angles; objects of the same kind are assembled from the same set of geometric parts.
+- Light and shadow: one fixed light direction; lit faces one shade lighter, shaded faces one shade darker, all same hue, no gray.
+- Glow: give only a few "energy" elements, using 2–3 layers of same-color circles growing larger and fainter.
+- Layering: distant background has low saturation and contrast, foreground high; the very front may have one blurred large shape as a frame.
+- Little people: bean-shaped body, round head, no mouth or just one arc; emotion expressed through pose and motion, not facial expression.
 
-## 配色
-下面的色值是示例，看思路，不要原样照抄。
-- 暗夜：底 `#14213D` / 中景 `#2A3B6B` / 暖光 `#FCA311` / 青 `#4CC9F0` / 皮肤 `#F4A261`
-- 明亮：底 `#FDF6EC` / 绿 `#2A9D8F` / 黄 `#E9C46A` / 珊瑚 `#E76F51` / 深蓝 `#264653`
-- 单色系：一个色相的 5 个明度 + 一个对比色只给主角
-- 推导：先定背景是暗还是亮，再给每个概念分配一个颜色（从品牌色出发，在 OKLab 里推相邻色）；阴影一律是本色深一档。深蓝紫太空加暖黄发光是最常见的那组。
+## Color Palette
+The values below are examples; follow the idea, do not copy them verbatim.
+- Night: Base `#14213D` / Midground `#2A3B6B` / Warm light `#FCA311` / Cyan `#4CC9F0` / Skin `#F4A261`
+- Bright: Base `#FDF6EC` / Green `#2A9D8F` / Yellow `#E9C46A` / Coral `#E76F51` / Deep blue `#264653`
+- Monochrome: 5 lightness steps of one hue + one contrasting color for the protagonist only
+- Derivation: first decide whether the background is dark or bright, then assign one color to each concept (starting from the brand color, deriving neighbors in OKLab); shadows are always the base hue one shade darker. Deep blue-purple space plus warm yellow glow is the most common combination.
 
-## 字体
-圆润的无衬线：Nunito、Poppins、Baloo 2、Quicksand（OFL）；中文用思源黑体 Bold 或站酷快乐体。标签字小而少，靠画面讲，字只做补充。
+## Typography
+Rounded sans: Nunito, Poppins, Baloo 2, Quicksand (OFL); for Chinese, use Source Han Sans Bold or ZCOOL KuaiLe. Labels are small and few; the picture carries the story, type only supplements.
 
-## 运动
-- 主缓动是对称的 ease-in-out（`bezier(0.75, 0, 0.25, 1)` 一类），镜头和大物体都用它。
-- 物体沿弧线运动；出现时从 0 弹出（弹簧 `{2.6, 0.6}`），消失时缩小得更快。
-- 小人的动作 pose-to-pose：关键姿势之间快速过渡，然后停住。
-- 画面从不完全静止：总有东西在缓慢漂浮、旋转或闪烁。
+## Motion
+- Main easing is symmetric ease-in-out (a `bezier(0.75, 0, 0.25, 1)` class); use it for the camera and large objects.
+- Objects move along arcs; on appearance they pop from 0 (spring `{2.6, 0.6}`), and shrink faster when disappearing.
+- Little people move pose-to-pose: fast transition between key poses, then hold.
+- The picture is never fully still: something is always slowly floating, rotating, or blinking.
 
-## 画面怎么活
-- 远处的小东西缓慢漂浮（周期 3–6 秒）；发光点轻轻呼吸；小人眨眼或者晃一下。
-- 机器的齿轮、管道里的小球一直在慢慢转、慢慢流。
-- 漂浮的幅度比主动作小一档，不抢焦点。
+## How the Picture Comes Alive
+- Distant small things float slowly (cycle 3–6 seconds); glowing dots breathe gently; little people blink or sway.
+- Machine gears and balls inside pipes keep slowly turning and flowing.
+- Float amplitude is one notch below the main motion, so it does not steal focus.
 
-## 镜头语法
-| 镜头运动 | 表达什么 | 适合哪类内容 |
+## Camera Grammar
+| Camera Movement | Expresses | Suited Content |
 |---|---|---|
-| 对数推近穿过尺度 | 从宏观到微观 | 原理、规模 |
-| 拉远揭示全貌 | 原来是更大东西的一部分 | 转折、结尾 |
-| 横移跟着一个小人走 | 旅程 | 流程、故事 |
-| 剖开一个物体，镜头钻进去 | 内部 | 机制 |
-| 推进一个圆形物体，里面就是下一镜 | 进入 | 转场 |
+| Logarithmic push-in through scales | Macro to micro | Principle, scale |
+| Pull back to reveal the whole | It was part of something bigger | Turning point, ending |
+| Pan following a little person | Journey | Process, story |
+| Slice an object, camera drills in | Interior | Mechanism |
+| Push into a circular object, inside is the next shot | Entering | Transition |
 
-## 声音调色板
-温柔的 `mallet({ material: 'glock' })`、`pluck`、`pad` 铺底；物体出现配 `pop`，移动配轻 `whoosh`。第 1 档即可，需要更像纪录片的空间感时用第 2 档加钢琴采样。
+## Sound Palette
+Gentle `mallet({ material: 'glock' })`, `pluck`, `pad` underneath; `pop` when an object appears, light `whoosh` on movement. Tier 1 suffices; use Tier 2 with piano samples when a more documentary spatial feel is needed.
 
-律动与和声（举例，不止这些）：不用鼓或只用很轻的 shaker，靠铺底和旋律推进；也可以用轻快的拨弦配 4/4 小鼓做更活泼的版本；大调、Lydian（好奇、惊奇）、Dorian（略带忧思）。累加曲线（每多一个概念多一个声部）很适合。
+Groove and harmony (examples, not exhaustive): no drums or only a very light shaker, driven by pad and melody; alternatively a light plucked string with a 4/4 snare for a livelier version; major key, Lydian (curiosity, wonder), Dorian (slight melancholy). Cumulative curves (one more voice per added concept) suit well.
 
-## 原生手法
-- 推进一个圆形物体（一个细胞、一个按钮、一个星球），里面是下一个场景：适合层层深入。
-- 一个物体切开，露出内部的齿轮在转：适合讲原理。
-- 同一个形状变形成下一个概念（圆变成硬币变成地球）：适合比喻和转场。
-- 无数小人汇聚成一个形状或数字：适合「用户」「人群」。
-- 从宇宙推到地球：经典，人人都会想到。
+## Native Techniques
+- Push into a circular object (a cell, a button, a planet), the next scene lies inside: suits layer-by-layer depth.
+- An object sliced open to reveal gears turning inside: suits explaining principles.
+- The same shape morphing into the next concept (circle to coin to Earth): suits metaphor and transition.
+- Countless little people gathering into one shape or number: suits "users" and "crowd".
+- Push from the cosmos to Earth: the classic, everyone thinks of it.
 
-## 变化空间
-- 结构：一个概念从最小的单位讲到最大；一次「如果……会怎样」的思想实验；一个小人走完一个流程；三个比喻依次变形。
-- 开场：一个点放大成一个世界；一个小人抬头看见一个问题。
-- 结尾：拉远，所有场景原来都在一个 logo 的形状里；小人把最后一块拼上。
+## Variation Space
+- Structure: one concept told from the smallest unit to the largest; a "what if" thought experiment; one little person walking through a process; three metaphors morphing in sequence.
+- Opening: a dot enlarges into a world; a little person looks up and sees a question.
+- Ending: pull back, all scenes were inside one logo shape; the little person places the last piece.
 
-## 坑
-- 颜色太多、语义乱：一个概念一个颜色，全片不换。
-- 加了黑色描边，就成了另一种风格（漫画或卡通）。
-- 画面一直在动但没有焦点：同一时刻只有一个主运动。
-- 线性缩放：推近时前慢后猛，最后一帧会跳，用对数插值。
-- 照搬知名科普频道的配色和角色：只学语法。
+## Pitfalls
+- Too many colors, muddled semantics: one concept one color, unchanged throughout.
+- Adding black outlines turns it into another style (comic or cartoon).
+- The picture keeps moving with no focus: only one main motion at a time.
+- Linear scaling: push-in starts slow then surges, the last frame jumps; use logarithmic interpolation.
+- Copying famous explainer channels' color and characters: learn the grammar only.

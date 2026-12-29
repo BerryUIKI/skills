@@ -1,90 +1,90 @@
-# 蜡笔绘本（crayon-storybook）
+# Crayon Storybook (crayon-storybook)
 
-> 蜡笔、彩铅和水彩画在纸上，每秒只换十来张，线条微微抖动，像一本会动的童书。
-> 参照（只学语法）：手绘绘本插画、彩铅动画短片、p5.brush 的笔刷能力。不照搬具体绘本的角色和画面。
+> Crayon, colored pencil, and watercolor marks on paper, changing only about a dozen frames per second, with slightly trembling lines, like a children's picture book that comes to life.
+> References (learn the grammar only): hand-drawn picture-book illustration, colored-pencil animation shorts, the brush capabilities of p5.brush. Do not copy specific characters or scenes from any particular picture book.
 
-## 本质 / 不是什么
-- 本质：**笔触有方向、粗细、颗粒和纸纹**；颜色不完全填满轮廓；画面按 12fps 步进，每一张都有细微的不同（boiling line），镜头仍然平滑。
-- 不是：矢量扁平插画加一层纸纹滤镜；也不是用 SVG 画写实人脸。
+## Essence / What It Is Not
+- Essence: **strokes have direction, weight, grain, and paper texture**; color does not fully fill the outlines; the image steps at 12 fps, and every frame is subtly different (boiling line), while the camera still moves smoothly.
+- Not: a flat vector illustration with a paper-texture filter layered on top; nor a realistic face drawn in SVG.
 
-## 辨识信号：每支片子挑 2–3 个
-| 信号 | 长什么样 | 适合的主题 |
+## Recognition Signals: Pick 2–3 per Piece
+| Signal | What It Looks Like | Suited Themes |
 |---|---|---|
-| 沸腾线 | 线稿按 12fps 轻轻抖动 | 手绘、童趣 |
-| 蜡笔涂色 | 颜色不填满轮廓，露出纸色和笔触方向 | 温暖、天真 |
-| 水彩晕染 | 颜色在纸上晕开，边缘有水痕 | 柔和、情绪 |
-| 彩铅排线 | 细密的斜线叠出明暗 | 细腻、安静 |
-| 剪贴纸片 | 手绘的纸片被剪下来移动 | 游戏感、手工 |
-| 小角色 | 简单的豆子形或火柴人角色 | 故事、吉祥物 |
-| 书页 | 页边、页码、翻页的动作 | 叙事、章节 |
-| 擦除重画 | 橡皮擦掉一块，重新画上 | 修改、改变 |
-| 手写字 | 歪歪扭扭的手写标题和对白 | 文案、对话 |
-| 画笔入画 | 一支笔从画外伸进来画下一镜 | 创作、开始 |
-| 涂鸦本格子 | 方格本或横线本做底 | 学习、记录 |
+| Boiling line | The line art trembles gently at 12 fps | Hand-drawn, childlike |
+| Crayon coloring | Color does not fill the outline, leaving paper tone and stroke direction visible | Warm, innocent |
+| Watercolor wash | Colors bleed across the paper with water marks at the edges | Soft, emotional |
+| Colored-pencil hatching | Fine diagonal lines build up light and shade | Delicate, quiet |
+| Cut paper pieces | Hand-drawn paper pieces are cut out and moved around | Playful, handmade |
+| Small characters | Simple bean-shaped or stick-figure characters | Storytelling, mascot |
+| Book pages | Margins, page numbers, page-turning motion | Narrative, chapters |
+| Erase and redraw | An area is rubbed out with an eraser and redrawn | Revision, change |
+| Handwritten lettering | Crooked hand-drawn titles and dialogue | Copy, dialogue |
+| Brush enters frame | A brush reaches in from off-frame to paint the next shot | Creation, beginning |
+| Notebook grid | Grid or lined paper as the base | Learning, notes |
 
-规则：
-- 每支挑 2–3 个，至少一个不在下面「最俗的版本」里。
-- 信号从主题里选，不按顺序全上。
+Rules:
+- Pick 2–3 per piece, at least one of which does not appear in the "most cliché version" below.
+- Select signals from the theme; do not use them all in order.
 
-## 这个风格最俗的版本
-- 画面：米黄纸上番茄红和天蓝的蜡笔小人，一个太阳在角落笑，结尾书合上，封面是 logo。
-- 声音：木琴、尤克里里、口哨，轻快的大调。
-- brief 的 style 一栏写明这支片子翻掉了哪几条，或者为什么刻意保留（比如用户要的就是经典版）。保留时，把力气花在构图、镜头、节奏或一个意外的记忆点上。
+## The Most Cliché Version of This Style
+- Visuals: crayon figures in tomato red and sky blue on cream paper, a smiling sun in a corner, the book closing at the end with the logo on the cover.
+- Sound: xylophone, ukulele, whistling, cheerful major key.
+- In the brief's style field, state which clichés this piece breaks down, or why it deliberately keeps them (e.g., the user explicitly wants the classic version). When keeping them, spend the effort on composition, camera, pacing, or one unexpected memorable detail.
 
-## 适配
-- 用途：故事向的宣传短片、讲解短片、节日问候、品牌情绪片。
-- 内容：教育、儿童、生活方式、公益、个人故事、温暖的品牌。
+## Fit
+- Uses: story-driven promotional shorts, explainer shorts, holiday greetings, brand mood films.
+- Content: education, children, lifestyle, public good, personal stories, warm brands.
 
-## 技术路线
-p5.js（实例模式 + `noLoop()`，`render(t)` 里设置时间后 `redraw()`）+ p5.brush（彩铅、蜡笔、水彩笔刷），或者用 Canvas 自己写笔触（沿路径画很多半透明、带抖动的小线段）。**笔刷很慢**：先测单帧耗时，决定时长和帧率（24fps 输出，画面 12fps 步进，可以每两帧复用同一张）。纸纹是预先生成的一张噪声纹理，每帧叠在最上层。
+## Technical Approach
+p5.js (instance mode + `noLoop()`, set the time in `render(t)` then call `redraw()`) + p5.brush (colored pencil, crayon, watercolor brushes), or write your own strokes on Canvas (many small, translucent, jittery segments along the path). **Brushes are slow**: first measure per-frame cost, then decide duration and frame rate (24 fps output, image stepping at 12 fps, so each frame can be reused every two frames). The paper texture is a pre-generated noise texture layered on top every frame.
 
-## 材质与渲染
-- 笔触的随机种子用 `floor(t * 12)`：每秒变 12 次，形成手绘的「沸腾」感。
-- 轮廓线：深色彩铅，略微不闭合；填色：蜡笔或水彩，留出纸色的边。
-- 水彩：多层半透明的不规则形状叠加，边缘更深（颜料堆积）。
-- 纸：暖白，有纤维纹理和轻微的不均匀。
+## Material and Rendering
+- Use `floor(t * 12)` for the stroke random seed: it changes 12 times per second, producing the hand-drawn "boiling" feel.
+- Outline: dark colored pencil, slightly open; fill: crayon or watercolor, leaving edges of paper tone visible.
+- Watercolor: layered translucent irregular shapes stacked on top of each other, edges darker (pigment buildup).
+- Paper: warm white, with fiber texture and slight unevenness.
 
-## 配色
-下面的色值是示例，看思路，不要原样照抄。
-- 纸 `#F7F1E3` / 线 `#3B2F2A` / 番茄 `#E8664A` / 天蓝 `#6FA8DC` / 草绿 `#8CBF6B` / 鹅黄 `#F4C95D`
-- 夜晚：纸 `#E9E4F2` / 深蓝 `#2E3A66` / 月黄 `#F2D77B` / 粉 `#E89BB5`
-- 规则：颜料感的有限调色板，留出纸色，不用纯黑。
-- 推导：颜料感的有限调色板，留出纸色，不用纯黑。纸色和颜料从主题来：夜晚、秋天、单色铅笔、只有两支蜡笔都可以；米黄纸加番茄红天蓝是最常见的那组。
+## Color Palette
+The values below are examples; follow the idea, do not copy them verbatim.
+- Paper `#F7F1E3` / Line `#3B2F2A` / Tomato `#E8664A` / Sky blue `#6FA8DC` / Grass green `#8CBF6B` / Goose yellow `#F4C95D`
+- Night: Paper `#E9E4F2` / Deep blue `#2E3A66` / Moon yellow `#F2D77B` / Pink `#E89BB5`
+- Rule: a limited pigment-like palette, leaving paper tone visible, never pure black.
+- Derivation: a limited pigment-like palette, leaving paper tone visible, never pure black. The paper tone and pigments come from the theme: night, autumn, monochrome pencil, or just two crayons all work; cream paper with tomato red and sky blue is the most common combination.
 
-## 字体
-手写体或手作感的字体：Patrick Hand、Gaegu、Caveat；中文用站酷快乐体、霞鹜文楷（OFL）。字也可以用笔刷一笔一笔「写」出来。
+## Typography
+Handwritten or handcrafted fonts: Patrick Hand, Gaegu, Caveat; for Chinese, use ZCOOL KuaiLe or LXGW WenKai (OFL). Lettering can also be "written" stroke by stroke with a brush.
 
-## 运动
-- 12fps 步进，动作夸张但慢；角色用简单的 2.5D 骨骼（躯干、头、四肢），关键姿势之间缓动。
-- 转场常用「重画」：新画面一笔一笔画出来，旧画面被擦掉。
+## Motion
+- 12 fps stepping; exaggerated but slow action; characters use simple 2.5D rigs (torso, head, limbs) with easing between key poses.
+- Transitions commonly use "redrawing": the new scene is painted stroke by stroke while the old one is erased.
 
-## 画面怎么活
-- 线稿「沸腾」：线条按 8–12fps 换种子轻轻抖。只给线稿和小区域，整屏的色块每隔几帧重画一遍，读起来就是闪烁。
-- 云、草、树叶 12fps 步进地晃；角色眨眼、呼吸。
+## How the Picture Comes Alive
+- Boiling line art: the line art reseeds and trembles gently at 8–12 fps. Apply this only to line art and small areas; a full-screen color block redrawn every few frames reads as flickering.
+- Clouds, grass, leaves sway in 12 fps steps; characters blink and breathe.
 
-## 镜头语法
-| 镜头运动 | 表达什么 | 适合哪类内容 |
+## Camera Grammar
+| Camera Movement | Expresses | Suited Content |
 |---|---|---|
-| 缓慢推近 | 进入故事 | 开场、情绪点 |
-| 分层视差横移（纸片前后景） | 深度、旅程 | 场景移动 |
-| 翻页 | 下一章 | 段落切换 |
+| Slow push-in | Entering the story | Opening, emotional beat |
+| Layered parallax pan (foreground and background paper pieces) | Depth, journey | Scene movement |
+| Page turn | Next chapter | Section switch |
 
-## 声音调色板
-原声感：拨弦（`pluck`）、钢片琴感的 `bell`、软 `keys`；纸张和铅笔的拟音（带通噪声）。第 2 档的钢琴采样（Salamander）很适合这种温暖的风格。
+## Sound Palette
+Acoustic feel: plucked strings (`pluck`), celesta-like `bell`, soft `keys`; paper and pencil foley (band-pass noise). The Tier 2 piano sample (Salamander) suits this warm style well.
 
-律动与和声（举例，不止这些）：3/4 或 6/8 的摇荡、轻 swing；大调、Lydian、加六度 / 加九度和弦。音画同形（每画一笔一个音）很合适；`mallet`（glock、marimba）、`pluck`、柔和拉杆的 `organ` 都可以当主奏。小房间，不侧链。
+Groove and harmony (examples, not exhaustive): 3/4 or 6/8 sway, light swing; major key, Lydian, added-sixth / added-ninth chords. Picture-music isomorphism (one note per stroke) fits well; `mallet` (glock, marimba), `pluck`, and soft drawbar `organ` can all carry the lead. Small room, no sidechain.
 
-## 原生手法
-- 一笔画出下一镜：适合「想法变成现实」。
-- 水彩晕开铺满画面成为下一镜的底色：适合转场。
-- 擦掉重画：适合「改变」「修正」。
+## Native Techniques
+- Paint the next shot in one stroke: suits "an idea becoming reality".
+- A watercolor wash spreads across the frame and becomes the base color of the next shot: suits transitions.
+- Erase and redraw: suits "change" and "correction".
 
-## 变化空间
-- 结构：一个小角色的一次冒险；一年四季在同一张纸上更替；一封信从写下到送达。
-- 开场：一张白纸，第一笔落下；一支笔从画外伸进来。
-- 结尾：画面缩小成书里的一页，书合上，封面是 logo（经典结尾，也可以停在最后一笔、纸被拿走露出桌面）。
+## Variation Space
+- Structure: one adventure of a small character; the four seasons turning on the same sheet of paper; a letter from being written to being delivered.
+- Opening: a blank sheet, the first stroke lands; a brush reaches in from off-frame.
+- Ending: the picture shrinks to a page in a book, the book closes, the cover shows the logo (classic ending; you may also stop on the last stroke, or have the paper lifted to reveal the desk).
 
-## 坑
-- 每帧都重新随机笔触（而不是按 12fps 固定种子），画面会剧烈闪烁。
-- 笔刷太慢导致渲染时间爆炸：先测，再决定。
-- 画写实人物或五官：保持极简和风格化。
+## Pitfalls
+- Reshuffling strokes randomly every frame (instead of a fixed 12 fps seed) makes the picture flicker violently.
+- Brushes being slow causing render time to explode: measure first, then decide.
+- Drawing realistic people or facial features: keep it minimal and stylized.

@@ -10,8 +10,8 @@ import { newJob, runProcess } from './editor-media.mjs';
 const SCRIPTS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ASSETS = path.resolve(SCRIPTS, '../assets/editor');
 export const STAGES = [
-  ['brief', '需求与脚本'], ['style', '风格与画面'], ['narration', '口播样例'],
-  ['scenes', '镜头制作'], ['audio', '配乐与音效'], ['review', '最终预览'],
+  ['brief', 'Requirements & script'], ['style', 'Style & visuals'], ['narration', 'Narration sample'],
+  ['scenes', 'Scene production'], ['audio', 'Music & SFX'], ['review', 'Final review'],
 ];
 const statuses = new Set(['pending', 'running', 'ready', 'failed', 'skipped', 'waiting']);
 const stateFile = root => path.join(root, '.showreel-progress', 'status.json');
@@ -49,8 +49,8 @@ export function confirmProgress(root, { stage, next, message } = {}) {
   if (!item.confirmedAt && item.status !== 'waiting') throw new Error('Only a stage awaiting feedback can be confirmed');
   if (item.confirmedAt && (!next || STAGES.findIndex(([id]) => id === state.current) >= nextIndex)) return state;
   const now = new Date().toISOString();
-  Object.assign(item, { confirmedAt: item.confirmedAt || now, updatedAt: now, status: next ? 'ready' : 'running', message: next ? '已确认' : message || '已收到确认，继续制作' });
-  if (next) Object.assign(state.stages.find(s => s.id === next), { status: 'running', updatedAt: now, message: message || '已收到上一阶段确认，开始制作' });
+  Object.assign(item, { confirmedAt: item.confirmedAt || now, updatedAt: now, status: next ? 'ready' : 'running', message: next ? 'Confirmed' : message || 'Confirmation received, continuing production' });
+  if (next) Object.assign(state.stages.find(s => s.id === next), { status: 'running', updatedAt: now, message: message || 'Previous stage confirmed; starting production' });
   Object.assign(state, { current: next || stage, updatedAt: now });
   atomicJSON(stateFile(root), state); return state;
 }
@@ -65,7 +65,7 @@ function syncWarning(root, state) {
   const changed = inputs.some(entry => {
     try { return fs.statSync(path.join(root, entry.name)).mtimeMs > updated + 2000; } catch { return false; }
   });
-  return changed ? '制作文件已更新，但进度仍停在待确认；制作端可能尚未同步状态。' : null;
+  return changed ? 'Project files were updated, but progress still awaits confirmation; the producer side may not have synced the state yet.' : null;
 }
 
 export async function publishArtifact(root, file, options) {
@@ -109,7 +109,7 @@ export async function publishPreview(root, sourceDirectory, options = {}) {
     const job = newJob('progress-validation');
     await runProcess(process.execPath, [path.join(SCRIPTS, 'render.mjs'), snapshot, '--size', spec.size, '--fps', String(spec.fps), '--determinism'], job);
     const preview = { id, stage: options.stage, final: !!options.final, directory: path.relative(root, snapshot).split(path.sep).join('/'),
-      name: options.name || (options.shot ? options.shot : options.message) || '阶段预览', shot: options.shot || null, quality, options: { size: spec.size, fps: spec.fps, duration: spec.duration, ...(options.audio ? { audio: options.audio } : {}) }, message: options.message || '阶段预览已准备好', publishedAt: new Date().toISOString() };
+      name: options.name || (options.shot ? options.shot : options.message) || 'Stage preview', shot: options.shot || null, quality, options: { size: spec.size, fps: spec.fps, duration: spec.duration, ...(options.audio ? { audio: options.audio } : {}) }, message: options.message || 'Stage preview is ready', publishedAt: new Date().toISOString() };
     const state = readJSON(stateFile(root), blank());
     const previews = [...(state.previews || []).filter(p => p.id !== preview.id), preview];
     let shots = state.shots || [];
@@ -122,7 +122,7 @@ export async function publishPreview(root, sourceDirectory, options = {}) {
       status: options.status || (options.final ? 'waiting' : options.shot && shots.length === options.total ? 'ready' : 'running') }, { preview, previews, shots });
   } catch (error) {
     fs.rmSync(revision, { recursive: true, force: true });
-    updateProgress(root, { stage: options.stage, status: 'failed', message: `新版未发布，保留上一版预览：${error.message.slice(0, 500)}` });
+    updateProgress(root, { stage: options.stage, status: 'failed', message: `New version not published; previous preview kept: ${error.message.slice(0, 500)}` });
     throw error;
   }
 }

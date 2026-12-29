@@ -16,9 +16,9 @@ const quiet = () => {};
 
 test('TTS only accepts declared user script and splits without adding words', t => {
   const root = workspace(t), script = path.join(root, 'script.txt');
-  fs.writeFileSync(script, '第一句。\n第二句！');
+  fs.writeFileSync(script, 'First sentence.\nSecond sentence!');
   assert.throws(() => loadUserScript(script, 'ai'), /user-provided script/);
-  assert.deepEqual(loadUserScript(script, 'user').segments.map(s => s.text), ['第一句。', '第二句！']);
+  assert.deepEqual(loadUserScript(script, 'user').segments.map(s => s.text), ['First sentence.', 'Second sentence!']);
   assert.equal(splitScript('a '.repeat(70), 20).map(s => s.text).join(' ').replace(/\s/g, ''), 'a'.repeat(70));
   const json = path.join(root, 'script.json'); fs.writeFileSync(json, JSON.stringify({ source: 'ai', segments: [{ text: 'x' }] }));
   assert.throws(() => loadUserScript(json, 'user'), /source/);
@@ -35,8 +35,8 @@ test('Gemini adapter preserves transcript, decodes legacy PCM and current WAV', 
       assert.match(url.href, /:generateContent$/);
       return { ok: true, json: async () => ({ candidates: [{ content: { parts: [{ inlineData: { data: (legacy ? pcm : wav).toString('base64'), mimeType: legacy ? 'audio/L16;rate=24000' : 'audio/wav' } }] } }] }) };
     } });
-    await provider.synthesize({ text: '用户原文，不得改写。', outFile });
-    assert.equal(request.contents[0].parts[0].text, '用户原文，不得改写。');
+    await provider.synthesize({ text: 'User original text, must not be rewritten.', outFile });
+    assert.equal(request.contents[0].parts[0].text, 'User original text, must not be rewritten.');
     assert.deepEqual(request.generationConfig.speechConfig.voiceConfig, legacy ? { prebuiltVoiceConfig: { voiceName: 'Kore' } } : { voice: 'Kore' });
     assert.equal(fs.readFileSync(outFile).subarray(0, 4).toString(), 'RIFF');
     assert.ok(Math.abs(audioDuration(outFile) - 0.1) < 0.001);
@@ -48,10 +48,10 @@ test('MiniMax adapter uses configurable endpoint, hex output, model and voice', 
   const provider = await createProvider({ name: 'minimax', model: 'speech-2.8-hd', voice: 'user-voice', env: { MINIMAX_API_KEY: 'test-secret', MINIMAX_TTS_URL: 'https://api.minimaxi.com/v1/t2a_v2' }, fetchImpl: async (url, options) => {
     assert.equal(url.hostname, 'api.minimaxi.com');
     const body = JSON.parse(options.body);
-    assert.equal(body.voice_setting.voice_id, 'user-voice'); assert.equal(body.text, '原文'); assert.equal(body.output_format, 'hex'); assert.equal(body.stream, false);
+    assert.equal(body.voice_setting.voice_id, 'user-voice'); assert.equal(body.text, 'original text'); assert.equal(body.output_format, 'hex'); assert.equal(body.stream, false);
     return { ok: true, json: async () => ({ base_resp: { status_code: 0 }, data: { audio: wav.toString('hex') } }) };
   } });
-  await provider.synthesize({ text: '原文', outFile });
+  await provider.synthesize({ text: 'original text', outFile });
   assert.equal(audioDuration(outFile), 0.1);
 });
 
@@ -68,7 +68,7 @@ test('HTTP errors are safe and permanent failures are not retried', async () => 
 
 test('TTS retry/cache uses text+voice+adapter and actual audio durations', async t => {
   const root = workspace(t), script = path.join(root, 'user.txt'), calls = path.join(root, 'calls.txt'), adapter = path.join(root, 'mock.mjs');
-  fs.writeFileSync(script, '第一句。\n第二句。');
+  fs.writeFileSync(script, 'First sentence.\nSecond sentence.');
   fs.writeFileSync(adapter, `import fs from 'node:fs'; import {execFileSync} from 'node:child_process';
     export async function synthesize({text,outFile}) {
       fs.appendFileSync(${JSON.stringify(calls)}, text+'\\n');
@@ -81,12 +81,12 @@ test('TTS retry/cache uses text+voice+adapter and actual audio durations', async
   const count = () => fs.readFileSync(calls, 'utf8').trim().split('\n').length;
   assert.equal(count(), 3);
   await synthesizeNarration(options); assert.equal(count(), 3, 'rerun should use cache');
-  fs.writeFileSync(script, '第一句。\n改第二句。');
+  fs.writeFileSync(script, 'First sentence.\nRevised second sentence.');
   await synthesizeNarration(options); assert.equal(count(), 4, 'only changed text rebuilds');
   await synthesizeNarration({ ...options, voice: 'v2' }); assert.equal(count(), 6, 'voice changes invalidate cache');
   fs.writeFileSync(path.resolve(root, first.segments[0].file), 'corrupt');
   await synthesizeNarration(options); assert.equal(count(), 7, 'corrupt cache rebuilds');
-  fs.writeFileSync(script, '新第一句。\n新第二句。\n新第三句。');
+  fs.writeFileSync(script, 'New first sentence.\nNew second sentence.\nNew third sentence.');
   await assert.rejects(synthesizeNarration({ ...options, duration: 0.3 }), /No further TTS calls/);
   assert.equal(count(), 9, 'stop after first overrun, before paying for the third segment');
   const leftovers = fs.readdirSync(path.join(root, 'audio')).filter(x => x.startsWith('.narration-'));
@@ -103,13 +103,13 @@ test('user audio without real timestamps is explicitly unresolved, never guessed
 
 test('SRT/JSON and ASR import preserve real segment timing and reject invalid ranges', async t => {
   const root = workspace(t), file = path.join(root, 'voice.wav'), srt = path.join(root, 'voice.srt'); sine(file, 2);
-  fs.writeFileSync(srt, '1\n00:00:00,200 --> 00:00:00,800\n第一句\n\n2\n00:00:01,200 --> 00:00:01,800\n第二句\n');
+  fs.writeFileSync(srt, '1\n00:00:00,200 --> 00:00:00,800\nFirst sentence\n\n2\n00:00:01,200 --> 00:00:01,800\nSecond sentence\n');
   const data = await importNarration({ root, audio: file, log: quiet });
   assert.equal(data.alignment, 'provided-timestamps'); assert.equal(data.segments[1].start, 1.2);
   assert.throws(() => validateSegments([{ start: 1, end: 3, text: 'bad' }], 2), /Invalid/);
   assert.throws(() => validateSegments([{ start: null, end: 1, text: 'bad' }], 2), /Invalid/);
-  assert.equal(parseTimestamps(JSON.stringify({ segments: data.segments }))[0].text, '第一句');
-  const asr = path.join(root, 'asr.mjs'); fs.writeFileSync(asr, 'export async function transcribe({file}) { return {segments:[{id:"a",text:"实际转录",start:0.2,end:1.5}]}; }');
+  assert.equal(parseTimestamps(JSON.stringify({ segments: data.segments }))[0].text, 'First sentence');
+  const asr = path.join(root, 'asr.mjs'); fs.writeFileSync(asr, 'export async function transcribe({file}) { return {segments:[{id:"a",text:"Actual transcript",start:0.2,end:1.5}]}; }');
   const result = await importNarration({ root, audio: file, transcriber: asr, log: quiet });
   assert.equal(result.alignment, 'asr-timestamps'); assert.equal(result.segments[0].end, 1.5);
   assert.equal(checkNarration({ root, duration: 2 }).pass, true);

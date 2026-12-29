@@ -1,93 +1,93 @@
-# 电影片头（cinematic-title）
+# Cinematic Title (cinematic-title)
 
-> 宽银幕、胶片颗粒、缓慢的推镜、衬线大字从黑暗中浮现，像一部电影的开场或预告片。
-> 参照（只学语法）：电影片头设计（Saul Bass 的图形片头、现代片头工作室的排版片头）、预告片的节奏（静 → 撞击 → 字卡）。不照搬具体电影的片名设计和画面。
+> Widescreen, film grain, slow push-in, large serif type emerging from darkness, like a film opening or trailer.
+> References (learn the grammar only): film title design (Saul Bass graphic intros, modern studio typographic intros), trailer rhythm (still → impact → title card). Don't copy specific film title designs or pictures.
 
-## 本质 / 不是什么
-- 本质：**一部电影开场的仪式感**。画面像是被摄影机拍下、调过色的，不像屏幕上直接画出来的；节奏慢而有重量，撞击少而重；字和画面之间留足呼吸。宽画幅、胶片颗粒、字卡都是常用的手段，按主题从下面的信号里挑。
-- 不是：随便加黑边的普通视频；也不是滥用镜头光晕的预告片模板。
+## Essence / What it is not
+- Essence: **the ritual of a film opening**. The picture looks shot and color-graded by a camera, not drawn directly on a screen; rhythm is slow and weighty, impacts few and heavy; enough breathing room between type and picture. Wide aspect, film grain, title cards are common means; pick from the signals below by topic.
+- Not: an ordinary video with black bars added arbitrarily; nor a trailer template abusing lens flares.
 
-## 辨识信号：每支片子挑 2–3 个
-| 信号 | 长什么样 | 适合的主题 |
+## Identifying signals: pick 2–3 per piece
+| Signal | What it looks like | Suitable topics |
 |---|---|---|
-| 宽银幕黑边 | 2.39:1，或者黑边在重拍时收紧 | 电影感、仪式 |
-| 胶片质感 | 颗粒、轻微光晕、暗角 | 年代、质感 |
-| 字卡节奏 | 黑场 → 一行字 → 黑场 | 预告、悬念 |
-| 慢推 | 镜头持续很慢地推近 | 紧张、重量 |
-| 衬线大字 | 宽字距的衬线体片名 | 史诗、经典 |
-| Saul Bass 式图形 | 剪纸般的平面图形和线条 | 图形片头、悬疑 |
-| 光与尘 | 光柱里的浮尘、漏光 | 氛围、揭示 |
-| 物件微距 | 一个物件的极近特写，浅景深 | 细节、线索 |
-| 手写或打字机字 | 打字机逐字打出的字幕 | 纪实、年代 |
-| 片尾字幕滚动 | 演职员表式的滚动字 | 致谢、结尾 |
-| 倒计时胶片头 | 老胶片的数字倒计时 | 复古、开始 |
+| Widescreen bars | 2.39:1, or bars tighten on downbeat | cinematic feel, ritual |
+| Film texture | grain, slight halo, vignette | era, texture |
+| Title-card rhythm | black → one line of type → black | trailer, suspense |
+| Slow push | Camera keeps pushing in slowly | tension, weight |
+| Large serif type | Wide-tracked serif title | epic, classic |
+| Saul Bass graphic | Paper-cut flat shapes and lines | graphic intro, suspense |
+| Light and dust | Floating dust in light shafts, light leaks | atmosphere, reveal |
+| Object macro | Extreme close-up of one object, shallow depth | detail, clue |
+| Handwritten or typewriter | Subtitles typed letter by letter | documentary, era |
+| End credits crawl | Credit-list style scrolling type | thanks, ending |
+| Countdown leader | Old film numeric countdown | retro, start |
 
-规则：
-- 每支挑 2–3 个，至少一个不在下面「最俗的版本」里。
-- 信号从主题里选，不按顺序全上。
+Rules:
+- Pick 2–3 per piece, at least one not in "the most cliché version" below.
+- Choose signals from the topic; don't use all in order.
 
-## 这个风格最俗的版本
-- 画面：橙青调色、黑边、镜头光晕、衬线片名从光里显影、一记 braam 之后黑场。
-- 声音：低频 boom、braam、上升的弦乐 riser、钢琴单音。
-- brief 的 style 一栏写明这支片子翻掉了哪几条，或者为什么刻意保留（比如用户要的就是经典版）。保留时，把力气花在构图、镜头、节奏或一个意外的记忆点上。
+## The most cliché version of this style
+- Picture: orange-teal grade, black bars, lens flare, serif title developing from light, a braam then black.
+- Sound: sub boom, braam, rising string riser, piano single notes.
+- The brief's style field states which were dropped for this piece, or why deliberately kept (e.g. user wants the classic version). When keeping, spend effort on composition, camera, rhythm, or one unexpected signature moment.
 
-## 适配
-- 用途：片头、预告片、品牌情绪片、Logo 落版、发布倒计时。
-- 内容：史诗、故事、历史、重大发布、游戏、纪念。
+## Fit
+- Purpose: intro, trailer, brand mood piece, logo end card, launch countdown.
+- Content: epic, story, history, major launch, game, commemoration.
 
-## 技术路线
-Canvas / DOM 排版 + 画面内容（图形、粒子、3D，看主题）+ WebGL 后期（暗角、轻微光晕、轻微色差）+ `--grain 6–10`。画幅：在 16:9 画面里加 2.39:1 的黑边（上下各约 12%），黑边可以在关键时刻动画（打开 / 收紧）。
+## Technical route
+Canvas / DOM typography + picture content (graphic, particles, 3D, by topic) + WebGL post (vignette, slight halo, slight chromatic aberration) + `--grain 6–10`. Aspect: add 2.39:1 bars to the 16:9 picture (~12% top and bottom); bars can animate (open / tighten) at key moments.
 
-## 材质与渲染
-- 色调：高光偏暖、阴影偏冷（橙青调色）或者单色调；对比度高，黑位压低。
-- 光：画面里的光有来源（窗、火、屏幕），可以有体积光（径向模糊的光束）。
-- 字卡：衬线大字，字距宽，居中或者偏左下（电影字幕位）；可以有极慢的放大（1.0 → 1.05，整个字卡持续时间）。
-- 镜头光晕最多一次，只在真的有强光源时。
+## Material and rendering
+- Grade: highlights warm, shadows cool (orange-teal) or monochrome; high contrast, black levels lowered.
+- Light: light in the picture has a source (window, fire, screen); volumetric light allowed (radially blurred beams).
+- Title card: large serif, wide tracking, centered or lower-left (film subtitle position); may have an extremely slow scale (1.0 → 1.05 over the card's whole duration).
+- Lens flare at most once, only with a real strong light source.
 
-## 配色
-下面的色值是示例，看思路，不要原样照抄。
-- 橙青：阴影 `#0E1A22` / 中间调 `#3A4A50` / 高光 `#F2C48D` / 字 `#F4EEE4`
-- 单色暖：`#0B0806` / `#5A4632` / `#E9D8BC`
-- 冷峻：`#05080C` / `#2B3A48` / `#C9D6E3` / 一点红 `#B3261E`
-- 推导：电影调色从主题来：橙青、单色暖、冷峻加一点红、黑白、褪色的柯达暖调都可以；字的颜色全片统一。橙青是最常见的那组。
+## Palette
+The values below are examples; read the idea, don't copy verbatim.
+- Orange-teal: shadow `#0E1A22` / midtone `#3A4A50` / highlight `#F2C48D` / type `#F4EEE4`
+- Monochrome warm: `#0B0806` / `#5A4632` / `#E9D8BC`
+- Cold: `#05080C` / `#2B3A48` / `#C9D6E3` / a touch of red `#B3261E`
+- Derivation: film grade comes from the topic: orange-teal, monochrome warm, cold plus a touch of red, black and white, faded Kodak warm all work; type color unified across the piece. Orange-teal is the most common set.
 
-## 字体
-衬线或宽字距的展示体：Cormorant Garamond、Cinzel（谨慎）、Playfair Display、Bodoni Moda、Big Shoulders（工业感）；中文用思源宋体 Heavy、方正类可商用宋体。
+## Type
+Serif or wide-tracked display: Cormorant Garamond, Cinzel (use cautiously), Playfair Display, Bodoni Moda, Big Shoulders (industrial); CJK Source Han Serif Heavy, commercially usable FangZao-style serif.
 
-## 运动
-- 慢：字卡的淡入 0.6–1.2 秒（这里允许淡入，但要配合缓慢的放大和光的变化）；镜头推进持续整段。
-- 撞击：一次大的 `impact` 配合黑场切换或者字卡砸出，全片 2–3 次。
-- 节奏：静（长镜头）→ 加速（切点变密）→ 撞击 → 字卡 → 黑场。
+## Motion
+- Slow: title card fade-in 0.6–1.2 s (fade allowed here, but paired with slow scale and light change); camera push lasts the whole segment.
+- Impact: one big `impact` paired with a black-cut switch or title card slam, 2–3 per piece.
+- Rhythm: still (long shot) → accelerate (cut points densen) → impact → title card → black.
 
-## 画面怎么活
-- 以静为主：长镜头的慢推本身就是运动。
-- 可以活的：光柱里的浮尘、雾的流动、片名上一道很慢的扫光、镜头光晕随推进缓慢变化。
+## How the picture stays alive
+- Still-dominant: the long shot's slow push is itself motion.
+- May stay alive: floating dust in light shafts, mist flow, a very slow sheen across the title, lens flare shifting slowly as it pushes in.
 
-## 镜头语法
-| 镜头运动 | 表达什么 | 适合哪类内容 |
+## Shot grammar
+| Camera movement | What it expresses | Suitable content |
 |---|---|---|
-| 极慢的推进 | 庄重、期待 | 开场、字卡 |
-| 从黑暗中拉焦出来 | 揭示 | 主体登场 |
-| 快速剪辑蒙太奇 | 能量上升 | 预告高潮 |
-| 黑边收紧 / 打开 | 情绪转折 | 高潮、结尾 |
+| Very slow push | Solemn, anticipation | opening, title card |
+| Pull focus out of darkness | reveal | subject entrance |
+| Fast-cut montage | energy rising | trailer climax |
+| Bars tighten / open | emotional turning point | climax, ending |
 
-## 声音调色板
-预告片声音：sub drone、低沉的 `boom`、braam（低音铜管感：多个低八度锯齿叠加 + 强滤波开合，可以用 `pad` 低音区 + `drive` 近似）、上升的 riser、撞击前的完全静音、钢琴单音（第 2 档 Salamander 采样效果最好）。
+## Sound palette
+Trailer sound: sub drone, low `boom`, braam (low brass feel: multiple low-octave saws stacked + strong filter sweep, approximated with `pad` low register + `drive`), rising riser, complete silence before impact, piano single notes (tier 2 Salamander sample best).
 
-律动与和声（举例，不止这些）：half-time 或无拍；小调、和声小调、三度关系的大三和弦（宏大揭示）、持续低音。曲线可以是吸气 → 爆发，也可以是累加（一路变厚直到片名出现）或抽空（全编制骤停，只剩一个钢琴音）。大空间（`S.space({ room: 0.9 })`），不侧链。
+Groove and harmony (examples, not limited to): half-time or no beat; minor, harmonic minor, major chords a third apart (grand reveal), sustained bass. Curve can be breath-in → burst, or accumulation (thickening until the title appears), or sudden depletion (whole ensemble stops suddenly, leaving one piano note). Large space (`S.space({ room: 0.9 })`), no sidechain.
 
-## 原生手法
-- 黑场 → 一个声音 → 一行字：适合开场。
-- 撞击时黑边猛地收紧，画面切到下一镜：适合高潮。
-- 片名从光里显影：适合落版（经典）。
-- Saul Bass 式的平面图形切开画面，片名卡在图形之间：适合图形片头。
+## Native techniques
+- Black → one sound → one line: suited to opening.
+- On impact, bars snap tight, picture cuts to next shot: suited to climax.
+- Title develops from light: suited to end card (classic).
+- Saul-Bass-style flat shapes cut the picture, title card sits between shapes: suited to graphic intro.
 
-## 变化空间
-- 结构：三幕字卡（过去 / 现在 / 未来）；一个问题贯穿全片，最后一行回答；倒计时到发布日期。
-- 开场：全黑中的一个声音；一束光扫过尘埃。
-- 结尾：片名定格，下面一行日期；黑场后一个尾音。
+## Variation space
+- Structure: three-act title cards (past / present / future); one question runs through the piece, last line answers; countdown to launch date.
+- Opening: one sound in total black; a beam sweeps across dust.
+- Ending: title locks, a date below; after black, a tail note.
 
-## 坑
-- 每一屏都在「史诗」，就没有史诗：要有静的段落。
-- 颗粒太重、画面太暗，手机上什么都看不清：在手机尺寸抽帧图里检查。
-- 滥用镜头光晕和慢动作。
+## Pitfalls
+- Every screen "epic" means no epic: there must be still passages.
+- Grain too heavy, picture too dark, nothing visible on mobile: check on mobile-size extracted frames.
+- Abuse of lens flares and slow motion.

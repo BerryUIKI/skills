@@ -1,122 +1,122 @@
-# 移轴微缩（tilt-shift-miniature）
+# Tilt-shift miniature (tilt-shift-miniature)
 
-> 从稍高的角度看一个缩小的世界，清晰范围落在正在发生的事上，周围的景物逐渐失焦。
-> 参照（只学语法）：移轴微缩摄影、实体沙盘、微缩布景的定格与延时影像。不照搬具体城市沙盘、摄影构图和模型资产。
+> A shrunken world viewed from a slightly high angle; the in-focus zone falls on what is happening, surroundings gradually going out of focus.
+> Reference (study grammar only): tilt-shift miniature photography, physical scale models, stop-motion and timelapse of miniature sets. Do not copy specific city models, photographic compositions, or model assets.
 
-## 本质 / 不是什么
+## What it is / What it is not
 
-- 本质：**用观察尺度、选择性焦点和动作节奏，让一个完整场景显得微小**。建筑、人物与道路的比例关系先成立，微缩感再来自高机位、有限的清晰范围和可观察的局部活动。
-- 不是：`soft-3d-toy` 的圆润黏土世界，也不是 `isometric-infographic` 的无透视图解。对象可以写实或简化，不能只给任意画面上下加模糊就算完成。
+- What it is: **observation scale, selective focus, and action rhythm make a complete scene look tiny**. Proportions among buildings, people, and roads hold first; the miniature feel then comes from the high camera, limited focus zone, and observable local activity.
+- What it is not: the rounded clay world of `soft-3d-toy`, nor the perspective-free diagram of `isometric-infographic`. Subjects may be realistic or simplified; you can't just add blur to the top and bottom of an arbitrary frame and call it done.
 
-## 辨识信号：每支片子挑 2–3 个
+## Telltale signals: pick 2–3 per film
 
-| 信号 | 长什么样 | 适合的主题 |
+| Signal | What it looks like | Suited themes |
 |---|---|---|
-| 俯斜观察 | 略高机位同时看见屋顶与立面 | 城市、园区、全局 |
-| 窄清晰区 | 当前事件清楚，前后景逐渐变软 | 注意力、局部故事 |
-| 微型活动 | 小人、车辆或器械沿有目的的路线行动 | 服务、交通、日常 |
-| 时间压缩 | 大动作略快，形成可读的往返或轮换 | 流程、建设、一天 |
-| 模型边缘 | 局部能看到底座、切口或布景边界 | 展示、方案、揭示 |
-| 比例参照 | 人、门、车等常识尺度互相校准 | 空间、基础设施 |
-| 焦点接力 | 清晰范围从一个事件移到另一个 | 多节点、讲解、连接 |
-| 微缩表面 | 墙面、树冠和路面细节有所简化 | 沙盘、品牌小世界 |
-| 低处掠过 | 镜头短暂贴近小人物或物件，再回到高处 | 个体与系统 |
-| 局部灯光循环 | 路灯、窗灯或信号灯沿真实逻辑变化 | 时间、运行、城市生活 |
+| High oblique view | A slightly high camera seeing both roofs and facades | City, campus, whole |
+| Narrow focus zone | Current event clear, foreground and background softening | Attention, local story |
+| Miniature activity | Tiny people, vehicles, or devices following purposeful routes | Service, traffic, everyday |
+| Time compression | Larger actions slightly fast, forming legible round trips or rotations | Process, construction, a day |
+| Model edge | Local view of base, cut edge, or set boundary | Showcase, proposal, reveal |
+| Scale reference | Common-sense sizes of people, doors, cars calibrated against each other | Space, infrastructure |
+| Focus relay | The focus zone moves from one event to the next | Multiple nodes, explanation, connection |
+| Miniature surface | Simplified detail on walls, tree crowns, road surfaces | Scale model, brand micro-world |
+| Low-altitude pass | Camera briefly nears tiny figures or objects, then returns high | Individual and system |
+| Local lighting loop | Street lamps, window lights, signals change by real logic | Time, operation, city life |
 
-规则：
+Rules:
 
-- 每支挑 2–3 个，至少一个不在下面「最俗的版本」里；信号从主题里选。
-- 焦点跟着正在讲的内容走，不强制横向清晰带。底座和延时是可选手法，微缩感不能只靠失焦。
+- Pick 2–3 per film, at least one not in "The most clichéd version" below; choose signals from the theme.
+- Focus follows what is being explained, no forced horizontal focus band. Base and timelapse are optional devices; the miniature feel can't rest on defocus alone.
 
-## 这个风格最俗的版本
+## The most clichéd version of this style
 
-- 画面：俯拍玩具小镇，满地糖果色小房子，车像蚂蚁一样绕圈，画面上下糊成两条带。
-- 声音：木琴循环配轻快口哨，每辆车经过都来一下可爱音效。
-- brief 的 style 一栏写明翻掉了哪几条，或者为什么保留经典版。可以选夜间设施、局部工作台或安静的自然场景。
+- Frame: top-down toy town, candy-colored little houses everywhere, cars circling like ants, top and bottom of the frame blurred into two bands.
+- Sound: xylophone loop with a light whistle, a cute sound effect every time a car passes.
+- In the brief's style field, state which clichés are broken, or why the classic version is kept. Night facilities, a local workbench, or a quiet natural scene are options.
 
-## 适配
+## Fit
 
-- 用途：服务流程讲解、园区与城市概览、品牌故事、产品使用场景、循环展示。
-- 内容：局部行动如何组成整体、一天的变化、空间组织、运行中的小系统。
-- 不适合：密集 UI 操作、细小文字说明，或要求工程比例与视距精确测量的展示。
+- Uses: service-process explainers, campus and city overviews, brand stories, product use scenarios, looping showcase.
+- Content: how local actions form a whole, a day's change, spatial organization, small systems in operation.
+- Not suited to: dense UI operations, fine text labels, or display requiring engineering-accurate proportions and sightlines.
 
-## 技术路线
+## Technical approach
 
-- **三维布景**：Three.js 可组织低复杂度场景、相机、灯光与景深；建模先考虑比例参照和活动路线，再增加细节。
-- **景深**：可探索基于深度的后期处理；真要表现倾斜焦平面时，再研究相应着色方案。普通景深配合高机位也能形成微缩感，不把上下模糊遮罩当成完整光学模拟。
-- **分层近似**：固定机位可用 Canvas 或 PixiJS 分开前、中、后景，分别控制清晰程度。局限要明确：镜头大幅绕行时，平面近似容易暴露。
-- 车辆、灯光与焦点位置都按时间独立还原，布景随机分布固定种子。`--dpr` 先保清晰区细节；时间压缩的运动适量用 `--subframes`，逐格版本则减少；`--grain` 通常关闭。
+- **3D set**: Three.js can organize a low-complexity scene, camera, lights, and depth of field; modeling starts with scale references and activity routes, then adds detail.
+- **Depth of field**: explore depth-based post-processing; when an actual tilted focal plane is wanted, study the corresponding shading scheme. Ordinary DOF with a high camera can form the miniature feel too; don't treat top/bottom blur masks as a full optical simulation.
+- **Layered approximation**: a locked-off camera may use Canvas or PixiJS to split front, middle, and back, controlling sharpness separately. State the limits clearly: on large camera orbits, flat approximations show through easily.
+- Vehicles, lights, and focus position restore independently by time; set distribution randomness fixed seed. `--dpr` first preserves detail in the focus zone; time-compressed motion uses `--subframes` moderately, stepped versions fewer; `--grain` usually off.
 
-以上是可选方向，不要求真实镜头模型或物理交通模拟。
+These are optional directions; no real lens model or physical traffic simulation is required.
 
-## 材质与渲染
+## Material and rendering
 
-- 视觉依据：微缩摄影会同时给出尺度线索与有限景深；实体沙盘还会简化材质和细节。先决定拍的是「像模型的世界」还是「确实有底座的模型」。
-- 人、门、路宽和车尺寸保持一致。植被可以简化，但树不能无意中比楼层还小，路面纹理也不能像巨大的砂砾。
-- 主体附近有接触阴影，楼体有立面明暗；材料可以哑光，但不把全部对象做成同一种软塑料。
-- 景深按对象距离连续变化，清晰区边缘不出现硬带；高物体穿过焦区时，应有合理的局部清晰变化。
-- 远景保留大轮廓，不能糊到空间关系消失。字幕与图例属于画外说明时保持清晰，不能随场景一起失焦。
+- Visual basis: miniature photography gives scale cues and limited depth of field at once; physical models also simplify materials and detail. First decide whether you're shooting "a world that looks like a model" or "a model with an actual base."
+- Keep people, doors, road width, and vehicle size consistent. Vegetation may simplify, but a tree mustn't accidentally be smaller than a floor, nor road texture like giant gravel.
+- Contact shadow near the subject, facade shading on buildings; materials may be matte, but don't turn every object into the same soft plastic.
+- DOF changes continuously with object distance; no hard band at the focus-zone edge; a tall object crossing the focal zone should show reasonable local sharpness change.
+- The distance keeps big outlines; don't blur until spatial relationships vanish. Subtitles and legends, as off-screen explanation, stay clear and don't defocus along with the scene.
 
-## 配色
+## Color palette
 
-下面的色值是示例，看思路，不要原样照抄。
+The values below are examples; follow the idea, don't copy them verbatim.
 
-- 日光街区：环境 `#DCE5DD` / 建筑 `#B97B59` / 植被 `#637C5D` / 焦点 `#D7B44B`。
-- 夜间设施：环境 `#233843` / 主体 `#718C91` / 灯光 `#E4B96B`。
-- 素色沙盘：环境 `#E7E1D4` / 主体 `#B9B6A8` / 强调 `#B95743`。
-- 推导：先按场景分配环境、建筑和活动物体的色组，再用品牌色标当前重点。避免所有小物件都高饱和；明暗和焦点应比颜色更先引导视线。
+- Sunlit block: environment `#DCE5DD` / building `#B97B59` / vegetation `#637C5D` / focus `#D7B44B`.
+- Night facility: environment `#233843` / subject `#718C91` / light `#E4B96B`.
+- Plain model: environment `#E7E1D4` / subject `#B9B6A8` / accent `#B95743`.
+- Derivation: assign color groups to environment, building, and moving objects by scene first, then mark the current focus with the brand color. Avoid every small prop being highly saturated; lightness and focus should guide the eye before color.
 
-## 字体
+## Typography
 
-英文可用 Manrope、Public Sans，中文用思源黑体，自托管 OFL 字体。主要说明放在画面留白或固定字幕区，场内路牌只保留确需阅读的短字。标题比场内标签大两档左右，别把整篇说明塞进沙盘标牌。
+English may use Manrope, Public Sans; for Chinese, Source Han Sans, self-hosted OFL fonts. Main captions go in frame whitespace or a fixed subtitle area; in-scene signs keep only short words truly needing reading. Titles about two sizes larger than in-scene labels; don't stuff the whole explanation onto model placards.
 
-## 运动
+## Motion
 
-- 小物体的运动有目的地、转弯和停靠；节奏可以略快，但沿路滑行的车不能穿楼，人物不能漂浮越过台阶。
-- 选择延时、正常速度或逐格作为主要节奏。焦点与镜头尽量平稳，避免三种速度同时互相争抢。
-- 进场可从局部活动拉远，或先见底座再进入场景；离场可沿路线移到下一个区域，不必每次旋转整座小镇。
+- Small objects have destinations, turns, and stops; rhythm may be slightly fast, but sliding cars don't pass through buildings, and people don't float over steps.
+- Pick timelapse, normal speed, or stop-motion as the main rhythm. Keep focus and camera steady; avoid three speeds competing at once.
+- Entry may pull back from local activity, or show the base before entering the scene; exit may move along the route to the next area, no need to rotate the whole town each time.
 
-## 画面怎么活
+## How the frame stays alive
 
-- 一两辆车按不同周期经过，一辆停靠后再出发；周期与线路有差别，避免同步绕圈。
-- 小范围内有开门、灯亮或机构往复，动作只占场景的一小部分。
-- 自然题材可让树冠轻微摆动或水面细波经过；建筑、地面与远处模型保持稳定。
+- One or two vehicles pass on different cycles, one stopping then departing; periods and routes differ, avoiding synchronized circling.
+- Within a small range, doors open, lights turn on, or mechanisms repeat; action occupies only a small part of the scene.
+- Natural subjects may let crowns sway slightly or fine water ripples pass; buildings, ground, and distant models stay stable.
 
-## 镜头语法
+## Camera grammar
 
-| 镜头运动 | 表达什么 | 适合哪类内容 |
+| Camera move | What it expresses | Suited content |
 |---|---|---|
-| 高位固定，局部活动 | 观察一个运行系统 | 城市、服务、循环 |
-| 缓慢横移，焦点随事件交接 | 空间上的连续过程 | 物流、流程、线路 |
-| 从低处拉到俯斜全景 | 个体与整体的关系 | 品牌、设施、故事 |
-| 同机位改变焦点 | 相邻事件之间的联系 | 对比、因果、讲解 |
+| High locked-off, local activity | Observing a running system | City, service, loop |
+| Slow pan, focus handing off with events | Continuous spatial process | Logistics, process, route |
+| Pull from low to high oblique wide | Individual and whole relationship | Brand, facility, story |
+| Same camera, focus changes | Connection between adjacent events | Comparison, causation, explanation |
 
-## 声音调色板
+## Sound palette
 
-第 1 档可用轻打击、柔和贝斯、短拨弦与低密度环境噪声。需要车辆、街道或工坊的真实声景时，用第 2 档 Tone.js 配合授权采样；远处声更轻、更少高频，近处事件才突出。时间压缩无需把所有拟音一并加速变尖；口播出现时保留最少的定位声。
+Tier 1 may use light percussion, soft bass, short plucks, and low-density ambient noise. When real vehicle, street, or workshop soundscapes are needed, use Tier 2 Tone.js with licensed samples; distant sound is lighter with less high end, near events stand out. Time compression needn't speed every foley into a squeak; under voiceover keep only the minimal positional sound.
 
-律动与和声（举例，不止这些）：轻快而稳定的循环、夜间稀疏电子节拍，或没有明显鼓点的日常氛围。微缩可以严谨、安静或繁忙，不必一直卖萌。
+Groove and harmony (examples only, not exhaustive): a brisk steady loop, sparse nighttime electronic beat, or everyday ambience with no obvious drum. Miniature may be rigorous, quiet, or busy; it doesn't have to stay cute.
 
-## 原生手法
+## Native moves
 
-- 从真实尺度的局部拉远，露出微缩全貌：适合尺度揭示（经典）。
-- 焦点沿一条路线接力，所到之处才变清楚：适合流程和空间讲解。
-- 镜头越过模型边缘，从场景内部转到工作台：适合方案、制作与幕后。
-- 同一机位压缩时间，让灯光或活动完成一次轮换：适合一天、运行和变化。
-- 局部设施抬起露出下面一层，活动路线继续对应：适合基础设施和服务原理。
+- Pull back from a real-scale local to reveal the miniature whole: suited to scale reveal (classic).
+- Focus relays along a route, turning clear only where it arrives: suited to process and spatial explanation.
+- Camera passes the model edge, moving from inside the scene to the workbench: suited to proposals, making, and backstage.
+- Same camera compresses time so lighting or activity completes one rotation: suited to a day, operation, and change.
+- A local facility lifts to reveal the layer below, activity routes continuing to match: suited to infrastructure and service principles.
 
-## 变化空间
+## Room to vary
 
-- 结构：跟随一次运送；观察一个地点的不同时段；在几个相邻区域之间交接重点。
-- 开场：清晰区里只有一个活动物体；先见模型切口；从近似正常尺度的局部开始。
-- 结尾：回到整体并留下少量活动；焦点停在最终目的地；沿路线接回最初的事件。
+- Structure: follow one delivery; observe one location at different times; hand off focus between several adjacent areas.
+- Opening: one active object in the focus zone; a model cut edge first; start at a part near normal scale.
+- Ending: return to the whole with a little activity left; focus rests on the final destination; the route loops back to the opening event.
 
-## 坑
+## Pitfalls
 
-- 只有上下模糊，场景仍像普通游戏画面：检查机位、尺度参照与运动节奏。
-- 景深糊掉正在讲的对象：焦点先服从叙事，再追求摄影感。
-- 模型处处圆润变成软萌玩具：保留建筑硬边与材料区别。
-- 小人和车辆同步运动：错开起点、停留与周期，但保持确定性。
-- 过快的镜头加过窄清晰区让人眩晕：减少镜头位移，给焦点交接留时间。
-- 模糊跨越前后物体产生亮边：检查遮挡边缘，必要时分层处理。
-- 场内标签小到看不见：把必要说明移到画外阅读区。
+- Only top and bottom blur, scene still like an ordinary game frame: check camera, scale reference, and motion rhythm.
+- DOF blurring the subject being explained: focus serves the narrative first, photographic feel second.
+- Model everywhere rounded into a soft toy: keep building hard edges and material distinctions.
+- Tiny people and vehicles moving in sync: stagger starts, stops, and cycles, but keep determinism.
+- Too fast a camera plus too narrow a focus zone makes viewers dizzy: reduce camera movement, leave time for focus handoff.
+- Blur crossing foreground and background objects producing bright edges: check occlusion edges, layer if needed.
+- In-scene labels too small to see: move necessary explanation to the off-screen reading area.

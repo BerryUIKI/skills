@@ -1,124 +1,124 @@
-# 橡皮管动画（rubber-hose）
+# Rubber-hose animation (rubber-hose)
 
-> 四肢像柔软的管子一样弯曲，角色先蓄力再弹出去，连身边的器物也会跟着节奏做出反应。
-> 参照（只学语法）：早期橡皮管动画、无明显肘膝的曲线角色、音乐驱动的拟人表演。不照搬经典卡通角色、轮廓组合、标志性道具或旋律。
+> Limbs bend like soft hoses; the character winds up then springs out, and even the objects around it react to the rhythm.
+> Reference (study grammar only): early rubber-hose animation, curved characters without elbows or knees, music-driven anthropomorphic performance. Do not copy classic cartoon characters, outline combinations, signature props, or melodies.
 
-## 本质 / 不是什么
+## What it is / What it is not
 
-- 本质：**用连续曲线和夸张的蓄力、挤压、伸展完成表演**。角色可以暂时违背解剖，但重心、接触点与动作因果仍然清楚；肢体弯得越自由，落点越要准确。
-- 不是：`comic-pop` 的静态分格冲击，也不是 `soft-3d-toy` 的柔软三维材质。这里的弹性来自二维轮廓与姿态设计，旧胶片噪点只是可选表面。
+- What it is: **performance built from continuous curves and exaggerated anticipation, squash, and stretch**. The character may briefly defy anatomy, but weight, contact points, and action causation stay clear; the freer the limb bends, the more accurate the landing must be.
+- What it is not: the static panel impact of `comic-pop`, nor the soft 3D material of `soft-3d-toy`. The elasticity here comes from 2D outline and pose design; old-film grain is only an optional surface.
 
-## 辨识信号：每支片子挑 2–3 个
+## Telltale signals: pick 2–3 per film
 
-| 信号 | 长什么样 | 适合的主题 |
+| Signal | What it looks like | Suited themes |
 |---|---|---|
-| 无肘膝曲肢 | 手臂与腿像弯管，转弯连续顺滑 | 角色、轻喜剧、动作 |
-| 挤压与伸展 | 身体压低再拉长，重量感仍在 | 蓄力、跳跃、反应 |
-| 提前反向动作 | 往右走前先往左压，观众预感下一步 | 期待、惊喜、因果 |
-| 圆弧运动 | 手脚沿大而清楚的弧线移动 | 舞蹈、工作、表演 |
-| 器物拟人 | 水壶、工具或字母临时长出表情和动作 | 品牌、功能、故事 |
-| 节奏性步态 | 走路的落脚、摆臂和身体起伏互相配合 | 旅程、循环、行进 |
-| 延迟跟随 | 手套、耳朵或配件在主体停住后再落位 | 重量、余韵、幽默 |
-| 简洁面部形变 | 眼口的大小和位置表达明确情绪 | 反应、情感、短叙事 |
-| 弯管传力 | 一个动作沿身体或连接物传到另一端 | 协作、连锁、功能 |
-| 舞台式留白 | 单纯背景衬托清楚的动作剪影 | 角色介绍、Logo、表演 |
+| Elbow/knee-free curved limbs | Arms and legs bend like flexible tubes, turns continuous and smooth | Character, light comedy, action |
+| Squash and stretch | Body compresses then elongates, weight retained | Anticipation, jump, reaction |
+| Anticipation in reverse | Press left before walking right, so the audience senses the next move | Anticipation, surprise, causation |
+| Arc movement | Hands and feet travel along large, clear arcs | Dance, work, performance |
+| Anthropomorphic objects | A kettle, tool, or letter temporarily grows an expression and action | Brand, function, story |
+| Rhythmic gait | Footfall, arm swing, and body bob coordinate with each other | Journey, loop, march |
+| Delayed follow-through | Gloves, ears, or accessories settle after the body stops | Weight, afterglow, humor |
+| Simple facial deformation | Eye and mouth size and position express a clear emotion | Reaction, feeling, short narrative |
+| Force through a bendy tube | One action transmits along the body or connector to the other end | Cooperation, chain, function |
+| Stage-like blank space | Plain background sets off a clear action silhouette | Character intro, logo, performance |
 
-规则：
+Rules:
 
-- 每支挑 2–3 个，至少一个不在下面「最俗的版本」里；信号从主题里选。
-- 白手套、缺角眼和黑白画面都不是必选项。先把角色轮廓与动作做成自己的，再考虑时代装饰。
+- Pick 2–3 per film, at least one not in "The most clichéd version" below; choose signals from the theme.
+- White gloves, pie-cut eyes, and black-and-white imagery are not mandatory. First make the character outline and action your own, then consider period decoration.
 
-## 这个风格最俗的版本
+## The most clichéd version of this style
 
-- 画面：黑白圆头角色戴白手套，在胶片划痕里左右摇摆，最后跳进圆形收幕。
-- 声音：旧爵士乐从头到底，脚步、眨眼、挥手都紧贴一个乐器音符。
-- brief 的 style 一栏写明翻掉了哪几条，或者为什么保留经典版。可以用现代配色、器物主角或克制的单次反应。
+- Frame: black-and-white round-headed character in white gloves swaying left and right among film scratches, finally jumping into a circular curtain.
+- Sound: old jazz start to finish, every step, blink, and wave locked to a single instrument note.
+- In the brief's style field, state which clichés are broken, or why the classic version is kept. Modern color, object protagonists, or a restrained single reaction all work.
 
-## 适配
+## Fit
 
-- 用途：吉祥物与品牌宣传、轻喜剧功能讲解、Logo 演绎、音乐卡点、循环。
-- 内容：有明确欲望或任务的角色、能看见原因和结果的小动作、器物之间的合作。
-- 不适合：严肃事故复盘、真实人体运动教学，或全靠复杂对白和微妙面部表演推进的内容。
+- Uses: mascot and brand promotion, light-comedy functional explainers, logo interpretation, music beat-cuts, loops.
+- Content: characters with a clear desire or task, small actions with visible cause and effect, cooperation among objects.
+- Not suited to: serious incident retrospectives, real human-motion teaching, or content driven entirely by complex dialogue and subtle facial performance.
 
-## 技术路线
+## Technical approach
 
-- **轮廓与肢体**：SVG 或 Canvas 适合连续曲线、封闭形状与粗细统一的描边。Paper.js 可辅助曲线变形和形状处理，肢体的弯曲方向仍按姿态设计。
-- **角色组织**：可以探索简单骨架、控制曲线或关键轮廓插值；PixiJS 适合多层角色与纹理。不要让默认骨骼硬折角破坏橡皮管轮廓。
-- **表演与同步**：动作关键点从本片时间表取值，声音也读同一组动作落点；曲线插值库只是辅助，不采用无法乱序还原的实时弹簧状态。
-- 任意时刻能独立还原挤压、伸展、接触与配件滞后。旧片纹理若使用则固定种子；`--subframes` 从轻，先检查快速姿态是否糊掉；`--dpr` 保描边，`--grain` 可关闭。
+- **Outline and limbs**: SVG or Canvas suit continuous curves, closed shapes, and uniform-weight strokes. Paper.js assists curve deformation and shape handling; limb bend direction is still designed by pose.
+- **Character organization**: explore simple skeletons, control curves, or key-outline interpolation; PixiJS suits layered characters and textures. Don't let default bones produce hard angles that break the hose outline.
+- **Performance and sync**: action keyframes are taken from this film's timeline, and the audio reads the same set of action landings; curve interpolation libraries are only an aid: no real-time spring state that can't be restored out of order.
+- Squash, stretch, contact, and accessory lag must be independently recoverable at any time. If vintage film texture is used, fix its seed; start `--subframes` light and check first whether fast poses smear; `--dpr` preserves strokes, `--grain` may be off.
 
-以上是候选方向，不规定角色骨架、弹性公式和动画引擎。
+These are candidate directions; they do not prescribe character skeleton, spring formulas, or animation engine.
 
-## 材质与渲染
+## Material and rendering
 
-- 制作依据：二维墨线包住平整色块，形体能伸缩，但轮廓始终简明。先看黑色剪影能否说明动作，再加五官与装饰。
-- 挤压时身体变宽，伸展时适当变窄，保留近似体量；不能只拉长一根轴，让角色像被缩放工具扯坏。
-- 手脚接触地面或物件时短暂锁住，身体继续蓄力；离开接触点后再恢复自由曲线。
-- 四肢交叉时明确遮挡，手套、鞋或其他端部形状帮助认清方向；这些端部可以原创，不必复刻经典组合。
-- 背景也可拟人，但线条、填色和阴影层级与角色相容。胶片颗粒若存在，强度不能遮住表情，划痕不能每帧换位置抢戏。
+- Craft basis: a 2D ink line encloses flat color; the body can stretch, but the outline stays simple. First see whether a black silhouette tells the action, then add features and decoration.
+- On squash the body widens, on stretch it narrows appropriately, preserving approximate volume; don't pull one axis only, leaving the character torn by a scaling tool.
+- Hands and feet briefly lock on contact with ground or object while the body keeps winding up; free curves return after leaving the contact point.
+- When limbs cross, occlusion is clear; gloves, shoes, or other end shapes help identify direction; these ends may be original, not copied from classic combinations.
+- The background may be anthropomorphic too, but its linework, fills, and shadow levels stay compatible with the character. If film grain exists, its strength must not cover expressions; scratches mustn't relocate every frame and steal the show.
 
-## 配色
+## Color palette
 
-下面的色值是示例，看思路，不要原样照抄。
+The values below are examples; follow the idea, don't copy them verbatim.
 
-- 墨色与暖纸：底 `#EDE3CF` / 主体 `#292725` / 强调 `#BE684E`。
-- 奶油与深绿：底 `#F0DFC0` / 主体 `#42685B` / 配件 `#CE8B45` / 线 `#2B3530`。
-- 淡蓝与砖红：底 `#CEDFE1` / 主体 `#AA554B` / 辅助 `#E9C87D` / 线 `#303039`。
-- 推导：角色用少数大色块，深色轮廓与背景分离；品牌色可以落在身体或道具上。黑白成立，有限彩色也成立，不能靠棕黄滤镜决定年代感。
+- Ink and warm paper: background `#EDE3CF` / subject `#292725` / accent `#BE684E`.
+- Cream and deep green: background `#F0DFC0` / subject `#42685B` / accessory `#CE8B45` / line `#2B3530`.
+- Pale blue and brick red: background `#CEDFE1` / subject `#AA554B` / secondary `#E9C87D` / line `#303039`.
+- Derivation: the character uses a few large color blocks; dark outline separates it from the background; the brand color may land on body or prop. Black and white works, as does limited color; don't rely on a brown-yellow filter for period feel.
 
-## 字体
+## Typography
 
-英文展示可选 Archivo Black、Bowlby One SC，辅助用 DM Sans；中文用思源黑体，自托管 OFL 字体。展示字可随情绪轻微弯曲，但长句保持正常字形。文字拟人时先保证读得出，再做四肢与表情。
+English display may use Archivo Black, Bowlby One SC; supporting text in DM Sans; for Chinese, Source Han Sans, self-hosted OFL fonts. Display lettering may bend slightly with emotion, but long sentences keep normal forms. When text is anthropomorphized, legibility comes first, then limbs and expression.
 
-## 运动
+## Motion
 
-- 动作通常先有准备，再快速发力，最后带少量过冲和跟随；停顿是喜剧节奏的一部分。
-- 身体走圆弧，四肢呈连续弯曲；允许极端伸展作为瞬间强调，但必须落回可辨认的姿态。
-- 一组动作围绕一个明确目的展开。进场可探头、被拉入或大步跨入；离场也需要原因，不能所有对象无缘无故弹走。
+- An action usually starts with preparation, then fast force, ending with a little overshoot and follow-through; the pause is part of comedy timing.
+- The body travels arcs; limbs stay continuously curved; extreme stretch is allowed as a momentary emphasis, but must return to a recognizable pose.
+- A group of actions revolves around one clear purpose. Entry may be a peek, a pull-in, or a big step in; exit also needs a reason; not every object springs away for no cause.
 
-## 画面怎么活
+## How the frame stays alive
 
-- 角色等待时轻轻换重心、脚尖敲一下或看向目标，动作之间有安静间隔。
-- 配件在主体停下后做一次小幅余摆，逐渐停稳，不永远振荡。
-- 拟人器物可偶尔回应主角，例如盖子抬一下；背景不与主角一起全屏律动。
+- While waiting, the character shifts weight slightly, taps a toe, or looks at the target; quiet intervals between actions.
+- Accessories give one small after-swing after the body stops, settling gradually, not oscillating forever.
+- An anthropomorphic object may occasionally answer the protagonist, e.g., a lid lifting; the background doesn't groove across the whole screen along with the protagonist.
 
-## 镜头语法
+## Camera grammar
 
-| 镜头运动 | 表达什么 | 适合哪类内容 |
+| Camera move | What it expresses | Suited content |
 |---|---|---|
-| 固定舞台式全身景 | 看清准备、动作与结果 | 喜剧、功能、循环 |
-| 随角色横移 | 持续的任务或行进 | 旅程、品牌故事 |
-| 动作停下后小幅推近 | 强调反应 | 表情、惊喜、结论 |
-| 拉远露出牵动角色的另一端 | 补出动作原因 | 连锁、协作、反转 |
+| Locked stage-style full-body shot | Read anticipation, action, and result | Comedy, function, loop |
+| Pan with the character | Ongoing task or march | Journey, brand story |
+| Small push-in after the action stops | Emphasize reaction | Expression, surprise, conclusion |
+| Pull back to reveal the other end tugging the character | Fill in the action's cause | Chain, collaboration, reversal |
 
-## 声音调色板
+## Sound palette
 
-第 1 档可用拨弦、木质打击、圆润贝斯、短滑音和噪声动作音。需要真实簧管、铜管、班卓或刷鼓时，用第 2 档 Tone.js 配合授权采样。音乐可回应关键动作，但只挑准备、触地和意外等少数点，留出无声反应；有口播时避免密集滑音抢字头。
+Tier 1 may use plucks, wooden percussion, round bass, short slides, and noise action sounds. When real reeds, brass, banjo, or brushed drums are needed, use Tier 2 Tone.js with licensed samples. Music may answer key actions, but pick only a few points: anticipation, landing, surprise; leaving silent reactions; with voiceover, avoid dense slides clashing with opening words.
 
-律动与和声（举例，不止这些）：轻快摇摆、带空拍的切分，或现代简洁的弹性节奏。慢动作喜剧也可用稀疏低音，不把拟人动画统一写成忙碌爵士。
+Groove and harmony (examples only, not exhaustive): light swing, syncopation with rests, or a modern simple elastic rhythm; slow-motion comedy may use sparse bass; don't write anthropomorphic animation uniformly as busy jazz.
 
-## 原生手法
+## Native moves
 
-- 先压低身体，再拉成长弧跳向目标：适合蓄力与行动（经典）。
-- 手臂伸长牵动远处物体，拉远才看见另一端：适合连接、服务和喜剧揭示。
-- 一个碰撞沿身体传到配件，再引起下一件器物反应：适合连锁与协作。
-- 字母暂时弯曲参与动作，落位后恢复可读标题：适合 Logo 和短标题。
-- 角色身体短暂成为门、桥或工具，完成任务再恢复：适合功能隐喻，先确保用途容易理解。
+- First lower the body, then elongate into an arc and leap toward the target: suited to anticipation and action (classic).
+- An arm extends to tug a distant object, only visible when the camera pulls back: suited to connection, service, and comic reveal.
+- One collision travels along the body to an accessory, triggering the next object's reaction: suited to chain and collaboration.
+- A letter temporarily bends into the action, then settles into a readable title: suited to logos and short titles.
+- The character's body briefly becomes a door, bridge, or tool, restoring itself after the task: suited to functional metaphors, provided the use is easy to grasp first.
 
-## 变化空间
+## Room to vary
 
-- 结构：围绕一个小任务反复尝试；动作在几个器物间传递；一个角色与同一物件产生不同反应。
-- 开场：角色已被某物牵住；先见一个夸张准备姿态；普通器物突然做出很小的回应。
-- 结尾：任务完成后停一下再给反应；道具恢复原状、角色离开；动作自然返回最初的准备姿态。
+- Structure: repeated attempts around one small task; action passes among several objects; one character gets different reactions from the same object.
+- Opening: the character is already tugged by something; first see an exaggerated preparatory pose; an ordinary object gives a very small, sudden response.
+- Ending: after the task, a pause before the reaction; prop restores, character leaves; action returns naturally to the initial preparatory pose.
 
-## 坑
+## Pitfalls
 
-- 只有弹簧缩放，没有表演：补上目的、准备、接触和结果。
-- 管状四肢出现硬折角：调整曲线连续性，让肢体从肩胯自然接出。
-- 脚底一直滑：落脚阶段锁住接触，身体重心从上方经过。
-- 所有东西不停上下弹：一次突出一个动作，其余对象保持参照。
-- 极端伸展后体积暴涨：同时调整宽度与轮廓，检查剪影。
-- 音乐逐帧打点让人疲劳：只保留有因果作用的声画同步。
-- 用熟悉的眼睛、手套、头形拼出近似经典角色：重做轮廓与配件组合，建立原创主体。
-- 蓄力切到腾空时突然变形：衔接处同时检查身体宽高、旋转与手脚位置，不能只让重心轨迹连续。
-- 手明明抓住器物，缩小后却看成身体的一部分：拉开接触手、配件与主体的轮廓，近景和手机尺寸都要能认出接触关系。
+- Only spring scaling, no performance: add purpose, anticipation, contact, and result.
+- Hard corners on tube limbs: adjust curve continuity so limbs emerge naturally from shoulder and hip.
+- Feet sliding throughout: lock contact during the footfall phase, body weight passing over the top.
+- Everything bounces up and down nonstop: one action stands out at a time, the rest stay as reference.
+- Volume swelling after extreme stretch: adjust width and outline together, check the silhouette.
+- Music marked frame by frame tires the ear: keep only sound-image sync with causal purpose.
+- Approximating a classic character from familiar eyes, gloves, head shape: redo the outline and accessory combination to build an original subject.
+- Sudden deformation when cutting from anticipation to airborne: at the joint check body width and height, rotation, and hand/foot position together; weight trajectory alone isn't enough.
+- Hand clearly gripping an object that, at small size, reads as part of the body: separate the outline of gripping hand, accessory, and subject; the contact relationship must read in close-up and on mobile.

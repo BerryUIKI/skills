@@ -1,93 +1,93 @@
-# 粗野动态排版（kinetic-brutalist）
+# Kinetic Brutalist Typography (kinetic-brutalist)
 
-> 字就是画面：巨字出血、硬切、高对比、节奏狠，像一张不断被撕掉重贴的海报。
-> 参照（只学语法）：Bloomberg Businessweek 封面时期的编辑设计、新粗野主义网页、音乐节海报的大字排版、Saul Bass 之后的强节奏片头。不照搬具体封面和字体文件。
+> Type is the picture itself: oversized type bleeding off-frame, hard cuts, high contrast, hard-hitting rhythm, like a poster repeatedly torn off and reattached.
+> References (learn the grammar only): editorial design from the Bloomberg Businessweek cover era, neo-brutalist web pages, big-type festival posters, strong-rhythm opening titles after Saul Bass. Do not copy specific covers or font files.
 
-## 本质 / 不是什么
-- 本质：**尺寸极端**（一个词占满甚至溢出画面）、**切换极快**（半拍一换）、**对比极高**（黑白加一个刺眼的色）；版式故意「不舒服」，但每一帧都是设计过的。
-- 不是：杂乱无章的随机排版；也不是到处弹跳的模板歌词视频。
+## Essence / What It Is Not
+- Essence: **extreme size** (one word filling or even overflowing the frame), **extremely fast switching** (switch every half beat), **extremely high contrast** (black and white plus one glaring color); the layout is deliberately "uncomfortable", but every frame is designed.
+- Not: chaotic random layout; nor a template lyric video bouncing everywhere.
 
-## 辨识信号：每支片子挑 2–3 个
-| 信号 | 长什么样 | 适合的主题 |
+## Recognition Signals: Pick 2–3 per Piece
+| Signal | What It Looks Like | Suited Themes |
 |---|---|---|
-| 出血巨字 | 一个词大到被画面边缘裁掉 | 口号、态度 |
-| 反色叠加 | 字扫过的地方颜色反转（difference） | 对错、前后、反差 |
-| 描边字和实心字交替 | 同一个词空心、实心来回换 | 节奏、重复 |
-| 粗结构条和粗框 | 黑条、粗下划线、粗边框切分画面 | 编辑感、强调 |
-| 字被切开错位 | 一个词被切成两半，错开再合上 | 打破、重塑 |
-| 一词一屏的硬切 | 半拍换一个词，没有过渡 | 快节奏卡点 |
-| 重复铺满 | 同一个词排满一整屏 | 洗脑、强调、群体 |
-| 拉伸变形的字 | 字被横向拉宽或压成一条 | 张力、速度 |
-| 原始网页元素 | 系统字体、链接蓝、光标、未加样式的按钮 | 互联网、开发者、反设计 |
-| 警示条纹和封条 | 黄黑斜纹、封箱胶带横过画面 | 警告、施工、禁止 |
+| Bleeding giant type | One word so large it is cropped by the frame edge | Slogan, attitude |
+| Inverted overlay | Color inverts where the type sweeps past (difference) | Right/wrong, front/back, contrast |
+| Outline and solid alternating | Same word hollow and solid swapping back and forth | Rhythm, repetition |
+| Bold structural bars and frames | Black bars, thick underlines, thick borders slicing the frame | Editorial feel, emphasis |
+| Type sliced and offset | One word cut in two, offset then closed | Breaking, reshaping |
+| One-word-per-screen hard cut | One word per half beat, no transition | Fast beat sync |
+| Repeat tiling | The same word filling a whole screen | Earworm, emphasis, group |
+| Stretched type | Type widened horizontally or squashed into a bar | Tension, speed |
+| Raw web elements | System font, link blue, cursor, unstyled buttons | Internet, developer, anti-design |
+| Warning stripes and tape | Yellow-black diagonal stripes, packing tape across the frame | Warning, construction, prohibition |
 
-规则：
-- 每支挑 2–3 个，至少一个不在下面「最俗的版本」里。
-- 信号从主题里选，不按顺序全上。
+Rules:
+- Pick 2–3 per piece, at least one of which does not appear in the "most cliché version" below.
+- Select signals from the theme; do not use them all in order.
 
-## 这个风格最俗的版本
-- 画面：黑底白字或荧光黄，Anton / Bebas 全大写，每拍一个词，每个重拍反色闪一下，结尾一个巨大的句号。
-- 声音：每个词落地一记 hit，trap 滚奏的 hi-hat。
-- brief 的 style 一栏写明这支片子翻掉了哪几条，或者为什么刻意保留（比如用户要的就是经典版）。保留时，把力气花在构图、镜头、节奏或一个意外的记忆点上。
+## The Most Cliché Version of This Style
+- Visuals: white type on black or neon yellow, Anton / Bebas all uppercase, one word per beat, inverted flash on every downbeat, a giant period at the end.
+- Sound: one hit on each word landing, trap roll hi-hats.
+- In the brief's style field, state which clichés this piece breaks down, or why it deliberately keeps them (e.g., the user explicitly wants the classic version). When keeping them, spend the effort on composition, camera, pacing, or one unexpected memorable detail.
 
-## 适配
-- 用途：金句卡点、作品集、宣传片的开场和高潮、活动预告。
-- 内容：态度鲜明、需要能量的主题；音乐、潮流、口号、反差。
+## Fit
+- Uses: quote beat cuts, portfolio, opening and climax of promos, event previews.
+- Content: themes with a clear attitude needing energy; music, streetwear, slogans, contrast.
 
-## 技术路线
-Canvas 2D（`fillText` + 变换 + 合成模式）或 DOM。动作快，建议 60fps；硬切本身不需要运动模糊，快速滑移用 `--subframes 2`。
+## Technical Approach
+Canvas 2D (`fillText` + transforms + composite mode) or DOM. Motion is fast; 60fps recommended; hard cuts themselves need no motion blur; quick slides use `--subframes 2`.
 
-## 材质与渲染
-- 字压到画面边缘以外（出血），行距压到 0.8–0.9，字可以被色块切掉一半。
-- 用 `globalCompositeOperation = 'difference'` 做反色叠加：字扫过的地方颜色反转。
-- 粗黑条、粗边框、粗下划线这类「结构性」元素可以有，但不加装饰性阴影。
-- 偶尔用描边字（空心）和实心字交替。
+## Material and Rendering
+- Type pressed beyond the frame edge (bleed), line spacing compressed to 0.8–0.9, type may be cut in half by a color block.
+- Use `globalCompositeOperation = 'difference'` for inverted overlay: color inverts where the type sweeps past.
+- Structural elements like thick black bars, thick borders, and thick underlines may appear, but no decorative shadows.
+- Occasionally alternate outline (hollow) and solid type.
 
-## 配色
-下面的色值是示例，看思路，不要原样照抄。
-- 白 `#FFFFFF` / 黑 `#000000` / 荧光黄 `#E8FF00`
-- 黑 `#0A0A0A` / 白 `#F4F4F4` / 警示红 `#FF2A1F`
-- 粉 `#FF4FD8` 底 / 黑字 / 白字（只在 drop 时反过来）
-- 规则：每一屏最多两种颜色；反色可以当作节拍，每个重拍翻一次。
-- 推导：黑白之外最多一个刺眼的颜色，从主题来（品牌色能刺眼就用品牌色）；荧光黄是最常见的。也可以整片只用两种非黑白的颜色。
+## Color Palette
+The values below are examples; follow the idea, do not copy them verbatim.
+- White `#FFFFFF` / Black `#000000` / Neon yellow `#E8FF00`
+- Black `#0A0A0A` / White `#F4F4F4` / Warning red `#FF2A1F`
+- Pink `#FF4FD8` base / Black type / White type (inverted only at the drop)
+- Rule: at most two colors per screen; inversion may serve as a beat, flipping once per downbeat.
+- Derivation: beyond black and white, at most one glaring color, from the theme (use the brand color if it can glare); neon yellow is the most common. The whole piece may also use only two non-black-and-white colors.
 
-## 字体
-- 超粗或超窄的展示字体：Anton、Archivo Black、Bebas Neue、Big Shoulders Display、Unbounded（OFL）。中文用思源黑体 Heavy 或站酷高端黑。
-- 全大写，字距可以收紧到 −4%；一个词一屏，或者一个词铺满整屏。
+## Typography
+- Extra-bold or extra-condensed display fonts: Anton, Archivo Black, Bebas Neue, Big Shoulders Display, Unbounded (OFL); for Chinese, use Source Han Sans Heavy or ZCOOL QingHei.
+- All uppercase, tracking tightened to −4%; one word per screen, or one word filling the whole screen.
 
-## 运动
-- 节奏驱动：词在拍点上硬切出现，最多一个 2–4 帧的预备（比如从 110% 缩到 100%）。
-- 大位移用 `whip` 缓动，3–6 帧完成；停住时可以加 1–2 帧的震屏。
-- 偶尔用一次慢动作或静止，形成反差，让下一次冲击更狠。
+## Motion
+- Rhythm driven: words appear on hard cuts at beat points, at most a 2–4 frame anticipatory move (e.g., from 110% shrink to 100%).
+- Large displacement uses `whip` easing, completed in 3–6 frames; on stop, add 1–2 frames of screen shake.
+- Occasionally use one slow-motion or still for contrast, making the next hit harder.
 
-## 画面怎么活
-- 词落定后不留空：可变字体的字重或字宽踩八分音符微抖；背景色块按拍轮换；描边字背后的实心字错开一两帧再对齐。
-- 刻意的停住是反差手段时，就真的停住，写进 `HOLDS`，不要再加小动作。
+## How the Picture Comes Alive
+- Once the word lands, leave no dead space: variable-font weight or width micro-shakes to eighth notes; background color blocks rotate on the beat; the solid type behind the outline type aligns one or two frames late.
+- When a deliberate hold is used as a contrast device, truly hold it, write it into `HOLDS`, and add no small motions.
 
-## 镜头语法
-| 镜头运动 | 表达什么 | 适合哪类内容 |
+## Camera Grammar
+| Camera Movement | Expresses | Suited Content |
 |---|---|---|
-| 急推进一个字母 | 冲击、进入 | 段落切换、drop |
-| 甩镜到下一个词 | 速度 | 连续口号 |
-| 90° / 180° 硬转 | 翻转观点 | 反差、反问 |
-| 固定 + 反色闪 | 敲打 | 重拍、强调 |
+| Hard push in to one letter | Impact, entering | Section switch, drop |
+| Whip pan to the next word | Speed | Continuous slogans |
+| 90° / 180° hard turn | Flipping viewpoint | Contrast, rhetorical question |
+| Fixed + inverted flash | Striking | Downbeat, emphasis |
 
-## 声音调色板
-重鼓组（kick、clap、snare 的 drive 加大）、短促的 glitch、hit，每个词落地一下。BPM 120–150。用户给了曲子就严格卡点。
+## Sound Palette
+Heavy drum kit (kick, clap, snare with increased drive), short glitch, hit, one per word landing. BPM 120–150. If the user provided a track, sync strictly to the beat.
 
-律动与和声（举例，不止这些）：breakbeat、half-time、trap 滚奏，也可以 7/8 的不稳；Phrygian、音簇，或只有根音 + 五度；也可以用抽空制造反差（满屏轰炸后只剩一个词、一个声音）。鼓 bus 可以 `crush: 10` 并加大 `drive`。
+Groove and harmony (examples, not exhaustive): breakbeat, half-time, trap roll, or an unstable 7/8; Phrygian, tone clusters, or root + fifth only; alternatively strip down for contrast (after a full-screen barrage, one word, one sound left). The drum bus may use `crush: 10` and raise `drive`.
 
-## 原生手法
-- 一个词放大到出画，它的笔画内部就是下一个词：适合口号连发。
-- 反色擦除：适合「对 / 错」「之前 / 之后」。
-- 字被切成两半、错位、再合上：适合「打破」「重塑」类主题。
+## Native Techniques
+- One word enlarged off-frame, its strokes containing the next word: suits consecutive slogans.
+- Inverted erase: suits "right / wrong", "before / after".
+- Type cut in two, offset, then closed: suits "breaking" and "reshaping" themes.
 
-## 变化空间
-- 结构：一句话拆成 16 个半拍；一组反义词对撞；同一个词换 8 种排法。
-- 开场：黑屏上第一个字砸下来；一个字母放大到满屏后才露出整个词。
-- 结尾：最后一个词停住 2 秒，周围全部清空；画面被一个巨大的句号盖住。
+## Variation Space
+- Structure: one sentence split into 16 half beats; a pair of antonyms colliding; the same word in 8 layouts.
+- Opening: the first letter slams down on a black screen; one letter enlarges to fill the frame before the whole word appears.
+- Ending: the last word holds 2 seconds, everything around cleared; the picture covered by a giant period.
 
-## 坑
-- 字切得太快，读不完：节奏快要靠减少字数，每个词至少停 0.4–0.5 秒，关键句要停到读得完。
-- 每一屏都一样狠，就没有狠了：一定要有慢下来的地方。
-- 中文字体没做子集，渲染时出现方块。
+## Pitfalls
+- Type cut too fast to read: speed up the rhythm by cutting word count, each word stays at least 0.4–0.5 seconds, key sentences hold until readable.
+- Every screen equally hard means nothing is hard: there must be a place to slow down.
+- Chinese font not subsetted, rendering as boxes at display time.

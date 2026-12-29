@@ -45,17 +45,17 @@ function queueSave() { clearTimeout(saveTimer); saveTimer = setTimeout(() => sav
 async function save() {
   clearTimeout(saveTimer);
   const snapshot = clone(session), text = JSON.stringify(snapshot);
-  $('save-status').textContent = '保存中…';
+  $('save-status').textContent = 'Saving…';
   saveChain = saveChain.catch(() => {}).then(() => api('/api/session', snapshot));
   await saveChain;
   saved = JSON.stringify(session) === text;
-  $('save-status').textContent = saved ? '已保存' : '有未保存修改'; updateButtons();
+  $('save-status').textContent = saved ? 'Saved' : 'Unsaved changes'; updateButtons();
 }
 function changed(previous) {
   if (JSON.stringify(previous) === JSON.stringify(session)) return;
   history.push(previous); if (history.length > 80) history.shift(); future = [];
-  audioDirty = true; saved = false; $('audio-state').textContent = '音轨已修改 · 更新试听后播放';
-  $('save-status').textContent = '有未保存修改'; renderTracks(); renderInspector(); updateButtons(); queueSave();
+  audioDirty = true; saved = false; $('audio-state').textContent = 'Audio track modified · update the audition before playing';
+  $('save-status').textContent = 'Unsaved changes'; renderTracks(); renderInspector(); updateButtons(); queueSave();
 }
 function edit(action) {
   if (!session || busy || project?.readOnly) return;
@@ -72,8 +72,8 @@ function redo() {
   pause(); history.push(clone(session)); session = future.pop(); restored();
 }
 function restored() {
-  audioDirty = true; saved = false; $('save-status').textContent = '有未保存修改';
-  $('audio-state').textContent = '音轨已修改 · 更新试听后播放'; renderTracks(); renderInspector(); updateButtons(); queueSave();
+  audioDirty = true; saved = false; $('save-status').textContent = 'Unsaved changes';
+  $('audio-state').textContent = 'Audio track modified · update the audition before playing'; renderTracks(); renderInspector(); updateButtons(); queueSave();
 }
 function select(trackId, clipId = null) {
   selectedTrack = trackId; selected = clipId; renderSources(); renderInspector();
@@ -82,29 +82,29 @@ function select(trackId, clipId = null) {
 }
 
 function renderSources() {
-  $('source-count').textContent = `${project.tracks.length} 项`;
-  $('sources').innerHTML = project.tracks.length ? project.tracks.map(t => `<button class="source ${t.id === selectedTrack ? 'active' : ''}" data-id="${esc(t.id)}" style="--track-color:${colors[t.kind]}"><span class="source-top"><span class="source-icon">≋</span>${esc(t.name)}</span><span class="source-file">${esc(t.file)}</span><span class="source-meta">${format(t.sourceDuration)} · ${editable(t) ? '可编辑音频' : '时间已锁定'}</span></button>`).join('') : '<div class="empty-state">无音频素材<br>可直接预览无声画面</div>';
+  $('source-count').textContent = `${project.tracks.length} items`;
+  $('sources').innerHTML = project.tracks.length ? project.tracks.map(t => `<button class="source ${t.id === selectedTrack ? 'active' : ''}" data-id="${esc(t.id)}" style="--track-color:${colors[t.kind]}"><span class="source-top"><span class="source-icon">≋</span>${esc(t.name)}</span><span class="source-file">${esc(t.file)}</span><span class="source-meta">${format(t.sourceDuration)} · ${editable(t) ? 'Editable audio' : 'Timing locked'}</span></button>`).join('') : '<div class="empty-state">No audio sources<br>Preview the silent picture directly</div>';
   for (const el of $('sources').querySelectorAll('button')) el.onclick = () => select(el.dataset.id, session.tracks.find(t => t.id === el.dataset.id)?.clips[0]?.id);
 }
 function renderInspector() {
   const { track, clip } = selection();
-  if (!track) { $('inspector').innerHTML = '<div class="hint">选择一条音轨或一个片段，<br>查看声音设置。</div>'; return; }
+  if (!track) { $('inspector').innerHTML = '<div class="hint">Select a track or clip to view its audio settings.</div>'; return; }
   const fields = (id, label, value, min, max) => `<label class="field"><span>${label}<span>s</span></span><input id="${id}" type="number" min="${min}" max="${max}" step="0.01" value="${(+value).toFixed(2)}"></label>`;
   $('inspector').innerHTML = `<h3>${esc(track.name)}</h3><div class="sub">${esc(track.file)}</div>
-    <label class="field"><span>音轨增益 <output id="gain-label">${track.gain.toFixed(2)}×</output></span><input id="track-gain" aria-label="音轨增益" type="range" min="0" max="4" step="0.01" value="${track.gain}"></label>
-    <label class="field-inline">静音此轨<input id="track-mute" aria-label="静音此轨" type="checkbox" ${track.mute ? 'checked' : ''}></label>
-    ${!editable(track) ? '<span class="lock-note">🔒 时间位置与画面绑定</span>' : ''}
-    ${clip && editable(track) ? `<hr><h3>所选片段</h3><div class="sub">${esc(clip.id)}</div>
-      <div class="field-pair">${fields('clip-start', '时间线起点', clip.start, 0, project.duration - clip.duration)}${fields('clip-in', '源音频入点', clip.in, 0, track.sourceDuration - clip.duration)}</div>
-      ${fields('clip-duration', '片段时长', clip.duration, 1 / project.fps, Math.min(project.duration - clip.start, track.sourceDuration - clip.in))}
-      <div class="field-pair">${fields('clip-fade-in', '淡入', clip.fadeIn, 0, clip.duration)}${fields('clip-fade-out', '淡出', clip.fadeOut, 0, clip.duration)}</div>
-      <label class="field"><span>片段增益 <span>${clip.gain.toFixed(2)}×</span></span><input id="clip-gain" aria-label="片段增益" type="range" min="0" max="4" step="0.01" value="${clip.gain}"></label><p class="hint">拖动片段可移动；拖动两侧可裁剪。<br>切分只改变编辑记录，不改原文件。</p>` : '<p class="hint">播放头可自由拖动，画面与口播不会被重新排序。轨道静音和增益会计入导出。</p>'}`;
+    <label class="field"><span>Track gain <output id="gain-label">${track.gain.toFixed(2)}×</output></span><input id="track-gain" aria-label="Track gain" type="range" min="0" max="4" step="0.01" value="${track.gain}"></label>
+    <label class="field-inline">Mute this track<input id="track-mute" aria-label="Mute this track" type="checkbox" ${track.mute ? 'checked' : ''}></label>
+    ${!editable(track) ? '<span class="lock-note">🔒 Timing locked to the picture</span>' : ''}
+    ${clip && editable(track) ? `<hr><h3>Selected clip</h3><div class="sub">${esc(clip.id)}</div>
+      <div class="field-pair">${fields('clip-start', 'Timeline start', clip.start, 0, project.duration - clip.duration)}${fields('clip-in', 'Source audio in-point', clip.in, 0, track.sourceDuration - clip.duration)}</div>
+      ${fields('clip-duration', 'Clip duration', clip.duration, 1 / project.fps, Math.min(project.duration - clip.start, track.sourceDuration - clip.in))}
+      <div class="field-pair">${fields('clip-fade-in', 'Fade in', clip.fadeIn, 0, clip.duration)}${fields('clip-fade-out', 'Fade out', clip.fadeOut, 0, clip.duration)}</div>
+      <label class="field"><span>Clip gain <span>${clip.gain.toFixed(2)}×</span></span><input id="clip-gain" aria-label="Clip gain" type="range" min="0" max="4" step="0.01" value="${clip.gain}"></label><p class="hint">Drag the clip to move it; drag its edges to trim.<br>Splitting only changes the edit record, not the original file.</p>` : '<p class="hint">The playhead can be moved freely; the picture and voiceover are never reordered. Track mutes and gains are included in the export.</p>'}`;
   $('track-gain').oninput = e => { $('gain-label').textContent = `${(+e.target.value).toFixed(2)}×`; };
   $('track-gain').onchange = e => edit(() => { track.gain = +e.target.value; });
   $('track-mute').onchange = e => edit(() => { track.mute = e.target.checked; });
   if (clip && editable(track)) {
     const bind = (id, prop, min, max) => { $(id).onchange = e => edit(() => {
-      const n = +e.target.value; if (!Number.isFinite(n)) throw new Error('请输入有效数值'); clip[prop] = clamp(n, min, max());
+      const n = +e.target.value; if (!Number.isFinite(n)) throw new Error('Enter a valid number'); clip[prop] = clamp(n, min, max());
       if (prop === 'duration' && clip.fadeIn + clip.fadeOut > clip.duration) { const ratio = clip.duration / (clip.fadeIn + clip.fadeOut); clip.fadeIn *= ratio; clip.fadeOut *= ratio; }
     }); };
     bind('clip-start', 'start', 0, () => project.duration - clip.duration);
@@ -132,8 +132,8 @@ function renderTracks() {
   for (let t = 0; t < project.duration; t += interval) {
     const tick = document.createElement('span'); tick.className = 'ruler-tick'; tick.style.left = `${t * pixels}px`; tick.textContent = t < 60 ? `${+t.toFixed(1)}` : `${Math.floor(t / 60)}:${String(Math.round(t % 60)).padStart(2, '0')}`; $('ruler').append(tick);
   }
-  const pictureLane = `<div class="track-row picture-row" style="--track-color:#adc4a2"><div class="track-label"><span><i></i>画面 ⌑</span><small>锁定</small></div><div class="track-lane" style="width:${laneWidth}px;--grid:${interval * pixels}px">${project.shots.map(s => `<div class="picture-clip" style="left:${s.t0 * pixels}px;width:${Math.max(2, (s.t1 - s.t0) * pixels)}px"><span>◫ ${esc(s.id)}</span><small>原始动画 · render(t)</small></div>`).join('')}</div></div>`;
-  $('tracks').innerHTML = pictureLane + session.tracks.map(t => `<div class="track-row" style="--track-color:${colors[t.kind]}"><div class="track-label"><span><i></i>${esc(t.name)} ${editable(t) ? '' : '⌑'}</span><button data-mute="${esc(t.id)}" class="${t.mute ? 'active' : ''}" aria-label="${esc(t.name)}静音">M</button></div><div class="track-lane" data-lane="${esc(t.id)}" style="width:${laneWidth}px;--grid:${interval * pixels}px">${t.clips.map(c => `<div class="clip ${editable(t) ? '' : 'locked'} ${t.mute ? 'muted' : ''} ${selected === c.id && selectedTrack === t.id ? 'selected' : ''}" tabindex="0" role="button" aria-label="${esc(t.name)}片段 ${esc(c.id)}" data-track="${esc(t.id)}" data-clip="${esc(c.id)}" style="left:${c.start * pixels}px;width:${Math.max(2, c.duration * pixels)}px"><div class="clip-title">${esc(t.name)} · ${c.duration.toFixed(2)}s</div><canvas></canvas>${editable(t) ? '<span class="handle left" data-handle="left"></span><span class="handle right" data-handle="right"></span>' : ''}</div>`).join('')}</div></div>`).join('');
+  const pictureLane = `<div class="track-row picture-row" style="--track-color:#adc4a2"><div class="track-label"><span><i></i>Picture ⌑</span><small>Locked</small></div><div class="track-lane" style="width:${laneWidth}px;--grid:${interval * pixels}px">${project.shots.map(s => `<div class="picture-clip" style="left:${s.t0 * pixels}px;width:${Math.max(2, (s.t1 - s.t0) * pixels)}px"><span>◫ ${esc(s.id)}</span><small>Original animation · render(t)</small></div>`).join('')}</div></div>`;
+  $('tracks').innerHTML = pictureLane + session.tracks.map(t => `<div class="track-row" style="--track-color:${colors[t.kind]}"><div class="track-label"><span><i></i>${esc(t.name)} ${editable(t) ? '' : '⌑'}</span><button data-mute="${esc(t.id)}" class="${t.mute ? 'active' : ''}" aria-label="${esc(t.name)} mute">M</button></div><div class="track-lane" data-lane="${esc(t.id)}" style="width:${laneWidth}px;--grid:${interval * pixels}px">${t.clips.map(c => `<div class="clip ${editable(t) ? '' : 'locked'} ${t.mute ? 'muted' : ''} ${selected === c.id && selectedTrack === t.id ? 'selected' : ''}" tabindex="0" role="button" aria-label="${esc(t.name)} clip ${esc(c.id)}" data-track="${esc(t.id)}" data-clip="${esc(c.id)}" style="left:${c.start * pixels}px;width:${Math.max(2, c.duration * pixels)}px"><div class="clip-title">${esc(t.name)} · ${c.duration.toFixed(2)}s</div><canvas></canvas>${editable(t) ? '<span class="handle left" data-handle="left"></span><span class="handle right" data-handle="right"></span>' : ''}</div>`).join('')}</div></div>`).join('');
   for (const button of $('tracks').querySelectorAll('[data-mute]')) button.onclick = () => edit(s => { const t = s.tracks.find(t => t.id === button.dataset.mute); t.mute = !t.mute; });
   for (const el of $('tracks').querySelectorAll('.clip')) {
     el.onpointerdown = e => startDrag(e, el);
@@ -181,8 +181,8 @@ function startDrag(e, el) {
 function split() {
   const { track, clip } = selection(); if (!editable(track) || !clip || busy) return;
   const offset = Math.round((time - clip.start) * project.fps) / project.fps;
-  if (offset < 1 / project.fps || offset > clip.duration - 1 / project.fps) { message('请把播放头放在片段内部'); return; }
-  if (offset < clip.fadeIn || offset > clip.duration - clip.fadeOut) { message('切分点位于淡入淡出区间，请移到区间之外，以保留原来的声音包络'); return; }
+  if (offset < 1 / project.fps || offset > clip.duration - 1 / project.fps) { message('Place the playhead inside the clip'); return; }
+  if (offset < clip.fadeIn || offset > clip.duration - clip.fadeOut) { message('The split point falls inside a fade in/out; move it outside the range to preserve the original envelope'); return; }
   edit(() => {
     const right = { ...clone(clip), id: `${track.id}-${Date.now().toString(36)}`, start: clip.start + offset, in: clip.in + offset, duration: clip.duration - offset, fadeIn: 0 };
     clip.duration = offset; clip.fadeOut = 0; track.clips.splice(track.clips.indexOf(clip) + 1, 0, right); selected = right.id;
@@ -198,7 +198,7 @@ function draw(t) {
 function updateClock() {
   $('clock').textContent = format(time); $('duration').textContent = `/ ${format(project.duration)}`;
   $('playhead').style.left = `${labelWidth + time * pixels}px`;
-  $('play').textContent = playing ? 'Ⅱ' : '▶'; $('play').setAttribute('aria-label', playing ? '暂停' : '播放');
+  $('play').textContent = playing ? 'Ⅱ' : '▶'; $('play').setAttribute('aria-label', playing ? 'Pause' : 'Play');
 }
 async function seek(value) {
   time = clamp(Number(value) || 0, 0, project.duration); originTime = time; originNow = performance.now();
@@ -231,8 +231,8 @@ async function attachAudio(result) {
   if (result.file) {
     const next = new Audio(); next.preload = 'metadata'; next.src = result.url;
     await new Promise((resolve, reject) => {
-      const timer = setTimeout(() => reject(new Error('音频载入超时')), 15000);
-      next.onloadedmetadata = () => { clearTimeout(timer); resolve(); }; next.onerror = () => { clearTimeout(timer); reject(new Error('试听音频无法解码')); };
+      const timer = setTimeout(() => reject(new Error('Audio failed to load')), 15000);
+      next.onloadedmetadata = () => { clearTimeout(timer); resolve(); }; next.onerror = () => { clearTimeout(timer); reject(new Error('Audition audio could not be decoded')); };
       next.load();
     });
     audio = next;
@@ -245,15 +245,15 @@ async function attachAudio(result) {
     audio.currentTime = Math.min(time, audio.duration);
   }
   audition = JSON.stringify(session); audioDirty = false;
-  $('audio-state').textContent = result.original ? '原始声音 · 未重新处理' : '试听已更新 · 导出使用同一混音'; updateButtons();
+  $('audio-state').textContent = result.original ? 'Original sound · not reprocessed' : 'Audition updated · the export uses this same mix'; updateButtons();
 }
 async function startJob(type, existingJob = null) {
-  if (busy) throw new Error('请等待当前任务完成');
+  if (busy) throw new Error('Please wait for the current task to finish');
   pause(); busy = true; updateButtons();
   const panel = $('job-panel'), isExport = type === 'export';
   currentJob = null;
-  if (isExport) { panel.hidden = false; $('job-title').textContent = '导出视频'; $('download').hidden = true; $('close-job').hidden = true; $('cancel-job').hidden = false; $('cancel-job').disabled = true; }
-  $('audio-state').textContent = isExport ? '导出中…' : '正在更新试听音频…';
+  if (isExport) { panel.hidden = false; $('job-title').textContent = 'Export video'; $('download').hidden = true; $('close-job').hidden = true; $('cancel-job').hidden = false; $('cancel-job').disabled = true; }
+  $('audio-state').textContent = isExport ? 'Exporting…' : 'Updating audition audio…';
   try {
     if (!existingJob) await save();
     currentJob = existingJob || await api('/api/jobs', { type, session: clone(session) });
@@ -266,16 +266,16 @@ async function startJob(type, existingJob = null) {
       await sleep(300); currentJob = await api(`/api/jobs/${currentJob.id}`);
     }
     if (isExport) { $('job-log').textContent = currentJob.log; $('job-phase').textContent = currentJob.phase; $('job-progress').value = currentJob.progress; }
-    if (currentJob.status !== 'complete') throw new Error(currentJob.error || '任务已取消');
+    if (currentJob.status !== 'complete') throw new Error(currentJob.error || 'Task cancelled');
     if (isExport) {
       $('download').href = currentJob.result.url; $('download').hidden = false;
-      message(`导出完成，技术验收通过：${currentJob.result.file}。文字审片材料保存在任务目录。`);
+      message(`Export complete, technical QA passed: ${currentJob.result.file}. Text review material is saved in the task directory.`);
     }
     return currentJob.result;
   } finally {
     busy = false;
     if (isExport) { $('cancel-job').hidden = true; $('close-job').hidden = false; }
-    $('audio-state').textContent = audioDirty ? '音轨有修改 · 请更新试听' : '试听已就绪'; updateButtons();
+    $('audio-state').textContent = audioDirty ? 'Audio track modified · update the audition' : 'Audition ready'; updateButtons();
   }
 }
 async function applyAudio() { const result = await startJob('mix'); await attachAudio(result); return result; }
@@ -290,10 +290,10 @@ async function init() {
   if (data.progressURL) progressView = setupProgress({ url: data.progressURL, hasProject: !!data.project, revision: data.progressRevision, pause, replay: () => { pause(); return seek(0).then(play); }, isBusy: () => busy || (!!project && !window.__showreelEditor.ready), isSaved: () => saved });
   if (!data.project) {
     document.body.classList.add('waiting-project'); $('loading').hidden = true; $('placeholder').hidden = false;
-    message('等待阶段成果'); return;
+    message('Waiting for a stage result'); return;
   }
   project = data.project; session = data.session; token = data.token;
-  $('project-name').textContent = project.name === 'project' ? '当前作品' : project.name; document.title = `${project.name} · Motion Studio`;
+  $('project-name').textContent = project.name === 'project' ? 'Current work' : project.name; document.title = `${project.name} · Motion Studio`;
   $('spec').textContent = `${project.size.replace('x', ' × ')} / ${project.fps} FPS`;
   $('range-end').value = project.duration; $('range-end').max = project.duration; $('range-start').max = project.duration;
   const [w, h] = project.size.split('x');
@@ -309,23 +309,23 @@ async function init() {
   while (true) {
     picture = $('scene').contentWindow;
     if (typeof picture?.render === 'function' && picture.READY !== false) break;
-    if (performance.now() > deadline) throw new Error('场景载入超时：需要 window.render(t)、DUR 和加载完成的素材');
+    if (performance.now() > deadline) throw new Error('Scene failed to load: window.render(t), DUR, and loaded assets are required');
     await sleep(50);
   }
   await picture.document.fonts.ready;
-  if (!Number.isFinite(picture.DUR) || Math.abs(picture.DUR - project.duration) > 1 / project.fps) throw new Error('场景时长与工作区规格不一致，请修正 --duration 或 timeline.js');
+  if (!Number.isFinite(picture.DUR) || Math.abs(picture.DUR - project.duration) > 1 / project.fps) throw new Error('Scene duration does not match the workspace settings; fix --duration or timeline.js');
   ready = true; $('loading').hidden = true; await seek(0);
   if (project.tracks.length) select(project.tracks[0].id, project.tracks[0].clips[0]?.id);
-  for (const track of project.tracks) api(`/api/wave/${track.id}`).then(wave => { peaks.set(track.id, wave); for (const el of document.querySelectorAll('.clip')) if (el.dataset.track === track.id) drawWave(el); }).catch(error => message(`波形未生成：${error.message}`, true));
+  for (const track of project.tracks) api(`/api/wave/${track.id}`).then(wave => { peaks.set(track.id, wave); for (const el of document.querySelectorAll('.clip')) if (el.dataset.track === track.id) drawWave(el); }).catch(error => message(`Waveform not generated: ${error.message}`, true));
   if (data.activeJob?.status === 'running') {
-    message('正在恢复当前任务的进度…');
+    message('Restoring the current task progress…');
     try { await startJob(data.activeJob.type, data.activeJob); } catch (error) { report(error); }
   }
   await applyAudio();
-  $('save-status').textContent = '已保存';
-  const qualityNotes = (data.quality.grain || data.quality.subframes > 1 || data.quality.dpr > 1) ? '当前导出含额外采样或后期，实时预览未模拟这些导出效果。' : '';
-  message([data.restoreWarning, ...project.notes, qualityNotes].filter(Boolean).join(' ') || '就绪');
-  if (project.readOnly) message('制作预览 · 最终版本开放调音与导出');
+  $('save-status').textContent = 'Saved';
+  const qualityNotes = (data.quality.grain || data.quality.subframes > 1 || data.quality.dpr > 1) ? 'This export includes extra sampling or post-processing; these export effects are not simulated in the live preview.' : '';
+  message([data.restoreWarning, ...project.notes, qualityNotes].filter(Boolean).join(' ') || 'Ready');
+  if (project.readOnly) message('Production preview · the final version unlocks audio adjustment and export');
   window.__showreelEditor.ready = true; updateButtons();
 }
 

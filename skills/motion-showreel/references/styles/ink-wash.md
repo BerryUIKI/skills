@@ -1,94 +1,94 @@
-# 水墨（ink-wash）
+# Ink Wash (ink-wash)
 
-> 墨在宣纸上晕开，浓淡干湿，飞白和留白；一笔落下，山水自现。
-> 参照（只学语法）：中国水墨画的笔墨语言（浓淡、干湿、皴擦、留白）、水墨动画的晕染转场。不照搬具体画作。
+> Ink blooming on rice paper: thick and thin, dry and wet, flying white and blank space; one stroke lands, landscape appears on its own.
+> References (learn the grammar only): the brush-and-ink language of Chinese ink painting (thickness, dryness, texture stroke, blank space), ink-wash animation's bleed transitions. Do not copy specific paintings.
 
-## 本质 / 不是什么
-- 本质：**墨的扩散**（湿边、晕开、渐淡）、**笔触的飞白**（干笔的断续）、**大面积留白**；只用墨色的浓淡，偶尔一点朱红（印章、点睛）。
-- 不是：灰度渐变的矢量图形；也不是加了毛笔字体的普通 PPT。
+## Essence / What It Is Not
+- Essence: **ink diffusion** (wet edge, bleed, fading out), **flying white of the brushstroke** (dry-brush breaks), **large areas of blank space**; using only ink tones, with an occasional touch of vermilion (seal, dot accent).
+- Not: grayscale-gradient vector graphics; nor an ordinary PPT with a calligraphy font added.
 
-## 辨识信号：每支片子挑 2–3 个
-| 信号 | 长什么样 | 适合的主题 |
+## Recognition Signals: Pick 2–3 per Piece
+| Signal | What It Looks Like | Suited Themes |
 |---|---|---|
-| 墨的晕开 | 湿边、扩散、渐淡 | 起源、情绪 |
-| 飞白 | 干笔的断续 | 力量、速度 |
-| 大面积留白 | 画面一半以上是纸 | 意境、克制 |
-| 山水长卷 | 横向展开的远山近水 | 旅程、时间 |
-| 书法 | 一笔一画写出的字 | 标题、文化 |
-| 朱红印章 | 小方印，边缘不规则 | 落款、认可 |
-| 工笔线描 | 细而匀的线勾出轮廓 | 精细、器物 |
-| 泼墨 | 大块的墨泼开，形状不可控 | 爆发、自由 |
-| 水墨动物 | 几笔画出的虾、鱼、马、鸟 | 生命、灵动 |
-| 雾和烟 | 淡墨的雾带横过画面 | 空间、神秘 |
-| 墨在水里 | 一滴墨落入清水里卷曲 | 现代、实验 |
+| Ink bleed | Wet edge, spreading, fading out | Origin, emotion |
+| Flying white | Dry-brush breaks | Strength, speed |
+| Large blank space | Over half the picture is paper | Mood, restraint |
+| Landscape handscroll | Distant mountains and near water unfolding horizontally | Journey, time |
+| Calligraphy | Characters written stroke by stroke | Title, culture |
+| Vermilion seal | Small square seal, irregular edge | Signature, approval |
+| Gongbi line drawing | Fine even lines tracing outlines | Refined, artifact |
+| Splash ink | Large masses of ink splashed, shape uncontrolled | Burst, freedom |
+| Ink-wash animals | Shrimp, fish, horse, bird drawn in a few strokes | Life, liveliness |
+| Mist and smoke | A pale-ink mist band crossing the frame | Space, mystery |
+| Ink in water | A drop of ink curling in clear water | Modern, experimental |
 
-规则：
-- 每支挑 2–3 个，至少一个不在下面「最俗的版本」里。
-- 信号从主题里选，不按顺序全上。
-- 墨的行为（扩散、浓淡、湿边）是这种媒介的材质，始终都在；信号挑的是突出什么、画什么。
+Rules:
+- Pick 2–3 per piece, at least one of which does not appear in the "most cliché version" below.
+- Select signals from the theme; do not use them all in order.
+- Ink behavior (diffusion, thickness, wet edge) is this medium's material and is always present; signals choose what to emphasize and what to paint.
 
-## 这个风格最俗的版本
-- 画面：一滴墨落下晕开成远山、古琴声起、一笔写出标题、最后盖一个朱红印章。
-- 声音：古琴拨弦、箫、水滴声、大混响。
-- brief 的 style 一栏写明这支片子翻掉了哪几条，或者为什么刻意保留（比如用户要的就是经典版）。保留时，把力气花在构图、镜头、节奏或一个意外的记忆点上。
+## The Most Cliché Version of This Style
+- Visuals: a drop of ink falling and bleeding into distant mountains, guqin music starts, a title written in one stroke, a vermilion seal stamped at the end.
+- Sound: guqin plucks, xiao flute, water drops, heavy reverb.
+- In the brief's style field, state which clichés this piece breaks down, or why it deliberately keeps them (e.g., the user explicitly wants the classic version). When keeping them, spend the effort on composition, camera, pacing, or one unexpected memorable detail.
 
-## 适配
-- 用途：片头、Logo 演绎、东方题材的宣传片、节日、品牌情绪片。
-- 内容：文化、茶、诗词、传统工艺、东方美学品牌、武侠。
+## Fit
+- Uses: opening titles, Logo interpretation, Eastern-themed promos, festivals, brand mood films.
+- Content: culture, tea, poetry, traditional craft, Eastern-aesthetic brands, wuxia.
 
-## 技术路线
-Canvas 2D 自写笔触 + WebGL 后期做扩散和纸纹；或者全部在着色器里做（墨迹 = 随时间扩张的 SDF + 域扭曲噪声做毛边，浓度随距离衰减）。笔触：沿路径画大量带噪声半径的圆，速度快的地方飞白（随机跳过），慢的地方墨重。晕染用 t 控制扩散半径，不要逐帧累积模拟。
+## Technical Approach
+Canvas 2D self-written strokes + WebGL post-processing for diffusion and paper texture; or do it all in shaders (ink blot = SDF expanding over time + domain-warp noise for the rough edge, concentration attenuating with distance). Strokes: draw many circles with noise-radius along the path; fast areas show flying white (random skip), slow areas carry heavy ink. Bleeding uses t to control the spread radius; do not accumulate simulation frame by frame.
 
-## 材质与渲染
-- 宣纸：暖白，纤维纹理，墨在纤维方向上渗得更快（用各向异性噪声扰动边缘）。
-- 墨：五色（焦、浓、重、淡、清），用同一色相的 5 个明度。湿边更深。
-- 飞白：干笔的断续，用噪声阈值把笔触挖出空隙。
-- 朱红印章：小方块，边缘不规则，像真的盖上去的。
+## Material and Rendering
+- Rice paper: warm white, fiber texture, ink seeps faster along the fiber direction (perturb the edge with anisotropic noise).
+- Ink: five tones (burnt, heavy, dense, light, clear), five lightness steps of the same hue. Wet edges darker.
+- Flying white: dry-brush breaks; carve gaps out of the stroke with a noise threshold.
+- Vermilion seal: small square, irregular edge, like truly stamped on.
 
-## 配色
-下面的色值是示例，看思路，不要原样照抄。
-- 宣纸 `#F3EEE2` / 焦墨 `#151412` / 淡墨 `#8A857B` / 清墨 `#C9C3B6` / 朱红 `#B8262A`
-- 暗版：深墨 `#16161A` 底 / 白墨 `#E8E2D4`（反转，用于夜景）
-- 规则：一屏之内朱红最多一处；留白至少占画面一半。
-- 推导：墨的五色（同一色相的几个明度）加纸色，朱红最多一处。也可以试反转的暗版、淡彩（花青、赭石）、只用焦墨和纸的高对比；宣纸加朱红印章是最常见的那组。
+## Color Palette
+The values below are examples; follow the idea, do not copy them verbatim.
+- Rice paper `#F3EEE2` / Burnt ink `#151412` / Light ink `#8A857B` / Clear ink `#C9C3B6` / Vermilion `#B8262A`
+- Dark version: Deep ink `#16161A` base / White ink `#E8E2D4` (inverted, for night scenes)
+- Rule: at most one vermilion spot per screen; blank space at least half the picture.
+- Derivation: five ink tones (several lightness steps of one hue) plus paper color, at most one vermilion. You may also try the inverted dark version, pale color washes (indigo, ochre), or high contrast with burnt ink and paper only; rice paper plus vermilion seal is the most common combination.
 
-## 字体
-书法字体（站酷小薇、霞鹜文楷、思源宋体用于小字；可商用的书法字体要确认授权）；英文用优雅的衬线体（Cormorant、EB Garamond）。标题可以用笔触「写」出来。
+## Typography
+Calligraphy fonts (ZCOOL XiaoWei, LXGW WenKai, Source Han Serif for small text; confirm licensing for commercial calligraphy fonts); English uses an elegant serif (Cormorant, EB Garamond). Titles may be "written" with a stroke.
 
-## 运动
-- 慢：晕开 1–3 秒；一笔 0.3–0.8 秒；整体节奏像呼吸。
-- 运笔有提按：起笔重、行笔快而细、收笔回锋。
-- 转场：墨滴落下晕开铺满画面，再从中心淡开露出下一镜。
+## Motion
+- Slow: bleeding 1–3 seconds; one stroke 0.3–0.8 seconds; overall rhythm like breathing.
+- The brush lifts and presses: heavy start, fast thin travel, returning tip on finish.
+- Transition: ink drop falls and bleeds over the whole frame, then fades from the center to reveal the next shot.
 
-## 画面怎么活
-- 墨晕的边缘还在极慢地洇开；一缕烟或一条雾带横着飘过；水面上一圈涟漪。
-- 大面积留白始终不动，活的东西只占画面一小块。
+## How the Picture Comes Alive
+- The bleed edge still spreads extremely slowly; a wisp of smoke or mist band drifts across; a ripple on the water.
+- Large blank space stays still throughout; what is alive occupies only a small part of the frame.
 
-## 镜头语法
-| 镜头运动 | 表达什么 | 适合哪类内容 |
+## Camera Grammar
+| Camera Movement | Expresses | Suited Content |
 |---|---|---|
-| 长卷横移 | 时间、旅程（手卷的观看方式） | 叙事、风景 |
-| 缓慢推近到一笔 | 意境、细节 | 记忆点 |
-| 俯视一滴墨 | 开始 | 开场 |
+| Handscroll pan | Time, journey (the way a handscroll is viewed) | Narrative, landscape |
+| Slow push in to one stroke | Mood, detail | Memorable detail |
+| Top-down view of an ink drop | Beginning | Opening |
 
-## 声音调色板
-古琴、琵琶、箫的音色感：`pluck`（bright 低、damp 高接近古琴）、带滑音的 `lead`（sine，glide）模拟箫；空灵的铺底、水滴声、风声（`ambience({ kind: 'wind' })`）。大量留白和静音。混响要大（0.4–0.5）。
+## Sound Palette
+Guqin, pipa, xiao flute timbres: `pluck` (bright low, damp high, close to guqin), slurred `lead` (sine, glide) mimicking the xiao; ethereal pad, water drops, wind (`ambience({ kind: 'wind' })`). Much blank space and silence. Reverb large (0.4–0.5).
 
-律动与和声（举例，不止这些）：无拍或很慢的自由节奏；五声调式（`scale(r, 'shang')`、`'zhi'`、`'yu'` 等）、持续低音；单线条或拟音主导。水滴可以用高音 `mallet({ material: 'glock' })` 或快速下滑的 `pop`。不侧链。
+Groove and harmony (examples, not exhaustive): beatless or very slow free rhythm; pentatonic modes (`scale(r, 'shang')`, `'zhi'`, `'yu'`, etc.), sustained drone; single line or sound effects lead. Water drops may use a high `mallet({ material: 'glock' })` or a fast-falling `pop`. No sidechain.
 
-## 原生手法
-- 一滴墨落下，晕开成山：适合开场和「起源」（经典，人人都会想到）。
-- 墨晕染转场：适合段落切换。
-- 一笔写出 logo / 标题，最后盖上朱红印章：适合落版（经典）。
-- 泼墨在重拍上炸开，墨点里显出下一个画面：适合高潮。
-- 墨滴落入清水，卷曲的墨形成字：适合现代品牌。
+## Native Techniques
+- A drop of ink falls and bleeds into mountains: suits opening and "origin" (classic, everyone thinks of it).
+- Ink bleed transition: suits section switches.
+- One stroke writing the logo / title, vermilion seal stamped at the end: suits the end card (classic).
+- Splash ink bursting on the downbeat, the next picture appearing within the ink dots: suits the climax.
+- Ink drop falling into clear water, curling ink forming characters: suits modern brands.
 
-## 变化空间
-- 结构：一幅长卷从头看到尾；一笔一画写完一个字；春夏秋冬四段墨色变化。
-- 开场：一滴墨落在白纸上；一支笔的影子。
-- 结尾：印章落下；墨色淡去，只留白。
+## Variation Space
+- Structure: one handscroll viewed start to finish; one character completed stroke by stroke; four ink-tone changes across spring, summer, autumn, winter.
+- Opening: a drop of ink on white paper; the shadow of a brush.
+- Ending: seal falls; ink tone fades, leaving only blank space.
 
-## 坑
-- 用灰色渐变冒充墨色：要有扩散、湿边、飞白这些「墨的行为」。
-- 留白太少，画面就满了、俗了。
-- 书法字体的授权：只用确认可商用的字体。
+## Pitfalls
+- Faking ink tone with a gray gradient: you need the "ink behaviors" of diffusion, wet edge, flying white.
+- Too little blank space makes the picture full and cliché.
+- Calligraphy font licensing: use only fonts confirmed commercially licensed.

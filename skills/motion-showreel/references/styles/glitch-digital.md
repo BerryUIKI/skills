@@ -1,102 +1,102 @@
-# 数字故障（glitch-digital）
+# Digital Glitch (glitch-digital)
 
-> 数字信号出了错：像素被拉扯、数据块错位、压缩伪影溢出、文字乱码重排。画面像一段正在崩溃又被修好的数据流。
-> 参照（只学语法）：故障艺术（glitch art）、数据弯曲（databending）和 datamosh 作品、像素排序（pixel sorting）、解构主义平面设计、电子音乐的视觉。不照搬具体作品。
+> A digital signal has gone wrong: pixels stretched, data blocks offset, compression artifacts bleeding, text garbled and rearranged. The picture looks like a data stream crashing and being repaired at the same time.
+> References (learn the grammar only): glitch art, databending and datamosh works, pixel sorting, deconstructivist graphic design, the visuals of electronic music. Do not copy specific works.
 
-## 本质 / 不是什么
-- 本质：**数字媒介自己的错误**。故障来自数字信号的物理规律：压缩块、编码错位、比特翻转、内存读错；故障有结构、有节奏，落在拍上，错误本身在讲内容（被入侵、被重写、在升级）。
-- 不是：模拟电视的扫描线和录像带噪声（那是 `crt-vhs`）；也不是每一帧都在随机抖动的「赛博」滤镜。
+## Essence / What It Is Not
+- Essence: **errors of the digital medium itself**. Glitch arises from the physical laws of digital signals: compression blocks, encoding misalignment, bit flips, memory read errors; the glitch has structure and rhythm, lands on the beat, and the error itself tells the content (being invaded, being rewritten, being upgraded).
+- Not: analog TV scanlines and videotape noise (that is `crt-vhs`); nor a "cyber" filter randomly jittering every frame.
 
-## 辨识信号：每支片子挑 2–3 个
-| 信号 | 长什么样 | 适合的主题 |
+## Recognition Signals: Pick 2–3 per Piece
+| Signal | What It Looks Like | Suited Themes |
 |---|---|---|
-| 块状错位 | 画面被切成横条或方块，各自横向错开 | 冲击、被入侵 |
-| 像素排序 | 一片区域的像素按亮度拉成长条 | 融化、流逝、艺术感 |
-| 压缩伪影 | 8×8 的马赛克块、颜色量化的色阶 | 低质量、数据损坏 |
-| datamosh | 上一镜的运动「拖」着下一镜的画面走 | 转场、记忆错乱 |
-| RGB 通道分离 | 三个通道各自错开，硬边，不是模糊的色差 | 冲击、数字 |
-| 乱码重排文字 | 字符随机跳变，最后定成正确的词 | 解码、揭示、标题 |
-| 比特图案 | 0 和 1、十六进制、内存转储铺满背景 | 底层、代码、黑客 |
-| 坏死像素 | 几个固定的亮点或坏行 | 屏幕、不完美 |
-| 数据弯曲色彩 | 不自然的高饱和色块和反色 | 迷幻、音乐 |
-| 解构版式 | 文字被切开、旋转、叠印，网格被故意打破 | 叛逆、态度 |
-| 加载与重建 | 画面从低分辨率逐级清晰，或逐行重建 | 修复、升级 |
+| Block offset | Picture sliced into horizontal strips or squares, each shifted sideways | Impact, invasion |
+| Pixel sorting | A region's pixels pulled into strips by brightness | Melting, flowing, artistic |
+| Compression artifacts | 8×8 mosaic blocks, color-quantized bands | Low quality, data corruption |
+| Datamosh | Previous shot's motion drags the next shot's picture along | Transition, memory lapse |
+| RGB channel split | Three channels offset separately, hard edges, not blurred aberration | Impact, digital |
+| Garbled rearranged text | Characters jump randomly, finally settling into the correct word | Decode, reveal, title |
+| Bit pattern | 0s and 1s, hex, memory dump covering the background | Low level, code, hacker |
+| Dead pixels | A few fixed bright dots or bad rows | Screen, imperfection |
+| Bent data color | Unnatural high-saturation color blocks and inverted colors | Psychedelic, music |
+| Deconstructed layout | Text cut, rotated, overprinted, grid deliberately broken | Rebellion, attitude |
+| Loading and rebuild | Picture clears stepwise from low resolution, or rebuilds row by row | Repair, upgrade |
 
-规则：
-- 每支挑 2–3 个，至少一个不在下面「最俗的版本」里。
-- 信号从主题里选，不按顺序全上。
-- 故障是事件，不是底纹：平时画面是干净的，故障只在重拍、转场、关键词上出现，每次几帧到半秒。
+Rules:
+- Pick 2–3 per piece, at least one of which does not appear in the "most cliché version" below.
+- Select signals from the theme; do not use them all in order.
+- Glitch is an event, not a background texture: the picture is clean most of the time; glitches appear only on downbeats, transitions, or keywords, lasting a few frames to half a second each time.
 
-## 这个风格最俗的版本
-- 画面：黑底、洋红和青的色差全程抖动、横条随机错位、文字一直在乱码、到处是「ERROR」和十六进制。
-- 声音：不停的 bitcrush 噪声和随机的电子哔声。
-- brief 的 style 一栏写明这支片子翻掉了哪几条，或者为什么刻意保留（比如用户要的就是经典版）。保留时，把力气花在构图、镜头、节奏或一个意外的记忆点上。
+## The Most Cliché Version of This Style
+- Visuals: black base, magenta-cyan aberration jittering throughout, random horizontal strip offsets, text constantly garbled, "ERROR" and hex everywhere.
+- Sound: nonstop bitcrush noise and random electronic beeps.
+- In the brief's style field, state which clichés this piece breaks down, or why it deliberately keeps them (e.g., the user explicitly wants the classic version). When keeping them, spend the effort on composition, camera, pacing, or one unexpected memorable detail.
 
-## 适配
-- 用途：片头、金句卡点、电子音乐的视觉、产品发布里的「重构 / 升级」段落、作品集的高潮。
-- 内容：网络安全、AI、开发者工具、电子音乐、游戏、潮流品牌、「打破常规」类主题。
-- 不适合：需要信任感、温暖感的主题；文字需要长时间阅读的段落（故障会干扰阅读）。
+## Fit
+- Uses: opening titles, quote beat cuts, electronic music visuals, "rebuild / upgrade" segments in product launches, portfolio climaxes.
+- Content: cybersecurity, AI, developer tools, electronic music, games, streetwear brands, "breaking the rules" themes.
+- Not suited: themes needing trust or warmth; passages where text must be read for a long time (glitch interferes with reading).
 
-## 技术路线
-内容先用 Canvas 2D 画好（干净的版本），再用 WebGL 后期做故障：块状错位按 `floor(uv.y * rows)` 取一个随机偏移；RGB 分离分别对三个通道采样；像素排序在 CPU 上对选中的区域按亮度排序（区域小一点，否则慢）；压缩伪影用 8×8 块的平均色加量化。所有随机都用 `hash(块序号, floor(t * fps))`，故障强度由 timeline 里的事件驱动，不要每帧随机开关。
+## Technical Approach
+Draw content first on Canvas 2D (the clean version), then glitch with WebGL post-processing: block offset picks a random offset by `floor(uv.y * rows)`; RGB split samples the three channels separately; pixel sorting sorts selected region by brightness on CPU (keep the region small, otherwise slow); compression artifacts use average color of 8×8 blocks plus quantization. All randomness uses `hash(blockIndex, floor(t * fps))`; glitch intensity is driven by timeline events, do not randomly toggle on and off per frame.
 
-## 材质与渲染
-- 块状错位：横条高度不等（4–60px），偏移量随强度变化，偶尔一条整个换成上一帧或下一镜的内容。
-- RGB 分离：硬边、整像素偏移（2–12px），不要模糊。
-- 像素排序：选亮度在某个区间内的像素，按列或按行排序，拉出长条。
-- 乱码：字符从一个字符集（A–Z、0–9、符号、方块字符）里跳，跳的频率逐渐降低，最后逐字定成正确的词。
-- 重建：画面先是 16×9 的马赛克，按 2 倍逐级清晰，或者从上到下逐行「解码」出来。
+## Material and Rendering
+- Block offset: strip heights vary (4–60px), offset changes with intensity, occasionally one strip is entirely replaced by content from the previous frame or next shot.
+- RGB split: hard edges, whole-pixel offsets (2–12px), no blur.
+- Pixel sorting: select pixels within a brightness range, sort by column or row, pull out strips.
+- Garble: characters jump from a character set (A–Z, 0–9, symbols, block characters), jump frequency gradually decreasing, finally settling character by character into the correct word.
+- Rebuild: picture starts as a 16×9 mosaic, clearing in 2× steps, or "decodes" row by row from top to bottom.
 
-## 配色
-下面的色值是示例，看思路，不要原样照抄。
-- 黑白加一个错误色：黑 `#0A0A0A` / 白 `#F2F2F2` / 错误红 `#FF2A2A`
-- 数据彩：近黑 `#0B0C10` / 荧光绿 `#39FF14` / 品红 `#FF00A8` / 电光蓝 `#00B3FF`
-- 浅色解构：纸白 `#EDEDE8` / 墨 `#111` / 荧光橙 `#FF6A00`
-- 推导：干净状态下画面用品牌或主题的配色；故障时才出现「错误色」（通道分离出来的原色、反色、高饱和）。洋红加青的色差是最常见的那组，单一错误色或者浅底黑字的故障也很有力。
+## Color Palette
+The values below are examples; follow the idea, do not copy them verbatim.
+- Black and white plus one error color: Black `#0A0A0A` / White `#F2F2F2` / Error red `#FF2A2A`
+- Data neon: Near-black `#0B0C10` / Neon green `#39FF14` / Magenta `#FF00A8` / Electric blue `#00B3FF`
+- Light deconstructed: Paper white `#EDEDE8` / Ink `#111` / Neon orange `#FF6A00`
+- Derivation: the clean state uses the brand or theme colors; the "error color" appears only during glitch (primary colors from channel split, inverted colors, high saturation). Magenta plus cyan aberration is the most common combination; a single error color or light-background black-text glitch is also powerful.
 
-## 字体
-等宽字体做数据和乱码（JetBrains Mono、IBM Plex Mono、Space Mono）；标题用粗的怪诞体或窄体（Archivo Black、Space Grotesk、Anton），可以被切开、错位、叠印。
+## Typography
+Monospace for data and garble (JetBrains Mono, IBM Plex Mono, Space Mono); titles use bold grotesque or condensed (Archivo Black, Space Grotesk, Anton), may be cut, offset, and overprinted.
 
-## 运动
-- 故障是瞬时的：2–8 帧的强故障，配合重拍；之后迅速恢复干净。
-- 恢复干净也是一种动作：错位的块用 `snap` 归位，通道用很快的弹簧 `{4, 0.9}` 合拢。
-- 乱码定字从左到右逐个落定，每个字 30–60 毫秒。
-- 偶尔用一次「冻结 + 卡帧」：画面停在一帧上重复 3–4 次再继续。
+## Motion
+- Glitch is instantaneous: a strong glitch for 2–8 frames on the downbeat, then quickly recovering to clean.
+- Recovering to clean is itself an action: offset blocks return to place with `snap`, channels close with a very fast spring `{4, 0.9}`.
+- Garbled text settles left to right, each character 30–60 ms.
+- Occasionally use a "freeze + stuck frame": the picture rests on one frame repeated 3–4 times before continuing.
 
-## 画面怎么活
-- 平时以干净为主：只留一两个坏死像素、一条极细的错位线偶尔闪一下。
-- 背景的比特图案或十六进制缓慢滚动，亮度很低。
-- 大的故障留给重拍，平时动得越少，故障越有冲击力。
+## How the Picture Comes Alive
+- Mostly clean in normal state: leave only one or two dead pixels, one extremely thin offset line blinking occasionally.
+- Background bit pattern or hex scrolls slowly, very low brightness.
+- Reserve big glitches for downbeats; the less it moves normally, the more impactful the glitch.
 
-## 镜头语法
-| 镜头运动 | 表达什么 | 适合哪类内容 |
+## Camera Grammar
+| Camera Movement | Expresses | Suited Content |
 |---|---|---|
-| 硬切加两帧故障 | 冲击、切换 | 卡点 |
-| 推近到马赛克块，块里是下一镜 | 进入数据内部 | 转场 |
-| 画面「卡住」后跳到下一镜 | 中断、意外 | 反转 |
-| datamosh 拖拽转场 | 记忆、混乱 | 段落切换 |
-| 逐级清晰的拉出 | 修复、揭晓 | 落版 |
+| Hard cut plus two frames of glitch | Impact, switch | Beat sync |
+| Push in to mosaic blocks, the next shot lies inside them | Entering the data interior | Transition |
+| Picture "stucks" then jumps to next shot | Interruption, accident | Reversal |
+| Datamosh drag transition | Memory, chaos | Section switch |
+| Pull out clearing step by step | Repair, reveal | End card |
 
-## 声音调色板
-`glitch`、`blip`、短的 `noise` 爆裂，配合画面故障的帧；音乐用 bus 的 `crush`（4–8 bit）在故障时突然加重、平时干净；`kick` 和 `snare` 可以加 drive。第 1 档合成很合适。
+## Sound Palette
+`glitch`, `blip`, short `noise` bursts, synced to the frames of on-screen glitch; music uses the bus's `crush` (4–8 bit) suddenly intensifying during glitch, clean otherwise; `kick` and `snare` may add drive. Tier 1 synthesis suits well.
 
-律动与和声（举例，不止这些）：IDM 的碎拍、breakcore、或者干净的四踩被故障打断（「卡带」式的重复切片：同一小段音频重复 3–4 次）；音簇、全音阶、Phrygian；也可以用整段安静的环境音，只在故障时出现刺耳的数字噪声。声音的故障和画面的故障必须同帧。
+Groove and harmony (examples, not exhaustive): IDM breakbeats, breakcore, or a clean four-on-the-floor interrupted by glitch ("stuck tape" style repeated slices: the same short audio segment repeated 3–4 times); tone clusters, whole-tone scale, Phrygian; alternatively a whole piece of quiet ambience with harsh digital noise appearing only during glitch. Audio glitch and visual glitch must be on the same frame.
 
-## 原生手法
-- 乱码重排定成标题：适合片头和落版（「解码」）。
-- 画面崩成马赛克，从马赛克里重建出下一镜：适合「升级」「重构」。
-- datamosh：上一镜的运动拖着下一镜的像素走：适合转场和记忆错乱。
-- 像素排序把画面「融化」成流动的长条：适合流逝、溶解。
-- 全程色差加横条乱抖：经典，最俗的那一种。
+## Native Techniques
+- Garbled rearrangement settling into a title: suits opening titles and end cards ("decoding").
+- Picture collapsing into mosaic, rebuilding the next shot from the mosaic: suits "upgrade" and "rebuild".
+- Datamosh: previous shot's motion dragging the next shot's pixels: suits transitions and memory lapses.
+- Pixel sorting "melting" the picture into flowing strips: suits flowing away, dissolution.
+- Nonstop aberration plus horizontal strip jitter: the classic, the most cliché kind.
 
-## 变化空间
-- 结构：一个系统被入侵 → 崩溃 → 修复；一张图片被一层层压缩到面目全非再复原；一句话被乱码吞掉又一个字一个字救回来。
-- 开场：干净的画面突然卡住两帧；黑屏上一行乱码定成第一个词。
-- 结尾：所有故障收拢，画面变得异常干净，logo 定格；最后一帧再闪一次故障。
+## Variation Space
+- Structure: a system invaded → crashes → repaired; one image compressed layer by layer beyond recognition then restored; one sentence swallowed by garble then rescued character by character.
+- Opening: clean picture suddenly stuck for two frames; a line of garble settles into the first word on a black screen.
+- Ending: all glitches gather, the picture turns unusually clean, logo freezes; one more glitch flashes on the last frame.
 
-## 坑
-- 故障全程不停，眼睛很累、内容也看不清：故障是事件，平时要干净。
-- 每帧随机导致编码后糊成一片、文件巨大：随机按帧号固定种子，故障区域有结构。
-- RGB 分离做成了模糊的色差：数字故障是硬边、整像素的。
-- 光敏性：大面积高频闪烁（每秒超过 3 次的全屏亮暗交替）可能引起不适，避免连续全屏闪白。
-- 文字在故障里读不清：关键文字故障后要停留足够长的干净时间。
+## Pitfalls
+- Nonstop glitch tires the eyes and hides the content: glitch is an event, keep it clean otherwise.
+- Per-frame randomness turning into a muddy mess and huge file after encoding: fix the seed by frame number, glitch regions must have structure.
+- RGB split made into blurred aberration: digital glitch has hard edges and whole pixels.
+- Photosensitivity: large-area high-frequency flashing (full-screen bright-dark alternation more than 3 times per second) may cause discomfort; avoid continuous full-screen white flashes.
+- Text illegible during glitch: after the glitch, key text must stay clean long enough to read.

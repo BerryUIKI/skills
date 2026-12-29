@@ -1,103 +1,120 @@
-# 柔光有机（soft-organic）
+# Soft organic (soft-organic)
 
-> 温暖的颗粒渐变、慢慢变形的有机形状、优雅的衬线斜体：画面像清晨的光，安静、亲密、让人放松。
-> 参照（只学语法）：生活方式和健康品牌的动态识别、颗粒渐变海报、有机形态的当代平面设计、人文主义的编辑排版。不照搬具体品牌。
+> Warm grainy gradients, slowly morphing organic shapes, elegant serif italics: the frame is like morning light, quiet, intimate, relaxing.
+> Reference (study grammar only): lifestyle and wellness brand motion identities, grainy gradient posters, contemporary graphic design with organic forms, humanist editorial typography. Do not copy specific brands.
 
-## 本质 / 不是什么
-- 本质：**温度和呼吸感**。颜色像光一样柔和地过渡，形状像生物一样缓慢变形，排版有人文气息；运动慢、软、没有棱角，整体节奏像呼吸。
-- 不是：AI 默认的紫粉渐变（没有颗粒、没有光源、饱和度太高、到处发光）；也不是 `liquid-shader` 的液态金属和融球（那是强反光、强结构的）。
+## What it is / What it is not
 
-## 辨识信号：每支片子挑 2–3 个
-| 信号 | 长什么样 | 适合的主题 |
+- What it is: **warmth and breath**. Colors transition softly like light, shapes morph slowly like living things, layout carries a humanist air; motion slow, soft, without edges, overall rhythm like breathing.
+- What it is not: the AI default purple-pink gradient (no grain, no light source, oversaturated, glowing everywhere); nor the liquid metal and melting blobs of `liquid-shader` (strong reflection, strong structure).
+
+## Telltale signals: pick 2–3 per film
+
+| Signal | What it looks like | Suited themes |
 |---|---|---|
-| 颗粒渐变 | 两三个颜色柔和过渡，表面有明显的细颗粒 | 背景、情绪 |
-| 有机形状 | 圆润不规则的团块，缓慢变形 | 生命、成长 |
-| 衬线斜体 | 优雅的衬线斜体大标题 | 品牌、宣言 |
-| 弥散光斑 | 画面一角一团柔和的光，缓慢移动 | 清晨、希望 |
-| 纸张与布料 | 微微的纸纹、亚麻或棉布的纹理 | 手工、自然 |
-| 植物剪影 | 叶子、花枝的柔和剪影或投影 | 自然、健康 |
-| 细线插画 | 极细的单线勾勒的人物或物件 | 人文、生活 |
-| 圆角卡片 | 柔和投影的圆角卡片承载信息 | 产品、功能 |
-| 大留白 | 一屏只有一句话和一个形状 | 克制、高级 |
-| 呼吸的圆 | 一个圆缓慢地放大缩小 | 冥想、专注 |
-| 晨昏色温 | 颜色随时间从冷到暖或从暖到冷 | 一天、变化 |
+| Grainy gradient | Two or three colors transitioning softly, surface with visible fine grain | Background, mood |
+| Organic shape | Rounded irregular blobs slowly morphing | Life, growth |
+| Serif italic | Elegant italic serif headline | Brand, manifesto |
+| Diffused light spot | A soft pool of light in one corner, slowly moving | Dawn, hope |
+| Paper and fabric | Faint paper grain, linen or cotton texture | Handmade, natural |
+| Plant silhouette | Soft silhouette or shadow of leaves, branches | Nature, wellness |
+| Thin-line illustration | Extremely thin single-line figures or objects | Humanist, life |
+| Rounded card | Rounded card with soft shadow carrying information | Product, feature |
+| Generous whitespace | One screen holds only one sentence and one shape | Restraint, premium |
+| Breathing circle | One circle slowly enlarging and shrinking | Meditation, focus |
+| Daypart color temperature | Color shifts over time cool to warm or warm to cool | A day, change |
 
-规则：
-- 每支挑 2–3 个，至少一个不在下面「最俗的版本」里。
-- 信号从主题里选，不按顺序全上。
-- 颗粒是这种风格防止滑向 AI 渐变的关键：渐变一定要带颗粒（`--grain`），光要有方向和来源。
+Rules:
 
-## 这个风格最俗的版本
-- 画面：粉橙紫的大渐变背景、几个模糊的彩色光球慢慢飘、正中一句白色细体字、结尾 logo 淡入。
-- 声音：钢琴单音加大混响的环境铺底。
-- brief 的 style 一栏写明这支片子翻掉了哪几条，或者为什么刻意保留（比如用户要的就是经典版）。保留时，把力气花在构图、镜头、节奏或一个意外的记忆点上。
+- Pick 2–3 per film, at least one not in "The most clichéd version" below.
+- Choose signals from the theme; don't deploy all of them in order.
+- Grain is the key to keeping this style from sliding into AI gradient: gradients must carry grain (`--grain`), and light needs direction and a source.
 
-## 适配
-- 用途：品牌情绪片、生活方式和健康类产品的宣传、App 的功能介绍、节日问候、Logo 演绎。
-- 内容：健康、冥想、护肤、睡眠、心理、金融科技的「安心感」、女性向品牌、人文主题。
-- 不适合：需要能量和冲击的主题；硬核科技、游戏。
+## The most clichéd version of this style
 
-## 技术路线
-WebGL 片元着色器做渐变和有机形状：渐变用几个移动的高斯光源叠加（不是线性渐变），有机形状用 SDF 加低频噪声扰动边界；或者 Canvas 2D 用大半径的径向渐变叠加、`filter: blur()` 做柔化（先测速度）。文字和卡片用 DOM 或 Canvas 叠在上面。颗粒一定加：`--grain 4–8`。
+- Frame: big pink-orange-purple gradient background, a few blurred colored light balls drifting slowly, a thin white sentence in the center, logo fading in at the end.
+- Sound: piano single notes over a large-reverb ambient bed.
+- In the brief's style field, state which clichés this film breaks, or why it deliberately keeps them (e.g., the user asked for the classic version). When keeping them, spend the effort on composition, camera, rhythm, or one unexpected memory point.
 
-## 材质与渲染
-- 渐变：2–4 个颜色，用 OKLab 插值（不会在中间变灰或变脏）；颜色之间的过渡宽而软。
-- 光：一个主光源方向，光斑在一角，另一角稍暗，像窗边的自然光。
-- 有机形状：边界用低频噪声（频率低、幅度小）缓慢扰动；不同形状的变形周期错开。
-- 颗粒：细、均匀、单色（不要彩色噪点），在暗部稍明显。
-- 卡片：大圆角、很浅的投影，背景色比画面略亮。
+## Fit
 
-## 配色
-下面的色值是示例，看思路，不要原样照抄。
-- 晨光：奶油 `#FFF4E6` / 杏 `#F7C59F` / 玫瑰灰 `#D8A7B1` / 墨 `#3A2E2A`
-- 鼠尾草：米白 `#F4F1EA` / 鼠尾草绿 `#A3B18A` / 陶土 `#C97C5D` / 深绿 `#344E41`
-- 暮色：雾蓝 `#C9D6DF` / 薰衣草灰 `#B8A9C9` / 暖橙 `#E8A87C` / 深蓝 `#22303C`
-- 推导：从品牌色出发，降低饱和度、提高明度，再在 OKLab 里找两个相邻的暖色或冷色做渐变；文字用深色（不是纯黑）。所有颜色的饱和度都比你想的低一档。粉橙紫是最常见的那组。
+- Uses: brand mood films, lifestyle and wellness product promotion, app feature intro, holiday greetings, logo interpretation.
+- Content: wellness, meditation, skincare, sleep, mental health, fintech peace of mind, women-oriented brands, humanist themes.
+- Not suited to: themes needing energy and impact; hardcore tech, games.
 
-## 字体
-- 标题：衬线斜体或优雅的衬线体（Instrument Serif、Fraunces 的斜体、Cormorant、Playfair Display）；中文用思源宋体或霞鹜文楷。
-- 正文和标签：人文主义无衬线（Inter、DM Sans、Manrope）。
-- 字号对比大，字重轻；字距略放宽。
+## Technical approach
 
-## 运动
-- 慢：主要元素的进场 0.8–1.5 秒，用 `glide` 或弹簧 `{1.2, 1.0}`（无回弹）。
-- 有机形状的变形周期 6–12 秒，渐变的光源移动更慢。
-- 字的进场：从轻微模糊和下方 10–20px 处浮上来，透明度和模糊同时变化。
-- 几乎不用硬切；段落之间用颜色的流动或形状的变形过渡。
+WebGL fragment shader for gradients and organic shapes: gradients stack several moving Gaussian lights (not linear gradients); organic shapes use SDF with low-frequency noise perturbing the boundary; or Canvas 2D stacking large-radius radial gradients with `filter: blur()` for softening (measure speed first). Text and cards layer on top via DOM or Canvas. Grain must be added: `--grain 4–8`.
 
-## 画面怎么活
-- 渐变的光源缓慢移动，颜色像天光一样变化；有机形状轻轻呼吸、变形。
-- 颗粒随时间变化（`--grain` 的时间噪声），让平涂区域也有生命。
-- 文字落定后不动，留给观众读。
+## Material and rendering
 
-## 镜头语法
-| 镜头运动 | 表达什么 | 适合哪类内容 |
+- Gradient: 2–4 colors, interpolated in OKLab (won't gray or dirty in the middle); transitions broad and soft between colors.
+- Light: one main light direction, light spot in one corner, the other slightly dimmer, like natural light by a window.
+- Organic shapes: boundaries perturbed slowly by low-frequency noise (low frequency, small amplitude); morphing periods staggered between shapes.
+- Grain: fine, even, monochrome (no colored noise), slightly visible in shadows.
+- Cards: large rounded corners, very faint shadow, background color slightly lighter than the frame.
+
+## Color palette
+
+The values below are examples; follow the idea, don't copy them verbatim.
+
+- Morning light: cream `#FFF4E6` / apricot `#F7C59F` / rose gray `#D8A7B1` / ink `#3A2E2A`
+- Sage: off-white `#F4F1EA` / sage green `#A3B18A` / terracotta `#C97C5D` / deep green `#344E41`
+- Dusk: mist blue `#C9D6DF` / lavender gray `#B8A9C9` / warm orange `#E8A87C` / deep blue `#22303C`
+- Derivation: start from the brand color, lower saturation and raise lightness, then find two adjacent warm or cool colors in OKLab for the gradient; text in dark (not pure black). Every color's saturation is one notch lower than you'd expect. Pink-orange-purple is the most common grouping.
+
+## Typography
+
+- Titles: italic serif or elegant serif (Instrument Serif, Fraunces italic, Cormorant, Playfair Display); for Chinese, Source Han Serif or LXGW WenKai.
+- Body and labels: humanist sans (Inter, DM Sans, Manrope).
+- Large size contrast, light weight; tracking slightly open.
+
+## Motion
+
+- Slow: main elements enter over 0.8–1.5 s, using `glide` or spring `{1.2, 1.0}` (no rebound).
+- Organic shape morph period 6–12 s; the gradient's light source moves even slower.
+- Text entry: rising from slight blur and 10–20 px below, opacity and blur changing together.
+- Almost no hard cuts; segments transition via flowing color or shape morphing.
+
+## How the frame stays alive
+
+- The gradient's light source moves slowly, color changing like skylight; organic shapes gently breathe and morph.
+- Grain changes over time (time noise from `--grain`), giving flat areas life too.
+- Text holds still after landing, left for viewers to read.
+
+## Camera grammar
+
+| Camera move | What it expresses | Suited content |
 |---|---|---|
-| 几乎不动，形状自己变化 | 平静、专注 | 冥想、品牌 |
-| 极慢的推近 | 亲密、靠近 | 人物、情绪 |
-| 横移穿过前景的植物剪影 | 自然、日常 | 生活方式 |
-| 从一个形状里拉出 | 原来如此 | 揭示 |
+| Nearly still, shapes change on their own | Calm, focus | Meditation, brand |
+| Extreme slow push-in | Intimacy, closeness | People, mood |
+| Pan through foreground plant silhouettes | Natural, everyday | Lifestyle |
+| Pull out from one shape | Reveal | Reveal |
 
-## 声音调色板
-温暖柔软的音色：`pad`（voices 少、cents 小、lowpass 低）、`mallet({ material: 'kalimba' })` 或 `'vibes'`、`pluck`（bright 低）；环境声 `ambience({ kind: 'rain' })` 或鸟鸣质感的铺底。第 2 档的钢琴采样很合适。
+## Sound palette
 
-律动与和声（举例，不止这些）：无鼓或只有很轻的手鼓和 shaker；大七和弦、九和弦、Lydian；慢速的 lo-fi 律动；或者完全没有节拍，只有铺底和几个音符。混响大而柔，不侧链。
+Warm soft timbres: `pad` (few voices, small cents, low lowpass), `mallet({ material: 'kalimba' })` or `'vibes'`, `pluck` (low bright); ambient `ambience({ kind: 'rain' })` or bird-song-like bed. Tier 2 piano samples fit well.
 
-## 原生手法
-- 一个形状缓慢变形成 logo：适合品牌出场。
-- 色温从冷到暖流过整个画面，换到下一段：适合转场和「一天」类结构。
-- 一个呼吸的圆，文字跟着它的节奏出现：适合冥想、专注、引导。
-- 光斑扫过一行字，字从光里显现：适合标题。
-- 粉橙紫大渐变加模糊光球：经典，也最容易滑向 AI 默认味。
+Groove and harmony (examples only, not exhaustive): no drums, or only very light hand drum and shaker; major sevenths, ninths, Lydian; slow lo-fi groove; or no beat at all, just bed and a few notes. Reverb large and soft, no sidechain.
 
-## 变化空间
-- 结构：从清晨到夜晚的一天；一次呼吸（吸气 → 停 → 呼气）；一颗种子长成一株植物；三句话，每句一种色温。
-- 开场：一团光从画面一角慢慢亮起；一个形状从一个点长出来。
-- 结尾：所有形状融成 logo；光慢慢暗下去，只剩一句话。
+## Native moves
 
-## 坑
-- 滑向 AI 默认的紫粉渐变：降低饱和度、加颗粒、让光有方向、用温暖的中性色打底。
-- 渐变出现色带（banding）：OKLab 插值 + `--grain`，必要时 `--crf 14`。
-- 太慢太空，信息出不来：每 3–4 秒至少有一个清楚的信息点。
-- 着色器在软件渲染下很慢：先测单帧耗时。
-- 文字太细太浅，手机上看不清：正文字号和对比度要在手机抽帧图里检查。
+- One shape slowly morphs into the logo: suited to brand debut.
+- Color temperature flows cool to warm across the frame into the next segment: suited to transitions and "a day" structures.
+- A breathing circle, text appearing with its rhythm: suited to meditation, focus, guidance.
+- A light spot sweeps a line of text, the letters emerging from the light: suited to titles.
+- Big pink-orange-purple gradient plus blurred light balls: classic, and the easiest to slide into the AI default taste.
+
+## Room to vary
+
+- Structure: a day from dawn to night; one breath (inhale → hold → exhale); a seed growing into a plant; three sentences, one color temperature each.
+- Opening: a pool of light slowly brightens in a corner; a shape grows from one point.
+- Ending: all shapes melt into the logo; light dims slowly, leaving one sentence.
+
+## Pitfalls
+
+- Sliding into the AI default purple-pink gradient: lower saturation, add grain, give light direction, warm neutral ground.
+- Banding in gradients: OKLab interpolation + `--grain`; `--crf 14` if needed.
+- Too slow and empty, information not landing: at least one clear information point every 3–4 s.
+- Shader slow under software rendering: measure single-frame time first.
+- Text too thin and light to read on mobile: check body size and contrast in mobile frame grabs.

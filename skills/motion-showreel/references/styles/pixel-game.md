@@ -1,93 +1,110 @@
-# 16-bit 像素游戏（pixel-game）
+# 16-bit pixel game (pixel-game)
 
-> 所有东西画在一块很小的逻辑画布上，整数倍放大；角色姿势一顿一顿地变，特效每帧都在动，像一段精致的 16-bit 游戏动画。
-> 参照（只学语法）：SNES / MD 时代的角色动画和过场、现代像素游戏的光影。不照搬任何游戏的角色、关卡和 UI。
+> Everything is drawn on a very small logical canvas, scaled up by an integer multiple; character poses change in stepped jumps, effects move every frame, like a polished 16-bit game animation.
+> Reference (study grammar only): character animation and cutscenes from the SNES / MD era, lighting in modern pixel games. Do not copy any game's characters, levels, or UI.
 
-## 本质 / 不是什么
-- 本质：**低逻辑分辨率**（128×96、160×90、320×180）+ **固定调色板** + **姿势步进**（每秒 8–12 张）+ 特效逐帧；每个像素都清清楚楚。
-- 不是：缩小后放大的模糊矢量图；也不是把照片加个像素化滤镜。
+## What it is / What it is not
 
-## 辨识信号：每支片子挑 2–3 个
-| 信号 | 长什么样 | 适合的主题 |
+- What it is: **low logical resolution** (128×96, 160×90, 320×180) + **fixed palette** + **stepped poses** (8–12 frames per second) + frame-by-frame effects; every pixel is crisp.
+- What it is not: a blurred vector shrunk then enlarged; nor a photo with a pixelation filter.
+
+## Telltale signals: pick 2–3 per film
+
+| Signal | What it looks like | Suited themes |
 |---|---|---|
-| 角色动作 | 待机、奔跑、蓄力、释放，每秒 8–12 张姿势 | 能力、行动 |
-| 横版卷轴关卡 | 平台、砖块、视差背景向后滚 | 旅程、挑战 |
-| 俯视 RPG | 格子地图、对话框逐字出现 | 叙事、探索 |
-| HUD | 血条、分数、心形、计时器 | 数据、进度 |
-| 战斗特效 | 闪光、爆点、伤害数字跳出 | 冲击、对比 |
-| 物品栏与升级 | 道具格子、等级提升的闪光 | 功能、成长 |
-| 标题画面 | PRESS START、菜单光标、存档槽 | 开场、结尾 |
-| 世界地图 | 小路连起一个个关卡点 | 路线图、阶段 |
-| 像素字体界面 | 对话框、按钮、像素字 | 文案、说明 |
-| 掌机四色 | 只有四个灰绿色阶的 1-bit / 2-bit 画面 | 怀旧、极简 |
-| 等距像素 | 等距视角的小房间或小镇 | 空间、场景 |
+| Character action | Idle, run, charge, release, 8–12 poses per second | Ability, action |
+| Side-scrolling level | Platforms, bricks, parallax background scrolling back | Journey, challenge |
+| Top-down RPG | Grid map, dialog box appearing character by character | Narrative, exploration |
+| HUD | Health bar, score, hearts, timer | Data, progress |
+| Battle effects | Flashes, impact bursts, damage numbers popping up | Impact, contrast |
+| Inventory and upgrades | Item grid, level-up flash | Function, growth |
+| Title screen | PRESS START, menu cursor, save slot | Opening, ending |
+| World map | Paths linking level nodes | Route map, stages |
+| Pixel type interface | Dialog boxes, buttons, pixel lettering | Copy, explanation |
+| Handheld four colors | 1-bit / 2-bit image in only four gray-green levels | Nostalgia, minimal |
+| Isometric pixels | Small rooms or towns in isometric view | Space, scene |
 
-规则：
-- 每支挑 2–3 个，至少一个不在下面「最俗的版本」里。
-- 信号从主题里选，不按顺序全上。
-- 低分辨率、固定调色板、姿势步进是这种风格的约束，选了就要守；信号挑的是画什么、按什么游戏类型讲。
+Rules:
 
-## 这个风格最俗的版本
-- 画面：紫蓝夜空、一个小人跳进画面、顶砖出金币、结尾「GAME OVER」或「PRESS START」。
-- 声音：方波芯片旋律、跳跃声、金币叮。
-- brief 的 style 一栏写明这支片子翻掉了哪几条，或者为什么刻意保留（比如用户要的就是经典版）。保留时，把力气花在构图、镜头、节奏或一个意外的记忆点上。
+- Pick 2–3 per film, at least one not in "The most clichéd version" below.
+- Choose signals from the theme; don't deploy all of them in order.
+- Low resolution, fixed palette, and stepped poses are the constraints of this style; once chosen, keep them. The signals pick what to draw and which game genre to tell it through.
 
-## 适配
-- 用途：作品集、循环动图、Logo 演绎、游戏化的产品宣传。
-- 内容：游戏、怀旧、开发者文化、可爱的角色、魔法 / 冒险隐喻。
+## The most clichéd version of this style
 
-## 技术路线
-离屏 Canvas（逻辑分辨率）画好每一帧，再用 `drawImage` 按最大整数倍放大到显示画布，`imageSmoothingEnabled = false`、CSS `image-rendering: pixelated`。所有坐标 `Math.round`。需要 CRT 感时叠加 `crt-vhs.md` 的着色器。不要 `--grain`、不要 `--dpr`。
+- Frame: purple-blue night sky, a tiny character jumps in, headbutts bricks for coins, ending on "GAME OVER" or "PRESS START."
+- Sound: square-wave chiptune melody, jump sound, coin ding.
+- In the brief's style field, state which clichés this film breaks, or why it deliberately keeps them (e.g., the user asked for the classic version). When keeping them, spend the effort on composition, camera, rhythm, or one unexpected memory point.
 
-## 材质与渲染
-- 角色用填充矩形和像素串程序化地拼（例如 24×32 像素的角色），姿势做成参数（手臂角度、身体起伏、道具角度），每帧把参数量化到网格。
-- 不用渐变、`shadowBlur`、半透明；阴影和高光都是调色板里的色块。
-- 轮廓光：主光源给角色描 1 像素的亮边。
-- 粒子：预先按序号生成的像素点（确定性），出生和死亡由时间计算。
+## Fit
 
-## 配色
-下面的色值是示例，看思路，不要原样照抄。
-- 固定 16–32 色：夜空 `#0D0B1E` `#1E1A3A` `#2E2860`，暖色角色 `#C9563C` `#E8A54B` `#F4D58D`，魔法色 `#4FD8FF` `#B77CFF` `#FFF1A8`，地面 `#3B3A4A` `#5B5A6B`。
-- 规则：画面里每一个像素都来自这组颜色；需要「渐变」时用抖动（dithering）。
-- 推导：先定一组 16–32 色的调色板，从主题来：夜景、森林、沙漠、掌机四色、品牌色推出来的色阶都行；画面里每个像素都只来自这组颜色。紫蓝夜空加暖色角色是最常见的那组。
+- Uses: portfolio, looping GIF, logo interpretation, gamified product promotion.
+- Content: games, nostalgia, developer culture, cute characters, magic / adventure metaphors.
 
-## 字体
-像素字体（Press Start 2P、Silkscreen、Pixelify Sans，OFL）；中文用位图风格的字体，或者在逻辑画布上用 ≥ 18px 的字按 alpha 阈值转成硬边像素。
+## Technical approach
 
-## 运动
-- `stepped(t, 10)` 量化角色姿势，参数在关键帧之间用缓动过渡，但取值时按步进帧采样。
-- 特效（火花、飞弹、闪光）每帧都动。
-- 用状态机组织：待机 → 蓄力 → 释放 → 收招 → 循环。
-- **镜头和光照保持每帧平滑**，否则看起来像掉帧。
+Draw every frame on an offscreen Canvas (logical resolution), then scale up to the display canvas with `drawImage` at the largest integer multiple, `imageSmoothingEnabled = false`, CSS `image-rendering: pixelated`. `Math.round` all coordinates. Layer the `crt-vhs.md` shader when CRT feel is wanted. No `--grain`, no `--dpr`.
 
-## 画面怎么活
-- 角色待机动画（两帧呼吸、眨眼）；HUD 的心形或分数闪；背景里的水、火把、云按 4–8fps 步进循环；问号块隔一会儿顶一下。
-- 小循环步进，镜头仍然每帧平滑。
+## Material and rendering
 
-## 镜头语法
-| 镜头运动 | 表达什么 | 适合哪类内容 |
+- Build the character programmatically from filled rectangles and pixel runs (e.g., a 24×32 pixel character); poses are parameters (arm angle, body bob, prop angle), quantized to the grid each frame.
+- No gradients, `shadowBlur`, or translucency; shadows and highlights are palette color blocks.
+- Rim light: the main light source outlines the character with a 1-pixel bright edge.
+- Particles: pixel points pre-generated by index (deterministic), birth and death computed from time.
+
+## Color palette
+
+The values below are examples; follow the idea, don't copy them verbatim.
+
+- Fixed 16–32 colors: night sky `#0D0B1E` `#1E1A3A` `#2E2860`, warm character `#C9563C` `#E8A54B` `#F4D58D`, magic `#4FD8FF` `#B77CFF` `#FFF1A8`, ground `#3B3A4A` `#5B5A6B`.
+- Rule: every pixel in the frame comes from this set; when a "gradient" is needed, use dithering.
+- Derivation: first fix a 16–32 color palette drawn from the theme: night scene, forest, desert, handheld four colors, or a ladder derived from the brand color all work; every pixel in the frame comes only from this set. Purple-blue night sky plus warm character is the most common grouping.
+
+## Typography
+
+Pixel fonts (Press Start 2P, Silkscreen, Pixelify Sans, OFL); for Chinese, use a bitmap-style font, or turn ≥ 18 px type on the logical canvas into hard-edged pixels by alpha threshold.
+
+## Motion
+
+- `stepped(t, 10)` quantizes the character pose; parameters ease between keyframes, but are sampled on stepped frames when read.
+- Effects (sparks, projectiles, flashes) move every frame.
+- Organize as a state machine: idle → charge → release → recovery → loop.
+- **Camera and lighting stay smooth every frame**, otherwise it looks like frame dropping.
+
+## How the frame stays alive
+
+- Character idle animation (two-frame breathing, blink); HUD heart or score flashes; background water, torches, clouds loop at 4–8 fps stepping; a question block bumps every now and then.
+- Small loops step, while the camera stays smooth every frame.
+
+## Camera grammar
+
+| Camera move | What it expresses | Suited content |
 |---|---|---|
-| 整像素横向卷轴 | 前进、旅程 | 关卡式叙事 |
-| 撞击时震屏 1–2 逻辑像素 | 力量 | 释放、命中 |
-| 切换到特写（换一块更小的逻辑区域） | 强调 | 关键道具、表情 |
-| 黑场圆形收缩（iris） | 结束、转场 | 段落切换 |
+| Whole-pixel horizontal scroll | Advance, journey | Level-based narrative |
+| Screen shake of 1–2 logical pixels on impact | Force | Release, hit |
+| Cut to close-up (switch to a smaller logical region) | Emphasis | Key prop, expression |
+| Iris black circle closing | End, transition | Segment change |
 
-## 声音调色板
-芯片音乐：方波旋律（`lead({ wave: 'square' })`）、方波或三角波低音、噪声鼓（短 `hat`、`snare`），`blip`、`glitch`、上滑的 `pop`。BPM 130–160。第 1 档合成最合适。
+## Sound palette
 
-律动与和声（举例，不止这些）：直拍 130–160，也可以 shuffle（RPG 村庄）或 6/8；大调、Mixolydian（冒险）、和声小调（Boss 战）、♭VI – ♭VII – I（通关）。芯片感用 bus 的 `crush: 4–6`、`crushRate: 11000–22000`，干声。
+Chiptune: square-wave melody (`lead({ wave: 'square' })`), square or triangle bass, noise drums (short `hat`, `snare`), `blip`, `glitch`, rising `pop`. BPM 130–160. Tier 1 synthesis fits best.
 
-## 原生手法
-- 蓄力粒子螺旋聚拢 → 释放闪光：适合「能力」「爆发」。
-- 像素块溶解成下一镜：适合转场。
-- 一个年代一个分辨率（从 64 像素到 320 像素）：适合进化、历史主题。
+Groove and harmony (examples only, not exhaustive): straight 130–160, or shuffle (RPG village) or 6/8; major, Mixolydian (adventure), harmonic minor (boss fight), ♭VI – ♭VII – I (clearance). Chiptune feel via bus `crush: 4–6`, `crushRate: 11000–22000`, dry signal.
 
-## 变化空间
-- 结构：一个角色的一次施法；一关微型关卡；一个物品的升级路线。
-- 开场：黑屏中一个像素亮起；角色从画外跳进来。
-- 结尾：无缝循环回待机；分数板 / 存档画面里出现 logo。
+## Native moves
 
-## 坑
-- 亚像素位置导致边缘发虚：所有绘制坐标取整。
-- 中文笔画糊成一团。
-- 镜头也步进了，画面像卡顿。
+- Charge particles spiral in → release flash: suited to "ability" and "burst."
+- Pixel blocks dissolve into the next shot: suited to transitions.
+- One resolution per era (from 64 to 320 pixels): suited to evolution and history themes.
+
+## Room to vary
+
+- Structure: one character's single spell; one micro level; one item's upgrade path.
+- Opening: one pixel lights up on black; the character jumps in from off-screen.
+- Ending: seamless loop back to idle; the logo appears on the score board / save screen.
+
+## Pitfalls
+
+- Sub-pixel positions making edges soft: round all drawing coordinates.
+- Chinese strokes blur into a clump.
+- Camera also stepped, and the frame looks stuttered.

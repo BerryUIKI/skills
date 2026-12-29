@@ -1,91 +1,108 @@
-# 软萌 3D（soft-3d-toy）
+# Soft toy 3D (soft-3d-toy)
 
-> 圆润的哑光几何体、黏土和玩具的质感、柔和的影子，东西会弹、会挤、会蹦，让人想伸手去捏。
-> 参照（只学语法）：黏土动画、潮玩、品牌 3D 插画里圆润的几何风格。不照搬具体角色和 IP。
+> Rounded matte geometry, clay and toy texture, soft shadows; things bounce, squash, and hop, making you want to reach out and squeeze them.
+> Reference (study grammar only): clay animation, designer toys, rounded geometric style in brand 3D illustration. Do not copy specific characters or IPs.
 
-## 本质 / 不是什么
-- 本质：**所有边都是圆角**、**哑光材质**（高粗糙度，带一点次表面散射的感觉）、柔和的大面积光和接触阴影；运动夸张而有弹性（挤压与拉伸）。
-- 不是：写实渲染；也不是低多边形的硬边风格。
+## What it is / What it is not
 
-## 辨识信号：每支片子挑 2–3 个
-| 信号 | 长什么样 | 适合的主题 |
+- What it is: **all edges rounded**, **matte material** (high roughness, a hint of subsurface scattering feel), soft large-area light and contact shadows; motion exaggerated and springy (squash and stretch).
+- What it is not: photorealistic rendering; nor a hard-edged low-poly style.
+
+## Telltale signals: pick 2–3 per film
+
+| Signal | What it looks like | Suited themes |
 |---|---|---|
-| 挤压与拉伸 | 落地压扁、弹起拉长 | 活力、轻松 |
-| 连锁反应 | 一个物体撞倒下一个，多米诺式传下去 | 流程、因果 |
-| 黏土指纹 | 表面有手捏的凹痕和指纹 | 手作、温度 |
-| 潮玩小角色 | 圆头大身、两个点做眼睛 | 吉祥物、品牌角色 |
-| 积木与拼插 | 方块按卡扣拼起来 | 组合、搭建 |
-| 充气和气球 | 鼓起来、漏气、飘走 | 增长、庆祝 |
-| 果冻和软糖 | 半透明、晃动的软体 | 食品、趣味 |
-| 迷你场景 | 桌面大小的小房间、小城 | 场景、生活 |
-| 捏成新形状 | 一个物体被捏、被拉成下一个形状 | 转变、变身 |
-| 倒进容器 | 很多小物体倒进一个形状里填满 | 汇聚、结尾 |
+| Squash and stretch | Flatten on landing, elongate on bounce | Energy, lightness |
+| Chain reaction | One object knocks over the next, passing along like dominoes | Process, causation |
+| Clay fingerprints | Surface with hand-squeezed dents and fingerprints | Handmade, warmth |
+| Designer-toy character | Round head, big body, two dots for eyes | Mascot, brand character |
+| Building blocks and connectors | Cubes clip together by snaps | Assembly, construction |
+| Inflatable and balloons | Swelling, leaking, floating away | Growth, celebration |
+| Jelly and gummies | Translucent, wobbly soft bodies | Food, fun |
+| Miniature scene | Desk-sized small rooms, little town | Scene, life |
+| Molded into a new shape | One object squeezed and pulled into the next form | Transformation, morph |
+| Poured into a container | Many small objects fill one shape | Convergence, ending |
 
-规则：
-- 每支挑 2–3 个，至少一个不在下面「最俗的版本」里。
-- 信号从主题里选，不按顺序全上。
+Rules:
 
-## 这个风格最俗的版本
-- 画面：奶油底上珊瑚、薄荷、天蓝的圆球和方块，一个球掉下来弹两下，所有东西挤进 logo。
-- 声音：马林巴、pop、boing 弹簧声，轻快的大调。
-- brief 的 style 一栏写明这支片子翻掉了哪几条，或者为什么刻意保留（比如用户要的就是经典版）。保留时，把力气花在构图、镜头、节奏或一个意外的记忆点上。
+- Pick 2–3 per film, at least one not in "The most clichéd version" below.
+- Choose signals from the theme; don't deploy all of them in order.
 
-## 适配
-- 用途：产品宣传（友好型产品）、吉祥物登场、讲解短片、Logo 演绎。
-- 内容：消费类 App、教育、儿童、食品、社区、游戏化功能。
+## The most clichéd version of this style
 
-## 技术路线
-Three.js：`RoundedBoxGeometry`（addons）、球体、胶囊体、圆环拼出物体；`MeshStandardMaterial` / `MeshPhysicalMaterial`，roughness 0.6–0.9，sheen 可以增加绒感；一盏大面积柔光（`RectAreaLight` 或大的方向光 + 软阴影）加环境光；地面用 `ShadowMaterial` 接阴影。后期可加轻微的景深。`--dpr 2`。
+- Frame: coral, mint, and sky-blue balls and cubes on a cream ground; one ball drops and bounces twice, everything squeezing into the logo.
+- Sound: marimba, pop, boing spring sounds, cheerful major key.
+- In the brief's style field, state which clichés this film breaks, or why it deliberately keeps them (e.g., the user asked for the classic version). When keeping them, spend the effort on composition, camera, rhythm, or one unexpected memory point.
 
-## 材质与渲染
-- 颜色饱和但不刺眼的粉彩；同一物体的不同部分用相邻的色。
-- 接触阴影（物体落地的地方一团柔和的暗）比投影更重要。
-- 表面可以有极细的噪声凹凸（黏土指纹感，谨慎使用）。
-- 背景是纯色或非常柔和的渐变，地面和背景无缝衔接。
+## Fit
 
-## 配色
-下面的色值是示例，看思路，不要原样照抄。
-- 奶油 `#FFF4E6` / 珊瑚 `#FF8A73` / 薄荷 `#7ED9C3` / 天蓝 `#7CB7FF` / 黄油 `#FFD66B`
-- 薰衣草底 `#E9E4FF` / 紫 `#8B7CFF` / 桃 `#FFB59E` / 墨 `#2B2540`（只给眼睛和文字）
-- 规则：一个物体最多三个颜色；背景比主体浅、低饱和。
-- 推导：背景比主体浅、饱和度低，一个物体最多三个颜色。主色从品牌推，在 OKLab 里拉出柔和的明暗；奶油加糖果色是最常见的那组，也可以试大地色黏土、单色系、深色背景上的高饱和小物件。
+- Uses: product promotion (friendly products), mascot debut, explainer shorts, logo interpretation.
+- Content: consumer apps, education, children, food, community, gamified features.
 
-## 字体
-圆润的粗体：Fredoka、Baloo 2、Nunito Black、Rubik（OFL）；中文用站酷快乐体、思源黑体 Heavy。字也可以挤出成 3D 圆角字。
+## Technical approach
 
-## 运动
-- 弹簧 `{2.8, 0.45}`：明显的回弹；落地时挤压（y 缩 30%、xz 扩），弹起时拉伸。
-- 预备动作夸张一些（下蹲再跳）；跟随动作（耳朵、天线晚一点停）。
-- 物体之间的碰撞要有时差和挤压。
+Three.js: `RoundedBoxGeometry` (addons), spheres, capsules, tori to build objects; `MeshStandardMaterial` / `MeshPhysicalMaterial`, roughness 0.6–0.9, sheen may add a velvety feel; one large soft light (`RectAreaLight` or a large directional light + soft shadow) plus ambient; ground uses `ShadowMaterial` to catch shadows. Post may add slight depth of field. `--dpr 2`.
 
-## 画面怎么活
-- 物体待机时轻轻呼吸（挤压 2–3%）；有眼睛的眨一下；天线、耳朵这类小配件还在余摆。
-- 小动作错开时间，别让所有东西同一拍一起动。
+## Material and rendering
 
-## 镜头语法
-| 镜头运动 | 表达什么 | 适合哪类内容 |
+- Saturated but not glaring pastels; adjacent colors for different parts of the same object.
+- Contact shadow (a soft dark patch where the object lands) matters more than cast shadow.
+- Surface may carry an extremely fine noise bump (clay fingerprint feel, used sparingly).
+- Background is a solid color or very soft gradient, ground and background blending seamlessly.
+
+## Color palette
+
+The values below are examples; follow the idea, don't copy them verbatim.
+
+- Cream `#FFF4E6` / coral `#FF8A73` / mint `#7ED9C3` / sky blue `#7CB7FF` / butter `#FFD66B`
+- Lavender ground `#E9E4FF` / purple `#8B7CFF` / peach `#FFB59E` / ink `#2B2540` (eyes and text only)
+- Rule: at most three colors per object; background lighter and lower saturation than the subject.
+- Derivation: background lighter and less saturated than the subject, at most three colors per object. The main color derives from the brand, with soft lightness pulled in OKLab; cream plus candy colors is the most common grouping; earth-tone clay, monochrome, or small highly saturated objects on a dark background also work.
+
+## Typography
+
+Rounded bold: Fredoka, Baloo 2, Nunito Black, Rubik (OFL); for Chinese, ZCOOL Happy, Source Han Sans Heavy. The lettering may itself be squeezed into 3D rounded type.
+
+## Motion
+
+- Spring `{2.8, 0.45}`: noticeable rebound; squash on landing (y compressed 30%, xz spread), stretch on bounce.
+- Anticipation exaggerated (crouch then jump); follow-through (ears, antennae settle later).
+- Collisions between objects carry timing and squash.
+
+## How the frame stays alive
+
+- Objects breathe gently while idle (squash 2–3%); those with eyes blink once; small accessories like antennae and ears still have after-swing.
+- Stagger small actions in time; don't let everything move on the same beat.
+
+## Camera grammar
+
+| Camera move | What it expresses | Suited content |
 |---|---|---|
-| 45° 俯视的平台视角 | 一个小世界 | 场景、流程 |
-| 跟着跳跃的物体上下 | 活力 | 角色登场 |
-| 推近到一个物体 | 特写 | 产品细节 |
-| 缓慢环绕一个转台 | 展示 | 产品、吉祥物 |
+| 45° top-down platform view | A small world | Scene, process |
+| Follow the hopping object up and down | Energy | Character debut |
+| Push in to one object | Close-up | Product detail |
+| Slow orbit around a turntable | Showcase | Product, mascot |
 
-## 声音调色板
-俏皮：`pop`（音高随物体大小变化）、软 `boom`、木琴、马林巴（`mallet`，material 'xylo' / 'marimba'）、轻快的拍手和 shaker。BPM 100–124。
+## Sound palette
 
-律动与和声（举例，不止这些）：有弹性的直拍或 shuffle；大调、Lydian、加九度；音画同形（每次弹跳一个音，音高跟着高度走）最合适；`cowbell`、`rim`、`shaker` 做玩具打击乐。不侧链或很轻。
+Playful: `pop` (pitch varying with object size), soft `boom`, xylophone, marimba (`mallet`, material 'xylo' / 'marimba'), light claps and shaker. BPM 100–124.
 
-## 原生手法
-- 一个物体落下把另一个弹飞，连锁反应：适合流程和因果（「一个动作引发一串结果」）。
-- 物体被捏成下一个形状：适合转变、变身。
-- 很多小物体倒进一个容器拼成 logo：适合结尾。
+Groove and harmony (examples only, not exhaustive): elastic straight beat or shuffle; major, Lydian, added ninth; sound-image isomorphism (one note per bounce, pitch following height) fits best; `cowbell`, `rim`, `shaker` as toy percussion. No sidechain, or very light.
 
-## 变化空间
-- 结构：一条多米诺式的连锁反应；一个角色的一天；一个盒子里蹦出三个功能。
-- 开场：一个球从画面上方掉下来弹两下；一个盒子在晃动。
-- 结尾：所有物体挤进 logo 形状里，最后一个蹦上去落定。
+## Native moves
 
-## 坑
-- 弹过头显得廉价：同类元素统一弹簧档位，主体比小物件弹得少。
-- 材质太亮太滑，就成了塑料：粗糙度要高。
-- 画角色时别画写实五官：最多两个点做眼睛。
+- One object falls and bounces another, a chain reaction: suited to process and causation ("one action triggers a string of results").
+- An object is molded into the next shape: suited to transformation, morph.
+- Many small objects pour into a container and assemble the logo: suited to endings.
+
+## Room to vary
+
+- Structure: one domino-like chain reaction; one character's day; three features popping out of one box.
+- Opening: a ball drops from above and bounces twice; a box wobbling.
+- Ending: all objects squeeze into the logo shape, the last one bouncing up to settle.
+
+## Pitfalls
+
+- Over-bounce looking cheap: unify spring settings within a family, the main subject bouncing less than small props.
+- Material too bright and slippery turns plastic: keep roughness high.
+- Don't draw realistic facial features on characters: at most two dots for eyes.

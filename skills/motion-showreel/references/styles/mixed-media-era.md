@@ -1,99 +1,99 @@
-# 年代媒介混搭（mixed-media-era）
+# Mixed-Media Era (mixed-media-era)
 
-> 每个年代、每个阶段换一种媒介来画：像素、矢量、着色器、3D、手绘……再用一根线把它们串成一部片子。
-> 参照（只学语法）：公开传播的代码版「电子游戏发展史」短片（Canvas 像素 + CRT 着色器 + Three.js 3D + 合成配乐）、媒介史题材的纪录片片头。不照搬具体作品。
+> Each era and each stage switches to a different medium to draw: pixels, vector, shader, 3D, hand-drawn... then one thread strings them together into one piece.
+> References (learn the grammar only): publicly circulated code-version "history of video games" short film (Canvas pixels + CRT shader + Three.js 3D + scored music), documentary opening titles on media history. Do not copy specific works.
 
-## 本质 / 不是什么
-- 本质：**媒介本身就是内容**：讲哪个年代就用哪个年代的视觉技术；段落之间的切换是一次「媒介升级」；**有一根贯穿全片的线**（同一个主角、同一种转场、同一首配乐的发展）。
-- 不是：随机拼几种风格的模板合集。没有那根线，它就散了。
+## Essence / What It Is Not
+- Essence: **the medium itself is the content**: whichever era the piece is about, use that era's visual technology; the switch between segments is a "medium upgrade"; **there is one thread running through the whole piece** (the same protagonist, the same transition, the development of the same score).
+- Not: a template collection randomly mixing several styles. Without that thread it falls apart.
 
-## 辨识信号：每支片子挑 2–3 个
-| 信号 | 长什么样 | 适合的主题 |
+## Recognition Signals: Pick 2–3 per Piece
+| Signal | What It Looks Like | Suited Themes |
 |---|---|---|
-| 岩画、壁画 | 赭石色的手印、线刻、剥落的墙面 | 起源、远古 |
-| 印刷品 | 活字、报纸半调、孔版套色 | 出版、信息、19–20 世纪 |
-| 胶片 | 颗粒、划痕、闪烁、黑白或褪色彩色 | 电影、记忆 |
-| 手绘赛璐珞 | 12fps 的线稿和平涂 | 动画、童年 |
-| 显像管和录像带 | 扫描线、跟踪噪声、OSD 字 | 80–90 年代、电视 |
-| 像素 | 小画布、固定调色板、步进 | 游戏、早期电脑 |
-| 终端字符 | 等宽字符、绿色或琥珀色屏 | 计算机、互联网早期 |
-| 矢量扁平 | 干净的几何和平涂 | 移动互联网、现代 |
-| 3D 渲染 | 光影、材质、空间镜头 | 近年、未来 |
-| 着色器 / 生成 | 噪声场、粒子、液态 | 算法、AI、未来 |
-| 纸艺和实物 | 剪纸、黏土、手工的质感 | 手作、个人史 |
+| Cave painting, mural | Ochre handprints, line engraving, peeling wall | Origin, antiquity |
+| Print | Movable type, newspaper halftone, stencil color separation | Publishing, information, 19th–20th century |
+| Film | Grain, scratches, flicker, black-and-white or faded color | Cinema, memory |
+| Hand-drawn cel | 12fps line art and flat fills | Animation, childhood |
+| CRT and videotape | Scanlines, tracking noise, OSD text | 1980s–90s, TV |
+| Pixels | Small canvas, fixed palette, stepping | Games, early computers |
+| Terminal characters | Monospace characters, green or amber screen | Computers, early internet |
+| Flat vector | Clean geometry and flat fills | Mobile internet, modern |
+| 3D render | Light, material, spatial camera | Recent years, future |
+| Shader / generative | Noise field, particles, liquid | Algorithm, AI, future |
+| Paper craft and physical objects | Paper cut, clay, handmade texture | Handmade, personal history |
 
-规则：
-- 每支挑 2–3 个，至少一个不在下面「最俗的版本」里。
-- 信号从主题里选，不按顺序全上。
-- 媒介从主题的真实历史里选：讲出版史可以从活字走到屏幕，讲音乐可以从唱片封套走到流媒体界面，讲一个人可以从儿童涂鸦走到工作里的屏幕。
-- 贯穿的线也要选，至少一根：同一个主角、同一个构图骨架、同一种转场语法、同一首配器逐段升级的配乐。
+Rules:
+- Pick 2–3 per piece, at least one of which does not appear in the "most cliché version" below.
+- Select signals from the theme; do not use them all in order.
+- Choose media from the theme's real history: publishing history may go from movable type to screen; music may go from record sleeve to streaming interface; a person may go from childhood doodles to the screen at work.
+- Choose a thread to run through, at least one: the same protagonist, the same composition skeleton, the same transition grammar, the same score whose instrumentation upgrades segment by segment.
 
-## 这个风格最俗的版本
-- 画面：游戏史式的路线：像素 → 16-bit → 低多边形 3D → 现代渲染，严格按时间顺序，结尾所有年代的画面拼成一面墙再收成 logo。
-- 声音：芯片音乐 → 合成器 → 管弦乐，一段一段升级。
-- brief 的 style 一栏写明这支片子翻掉了哪几条，或者为什么刻意保留（比如用户要的就是经典版）。保留时，把力气花在构图、镜头、节奏或一个意外的记忆点上。
+## The Most Cliché Version of This Style
+- Visuals: game-history route: pixels → 16-bit → low-poly 3D → modern render, strictly chronological, at the end all era frames assemble into a wall then retract into a logo.
+- Sound: chiptune → synthesizer → orchestra, upgrading segment by segment.
+- In the brief's style field, state which clichés this piece breaks down, or why it deliberately keeps them (e.g., the user explicitly wants the classic version). When keeping them, spend the effort on composition, camera, pacing, or one unexpected memorable detail.
 
-## 适配
-- 用途：历史回顾、作品集、产品进化史、品牌周年。时长常常比较长（60 秒–2 分钟）；超过 60 秒时要分段制作并分段检查。
-- 内容：游戏史、互联网史、技术演进、品牌历史、个人成长。
+## Fit
+- Uses: historical retrospectives, portfolio, product evolution history, brand anniversaries. Runtime often fairly long (60 seconds–2 minutes); beyond 60 seconds, produce and check segment by segment.
+- Content: game history, internet history, technology evolution, brand history, personal growth.
 
-## 技术路线
-一个页面，多个段落渲染器（每段一个函数，各自用 Canvas / WebGL / Three.js），由 `timeline.js` 里的段落时间调度；共享一个相机抽象和一套转场函数。渲染慢的段落（3D、着色器）单独用 `--start --duration` 测试和重渲。每段的技术要点参照对应的风格文件（`pixel-game.md`、`crt-vhs.md`、`glass-material.md` 等），但配色和字体要服从全片的主线。
+## Technical Approach
+One page, multiple segment renderers (one function per segment, each using Canvas / WebGL / Three.js), scheduled by segment timings in `timeline.js`; share one camera abstraction and one set of transition functions. Slow segments (3D, shader) are tested and re-rendered separately with `--start --duration`. Technical points for each segment refer to the corresponding style file (`pixel-game.md`, `crt-vhs.md`, `glass-material.md`, etc.), but color and typography must serve the piece's main thread.
 
-## 材质与渲染
-- 每段遵守那个年代媒介的真实限制（像素段真的只用 16 色，CRT 段真的有扫描线），这是可信度的来源。
-- 主线元素（比如一个主角符号、一个光点、一个标题字）在每个媒介里都以那个媒介的方式重绘：像素版、矢量版、3D 版……观众一眼就知道「还是它」。**主线元素也要过这个媒介的材料处理**（像素化、扫描线、纸纹、笔触），只把背景换成新媒介、主角还是原来的矢量图形，它看起来就像贴上去的。
-- **构图骨架固定**：主角、地平线、标题、计数器的位置在每一段都对齐同一组坐标（在代码里写成一份常量，每段从这里取）。骨架不动，观众才看得清变的是媒介；转场也可以从这些固定的物体上长出来。要换构图的段落是刻意的例外，写进分镜。
-- 年份 / 标签字卡用统一的排版（全片一致），这是另一根线。
+## Material and Rendering
+- Each segment respects the real limits of that era's medium (pixel segment truly uses only 16 colors, CRT segment truly has scanlines); this is where credibility comes from.
+- The main-thread element (e.g., a protagonist symbol, a light point, a title glyph) is redrawn in each medium in that medium's own way: pixel version, vector version, 3D version... the audience instantly knows "it's still the same one". **The main-thread element must also go through that medium's material treatment** (pixelation, scanlines, paper texture, brush strokes); if only the background switches to a new medium and the protagonist stays the original vector graphic, it looks pasted on.
+- **Composition skeleton fixed**: positions of protagonist, horizon line, title, counter align to the same set of coordinates in every segment (written as one constant in code, each segment reads from it). The skeleton stays still, so the audience can clearly see what changes is the medium; transitions may also grow out of these fixed objects. Segments that change composition are deliberate exceptions, written into the storyboard.
+- Year / label title cards use a unified layout (consistent across the piece), this is another thread.
 
-## 配色
-下面的色值是示例，看思路，不要原样照抄。
-- 每段用那个媒介的典型配色，但全片有一个固定的强调色贯穿（比如主线元素永远是同一个颜色）。
-- 字卡的颜色全片统一。
-- 推导：每段用那个媒介的典型配色，全片一个固定的强调色贯穿（主线元素永远是这个颜色），从品牌来；字卡颜色全片统一。
+## Color Palette
+The values below are examples; follow the idea, do not copy them verbatim.
+- Each segment uses that medium's typical palette, but one fixed accent color runs through the whole piece (e.g., the main-thread element is always the same color).
+- Title card colors are unified across the piece.
+- Derivation: each segment uses that medium's typical palette, one fixed accent runs through the whole piece (the main-thread element is always this color), from the brand; title card colors unified across the piece.
 
-## 字体
-- 字卡：全片一种（比如等宽字体写年份）。
-- 段落内：可以用那个年代的字体（像素字体、80 年代粗斜体、现代无衬线）。
+## Typography
+- Title cards: one font throughout the piece (e.g., monospace for the year).
+- Within segments: fonts of that era may be used (pixel font, 1980s bold slanted, modern sans).
 
-## 运动
-- 每段遵守媒介的运动规则（像素段步进、3D 段平滑、手绘段 12fps），这就是媒介的「声音」。
-- **贯穿的东西按全片时间走**：主角的动作、计数器（年份）的值只由全片的 t 决定，换段不重来。这样转场两侧的姿势是接上的，观众看到的是同一个瞬间换了一种媒介；如果每段都按段内时间把动作从头演一遍，看到的就是同一个动作被重复了五次。只有某一段专属的表演才用段内时间。计数器跨转场时，新旧两层显示同一个正在滚动的数字，各用各的字体，在转场中点切换，不叠在一起。
-- 转场就是「升级」：画面分辨率突然提高；2D 平面向后倒下变成 3D 地面；像素块细化成矢量。转场的样子由**下一个**媒介怎么出现来定（craft.md 第 5 节），揭开那一帧对在小节线上；全片的转场语法要统一。
-- 节奏可以一路加速：BPM 不变，每段的拍数越来越少，最后一段放长（craft.md 第 2 节「加速」）。
+## Motion
+- Each segment follows its medium's motion rules (pixel segment stepping, 3D segment smooth, hand-drawn segment 12fps); this is the medium's "voice".
+- **The thread runs on whole-piece time**: the protagonist's action and the counter (year) values are decided only by the piece-wide t, not restarted on segment change. This way poses match on both sides of the transition, and the audience sees the same instant in a new medium; if each segment replays the action from the start on its own segment time, what they see is the same action repeated five times. Only performance exclusive to a given segment uses segment-local time. When the counter crosses a transition, the old and new layers show the same rolling number, each in its own font, switching at the transition midpoint, not stacked together.
+- Transition is the "upgrade": picture resolution suddenly increases; the 2D plane falls backward into a 3D ground; pixel blocks refine into vectors. What the transition looks like is decided by how the **next** medium appears (section 5 of craft.md), the reveal frame lands on the bar line; the piece's transition grammar must be unified.
+- Rhythm may accelerate all the way: BPM unchanged, beats per segment decreasing, the last segment stretched long (section 2 "acceleration" of craft.md).
 
-## 画面怎么活
-- 每段停留时，主线元素一个连续动作，再加 2–3 个那个年代媒介自己的小循环：像素段的 HUD 闪烁、问号块弹一下；CRT 段的滚动干扰条；胶片段的划痕和闪烁；3D 段的环境光慢慢转。
-- 第一段前面没有转场可借时，让画面「自己画出来」：像素一行行点亮、矢量线一笔笔描出、套色一版版落下。
+## How the Picture Comes Alive
+- When each segment holds, the main-thread element makes one continuous action, plus 2–3 small loops native to that era's medium: pixel segment HUD blinking, question-mark block bouncing; CRT segment rolling interference bar; film segment scratches and flicker; 3D segment ambient light slowly turning.
+- When there is no transition to borrow before the first segment, let the picture "draw itself": pixels lighting up row by row, vector lines traced stroke by stroke, color separations falling plate by plate.
 
-## 镜头语法
-| 镜头运动 | 表达什么 | 适合哪类内容 |
+## Camera Grammar
+| Camera Movement | Expresses | Suited Content |
 |---|---|---|
-| 推近一块屏幕进入下一个年代 | 穿越时间 | 段落切换 |
-| 2D → 3D 镜头升起 | 维度升级 | 重大的技术跃迁 |
-| 拉远看到所有年代并排 | 回顾 | 结尾 |
+| Push in to a screen entering the next era | Crossing time | Section switch |
+| 2D → 3D camera rising | Dimension upgrade | Major technology leap |
+| Pull back to see all eras side by side | Retrospective | Ending |
 
-## 声音调色板
-**配乐也跟着年代升级**：开头是芯片音乐（方波、噪声），中段加入合成器铺底和鼓机，后段加入采样乐器和大混响（第 2 档：钢琴、宽阔的空间），高潮时所有元素合在一起。一首曲子贯穿全片、配器逐段升级，这是最强的那根线。BPM 全片固定或缓慢上升。
+## Sound Palette
+**The score also upgrades with the era**: opening chiptune (square wave, noise), middle adding synth pad and drum machine, later adding sampled instruments and large reverb (Tier 2: piano, wide space); at the climax all elements come together. One piece runs through the whole film with instrumentation upgrading segment by segment; this is the strongest thread. BPM fixed or rising slowly throughout.
 
-律动与和声（举例，不止这些）：BPM 全片固定，律动随年代变（芯片直拍 → 80 年代门控军鼓 → breakbeat → 现代 half-time）；媒介感靠 bus 的 `crush`（芯片）和 `wow`（磁带）逐段去掉，最后一段干净、宽。一个三四个音的短动机贯穿全片，每段换成那个年代的代表音色、跟着和弦移调，比每段写一首新曲子更像「一部片」。画面先定、段长不规则时，逐段微调速度让边界落在小节第一拍（sound.md 第 8 节）。
+Groove and harmony (examples, not exhaustive): BPM fixed across the piece, groove changing with era (chiptune straight beat → 1980s gated snare → breakbeat → modern half-time); medium feel removed segment by segment via the bus's `crush` (chiptune) and `wow` (tape), the last segment clean and wide. A short three-to-four-note motif runs through the whole piece, each segment taking on that era's representative timbre and transposing with the chord; this reads more like "one film" than writing a new tune per segment. When the picture is decided first and segment lengths are irregular, fine-tune speed segment by segment so boundaries land on the first beat of the bar (section 8 of sound.md).
 
-## 原生手法
-- 分辨率跃迁：像素画突然变成高清，同一个构图。适合技术进步。
-- 同一个主角在每个媒介里重生：适合进化、成长。
-- 最后所有年代的画面拼成一面墙，再收成一个 logo：适合回顾和结尾。
+## Native Techniques
+- Resolution jump: pixel art suddenly becomes HD, same composition. Suits technology progress.
+- The same protagonist reborn in each medium: suits evolution, growth.
+- At the end all era frames assemble into a wall, then retract into one logo: suits retrospective and ending.
 
-## 变化空间
-- 结构：按年代顺序；倒叙（从今天回到最初）；同一个动作在 6 个年代里各做一次；同一个房间或街角不动，只有媒介在变；主角从左走到右，跨过一条边界就换一个年代（长卷）。
-- 年代数没有下限：3 个年代也成立，要守住的是骨架不变、媒介在变。
-- 开场：一个像素点；一台旧机器开机的声音；第一幅画自己画出来。
-- 结尾：给主线元素留一个小小的梗或表演，前面是「看」，最后几秒让人笑或者愣一下，再落版。
-- 结尾：回到最初的那个像素点（首尾呼应）；今天的画面拉远，原来也只是未来某块屏幕里的一帧。
+## Variation Space
+- Structure: chronological; reverse chronology (today back to the beginning); the same action once in each of 6 eras; the same room or street corner unmoving, only the medium changing; the protagonist walks left to right, switching era across a boundary (long handscroll).
+- No lower limit on era count: 3 eras works too; what must hold is skeleton unchanged, medium changing.
+- Opening: one pixel dot; an old machine powering on sound; the first picture drawing itself.
+- Ending: leave a small gag or performance for the main-thread element; the earlier part is "watching", the last seconds make people smile or pause, then the end card.
+- Ending: return to the original pixel dot (bookend); today's picture pulls back, revealing it was also just one frame in some future screen.
 
-## 坑
-- 没有贯穿的线，就成了风格拼盘。
-- 每段按段内时间重演动作：转场两侧姿势对不上，观众数得出主角把同一件事做了几遍。
-- 只换背景，主线元素没过新媒介的材料处理，像贴纸。
-- 签名转场太短：复杂的形状 0.3 秒里读不出来，至少给 0.45 秒，用 `strip --at` 看。
-- 每段都做得很满，时长和渲染时间失控：每段 8–20 秒，先做低清小样确认整体节奏。
-- 史实错误：年份、名称、首创者都要核实，不确定的就不写，列给用户确认。
+## Pitfalls
+- No running thread, it becomes a style platter.
+- Replaying actions on segment-local time: poses don't match across transitions, the audience can count how many times the protagonist did the same thing.
+- Only the background switched, the main-thread element missing the new medium's material treatment, looking like a sticker.
+- Signature transition too short: a complex shape can't be read in 0.3 seconds; give at least 0.45 seconds, check with `strip --at`.
+- Every segment overstuffed, runtime and render time out of control: 8–20 seconds per segment, make a low-res rough cut first to confirm overall rhythm.
+- Historical errors: verify years, names, originators; what is uncertain, do not write; list it for the user to confirm.

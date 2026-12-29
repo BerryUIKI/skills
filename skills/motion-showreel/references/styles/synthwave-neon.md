@@ -1,107 +1,124 @@
-# 合成波霓虹（synthwave-neon）
+# Synthwave neon (synthwave-neon)
 
-> 80 年代人想象中的未来：夜色、霓虹、镀铬和合成器。
-> 参照（只学语法）：synthwave / outrun / retrowave 视觉、80 年代电影海报和片头的镀铬字、霓虹招牌摄影、录像带时代的电视包装。不照搬具体作品、电影标识和专辑封面。
+> The future as imagined in the 80s: night, neon, chrome, and synthesizers.
+> Reference (study grammar only): synthwave / outrun / retrowave visuals, chrome lettering in 80s film posters and title sequences, neon sign photography, TV packaging from the VHS era. Do not copy specific works, film logos, or album covers.
 
-## 本质 / 不是什么
-- 本质：**从 80 年代看过去的未来**。暗夜打底，光都来自有来源的发光体（霓虹管、屏幕、车灯、太阳）；深紫或深蓝做底色，上面一两种霓虹色；表面要么是镀铬的反光，要么带磁带、显像管的模拟质感。
-- 不是：AI 默认的紫粉渐变加到处发光，那种画面没有光源，也没有年代感。也不必把「网格 + 日落 + 镀铬字」全部搬上来，那只是这个类型里最常见的一种画面。
+## What it is / What it is not
 
-## 辨识信号：每支片子挑 2–3 个
-观众靠两三个信号就能认出合成波，全部堆上反而像素材包。
+- What it is: **the future viewed from the 80s**. Dark ground; all light comes from sourced emitters (neon tubes, screens, headlights, sun); deep purple or blue base with one or two neon colors; surfaces either reflective chrome or analog tape/CRT texture.
+- What it is not: the AI default purple-pink gradient glowing everywhere, a frame with no light source and no period feel. Nor must you haul up the whole "grid + sunset + chrome type" set; that's only the most common image of the genre.
 
-| 信号 | 长什么样 | 适合的主题 |
+## Telltale signals: pick 2–3 per film
+
+Viewers recognize synthwave from two or three signals; stacking all of them makes it look like an asset pack.
+
+| Signal | What it looks like | Suited themes |
 |---|---|---|
-| 透视网格地面 | 向地平线收拢的发光网格，向镜头滚动 | 速度、前进、游戏 |
-| 分层落日 | 半圆渐变，水平切口条纹 | 结尾、情绪 |
-| 镀铬大字 | 竖向多段渐变 + 亮边 + 星芒高光 | 片名、logo |
-| 霓虹灯管招牌 | 灯管有弯折、接头和支架，字一笔一笔亮 | 品牌、店铺、夜生活 |
-| 夜城天际线 | 剪影楼群，窗格灯光一盏盏亮灭 | 城市、科技、都市情绪 |
-| 车灯与光轨 | 红色尾灯拖出长曝光线，路灯一盏盏掠过 | 驾驶、旅程、速度 |
-| 棕榈与海岸 | 粉蓝天空下的棕榈剪影、低矮建筑 | 度假、夏天、生活方式 |
-| 激光与扫描光束 | 舞厅里的扇形激光，随鼓点扫动 | 音乐、演出、派对 |
-| 80 年代电子屏 | 矢量线框、琥珀或绿色字符、街机界面 | 游戏、开发者、硬件 |
-| 雨夜倒影 | 湿地面上被雨点打碎的霓虹倒影 | 叙事、悬念、开场 |
-| 录像带质感 | 跟踪噪声、色彩渗出、屏幕角落的 OSD 字 | 回忆、怀旧、档案 |
+| Perspective grid floor | Glowing grid converging to the horizon, rolling toward the camera | Speed, advance, game |
+| Layered sunset | Half-circle gradient, horizontal cut stripes | Ending, mood |
+| Chrome headline | Vertical multi-stop gradient + bright edge + starburst highlight | Title, logo |
+| Neon tube sign | Tubes with bends, joints, brackets; lettering lighting stroke by stroke | Brand, shop, nightlife |
+| Night skyline | Silhouette towers, window lights turning on one by one | City, tech, urban mood |
+| Headlights and light trails | Red taillights trailing long-exposure lines, street lamps passing one by one | Driving, journey, speed |
+| Palm and coast | Palm silhouettes, low buildings under a pink-blue sky | Vacation, summer, lifestyle |
+| Lasers and scan beams | Fan lasers in a club sweeping with the beat | Music, show, party |
+| 80s electronic screen | Vector wireframes, amber or green characters, arcade UI | Game, developer, hardware |
+| Rainy night reflection | Neon reflections shattered by raindrops on wet ground | Narrative, suspense, opening |
+| VHS texture | Tracking noise, color bleed, OSD text in screen corners | Memory, nostalgia, archive |
 
-规则：
-- 至少一个信号不是网格或日落。
-- 信号从主题里选：讲音乐的可以用舞厅激光，讲游戏的可以用街机屏幕，讲城市的可以用雨夜招牌。
-- 用户点名要经典 outrun，或者给的参考就是这种画面，才把网格、日落、镀铬字三件套一起上。
+Rules:
 
-## 这个风格最俗的版本
-- 画面：网格地面从头滚到尾 + 画面正中一颗条纹落日 + 镀铬字从地平线升起 + 紫粉渐变的天空。
-- 声音：四踩加门控军鼓、八分锯齿贝斯、♭VI – ♭VII – i 循环。
-- brief 的 style 一栏写明这支片子翻掉了哪几条，或者为什么刻意保留（比如用户要的就是经典版）。保留时，把力气花在别的地方：构图、镜头、节奏，或者一个别人没做过的记忆点。
+- At least one signal is neither grid nor sunset.
+- Choose from the theme: music may use club lasers, games an arcade screen, cities a rainy-night sign.
+- Only when the user explicitly asks for the classic outrun, or the reference supplied is already that image, bring up the grid, sunset, and chrome type together.
 
-## 适配
-- 用途：片头、音乐向短片、复古主题的宣传、作品集的一段。
-- 内容：音乐、游戏、复古品牌、夜生活、汽车、城市。
-- 不适合：主题和 80 年代、夜色都无关，用户也没点名时，不要用；它不是通用的「科技感」。
+## The most clichéd version of this style
 
-## 技术路线
-Canvas 2D 画网格、天际线、灯管、光轨（透视网格用投影公式算线）；需要空间穿行的（驾驶、贴地飞行）用 Three.js 搭场景。WebGL 后期做 bloom 和轻微的扫描线；录像带质感按 `crt-vhs.md` 的后期混搭进来，只用一两项。雨夜倒影 = 场景竖直翻转 + 模糊 + 随 t 变化的波纹位移，再压暗。
+- Frame: grid floor rolling start to finish + striped sunset centered + chrome type rising from the horizon + purple-pink gradient sky.
+- Sound: four-on-the-floor plus gated snare, eighth-note saw bass, ♭VI – ♭VII – i loop.
+- In the brief's style field, state which clichés this film breaks, or why it deliberately keeps them (e.g., the user asked for the classic version). When keeping them, spend the effort elsewhere: composition, camera, rhythm, or a memory point no one has done before.
 
-## 材质与渲染
-只做选中的信号，下面是各自的做法：
-- 霓虹灯管：亮芯是一条接近白色的细线，外面多层越来越宽、越来越淡的同色线（或者 bloom）。灯管有厚度、弯头和金属支架；熄灭的灯管是暗灰色的玻璃管，不会凭空消失。
-- 透视网格：横线间距随距离指数缩小，随时间向镜头滚动（`offset = (t * speed) % gap`）。
-- 落日：半圆 + 竖向渐变 + 水平切口条纹（条纹间距从上到下变大）。
-- 镀铬字：竖向多段渐变（天蓝 → 白 → 深蓝 → 橙）+ 亮边 + 一个星芒高光。
-- 天际线：剪影楼群，亮窗用固定种子分布；远处的楼更蓝、更淡，叠一层雾。
-- 光轨：沿路径的长线，头亮尾暗，像长曝光照片。
-- 星空：固定种子的点，偶尔闪烁。
+## Fit
 
-## 配色
-- 示例（看思路，不要原样照抄）：深紫 `#140A2E` / 洋红 `#FF2E97` / 青 `#00E5FF`；深蓝 `#0B1033` / 琥珀 `#FFB300` / 青 `#3FE0D0`；近黑 `#0A0A12` / 尾灯红 `#FF3B30` / 路灯白 `#F2F2F2`。
-- 推导：底色在深紫到深蓝之间选一个（很暗）；霓虹色最多两种，从主题里来，品牌色能当霓虹用就用品牌色。洋红加青只是其中一种，琥珀加青（电子屏）、红加白（车灯和路灯）、单一的粉（一块招牌）都成立。
-- 发光只给有光源的东西，背景保持暗。
+- Uses: title cards, music shorts, retro-themed promotion, a segment of a portfolio.
+- Content: music, games, retro brands, nightlife, cars, city.
+- Not suited to: themes unrelated to the 80s or night, and not requested by the user; it isn't a generic "tech feel."
 
-## 字体
-80 年代感的展示字体：Monoton、Audiowide、Michroma、Orbitron（谨慎）、粗斜体（Russo One）；霓虹手写字可以用 Pacifico / Mr Dafoe 这类（OFL）；电子屏信号用等宽像素字体。
+## Technical approach
 
-## 运动
-- 前进感从信号里挑一种：网格滚动、光轨向后拉、天际线视差、路灯一盏盏掠过。匀速在这里是对的，它表达的是一直在路上。
-- 大字用弹簧 `{1.6, 0.9}` 推出或升起。
-- 霓虹亮起：先闪两下（亮暗各 1–2 帧），再稳定亮着；招牌按笔画顺序通电。
-- 节拍：重拍上霓虹亮度脉冲一次。
+Canvas 2D draws grid, skyline, tubes, light trails (perspective grid computed with projection formulas); scenes needing spatial travel (driving, ground-skimming flight) use Three.js. WebGL post for bloom and light scanlines; VHS texture is mixed in per the `crt-vhs.md` post, using only one or two elements. Rainy reflection = scene flipped vertically + blur + ripple displacement varying with t, then darkened.
 
-## 画面怎么活
-- 某根灯管接触不良，隔一阵闪一两下（全片两三次就够）；天际线上的窗一盏盏亮灭；湿地面上的倒影被雨点打碎。
-- 用了网格和日落时：网格一直前滚，日落的横条缓慢上移。
-- 远处的星点、扫描线微微闪，亮度低于主体。
+## Material and rendering
 
-## 镜头语法
-| 镜头运动 | 表达什么 | 适合哪类内容 |
+Only the chosen signals are built; here is how each:
+
+- Neon tube: the bright core a near-white thin line, wrapped in several layers of wider, fainter same-color lines (or bloom). Tube has thickness, elbows, and metal brackets; an unlit tube is a dark-gray glass tube, not vanishing into thin air.
+- Perspective grid: horizontal line spacing shrinks exponentially with distance, rolling toward the camera over time (`offset = (t * speed) % gap`).
+- Sunset: half-circle + vertical gradient + horizontal cut stripes (spacing widening top to bottom).
+- Chrome type: vertical multi-stop gradient (sky blue → white → deep blue → orange) + bright edge + one starburst highlight.
+- Skyline: silhouette towers, lit windows distributed with a fixed seed; distant towers bluer and fainter, a fog layer on top.
+- Light trail: long line along the path, head bright tail dark, like a long-exposure photo.
+- Star field: fixed-seed dots, occasional flicker.
+
+## Color palette
+
+- Examples (follow the idea, don't copy verbatim): deep purple `#140A2E` / magenta `#FF2E97` / cyan `#00E5FF`; deep blue `#0B1033` / amber `#FFB300` / cyan `#3FE0D0`; near black `#0A0A12` / taillight red `#FF3B30` / streetlamp white `#F2F2F2`.
+- Derivation: pick one base between deep purple and deep blue (very dark); at most two neon colors from the theme; use the brand color as neon if it works. Magenta plus cyan is only one option; amber plus cyan (electronic screen), red plus white (car and street lamps), a single pink (one sign) all work.
+- Glow goes only to sourced things; the background stays dark.
+
+## Typography
+
+80s display faces: Monoton, Audiowide, Michroma, Orbitron (sparingly), bold italic (Russo One); neon handwritten may use Pacifico / Mr Dafoe type (OFL); electronic-screen signals use a monospace pixel face.
+
+## Motion
+
+- The sense of advance picks one signal: grid rolling, light trails pulling back, skyline parallax, street lamps passing one by one. Constant speed is correct here; it expresses always being on the road.
+- Headline pushed in or raised with spring `{1.6, 0.9}`.
+- Neon lighting: flash twice first (bright/dark 1–2 frames each), then hold steady; the sign powers on in stroke order.
+- Beat: neon brightness pulses once on the downbeat.
+
+## How the frame stays alive
+
+- One tube has a bad contact, flickering once or twice at intervals (two or three times across the film); skyline windows light and go out one by one; reflections on wet ground shattered by raindrops.
+- When grid and sunset are used: the grid keeps rolling forward, sunset stripes creeping slowly upward.
+- Distant stars and scanlines flicker faintly, below the main subject in brightness.
+
+## Camera grammar
+
+| Camera move | What it expresses | Suited content |
 |---|---|---|
-| 贴地向前飞行（网格、公路） | 速度、前进 | 开场、过渡 |
-| 车内或后视镜视角 | 午夜驾驶、回望 | 叙事 |
-| 仰拍霓虹招牌 | 宏大、标志 | 标题、logo |
-| 沿街横移，招牌一块块掠过 | 巡游 | 段落 |
-| 推近一块屏幕，进入屏幕里的世界 | 进入、穿越 | 转场 |
-| 俯拍雨夜路口 | 城市、孤独 | 开场 |
+| Ground-skimming forward flight (grid, highway) | Speed, advance | Opening, transition |
+| In-car or rear-view mirror view | Midnight drive, looking back | Narrative |
+| Low angle up at a neon sign | Grandeur, emblem | Title, logo |
+| Street-level track past signs | Cruise | Segment |
+| Push in to a screen, entering its world | Entry, crossing | Transition |
+| Top-down of a rainy intersection | City, loneliness | Opening |
 
-## 声音调色板
-合成波的声音信号也挑两三个：门控大混响军鼓（`snare` + reverb 0.5）、八分音符锯齿贝斯（`bass` 带 glide）、宽锯齿铺底（`pad` voices 7、cents 20）、带颤音的锯齿 lead、FM 电钢、琶音器、music bus 上一点 `wow`（像录像带里的音乐）。BPM 80–118。第 1 档合成很合适。
+## Sound palette
 
-律动与和声（举例，不止这些）：四踩加门控军鼓是最常见的那种，用之前先想想别的：half-time 的 darksynth、带 shuffle 的 italo、开场只有琶音器没有鼓、整体降速降调的 vaporwave 味。和声在小调、Dorian 里选，♭VI – ♭VII – i 之外还可以试 i – ♭VII – ♭VI – V，或者整段只停在一个和弦上靠音色变化推进。
+Pick two or three synthwave sound signals too: gated large-reverb snare (`snare` + reverb 0.5), eighth-note saw bass (`bass` with glide), wide saw pad (`pad` voices 7, cents 20), warbling saw lead, FM electric piano, arpeggiator, a little `wow` on the music bus (like music on tape). BPM 80–118. Tier 1 synthesis fits well.
 
-## 原生手法
-- 霓虹招牌逐笔通电，有一笔接触不良，最后才亮：适合 logo、标题。
-- 字先出现在湿地面的倒影里，镜头抬起才看到真正的招牌：适合开场，留一点悬念。
-- 光轨在长曝光里写出一个形状或 logo：适合落版。
-- 推进一块电子屏，屏幕里的线框世界变成下一镜：适合转场。
-- 穿过一个霓虹框进入下一镜：适合转场。
-- 字从地平线升起并亮起霓虹、太阳条纹随节拍开合：经典 outrun 的手法，用户要经典版时用。
+Groove and harmony (examples only, not exhaustive): four-on-the-floor plus gated snare is the most common; think of others first: half-time darksynth, shuffled italo, opening with arpeggiator and no drums, overall slowed and pitch-dropped vaporwave feel. Harmony from minor or Dorian; beyond ♭VI – ♭VII – i, try i – ♭VII – ♭VI – V, or stay on one chord for the whole segment, advancing through timbre change.
 
-## 变化空间
-- 结构：一次午夜驾驶；一条街的招牌逐个点亮；街机屏幕里一局打到最后一关；舞厅激光跟着鼓点越扫越密；同一个街角从黄昏到深夜。
-- 开场：漆黑中一根灯管闪两下亮起；雨夜地面上的一片倒影；后视镜里越来越近的车灯。
-- 结尾：整条街的招牌熄灭，只剩 logo 亮着；车开远，只剩两点尾灯；屏幕关机，画面收成一条亮线。
+## Native moves
 
-## 坑
-- 做成 AI 默认的紫粉渐变：画面里要有光源和年代信号，用信号表里的东西撑画面，不靠渐变。
-- 三件套一次全上、又没有理由：观众看到的是素材包，记不住这支片子。换成跟主题有关的信号。
-- 发光太多，画面糊成一团：bloom 只给亮部（阈值 > 0.8）。
-- 渐变在编码后出现色带：加轻微颗粒（`--grain 3`）。
-- 熄灭的灯管直接消失：真实的灯管关掉后还在，是一根暗灰色的玻璃管。
+- A neon sign powers on stroke by stroke, one with a bad contact, lighting up only at the end: suited to logos and titles.
+- The lettering appears first in the wet-ground reflection; the camera rises to reveal the real sign: suited to openings, with a touch of suspense.
+- Light trails write a shape or logo in long exposure: suited to end cards.
+- Push into an electronic screen, its wireframe world becoming the next shot: suited to transitions.
+- Pass through a neon frame into the next shot: suited to transitions.
+- Type rising from the horizon and lighting up neon, sun stripes opening and closing on the beat: the classic outrun move, used when the user wants the classic version.
+
+## Room to vary
+
+- Structure: one midnight drive; one street's signs lighting up one by one; one arcade run to the final level; club lasers sweeping denser with the beat; the same corner from dusk to late night.
+- Opening: a tube flickering twice in the dark; a patch of reflection on rainy ground; headlights growing closer in the mirror.
+- Ending: the whole street's signs go out, only the logo lit; the car drives off, leaving two taillights; screen powers off, the frame collapsing to one bright line.
+
+## Pitfalls
+
+- Made into the AI default purple-pink gradient: the frame needs light sources and period signals; hold it up with the signals table, not the gradient.
+- The whole set brought up at once with no reason: viewers see an asset pack and can't remember the film. Swap in theme-related signals.
+- Too much glow, the frame a mush: bloom only on highlights (threshold > 0.8).
+- Banding after encoding: add light grain (`--grain 3`).
+- Unlit tubes vanishing outright: a real tube stays on after switch-off, a dark-gray glass tube.

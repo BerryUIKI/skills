@@ -1,123 +1,123 @@
-# 透光皮影（shadow-puppet）
+# Translucent shadow puppet (shadow-puppet)
 
-> 染色皮革与镂空纹样在背光幕布上显出形象，关节和操纵杆让人物以清楚的侧影表演。
-> 参照（只学语法）：中国皮影的刻制、染色与操纵、幕布背光舞台、关节偶的表演方式。不照搬具体流派的整套人物、传统戏目造型或唱段。
+> Dyed leather and pierced patterns show figures against a backlit screen; joints and control rods let the characters perform in clear side silhouettes.
+> Reference (study grammar only): carving, dyeing, and manipulation of Chinese shadow puppetry, backlit screen stage, articulated puppet performance. Do not copy an entire troupe's figures, traditional play designs, or sung passages.
 
-## 本质 / 不是什么
+## What it is / What it is not
 
-- 本质：**用透光材料、铰接动作和幕面投影完成表演**。皮革色层过滤背光，镂空处透出幕色，重叠部位更暗；人物的转动从肩、肘、髋等连接处发生。
-- 不是：`paper-cut` 的纸层厚度与投影，也不是纯黑剪影动画。这里强调染色皮革透光、关节操纵与幕面距离，纸张纤维和立体书翻页不承担核心表现。
+- What it is: **performance built from translucent material, articulated movement, and projection on the screen**. Leather color layers filter the backlight; pierced openings show the screen color, overlapping parts turn darker; the figure's turns happen at shoulder, elbow, hip, and other connections.
+- What it is not: the paper-layer thickness and projection of `paper-cut`, nor pure black-silhouette animation. Here the emphasis is dyed translucent leather, joint manipulation, and screen distance; paper fiber and pop-up pages don't carry the core expression.
 
-## 辨识信号：每支片子挑 2–3 个
+## Telltale signals: pick 2–3 per film
 
-| 信号 | 长什么样 | 适合的主题 |
+| Signal | What it looks like | Suited themes |
 |---|---|---|
-| 透光染色 | 皮革透出温暖色彩，厚处与叠层更暗 | 文化、人物、工艺 |
-| 镂空花纹 | 小孔、细缝与纹样透出幕布亮色 | 材料、身份、细节 |
-| 侧身造型 | 侧脸与侧向动作构成清楚的剪影 | 对话、行进、表演 |
-| 关节铰接 | 肢体围绕圆点转动，分片形状保持刚性 | 动作、协作、器物 |
-| 操纵杆 | 细杆连接手部或身体，传递动作方向 | 幕后、制作、控制 |
-| 叠片加深 | 手臂经过身体前后时色彩变深 | 层次、接触、表演 |
-| 离幕虚化 | 远离幕布的片变软，靠近后变清楚 | 出场、退场、情绪 |
-| 幕面织纹 | 微弱纤维与不完全均匀的背光 | 舞台、手作、空间 |
-| 横向舞台调度 | 人物从两侧进入，动作在同一台口展开 | 相遇、对话、旅程 |
-| 场景片换景 | 树、门、建筑等平面片移动，改变地点 | 故事、章节、空间 |
+| Translucent dye | Leather glows warm colors; thick parts and overlaps are darker | Culture, character, craft |
+| Pierced openwork | Small holes, slits, and patterns show the bright screen | Material, identity, detail |
+| Side profile | Face and sideways action form a clear silhouette | Dialogue, marching, performance |
+| Articulated joints | Limbs rotate around dots; segment shapes stay rigid | Action, cooperation, objects |
+| Control rod | A thin rod connects hand or body, carrying action direction | Backstage, making, control |
+| Overlapping darkening | Arm darkens as it passes in front of or behind the body | Layering, contact, performance |
+| Defocus off-screen | Segments far from the screen soften; clear when near | Entry, exit, mood |
+| Screen weave | Faint fiber and imperfectly even backlight | Stage, handmade, space |
+| Horizontal stage blocking | Figures enter from either side, action unfolds on the same stage | Encounter, dialogue, journey |
+| Scene flat pieces | Trees, doors, buildings slide to change location | Story, chapter, space |
 
-规则：
+Rules:
 
-- 每支挑 2–3 个，至少一个不在下面「最俗的版本」里；信号从主题里选。
-- 操纵杆可以按观看角度显露或隐藏，关节逻辑始终成立。现代人物与器物也可以制成皮影，不必默认传统戏曲角色。
+- Pick 2–3 per film, at least one not in "The most clichéd version" below; choose signals from the theme.
+- Control rods may show or hide depending on viewing angle; the joint logic always holds. Modern figures and objects can be made into puppets too; traditional opera characters aren't the default.
 
-## 这个风格最俗的版本
+## The most clichéd version of this style
 
-- 画面：泛黄幕布、红黑武将、戏台花边，两个人挥刀交手，最后一张红印收尾。
-- 声音：锣鼓不停，每抬一下手都配一下锣，背景加来源不明的戏曲唱腔。
-- brief 的 style 一栏写明翻掉了哪几条，或者为什么保留经典版。可从日常相遇、器物合作或一只皮影的制作过程入手。
+- Frame: yellowed screen, red-and-black generals, opera border, two figures crossing blades, ending on a red seal.
+- Sound: gongs and drums nonstop, a gong strike on every hand raise, unidentified opera singing underneath.
+- In the brief's style field, state which clichés are broken, or why the classic version is kept. Start from an everyday encounter, object cooperation, or the making of one puppet.
 
-## 适配
+## Fit
 
-- 用途：文化工艺宣传、故事向品牌片、原理讲解、Logo 演绎、舞台式循环。
-- 内容：人物关系、传承、控制与协作，以及适合侧向动作表达的情节。
-- 不适合：自由环绕的三维动作、精细面部演技、密集 UI 操作和长篇图表说明。
+- Uses: culture and craft promotion, story-led brand films, principle explainers, logo interpretation, stage-like loops.
+- Content: relationships between people, heritage, control and collaboration, and plots suited to sideways action.
+- Not suited to: freely orbiting 3D action, fine facial acting, dense UI operations, or long chart explanations.
 
-## 技术路线
+## Technical approach
 
-- **分片与镂空**：SVG、Canvas 都适合封闭轮廓与孔洞；Paper.js 可辅助纹样求交和裁切。每个活动肢体作为独立刚性片，明确连接点。
-- **透光合成**：Canvas 或 PixiJS 可探索色片透光、叠层变暗与幕布纹理。合成方法先用两片相叠的小样验证，不能直接透明叠加到发白。
-- **距离与投影**：固定舞台可用分层模糊和缩放近似；需要展示灯、偶和幕的位置时，再探索 Three.js 的平面几何与投影。近似效果也应遵守一致的光源关系。
-- 关节、操纵杆端点、离幕距离和背光按时间独立还原，皮纹与幕纹固定种子。`--dpr` 先保镂空孔与细杆；`--subframes` 从轻，`--grain` 不叠加到遮住纹样。
+- **Segments and piercings**: SVG and Canvas both suit closed outlines and holes; Paper.js assists pattern intersection and trimming. Each moving limb is an independent rigid segment with explicit connection points.
+- **Translucency compositing**: Canvas or PixiJS can explore color-piece translucency, darkening overlaps, and screen texture. Validate the compositing method on a two-piece sample first; don't just blend straight to white.
+- **Distance and projection**: a fixed stage may approximate with layered blur and scale; when showing the position of lamp, puppet, and screen, explore Three.js plane geometry and projection. Even approximations must follow a consistent light source relationship.
+- Joints, rod endpoints, off-screen distance, and backlight are restored independently by time; leather and screen grain use fixed seeds. `--dpr` first preserves pierced holes and thin rods; start `--subframes` light; `--grain` mustn't layer over the patterns.
 
-以上是候选路线，不规定骨架结构、透光着色和投影实现。
+These are candidate routes; they don't prescribe skeleton structure, translucency shading, or projection implementation.
 
-## 材质与渲染
+## Material and rendering
 
-- 工艺依据：皮料刮薄、刻出孔纹、染色后分片连接，借背光在幕上显形。先处理厚薄、孔洞与关节，再加旧物痕迹。
-- 镂空处显示幕布本色，染色片保留透光感；较厚的轮廓、接头和多层重叠更暗，不应都用一样的不透明度。
-- 孔洞与细桥的宽度要经得住最终尺寸，不能刻到整个主体碎成难以辨认的噪点。纹样顺着服装和器物结构排列。
-- 肢体片保持刚性，关节转动可略有操纵的停顿。弯腰、挥手由分片和连接表达，不能像橡皮管一样任意拉长。
-- 明确灯、偶、幕的相对位置。离幕导致的大小与虚实变化应成组发生；幕纹固定在幕上，皮纹随偶移动。
+- Craft basis: leather thinned, pierced, dyed, then connected in segments, taking shape on the screen via backlight. Handle thickness, holes, and joints first, then add age traces.
+- Pierced areas show the screen's native color; dyed pieces keep translucency; thicker outlines, joints, and multilayer overlaps are darker, not all at the same opacity.
+- Hole and narrow bridge widths must survive the final size; don't carve the whole subject into unreadable noise. Patterns follow clothing and object structure.
+- Limb segments stay rigid; joint rotation may carry slight manipulation pauses. Bending and waving are expressed by segments and connections, not stretched like rubber hose.
+- Make the relative position of lamp, puppet, and screen explicit. Size and softness changes caused by off-screen distance should occur together; screen grain stays on the screen, leather grain moves with the puppet.
 
-## 配色
+## Color palette
 
-下面的色值是示例，看思路，不要原样照抄。
+The values below are examples; follow the idea, don't copy them verbatim.
 
-- 暖幕与朱色：幕 `#EAD4A5` / 皮色 `#A34A32` / 辅色 `#8D743D` / 厚边 `#3E3027`。
-- 象牙与青绿：幕 `#EDE3C9` / 皮色 `#4D7B6A` / 辅色 `#BA794A` / 厚边 `#303F38`。
-- 暗台琥珀：环境 `#2C2926` / 亮幕 `#D7BB83` / 皮色 `#874D3E` / 强调 `#B39348`。
-- 推导：先定幕色与灯色，再选穿过背光后仍可区分的皮料色组。品牌色可用于主要分片，叠层要自然变深；避免高饱和发光边把皮革变成霓虹。
+- Warm screen and vermilion: screen `#EAD4A5` / leather `#A34A32` / secondary `#8D743D` / thick edge `#3E3027`.
+- Ivory and teal: screen `#EDE3C9` / leather `#4D7B6A` / secondary `#BA794A` / thick edge `#303F38`.
+- Dim stage amber: environment `#2C2926` / bright screen `#D7BB83` / leather `#874D3E` / accent `#B39348`.
+- Derivation: fix the screen color and lamp color first, then pick leather color groups that stay distinguishable through the backlight. The brand color may go on main segments; overlaps darken naturally; avoid saturated glowing rims that turn leather into neon.
 
-## 字体
+## Typography
 
-中文展示可用思源宋体，辅助用思源黑体；英文可用 Alegreya 或 Libre Baskerville，自托管 OFL 字体。标题可作为独立题签或幕外说明，长字幕保持平稳清晰。镂空字只适合短字与大字号，不把细小正文切成花纹。
+For Chinese display, Source Han Serif; supporting text Source Han Sans; English may use Alegreya or Libre Baskerville, self-hosted OFL fonts. Titles may be an independent inscription panel or off-screen caption; long subtitles stay steady and clear. Pierced lettering suits only short words at large size; don't cut fine body text into patterns.
 
-## 运动
+## Motion
 
-- 先确定身体的支撑和手中物件，再安排关节角度。动作有提、送、停的操纵感，不能每个关节同时自由摇摆。
-- 人物多沿横向舞台移动，转身可借换面、遮挡或短暂退幕后完成；不强行把侧脸平面转成三维头部。
-- 进场可以从幕边、虚影或场景片后出现；退场也沿舞台或离幕方向完成。击打和接触短促，阅读与反应留停顿。
+- Fix the body's support and the object in hand first, then arrange joint angles. Action carries the manipulation feel of lift, offer, pause; joints mustn't swing freely all at once.
+- Figures mostly move along the horizontal stage; turns may be done via face swap, occlusion, or briefly stepping behind the screen; don't force the side-profile plane into a 3D head.
+- Entry may appear from the screen edge, a faint shadow, or behind a scene piece; exit follows the stage or off-screen direction. Strikes and contact are short; reading and reaction keep pauses.
 
-## 画面怎么活
+## How the frame stays alive
 
-- 停住时，手或操纵杆末端可有极小的余摆，身体主姿态稳定。
-- 背光允许缓慢、低幅变化，幅度不影响字幕和人物识别，不能整屏频闪。
-- 一片旗、枝叶或灯穗做稀疏摆动，其他布景安静；幕布纹理不游走。
+- When held still, the hand or rod end may have a tiny after-swing; the main body pose is stable.
+- Backlight allows slow, low-amplitude changes that don't affect subtitles or figure recognition; no full-screen strobing.
+- A flag, branch, or tassel sways sparsely; other scenery stays quiet; screen texture doesn't roam.
 
-## 镜头语法
+## Camera grammar
 
-| 镜头运动 | 表达什么 | 适合哪类内容 |
+| Camera move | What it expresses | Suited content |
 |---|---|---|
-| 正面固定的舞台全景 | 动作与人物关系 | 相遇、协作、故事 |
-| 轻推到手与关节 | 如何操纵、如何接触 | 工艺、控制、细节 |
-| 沿幕面横移 | 地点与人物行进 | 旅程、章节 |
-| 从幕前转到幕侧的有限揭示 | 表演背后的材料与人力 | 制作、传承、幕后 |
+| Locked frontal stage wide | Action and figure relationships | Encounter, collaboration, story |
+| Light push to hand and joints | How it's manipulated, how contact happens | Craft, control, detail |
+| Pan along the screen | Location and figures marching | Journey, chapter |
+| Limited reveal turning from front to side of screen | Material and labor behind the performance | Making, heritage, backstage |
 
-## 声音调色板
+## Sound palette
 
-第 1 档可用手鼓、木质敲击、短拨弦与很轻的皮料摩擦噪声。需要真实锣鼓、传统器乐或操纵拟音时，用第 2 档 Tone.js 配合授权采样，音色与题材相符。唱腔不作为默认装饰；有口播时只在动作落点和段落间保留少量打击。
+Tier 1 may use hand drum, wooden taps, short plucks, and very light leather friction noise. When real gongs and drums, traditional instruments, or manipulation foley are needed, use Tier 2 Tone.js with licensed samples matching the subject. Singing is not a default decoration; with voiceover, keep only a little percussion at action landings and segment breaks.
 
-律动与和声（举例，不止这些）：有问答与停顿的打击节奏、安静的拨弦叙事，或简洁的现代环境音乐。剧烈动作与日常场景可以有不同密度，避免整片持续敲锣。
+Groove and harmony (examples only, not exhaustive): a call-and-response percussion rhythm with pauses, quiet pluck narrative, or simple modern ambient music. Intense action and everyday scenes may differ in density; avoid gonging throughout the whole film.
 
-## 原生手法
+## Native moves
 
-- 人物贴近幕布，由虚影变成清楚的镂空色片：适合出场和首次揭示（经典）。
-- 两片重叠变暗，再分开露出各自纹样：适合相遇、分工与关系变化。
-- 操纵杆的动作传到手中物件，再带动另一个主体：适合控制、协作和连锁。
-- 场景片横向换入，人物继续沿同一台口行动：适合旅程和章节交接。
-- 镜头转到幕侧露出分片与灯，再回幕前看完整形象：适合工艺和幕后解释。
+- A figure nears the screen, changing from faint shadow to a clear pierced color piece: suited to entry and first reveal (classic).
+- Two pieces overlap and darken, then separate to show their patterns: suited to encounter, division of labor, and relationship change.
+- The rod's action transmits to the object in hand, which drives another subject: suited to control, collaboration, and chain.
+- Scene pieces slide in horizontally while the figure continues along the same stage: suited to journeys and chapter handoff.
+- Camera turns to the screen's side to reveal segments and lamp, then back to the front for the complete figure: suited to craft and backstage explanation.
 
-## 变化空间
+## Room to vary
 
-- 结构：围绕两者的一次相遇；跟随一个角色换景；先看表演，再逐层揭示制作方式。
-- 开场：只有一只手的虚影；幕上已有场景，角色从遮挡后出现；一块未连接的皮片被提起。
-- 结尾：人物退到幕边留下布景；动作停在关系明确的姿态；背光收弱，最后保留一个可读轮廓。
+- Structure: one encounter between two; follow one figure through scene changes; first watch the performance, then reveal the making layer by layer.
+- Opening: only the faint shadow of a hand; the scene already on the screen, figure emerging from occlusion; an unconnected leather piece lifted.
+- Ending: figures retreat to the screen edge leaving the set; action stops on a clear relationship pose; backlight fades, one readable contour kept last.
 
-## 坑
+## Pitfalls
 
-- 全部做成纯黑剪影：检查透光色、孔洞和叠层是否可见。
-- 叠片越叠越亮：重新校准透射与遮光关系，不用加亮混合代替背光。
-- 肢体像软胶拉伸：保持分片刚性，动作从关节发生。
-- 杆端与手脱开：操纵杆连接点随关节一同求取。
-- 镂空过细，压缩后只剩噪点：减少纹样密度，优先保住轮廓。
-- 远离幕布只加模糊，尺度关系却矛盾：按同一光源位置处理大小与虚实。
-- 幕纹跟人物一起移动：把幕、皮料、灯光分开处理。
-- 传统符号与故事无关：从当前主题设计主体，不用戏曲服饰替代角色塑造。
+- Everything becomes pure black silhouette: check whether translucent color, holes, and overlaps are visible.
+- Overlaps getting lighter: recalibrate transmission and blocking; don't replace backlight with brightening blend.
+- Limbs stretching like soft rubber: keep segments rigid, action arising from joints.
+- Rod end detaching from hand: the rod connection point is solved along with the joint.
+- Piercings too fine, leaving only noise after compression: reduce pattern density, preserve the outline first.
+- Off-screen only blurred, yet scale relationship contradicts: handle size and softness under one light-source position.
+- Screen grain moving with the figures: treat screen, leather, and light separately.
+- Traditional symbols unrelated to the story: design the subject from the current theme; don't substitute opera costume for character shaping.

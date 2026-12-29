@@ -1,122 +1,122 @@
-# 数学／概念形变（concept-morph）
+# Math / Concept Morph (concept-morph)
 
-> 同一个对象经过可追踪的变换，让抽象关系在运动中显出来。
-> 参照（只学语法）：3Blue1Brown 的数学可视化、动态几何证明、Manim 的对象对应思想。
+> One object undergoes a traceable transformation, letting abstract relationships show through in motion.
+> References (learn the grammar only): 3Blue1Brown math visualization, dynamic geometric proofs, Manim's object correspondence idea.
 
-## 本质 / 不是什么
+## Essence / What it is not
 
-- 本质：形变承担推理。观众既看到前后形状，也知道哪些点、长度、面积、数值或关系在变化中保留。
-- 与数据动效的区别：重点是概念之间的对应，而非一组数字的展示；任意轮廓变形如果不能说明关系，只能算抽象图形。
+- Essence: morphing carries the reasoning. The viewer sees both before and after shapes, and knows which points, lengths, areas, values, or relationships are preserved through the change.
+- Difference from data motion: the focus is correspondence between concepts, not a display of a group of numbers; arbitrary contour deformation that can't explain a relationship counts only as abstract graphic.
 
-## 辨识信号：每支片子挑 2–3 个
+## Identifying signals: pick 2–3 per piece
 
-| 信号 | 长什么样 | 适合的主题 |
+| Signal | What it looks like | Suitable topics |
 |---|---|---|
-| 对应点不丢失 | 同一组点在变换前后保留颜色和身份 | 映射、坐标转换 |
-| 不变量 | 一条高度、面积或距离保持明确 | 几何、守恒 |
-| 公式连到图 | 符号与图中的对象共用语义色 | 数学、物理 |
-| 辅助线先解释 | 投影、垂线、轨迹解释下一步形变 | 推导、测量 |
-| 重排而不增减 | 小块移动但数量与面积可核对 | 组合、面积证明 |
-| 单参数控制 | 角度或比例连续变化，结果跟随 | 函数、系统响应 |
-| 局部高亮 | 只突出正在理解的一项 | 多变量问题 |
-| 反向演示 | 变换可逆地回到起点 | 等价关系 |
-| 极限过程 | 分块逐渐细化，明确有限近似 | 微积分、近似 |
-| 反例扰动 | 改变一个条件，让规律失效 | 边界、假设 |
+| Corresponding points preserved | Same group of points keeps color and identity before and after transform | mapping, coordinate transform |
+| Invariant | One height, area, or distance stays clear | geometry, conservation |
+| Formula linked to figure | Symbols and figure objects share semantic color | math, physics |
+| Guides explained first | Projections, perpendiculars, trajectories explain the next morph | derivation, measurement |
+| Rearrangement without adding/removing | Small pieces move but count and area verifiable | combinatorics, area proof |
+| Single-parameter control | Angle or ratio changes continuously, result follows | functions, system response |
+| Local highlight | Only the item currently understood stands out | multi-variable problem |
+| Reverse demonstration | Transform reversibly returns to start | equivalence |
+| Limit process | Blocks refine gradually, finite approximation explicit | calculus, approximation |
+| Counterexample perturbation | Change one condition, let the law fail | boundary, assumption |
 
-规则：按主题挑 2–3 个，至少一个不在俗套里。先说清要证明或解释什么，再选择变换。
+Rules: pick 2–3 by topic, at least one not in the cliché. State first what to prove or explain, then choose the transform.
 
-## 这个风格最俗的版本
+## The most cliché version of this style
 
-- 画面：黑底彩线、漂浮公式、圆变方，再加无关粒子和镜头旋转。
-- 声音：空灵钢琴伴随每次显现，所有变换都响同一个 whoosh。
-- brief 写清每次形变保留什么、改变什么。保留黑底彩线时，用内容准确性和可追踪的对应关系让它成立。
+- Picture: black ground colorful lines, floating formulas, circle turning square, plus unrelated particles and camera rotation.
+- Sound: ethereal piano accompanies every reveal; every transform sounds the same whoosh.
+- Brief states what each morph preserves and what changes. When keeping black-ground colorful lines, make it hold through content accuracy and traceable correspondence.
 
-## 适配
+## Fit
 
-- 用途：数学与科学讲解、抽象机制说明、概念关系、算法原理。
-- 内容：对象之间存在明确映射，能用运动减少理解步骤的主题。
-- 有单位、坐标轴、概率或近似时，必须标清口径；15 秒演示不能冒充完整证明。
+- Purpose: math and science explainer, abstract mechanism explanation, conceptual relationships, algorithm principle.
+- Content: topics with clear mappings between objects, where motion can reduce comprehension steps.
+- With units, axes, probability, or approximation, the basis must be marked clearly; a 15-second demo can't pass as a full proof.
 
-## 技术路线
+## Technical route
 
-- 精确几何可用 Canvas、SVG 或 Manim；先建立数据层中的数学对象，再生成图形。排版较多时可考虑 KaTeX、MathJax 的自托管输出。
-- D3 的比例尺、d3-shape 可辅助坐标和曲线；Three.js 适合确有三维关系的主题。
-- Paper.js、Flubber 可帮助整理轮廓，但自动插值不保证语义正确。必须自己决定点对应、方向、闭合点和数量变化。
-- 参数、相机与公式从同一时间轴求值，支持任意时刻重建。预先抽取特殊值和边界值，检查推导与绘图一致。
-- 细线优先提高 `--dpr`；`--subframes 1–2` 足够。小点快速移动时检查运动模糊是否淹没对应关系。
+- Exact geometry: Canvas, SVG, or Manim; build math objects in the data layer first, then generate graphics. For heavy typography, consider self-hosted KaTeX, MathJax output.
+- D3 scales, d3-shape can assist coordinates and curves; Three.js suits topics genuinely with 3D relationships.
+- Paper.js, Flubber help organize outlines, but auto-interpolation doesn't guarantee semantic correctness. You must decide point correspondence, direction, closure points, and count changes yourself.
+- Parameters, camera, and formulas evaluate from the same timeline, supporting reconstruction at any moment. Pre-extract special and boundary values; check derivation matches the drawing.
+- Thin lines favor higher `--dpr`; `--subframes 1–2` suffices. Check whether motion blur drowns the correspondence when small points move fast.
 
-## 材质与渲染
+## Material and rendering
 
-- 工艺依据：这是供人思考的图，不需要假装成物质。先建立准确几何，再用线宽、层次与颜色区分主对象、辅助线和文字。
-- 主对象轮廓清晰，辅助网格更淡；低对比背景线不能与零轴竞争。
-- 对应点的直径要在最终观看尺寸下可辨认，细小标记可以用短暂放大替代常驻发光。
-- 形变过程采用同一采样集合。闭合曲线的接缝与重合点需要解释，不能在拆开时凭空多出一个点。
-- 关键读数不要贴在移动曲线上。留出独立标注区域，用短引线明确对应。
+- Craft basis: this is a diagram for thinking, no need to pretend to be matter. Build accurate geometry first, then distinguish main object, guides, and text by line weight, layer, and color.
+- Main object outline clear; auxiliary grid fainter; low-contrast background lines mustn't compete with zero axes.
+- Corresponding-point diameter must be recognizable at final viewing size; tiny marks may use a brief scale-up instead of permanent glow.
+- The morph uses the same sampling set. Closure-curve seams and coincident points need explanation; a point can't appear out of thin air when splitting.
+- Key readings aren't stuck on moving curves. Leave an independent annotation area with short leaders making correspondence explicit.
 
-## 配色
+## Palette
 
-示例只看思路，不照抄。
+Examples show the idea only, don't copy.
 
-- 深墨板：底 `#17252D` / 主对象 `#73D0C3` / 参数 `#F2BB68`。
-- 白纸几何：底 `#F5F3ED` / 主对象 `#285D75` / 对照 `#B74A58`。
-- 深紫蓝：底 `#25273D` / 主对象 `#D6DFC2` / 特殊值 `#DE997D`。
+- Dark ink board: background `#17252D` / main object `#73D0C3` / parameter `#F2BB68`.
+- White paper geometry: background `#F5F3ED` / main object `#285D75` / contrast `#B74A58`.
+- Deep purple-blue: background `#25273D` / main object `#D6DFC2` / special value `#DE997D`.
 
-按对象身份分配颜色。量值映射用有解释的连续色阶；角色映射用离散颜色，不能在中途为了好看换色。仅靠红绿区分时补形状或文字标记。
+Assign color by object identity. Value mapping uses an explanatory continuous scale; role mapping uses discrete colors, can't switch colors midway for looks. When distinguishing only by red/green, add shape or text marks.
 
-## 字体
+## Type
 
-公式可用 STIX Two Math、Latin Modern Math，正文可用思源黑体、DM Sans，均核对授权并自托管。公式正确排上下标、括号和分数；直接 Canvas 文字适合短公式，复杂公式应预排版。主要结论比坐标小字更醒目，手机尺寸仍能读懂。
+Formulas: STIX Two Math, Latin Modern Math; body Source Han Sans, DM Sans; verify license and self-host. Formulas must set superscripts, brackets, fractions correctly; direct Canvas text suits short formulas, complex formulas should be pre-typeset. Main conclusions more prominent than coordinate small text, readable at mobile size.
 
-## 运动
+## Motion
 
-- 解释关系时保持可追踪的平滑变换；参数读数必须跟真实参数一致。
-- 几何值变化不要用可能越界的弹簧，除非过冲本来就是系统内容。
-- 先建立起始状态，突出对应点，再变换，最后留读图时间。快慢由理解负担决定。
-- 改变维度、拓扑或对象数量时，必须显示切分、复制、投影等步骤；不能把任意淡化称为数学推导。
+- When explaining relationships, keep the traceable smooth transform; parameter readings must match real parameters.
+- Geometry value changes don't use springs that may overshoot, unless overshoot is itself the system content.
+- Establish the start state, highlight corresponding points, then transform, finally leave reading time. Speed decided by comprehension load.
+- When changing dimension, topology, or object count, must show splitting, copying, projection steps; arbitrary fading can't be called a mathematical derivation.
 
-## 画面怎么活
+## How the picture stays alive
 
-- 需要观察周期时，让一个参数缓慢运行，其他背景保持稳定。
-- 到特殊值时停一下，观众能比较点、公式和读数。
-- 结论以静为主。辅助线若已完成任务可退场，不能让多组扫描线继续抢注意力。
+- When an observation cycle is needed, let one parameter run slowly, other background stays stable.
+- Pause at special values so viewers can compare points, formulas, readings.
+- Conclusion still-dominant. Guides that finished their task may exit; don't let multiple scanline groups keep grabbing attention.
 
-## 镜头语法
+## Shot grammar
 
-| 镜头运动 | 表达什么 | 适合哪类内容 |
+| Camera movement | What it expresses | Suitable content |
 |---|---|---|
-| 固定坐标系 | 观察变量本身的变化 | 函数、映射 |
-| 平移接续展开 | 同一对象延伸到新表示 | 展开、序列 |
-| 对应处局部放大 | 看清特殊值或误差 | 极限、边界 |
-| 受控三维旋转 | 显示被遮住的结构 | 立体几何 |
-| 拉远到共同坐标 | 对比变换前后关系 | 归纳、总结 |
+| Fixed coordinate system | Observe the variable's own change | functions, mapping |
+| Pan continuing to unfold | Same object extends to a new representation | expansion, sequence |
+| Local zoom at correspondence | See special values or error clearly | limit, boundary |
+| Controlled 3D rotation | Reveal occluded structure | solid geometry |
+| Pull back to common coordinates | Compare before/after relationships | induction, summary |
 
-## 声音调色板
+## Sound palette
 
-第 1 档适合低密度电钢琴、柔和木音、持续纯音和参数变化音效；需要真实钢琴可选第 2 档。音高映射数值时明确映射规则，否则只把声音用于分句和关键节点。
+Tier 1 suits low-density electric piano, soft wood tones, sustained pure tones, and parameter-change SFX; need real piano, choose tier 2. When pitch maps to a value, state the mapping rule clearly; otherwise use sound only for phrasing and key nodes.
 
-律动可选无拍分句、轻微的非对称节拍或缓慢单和弦。变换开始与完成各留一个声音提示即可；口播期间避免旋律与公式阅读争抢注意力。
+Groove: no-beat phrasing, slight asymmetric pulse, or slow single chords. One sound cue each at transform start and completion; during voiceover, avoid melody competing with formula reading.
 
-## 原生手法
+## Native techniques
 
-- 同一批点从一种坐标表示移动到另一种：适合映射（经典）。
-- 小块不重叠地重排，显出面积或数量等价：适合几何与组合。
-- 一条辅助线延长成下一幅图的坐标轴：适合把测量连接到函数。
-- 固定一个不变量，只改变另一维：适合隔离影响因素。
-- 演示完正例后轻改假设，让反例可见：适合说明成立条件。
+- Same batch of points moves from one coordinate representation to another: suited to mapping (classic).
+- Small pieces rearrange without overlap, revealing area or count equivalence: suited to geometry and combinatorics.
+- One guide line extends into the next figure's axis: suited to connecting measurement to a function.
+- Fix one invariant, change only another dimension: suited to isolating influencing factors.
+- After demonstrating the positive case, lightly change the assumption, making the counterexample visible: suited to stating conditions for validity.
 
-## 变化空间
+## Variation space
 
-- 结构：从直觉图走到公式；从公式追溯几何；比较两个表示并寻找共同量。
-- 开场：一个特殊值；看似不相干的两幅图；一个可直接观察的变化。
-- 结尾：把对应关系停在同一屏；反向回到起点；留出一个可验证的新参数。
+- Structure: from intuition figure to formula; trace geometry back from formula; compare two representations and find the common quantity.
+- Opening: one special value; two figures that look unrelated; one directly observable change.
+- Ending: correspondence holds on one screen; reverse to start; leave one verifiable new parameter.
 
-## 坑
+## Pitfalls
 
-- 轮廓很顺但点配错了：先检查起点、方向、点数及对应规则，再做插值。
-- 旋转或缩放偷偷改变了比较口径：统一坐标与单位，或明确显示换算。
-- 采样线段与数学连续曲线混用：写明离散近似及误差，不伪造极限已完成。
-- 公式切换后颜色改义：对象、符号和图例共用同一份语义映射。
-- 开场还没认清就开始变：为起止状态留停顿，减少同时移动的对象。
-- 只验证三个静帧：中途可能交叉、倒置、跑出边界，必须看连续帧并核对特殊值。
-- 闭合曲线的参数首尾重合，展开时却被当成一个点：明确参数接缝，重合时合并显示标注，拆开后分别跟随各自端点。
-- 中途对应点靠得很近，标注仍全部贴着走：保留点的颜色，在拥挤阶段暂时收起文字，终态再落到稳定坐标轴上。
+- Outline smooth but points mismatched: check start, direction, point count, correspondence rule before interpolating.
+- Rotation or scale secretly changes the comparison basis: unify coordinates and units, or show conversion explicitly.
+- Sampled segments mixed with mathematically continuous curve: state discrete approximation and error; don't fake a completed limit.
+- Colors change meaning after formula switch: object, symbol, legend share one semantic mapping.
+- Changing before the opening is recognized: leave pauses for start/end states, reduce objects moving at once.
+- Only three still frames verified: midway may cross, invert, run off boundary; must watch consecutive frames and check special values.
+- Closure curve's parameter head and tail coincide, but on unfold treated as one point: clarify the parameter seam; merge annotation when coincident, follow respective endpoints after splitting.
+- Corresponding points close together midway, annotations still all stuck: keep point color, temporarily retract text in crowded stage, settle on stable axis at final state.

@@ -59,9 +59,9 @@ test('narrow windows retain the complete frame and reachable export, timeline an
   const frame = await page.locator('#frame-wrap').boundingBox();
   assert.ok(frame.x >= 0 && frame.x + frame.width <= 478);
   assert.equal(await page.locator('.inspector').isVisible(), false);
-  await page.getByRole('button', { name: '调音', exact: true }).click();
+  await page.getByRole('button', { name: 'Sound', exact: true }).click();
   assert.equal(await page.locator('.inspector').isVisible(), true);
-  await page.getByRole('button', { name: '调音', exact: true }).click();
+  await page.getByRole('button', { name: 'Sound', exact: true }).click();
   assert.equal(await page.locator('.inspector').isVisible(), false);
   assert.equal(await page.evaluate(() => window.__showreelEditor.picture.innerWidth), 320);
 });
@@ -72,7 +72,7 @@ test('edited audio is auditioned once and the exact same cached WAV is used by t
   const result = await page.evaluate(() => window.__showreelEditor.applyAudio());
   assert.match(result.file, /\.showreel-editor\/audio\//);
   const before = fs.readFileSync(path.join(root, result.file));
-  await page.getByRole('button', { name: /导出视频/ }).click();
+  await page.getByRole('button', { name: /Export video/ }).click();
   await page.waitForFunction(() => !window.__showreelEditor.busy && !document.getElementById('download').hidden, null, { timeout: 90000 });
   const task = fs.readdirSync(path.join(root, '.showreel-editor/exports'))[0];
   const receipt = JSON.parse(fs.readFileSync(path.join(root, '.showreel-editor/exports', task, 'receipt.json')));
@@ -83,15 +83,15 @@ test('edited audio is auditioned once and the exact same cached WAV is used by t
 test('split, dragging, gain, mute, undo, save and restore affect independent audio edits only', async t => {
   const { page, root } = await fixture(t);
   await page.evaluate(async () => { window.__showreelEditor.select('bgm', 'bgm-1'); await window.__showreelEditor.seek(2); });
-  await page.getByRole('button', { name: /切分/ }).click();
+  await page.getByRole('button', { name: /Split/ }).click();
   assert.equal(await page.locator('.clip[data-track="bgm"]').count(), 2);
-  await page.getByRole('button', { name: '撤销', exact: true }).click();
+  await page.getByRole('button', { name: 'Undo', exact: true }).click();
   assert.equal(await page.locator('.clip[data-track="bgm"]').count(), 1);
-  await page.getByRole('button', { name: '重做', exact: true }).click();
+  await page.getByRole('button', { name: 'Redo', exact: true }).click();
   const right = page.locator('.clip[data-track="bgm"]').nth(1), box = await right.boundingBox();
   await page.mouse.move(box.x + 30, box.y + 28); await page.mouse.down(); await page.mouse.move(box.x - 80, box.y + 28, { steps: 5 }); await page.mouse.up();
   assert.ok(await page.evaluate(() => window.__showreelEditor.session.tracks[1].clips[1].start < 2));
-  await page.getByRole('button', { name: '调音', exact: true }).click();
+  await page.getByRole('button', { name: 'Sound', exact: true }).click();
   await page.locator('#track-gain').fill('0.5'); await page.locator('#track-gain').dispatchEvent('change');
   await page.locator('#track-mute').check();
   await page.evaluate(() => window.__showreelEditor.save());
@@ -99,20 +99,20 @@ test('split, dragging, gain, mute, undo, save and restore affect independent aud
   await page.reload(); await page.waitForFunction(() => window.__showreelEditor?.ready);
   assert.equal(await page.evaluate(() => window.__showreelEditor.session.tracks[1].clips.length), 2);
   assert.equal(await page.evaluate(() => window.__showreelEditor.session.tracks[1].mute), true);
-  await page.getByRole('button', { name: '调音', exact: true }).click();
-  await page.getByRole('button', { name: '恢复原版' }).click();
+  await page.getByRole('button', { name: 'Sound', exact: true }).click();
+  await page.getByRole('button', { name: 'Reset to original' }).click();
   assert.equal(await page.evaluate(() => window.__showreelEditor.session.tracks[1].mute), false);
   assert.equal(await page.evaluate(() => window.__showreelEditor.session.tracks[1].clips.length), 1);
-  await page.getByRole('button', { name: '撤销', exact: true }).click();
+  await page.getByRole('button', { name: 'Undo', exact: true }).click();
   assert.equal(await page.evaluate(() => window.__showreelEditor.session.tracks[1].mute), true);
   await page.evaluate(() => window.__showreelEditor.select('voice', 'voice-1'));
-  assert.equal(await page.getByRole('button', { name: /切分/ }).isDisabled(), true);
+  assert.equal(await page.getByRole('button', { name: /Split/ }).isDisabled(), true);
   assert.deepEqual(fs.existsSync(path.join(root, 'out')) ? fs.readdirSync(path.join(root, 'out')).filter(f => f.endsWith('.mp4')) : [], []);
 });
 
 test('export button renders the original page through the existing renderer and acceptance, never the workspace', async t => {
   const { page, root, source } = await fixture(t, { audio: false, duration: 1 });
-  await page.getByRole('button', { name: /导出视频/ }).click();
+  await page.getByRole('button', { name: /Export video/ }).click();
   await page.waitForFunction(() => !window.__showreelEditor.busy && !document.getElementById('download').hidden, null, { timeout: 90000 });
   const url = await page.locator('#download').getAttribute('href');
   const file = path.join(root, decodeURIComponent(url.slice('/project/'.length)));
@@ -130,16 +130,16 @@ test('cancelled and failed exports never publish a video and leave the workspace
   const file = path.join(root, 'index.html'), original = fs.readFileSync(file, 'utf8');
   // The original page still draws the same pixels, but takes time per frame.
   fs.writeFileSync(file, original.replace('window.render=t=>{', 'window.render=async t=>{await new Promise(r=>setTimeout(r,2000));'));
-  await page.getByRole('button', { name: /导出视频/ }).click();
-  await page.waitForFunction(() => document.getElementById('job-phase').textContent === '确定性检查');
-  await page.getByRole('button', { name: '取消任务' }).click();
+  await page.getByRole('button', { name: /Export video/ }).click();
+  await page.waitForFunction(() => document.getElementById('job-phase').textContent === 'Determinism check');
+  await page.getByRole('button', { name: 'Cancel task' }).click();
   await page.waitForFunction(() => !window.__showreelEditor.busy, null, { timeout: 15000 });
   assert.deepEqual(fs.existsSync(path.join(root, 'out')) ? fs.readdirSync(path.join(root, 'out')).filter(f => f.endsWith('.mp4')) : [], []);
   assert.equal(await page.locator('#download').isVisible(), false);
-  assert.equal(await page.getByRole('button', { name: /导出视频/ }).isEnabled(), true);
+  assert.equal(await page.getByRole('button', { name: /Export video/ }).isEnabled(), true);
   fs.writeFileSync(file, original.replace('window.render=t=>{', 'window.render=t=>{if(t>0.1)throw new Error("injected scene failure");'));
-  await page.getByRole('button', { name: /导出视频/ }).click();
-  await page.waitForFunction(() => !window.__showreelEditor.busy && document.getElementById('job-phase').textContent === '失败', null, { timeout: 15000 });
+  await page.getByRole('button', { name: /Export video/ }).click();
+  await page.waitForFunction(() => !window.__showreelEditor.busy && document.getElementById('job-phase').textContent === 'Failed', null, { timeout: 15000 });
   assert.deepEqual(fs.existsSync(path.join(root, 'out')) ? fs.readdirSync(path.join(root, 'out')).filter(f => f.endsWith('.mp4')) : [], []);
   assert.equal(await page.locator('#download').isVisible(), false);
   await page.evaluate(() => window.__showreelEditor.seek(0.5));
@@ -154,7 +154,7 @@ test('workspace export keeps the project timeline and saves per-shot / intended-
     export const SHOTS=[{id:'roll',t0:0,t1:1},{id:'hold',t0:1,t1:2}];
     export const HOLDS=[[0.8,2]];
   `);
-  await page.getByRole('button', { name: /导出视频/ }).click();
+  await page.getByRole('button', { name: /Export video/ }).click();
   await page.waitForFunction(() => !window.__showreelEditor.busy && !document.getElementById('download').hidden, null, { timeout: 90000 });
   const task = fs.readdirSync(path.join(root, '.showreel-editor/exports'))[0];
   const dir = path.join(root, '.showreel-editor/exports', task);

@@ -1,59 +1,59 @@
-# <风格名>（<slug>）
+# <Style name> (<slug>)
 
-> 一句话：这种风格是什么。
-> 参照（只学语法）：1–3 个流派、作品或设计师。不照搬具体作品的构图、角色、字体文件和品牌。
+> One line: what this style is.
+> References (learn the grammar only): 1–3 schools, works, or designers. Don't copy compositions, characters, font files, or brands from specific works.
 
-## 本质 / 不是什么
-- 本质：一句话定性这种风格（它从哪来、靠什么成立），不要写成一份每次都必须出现的元素清单。
-- 不是：最容易混淆的相邻风格，以及容易做成的廉价版本。
+## Essence / What it is not
+- Essence: one sentence defining the style (where it comes from, what it rests on), not a checklist of elements that must appear every time.
+- Not: the adjacent styles most easily confused with it, and the cheap version it easily turns into.
 
-## 辨识信号：每支片子挑 2–3 个
-| 信号 | 长什么样 | 适合的主题 |
+## Identifying signals: pick 2–3 per piece
+| Signal | What it looks like | Suitable topics |
 |---|---|---|
 
-列 8–12 个让人认出这种风格的信号，越具体越好。观众靠两三个就能认出来，全部堆上就成了素材包。写清规则：每支挑 2–3 个；至少一个不在「最俗的版本」里；信号从主题里选。
+List 8–12 signals that let people recognize the style, as concrete as possible. Viewers recognize it from two or three; piling all on makes it an asset pack. State the rules: pick 2–3 per piece; at least one not in "the most cliché version"; signals chosen from the topic.
 
-## 这个风格最俗的版本
-- 画面：这个风格的第一个想法长什么样（最常见的元素组合、构图、开场和结尾）。
-- 声音：最常见的配器和律动。
-- brief 的 style 一栏写明这支片子翻掉了哪几条，或者为什么刻意保留（比如用户要的就是经典版）。
+## The most cliché version of this style
+- Picture: what the first idea of this style looks like (most common element combination, composition, opening and ending).
+- Sound: most common instrumentation and groove.
+- The brief's style field states which of these were dropped for this piece, or why deliberately kept (e.g. the user wants the classic version).
 
-## 适配
-- 用途：哪些 `formats.md` 用途最合适，哪些不合适。
-- 内容：什么样的主题和情绪最适合。
+## Fit
+- Purpose: which `formats.md` purposes suit it best, which don't.
+- Content: what topics and moods suit it best.
 
-## 技术路线
-用什么技术实现（Canvas / DOM / WebGL / Three.js / p5），分几层，质感层怎么叠，渲染参数（`--subframes`、`--dpr`、`--grain`）怎么设。
+## Technical route
+What technique to implement with (Canvas / DOM / WebGL / Three.js / p5), how many layers, how the texture layer stacks, render params (`--subframes`, `--dpr`, `--grain`) settings.
 
-## 材质与渲染
-具体到可以照着写代码的程度：形状、线条、纹理、光、边缘处理。
+## Material and rendering
+Specific enough to write code from: shapes, lines, texture, light, edge treatment.
 
-动笔前先问一句：这种画面在现实里是怎么做出来的（刷、刻、印、贴、喷、曝光、显像管扫描……）？把那个物理过程写成渲染步骤，往往比堆滤镜更像：套色错位是印刷机的对版误差，飞白是干笔的断续，扫描线是电子束一行行扫过。前景的主体（人物、logo、主角符号）也要过同一套材料处理，否则它会像贴在背景上的剪贴画。
+Before writing, ask: how was this kind of picture made in reality (brush, engraving, print, paste, spray, exposure, CRT scan…)? Writing that physical process as render steps often looks more faithful than stacking filters: misregistration is the press's plate alignment error, dry brush is broken strokes, scanlines are the electron beam sweeping row by row. The foreground hero (person, logo, main symbol) goes through the same material treatment, otherwise it looks like a collage cut-out pasted on the background.
 
-## 配色
-2–3 套示例 hex（标明「看思路，不要原样照抄」），再写推导规则：底色、主色、强调色怎么从主题或品牌色推出来，哪些是这个风格不能破的约束。
+## Palette
+2–3 sample hex sets (label "read the idea, don't copy verbatim"), then derivation rules: how background, primary, accent derive from topic or brand color, and which constraints are unbreakable for this style.
 
-## 字体
-展示字体和辅助字体（OFL / 可商用，自托管），字号关系和排版规则。
+## Type
+Display and auxiliary fonts (OFL / commercially usable, self-hosted), size relationships, and typography rules.
 
-## 运动
-缓动或弹簧档位、要不要步进、速度、进场和离场的方式。
+## Motion
+Easing or spring settings, stepped or not, speed, entrance and exit manner.
 
-## 画面怎么活
-镜头停留时，除了主动作还有什么在动：列 2–3 个从这种风格自己的母题里长出来的小循环（它在那个世界里本来就会怎么动），写明放在哪、幅度多大。这种风格本来就该静的（落版、极简），写「以静为主」，并说明静在哪里。
+## How the picture stays alive
+When the shot holds, what else moves besides the main action: list 2–3 small loops growing out of the style's own motifs (how it would naturally move in that world), stating where and how large. For a style that should be still by nature (end card, minimal), write "still-dominant" and say where the stillness lies.
 
-## 镜头语法
-| 镜头运动 | 表达什么 | 适合哪类内容 |
+## Shot grammar
+| Camera movement | What it expresses | Suitable content |
 |---|---|---|
 
-## 声音调色板
-配器和音效的材质；用第 1 档（内置合成）还是第 2 档（Tone.js / 采样），以及混音要点。可以再写一行「律动与和声」：这种风格适合的拍子、律动、调式或和声色彩、戏剧曲线，给两三个方向，不要只写一种（词汇见 sound.md 第 5、6 节）。
+## Sound palette
+Instrumentation and SFX material; use tier 1 (built-in synth) or tier 2 (Tone.js / samples), and mixing notes. One more line "Groove and harmony": the beat, groove, mode or harmonic color, dramatic curve this style suits, give two or three directions, don't write only one (vocabulary in sound.md sections 5, 6).
 
-## 原生手法
-只有这种媒介能做到的转场或记忆点，每条写一句「适合什么样的内容」。人人都会想到的经典手法单独标「经典」。
+## Native techniques
+Transitions or signature moments only this medium can do; each with one line "what content it suits". Classic methods everyone thinks of are marked "classic" separately.
 
-## 变化空间
-结构、开场、结尾各给 2–3 个不同的思路，提醒每支片子都要从主题出发重新设计。
+## Variation space
+Give 2–3 different ideas each for structure, opening, ending; remind that every piece must redesign from the topic.
 
-## 坑
-这种风格最常见的失败，以及怎么避免。
+## Pitfalls
+The most common failures of this style and how to avoid them.

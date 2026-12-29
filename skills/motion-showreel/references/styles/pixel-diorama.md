@@ -1,122 +1,122 @@
-# 像素立体场景（pixel-diorama）
+# Pixel diorama (pixel-diorama)
 
-> 平面的像素角色站进有纵深的布景，灯光、遮挡和镜头让这个小世界有了距离。
-> 参照（只学语法）：像素精灵与立体场景结合的游戏画面、HD-2D 的空间组织、像素舞台布景。不照搬具体游戏角色、地图、界面、配乐或商标。
+> Flat pixel characters step into a set with depth; lighting, occlusion, and camera give this small world distance.
+> Reference (study grammar only): game visuals combining pixel sprites with 3D dioramas, HD-2D spatial organization, pixel stage sets. Do not copy specific game characters, maps, interfaces, soundtracks, or trademarks.
 
-## 本质 / 不是什么
+## What it is / What it is not
 
-- 本质：**像素画的取舍与三维空间的光照同时成立**。角色仍是有限像素组成的平面精灵，地面、前景和远景提供纵深，角色能被挡住，也能在脚下留下对应的影子。
-- 不是：`pixel-game` 的纯二维小画布，也不是把普通低多边形场景全屏打马赛克。与 `tilt-shift-miniature` 相比，这里最关键的是像素角色和立体环境之间可信的接触。
+- What it is: **the trade-offs of pixel art and the lighting of three-dimensional space hold at the same time**. The character remains a flat sprite made of limited pixels; ground, foreground, and backdrop provide depth; the character can be occluded and casts a corresponding shadow underfoot.
+- What it is not: the pure two-dimensional small canvas of `pixel-game`, nor an ordinary low-poly scene pixelated across the whole screen. Compared with `tilt-shift-miniature`, the key here is believable contact between pixel characters and the dimensional environment.
 
-## 辨识信号：每支片子挑 2–3 个
+## Telltale signals: pick 2–3 per film
 
-| 信号 | 长什么样 | 适合的主题 |
+| Signal | What it looks like | Suited themes |
 |---|---|---|
-| 平面像素角色 | 少量像素簇概括身体，转向时换对应视图 | 角色、旅程、游戏感 |
-| 分层立体布景 | 前景遮挡、中景路径、远景轮廓有真实距离 | 世界、探索、空间 |
-| 脚底接触影 | 小阴影跟脚的位置和地面高度变化 | 行走、落地、存在感 |
-| 像素受光 | 角色亮暗随场景灯光改变，轮廓仍清楚 | 时间、灯光、状态 |
-| 低分辨率地表 | 纹理以有意组织的色块表达石、木、水 | 环境、材料、场景 |
-| 平面精灵遮挡 | 角色经过柱、树和门时被正确挡住 | 深度、进入、路径 |
-| 选择性景深 | 远处变柔，当前角色保持像素结构 | 注意力、尺度、情绪 |
-| 像素特效簇 | 火、水花或光点按块变化，跟场景有位置关系 | 魔法、能量、反馈 |
-| 前景擦镜 | 近处屋檐或枝叶掠过，露出下一片空间 | 穿行、发现、转场 |
-| 步进姿态与平滑镜头 | 角色少帧动作，镜头缓慢连续移动 | 怀旧与空间感并存 |
+| Flat pixel character | A few pixel clusters summarize the body, swapping to the matching view when turning | Character, journey, game feel |
+| Layered diorama set | Foreground occlusion, midground path, backdrop outlines with real distance | World, exploration, space |
+| Foot contact shadow | A small shadow follows foot position and ground height changes | Walking, landing, presence |
+| Pixel lighting | The character's brightness shifts with scene lighting while the outline stays clear | Time, light, state |
+| Low-resolution ground | Texture expresses stone, wood, water through deliberately organized color blocks | Environment, material, scene |
+| Flat sprite occlusion | The character is correctly blocked by pillars, trees, and doors | Depth, entry, path |
+| Selective depth of field | The distance softens while the current character keeps its pixel structure | Attention, scale, mood |
+| Pixel effect clusters | Fire, water splash, or light dots change in blocks, positioned relative to the scene | Magic, energy, feedback |
+| Foreground lens pass | A nearby eave or branch sweeps past, revealing the next space | Passing through, discovery, transition |
+| Stepped pose and smooth camera | The character animates in few frames; the camera moves slowly and continuously | Nostalgia and spatial depth together |
 
-规则：
+Rules:
 
-- 每支挑 2–3 个，至少一个不在下面「最俗的版本」里；信号从主题里选。
-- 先定像素密度与场景尺度，再安排光效。角色、纹理与特效可以不同分辨率，但差异要有依据，不能随素材来源碰运气。
+- Pick 2–3 per film, at least one not in "The most clichéd version" below; choose signals from the theme.
+- Fix pixel density and scene scale first, then arrange lighting effects. Characters, textures, and effects may run at different resolutions, but the difference must be justified, not left to chance with whatever assets come along.
 
-## 这个风格最俗的版本
+## The most clichéd version of this style
 
-- 画面：小勇者站在森林村庄中央，火把全开、萤火虫满天飞，强景深和泛光把一切照得梦幻。
-- 声音：怀旧冒险配乐加八位拾取音，每进一张地图就响一段胜利旋律。
-- brief 的 style 一栏写明翻掉了哪几条，或者为什么保留经典版。现代车站、室内工坊或干燥日光也能体现这种空间语言。
+- Frame: a small hero in the middle of a forest village, all torches blazing, fireflies everywhere, strong depth of field and bloom making everything dreamlike.
+- Sound: nostalgic adventure score with 8-bit pickup chimes, a victory motif ringing each time a new map loads.
+- In the brief's style field, state which clichés are broken, or why the classic version is kept. A modern station, indoor workshop, or dry daylight can also express this spatial language.
 
-## 适配
+## Fit
 
-- 用途：游戏概念预告、故事向宣传、品牌小世界、探索式片头、氛围循环。
-- 内容：角色与环境的关系、旅途、发现、熟悉事物的像素化重述。
-- 不适合：真实产品界面复现、密集数字展示，或需要自由近距离环绕精细人物的镜头。
+- Uses: game concept trailers, story-led promotion, brand micro-worlds, exploratory title cards, ambient loops.
+- Content: the relationship between character and environment, travel, discovery, pixelated retellings of familiar things.
+- Not suited to: reproducing real product interfaces, dense figures, or shots that freely circle a finely detailed character up close.
 
-## 技术路线
+## Technical approach
 
-- **布景与精灵**：Three.js 可组织地形、简单建筑和承载精灵的平面。纹理使用最近邻采样作为起点，角色朝向与相机关系需按镜头单独设计。
-- **受光与阴影**：可探索光照材质、简化法线或分层明暗；影子按精灵的不透明轮廓处理，避免透明贴图投出矩形阴影。固定机位也可用手工设计的接触影近似。
-- **像素动画**：Canvas、Aseprite 导出的授权图集或自主绘制的帧图都可用作素材；PixiJS 适合平面场景层。库负责显示，像素簇和姿态仍需设计。
-- 图集帧、位置、灯光和特效由时间独立确定，随机粒子固定种子。`--dpr` 与内部像素分辨率分开考虑；`--subframes` 从低值试起，避免把步进动作抹成重影；`--grain` 通常关闭。
+- **Set and sprites**: Three.js can organize terrain, simple buildings, and the planes carrying sprites. Start textures with nearest-neighbor sampling; the character's orientation relative to the camera needs separate design per shot.
+- **Lighting and shadows**: explore lit materials, simplified normals, or layered shading; treat shadows from the sprite's opaque silhouette so transparent textures don't cast rectangular shadows. A locked-off camera may use hand-designed contact shadows as an approximation.
+- **Pixel animation**: Canvas, licensed atlases exported from Aseprite, or self-drawn frame images can serve as assets; PixiJS fits the flat scene layers. The library handles display, but pixel clusters and poses still need design.
+- Atlas frames, positions, lighting, and effects are determined independently by time; random particles use a fixed seed. Treat `--dpr` and internal pixel resolution separately; start `--subframes` low to avoid smearing stepped motion into ghosts; `--grain` is usually off.
 
-以上是候选方向，不绑定游戏引擎或某种商业画面方案。
+These are candidate directions, not tied to a game engine or any commercial visual solution.
 
-## 材质与渲染
+## Material and rendering
 
-- 制作依据：先画像素精灵与纹理，再把它们放进立体布景。像素是有选择的色块，轮廓的台阶、暗部的簇和留空都应可辨。
-- 角色脚底对齐地面接触点，起伏地形同步调整高度与影子；不能让人物像贴纸一样悬在地表上方。
-- 平面角色有可见角度限制。镜头绕行过大时，需要换方向帧、改变精灵朝向或重新构图，避免突然变成一条薄边。
-- 近景像素保持清楚，远处纹理要防闪烁；不要为了最近邻锐利，把所有远景都保留到无法稳定采样的细节密度。
-- 光照能改变色组亮度，但不能冲掉角色识别色。泛光主要给真实亮源与少量特效，正文和主体轮廓保持锐利。
+- Craft basis: draw pixel sprites and textures first, then place them in the diorama. Pixels are selective color blocks; the contour's stair steps, the dark clusters, and the reserved empty spots should all be readable.
+- Align the character's feet with the ground contact point; rolling terrain adjusts height and shadow in step; the character must not hover above the surface like a sticker.
+- Flat characters have a visible angle limit. When the camera circles too far, swap to direction frames, turn the sprite, or recompose, so it doesn't suddenly become a thin edge.
+- Keep near pixels clear; distant textures must avoid flicker; don't preserve every far detail at a density that can't sample steadily just to keep nearest-neighbor sharpness.
+- Lighting may shift the brightness of color groups, but must not wash out the character's identifying colors. Bloom goes mainly to real light sources and a few effects; body text and subject outlines stay crisp.
 
-## 配色
+## Color palette
 
-下面的色值是示例，看思路，不要原样照抄。
+The values below are examples; follow the idea, don't copy them verbatim.
 
-- 日光石城：暗色 `#33485A` / 石面 `#B8B59A` / 植被 `#71845C` / 焦点 `#CC754C`。
-- 暖灯工坊：环境 `#293642` / 木色 `#88634C` / 灯光 `#E0B56E` / 角色 `#97B6AE`。
-- 冬日站台：环境 `#CBD9D9` / 阴影 `#687E94` / 主体 `#4E626A` / 强调 `#B65848`。
-- 推导：分别给环境、角色和亮源分配有限色组，靠明度让角色从背景中分离。品牌色可以落在角色或目的地上，避免每种材料都共用一条万能渐变。
+- Sunlit stone town: dark `#33485A` / stone `#B8B59A` / vegetation `#71845C` / focal `#CC754C`.
+- Warm-lit workshop: environment `#293642` / wood `#88634C` / lamp `#E0B56E` / character `#97B6AE`.
+- Winter platform: environment `#CBD9D9` / shadow `#687E94` / subject `#4E626A` / accent `#B65848`.
+- Derivation: assign limited color groups to environment, character, and light source separately; separate the character from the background through lightness. The brand color may land on the character or destination; avoid one universal gradient shared by every material.
 
-## 字体
+## Typography
 
-英文短标题可用 Pixelify Sans，辅助用 IBM Plex Sans；中文优先用思源黑体，自托管 OFL 字体。确需中文像素字时，使用授权清楚、覆盖字表足够的字体。像素字按合适倍数显示，长字幕保持清晰，允许采用独立的平面阅读层。
+For English short titles, Pixelify Sans; supporting text in IBM Plex Sans; for Chinese, prefer Source Han Sans, self-hosted OFL fonts. If Chinese pixel lettering is truly needed, use a font with clear licensing and sufficient glyph coverage. Display pixel type at a suitable multiple; keep long subtitles clear; a separate flat reading layer is allowed.
 
-## 运动
+## Motion
 
-- 角色用少量关键姿态表达重心和方向，走路时足部接触与位移匹配；不能只有整张贴图上下弹动。
-- 镜头可平滑，人物可步进，灯光可缓变；三者各有节奏，不把整片强行压成同一种跳帧。
-- 进出场依靠门、道路和遮挡，移动路径有落脚点。特效跟动作发生的位置对应，不总从屏幕中央炸开。
+- The character expresses weight and direction with a few key poses; foot contact matches displacement when walking; the whole texture mustn't just bounce up and down.
+- The camera may be smooth, the character stepped, lighting may ease; each has its own rhythm; don't force the whole piece into the same frame stepping.
+- Entry and exit rely on doors, paths, and occlusion; the movement path has footholds. Effects match the location of the action; they don't always burst from screen center.
 
-## 画面怎么活
+## How the frame stays alive
 
-- 角色偶尔换一帧重心或衣摆，脚底位置基本不动；动作间留停顿。
-- 窗光或火焰小幅变化，附近表面跟着受光，远处不一起闪。
-- 水面、蒸汽或枝叶用低密度循环，周期错开，保留像素簇而非连续模糊噪声。
+- Now and then the character swaps a frame of weight or hem, with foot position essentially still; leave pauses between actions.
+- Window light or flame shifts slightly, nearby surfaces light along, and the distance doesn't flicker along with it.
+- Water, steam, or foliage use low-density loops, staggered in period, preserving pixel clusters rather than continuous blurred noise.
 
-## 镜头语法
+## Camera grammar
 
-| 镜头运动 | 表达什么 | 适合哪类内容 |
+| Camera move | What it expresses | Suited content |
 |---|---|---|
-| 小幅横移，前景产生视差 | 场景有纵深 | 世界介绍、探索 |
-| 跟随角色穿过遮挡 | 身处其中 | 旅程、过程、发现 |
-| 从地面稍稍抬高 | 当前地点与路径关系 | 地图、整体、结论 |
-| 固定机位，光或角色改变 | 环境中的细微事件 | 情绪、循环、停留 |
+| Small pan with foreground parallax | The scene has depth | World introduction, exploration |
+| Follow the character through occlusion | Being inside it | Journey, process, discovery |
+| Slight raise from the ground | Relationship between current location and path | Map, whole, conclusion |
+| Locked-off camera, light or character changes | Small events in an environment | Mood, loop, stay |
 
-## 声音调色板
+## Sound palette
 
-第 1 档可用 FM、拨弦、柔和铺底与少量芯片音色，让画面保留像素记忆而不局限于八位音效。需要钢琴、弦乐或环境采样时，用第 2 档 Tone.js 配合授权素材。脚步按实际接触点出现，远近声随场景层级变化；口播时减掉频繁的拾取提示。
+Tier 1 may use FM, plucks, a soft bed, and a few chiptune timbres, keeping the pixel memory without being confined to 8-bit sound effects. When real piano, strings, or ambient samples are needed, use Tier 2 Tone.js with licensed assets. Footsteps appear at actual contact points; near and far sounds follow scene layers; drop frequent pickup prompts under voiceover.
 
-律动与和声（举例，不止这些）：缓慢探索的分解和弦、明快的行进节奏，或夜间稀疏的电子氛围。冒险、日常、工业场景可以用不同配器，不复制现有游戏旋律。
+Groove and harmony (examples only, not exhaustive): a slowly exploring broken chord, a brisk march rhythm, or sparse nighttime electronic ambience. Adventure, everyday, and industrial scenes may use different instrumentation; don't copy existing game melodies.
 
-## 原生手法
+## Native moves
 
-- 像素角色从暗处走入灯光，脚下阴影同时变化：适合角色与世界的初次建立（经典）。
-- 前景树干或立柱擦过镜头，露出相连的新空间：适合旅程和连续转场。
-- 把平面地图逐层立起，角色落到对应路径上：适合进入世界和空间解释。
-- 景深从一个角色移到远处目的地：适合目标、期待和叙事交接。
-- 像素特效落地后变成场景中的实体细节：适合能量、建设和状态变化。
+- A pixel character walks from shadow into light, its shadow changing along the ground: suited to first establishing character and world (classic).
+- A foreground trunk or pillar sweeps past the camera, revealing a connected new space: suited to journeys and continuous transitions.
+- A flat map stands up layer by layer, and the character drops onto the matching path: suited to entering a world and spatial explanation.
+- Depth of field shifts from one character to a distant destination: suited to goals, anticipation, and narrative handoff.
+- Pixel effects land and become concrete details in the scene: suited to energy, construction, and state change.
 
-## 变化空间
+## Room to vary
 
-- 结构：跟一个角色经过几处地点；同一场景随时间改变；从环境细节拼出全貌。
-- 开场：先听见或看见局部动作；前景遮挡被让开；从二维图案进入立体场景。
-- 结尾：角色抵达后留一个安静动作；抬高视角看到来路；灯光或路径回到可循环状态。
+- Structure: follow one character through several places; the same scene changes over time; assemble the whole from environmental details.
+- Opening: hear or see a local action first; foreground occlusion moves aside; enter the diorama from a 2D pattern.
+- Ending: after arrival, a quiet action remains; raise the view to see the way back; lighting or path returns to a loopable state.
 
-## 坑
+## Pitfalls
 
-- 全屏马赛克取代像素设计：检查角色轮廓和色块是否在原始分辨率下成立。
-- 精灵投出矩形影子：阴影遵守透明轮廓，或改用有意设计的接触影。
-- 脚底滑动或悬空：对齐地面、位移和姿态周期。
-- 镜头转到精灵侧面露馅：限制角度，或准备对应方向帧。
-- 近景锐利但远景不停闪：减少远处纹理频率，检查最终视频中的运动采样。
-- 泛光与景深吞掉像素：保住当前主体边缘，只软化次要区域。
-- 多来源素材像素大小不一致：先统一单位尺度和色组，再进入场景。
+- Full-screen mosaic replacing pixel design: check whether character outlines and color blocks hold at the original resolution.
+- Sprite casting rectangular shadows: shadows follow the transparent outline, or switch to a deliberately designed contact shadow.
+- Feet sliding or floating: align ground, displacement, and pose cycle.
+- Camera revealing the sprite's side: limit the angle, or prepare direction frames.
+- Near view crisp but far view flickering: reduce distant texture frequency; check motion sampling in the final video.
+- Bloom and depth of field swallowing the pixels: preserve the current subject's edges, soften only secondary regions.
+- Assets from multiple sources with inconsistent pixel size: unify unit scale and color groups before entering the scene.

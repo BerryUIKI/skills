@@ -7,7 +7,7 @@ import { digest, localFile, isOriginalSession, sessionKey, validateSession, atom
 const SCRIPTS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const q = n => String(+n.toFixed(6));
 export function runProcess(command, argv, job, { binary = false, maxBytes = 16 * 1024 * 1024, stdoutFile = null } = {}) {
-  if (job.cancelled) return Promise.reject(new Error('任务已取消'));
+  if (job.cancelled) return Promise.reject(new Error('Task cancelled'));
   return new Promise((resolve, reject) => {
     if (stdoutFile) fs.writeFileSync(stdoutFile, '');
     const child = spawn(command, argv, { detached: process.platform !== 'win32', stdio: ['ignore', 'pipe', 'pipe'] });
@@ -25,7 +25,7 @@ export function runProcess(command, argv, job, { binary = false, maxBytes = 16 *
     child.stderr.on('data', b => { stderr = (stderr + b.toString()).slice(-12000); if (!binary) job.log = (job.log + b.toString()).slice(-32000); });
     child.once('error', error => done(error));
     child.once('close', code => {
-      if (job.cancelled) done(new Error('任务已取消'));
+      if (job.cancelled) done(new Error('Task cancelled'));
       else if (code !== 0) done(new Error(`${path.basename(command)} failed (${code}): ${stderr.slice(-2000) || stdout.slice(-1000)}`));
       else done(null, binary ? Buffer.concat(chunks) : stdout);
     });
@@ -35,7 +35,7 @@ export function stopProcess(child) {
   if (!child) return;
   try { process.platform === 'win32' ? child.kill('SIGTERM') : process.kill(-child.pid, 'SIGTERM'); } catch {}
 }
-export function newJob(type) { return { id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, type, status: 'running', phase: '准备', progress: 0, log: '', child: null, cancelled: false, result: null, error: null }; }
+export function newJob(type) { return { id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, type, status: 'running', phase: 'Preparing', progress: 0, log: '', child: null, cancelled: false, result: null, error: null }; }
 
 export async function waveform(root, track) {
   const file = localFile(root, track.file), stat = fs.statSync(file);
@@ -87,10 +87,10 @@ export async function prepareEditorAudio(root, project, input, job) {
     // This is the canonical edited mix: the browser plays this very file and export muxes it.
     filters.push(`${labels.join('')}amix=inputs=${labels.length}:duration=longest:normalize=0,alimiter=limit=0.84:level=0:latency=1,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,apad,atrim=duration=${q(project.duration)}[final]`);
     const graph = filters.join(';');
-    if (graph.length > 100000) throw new Error('音轨编辑较复杂，请按章节编辑或减少重复切分');
-    job.phase = '重新混音（不渲染视频）';
+    if (graph.length > 100000) throw new Error('The audio mix is too complex; edit by section or reduce repeated cuts');
+    job.phase = 'Re-mixing audio (no video render)';
     await runProcess('ffmpeg', ['-v', 'error', '-nostdin', '-y', ...args, '-filter_complex', graph, '-map', '[final]', '-ac', '2', '-ar', '48000', '-c:a', 'pcm_s16le', tmp], job);
-    if (job.cancelled) throw new Error('任务已取消');
+    if (job.cancelled) throw new Error('Task cancelled');
     fs.renameSync(tmp, out); return { file: relative, original: false, key };
   } finally { fs.rmSync(tmp, { force: true }); }
 }
@@ -100,28 +100,28 @@ export async function exportEditor(root, project, session, job, quality = {}) {
   fs.mkdirSync(dir, { recursive: true });
   atomicJSON(path.join(dir, 'session.json'), session);
   if (fs.existsSync(path.join(root, 'audio/narration.json')) && session.tracks.some(t => !t.mute && ['voice', 'mix'].includes(t.kind))) {
-    job.phase = '口播时间轴检查';
+    job.phase = 'Checking narration timing';
     await runProcess(process.execPath, [path.join(SCRIPTS, 'narration.mjs'), 'check', root, '--duration', String(project.duration), ...(isOriginalSession(session, project) && project.originalAudio ? ['--audio', localFile(root, project.originalAudio)] : [])], job);
   }
   const audio = await prepareEditorAudio(root, project, session, job);
   const common = [path.join(root, project.page), '--size', project.size, '--fps', String(project.fps)];
   const call = (file, argv, options) => runProcess(process.execPath, [path.join(SCRIPTS, file), ...argv], job, options);
-  job.phase = '确定性检查'; job.progress = 0.08;
+  job.phase = 'Determinism check'; job.progress = 0.08;
   await call('render.mjs', [...common, '--determinism']);
-  job.phase = '渲染画面'; job.progress = 0.15;
+  job.phase = 'Rendering frames'; job.progress = 0.15;
   const candidate = path.join(dir, 'video.mp4');
   const options = Object.entries(quality).flatMap(([k, v]) => ['--' + k, String(v)]);
   await call('render.mjs', [...common, '--duration', String(project.duration), '--out', candidate, ...(audio.file ? ['--audio', localFile(root, audio.file)] : []), ...options]);
-  job.phase = '技术验收'; job.progress = 0.9;
+  job.phase = 'Technical QA'; job.progress = 0.9;
   // The candidate lives below .showreel-editor/exports, outside inspect's usual
   // <project>/out lookup. Keep the scene's actual clock for SHOTS / HOLDS / DROPS.
   const timeline = fs.existsSync(path.join(root, 'timeline.js')) ? path.join(root, 'timeline.js') : null;
   await call('inspect.mjs', ['qa', candidate, '--out', path.join(dir, 'qa'), '--expect-size', project.size, '--expect-fps', String(project.fps), '--expect-duration', String(project.duration), '--audio', audio.file ? 'required' : 'none', ...(timeline ? ['--timeline', timeline] : [])], { stdoutFile: path.join(dir, 'qa.log') });
   // Keep text framing as review material, exactly as in the existing build path.
-  job.phase = '文字审片材料';
+  job.phase = 'Text review material';
   try { await call('render.mjs', [...common, '--text-check', '--out', path.join(dir, 'text')]); }
-  catch (error) { if (job.cancelled) throw error; job.log += `\n文字审片材料未生成：${error.message}\n`; }
-  if (job.cancelled) throw new Error('任务已取消');
+  catch (error) { if (job.cancelled) throw error; job.log += `\nText review material not generated: ${error.message}\n`; }
+  if (job.cancelled) throw new Error('Task cancelled');
   const relative = `out/editor-${job.id}.mp4`, output = path.join(root, relative);
   fs.mkdirSync(path.dirname(output), { recursive: true }); fs.renameSync(candidate, output);
   atomicJSON(path.join(dir, 'receipt.json'), { version: 1, output: relative, audio: audio.file, session: 'session.json', qa: 'qa.log', timeline: timeline ? 'timeline.js' : null, size: project.size, fps: project.fps, duration: project.duration, quality, sourceSignature: project.sourceSignature, key: audio.key });

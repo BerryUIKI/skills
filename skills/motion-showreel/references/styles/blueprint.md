@@ -1,122 +1,122 @@
-# 工程蓝图（blueprint）
+# Engineering Blueprint (blueprint)
 
-> 轮廓、尺寸线和剖面逐层出现，把一个对象怎样组成、怎样配合讲清楚。
-> 参照（只学语法）：晒图工艺、工程制图、建筑图纸与装配说明。不照搬具体工程图、产品结构和机构标识。
+> Outlines, dimension lines, and sections appear layer by layer, explaining how an object is composed and how its parts fit together.
+> References (learn the grammar only): blueprinting, engineering drafting, architectural drawings, assembly instructions. Don't copy specific engineering drawings, product structures, or institutional marks.
 
-## 本质 / 不是什么
+## Essence / What it is not
 
-- 本质：**用投影与制图层级解释结构**。实线说明可见边，虚线提示隐藏部位，尺寸与引线把关系交代清楚；画面首先是一张能读懂的图，再带有晒图的纸墨质感。
-- 不是：`copperplate-engraving` 的白线版本，也不是 `hologram-hud` 的平面截图。蓝图的排线表示剖面区域，通常不靠密集随形排线塑造明暗；信息依附图纸坐标，不悬浮在三维空间里。
+- Essence: **explaining structure through projection and drafting hierarchy**. Solid lines denote visible edges, dashed hint hidden parts, dimensions and leaders make relationships clear; the picture is first a readable drawing, then carries the paper-and-ink texture of blueprinting.
+- Not: a white-line version of `copperplate-engraving`, nor a flat screenshot of `hologram-hud`. Blueprint hatching denotes sectioned regions; it usually doesn't build shading with dense conforming hatching; information is tied to drawing coordinates, not floating in 3D space.
 
-## 辨识信号：每支片子挑 2–3 个
+## Identifying signals: pick 2–3 per piece
 
-| 信号 | 长什么样 | 适合的主题 |
+| Signal | What it looks like | Suitable topics |
 |---|---|---|
-| 多视图对齐 | 正视、侧视或俯视共用投影基准 | 产品、建筑、组成 |
-| 尺寸链 | 尺寸线与延长线分层排在物体外 | 比例、规格、精确关系 |
-| 线型分工 | 可见边、隐藏边、中心线有不同线型 | 结构、内部关系 |
-| 剖切窗口 | 局部外壳让出位置，露出带排线的截面 | 原理、材料、内部 |
-| 爆炸装配 | 零件沿装配轴分开，彼此仍对得上 | 工艺、模块、协作 |
-| 局部详图 | 一个节点被放大，旁边标出对应位置 | 精密连接、重点功能 |
-| 图框与标题栏 | 图名、版本、比例说明有固定位置 | 方案、迭代、档案 |
-| 修订云线 | 改动区域被圈出，旧版与新版有对应 | 更新、对比、纠错 |
-| 构造辅助线 | 几何基准先出现，成图后部分退去 | 从想法到结构、方法 |
-| 晒图边缘 | 蓝色纸面有很轻的曝光差异与折痕 | 制作、历史、实体图纸 |
+| Multi-view alignment | Front, side, or top views share a projection baseline | product, architecture, composition |
+| Dimension chain | Dimension lines and extension lines layered outside the object | scale, specs, precise relationships |
+| Line-style division | Visible edges, hidden edges, center lines use different line styles | structure, internal relationships |
+| Section window | Local shell gives way, exposing a hatched cross-section | principle, material, interior |
+| Exploded assembly | Parts separate along the assembly axis, still matching up | craft, module, collaboration |
+| Detail callout | One node enlarged, position marked beside it | precision joints, key features |
+| Frame and title block | Drawing name, version, scale note in fixed positions | proposal, iteration, archive |
+| Revision cloud | Changed area circled, old and new versions correspond | update, comparison, correction |
+| Construction guides | Geometric baselines appear first, partly recede after the drawing is done | from idea to structure, method |
+| Blueprint edges | Blue paper shows faint exposure differences and creases | making, history, physical drawing |
 
-规则：
+Rules:
 
-- 每支挑 2–3 个，至少一个不在下面「最俗的版本」里；信号从主题里选。
-- 数字、比例、零件关系必须有依据。没有工程资料时明确标「示意」，可以省掉数值，不能用随机尺寸装出专业感。
+- Pick 2–3 per piece, at least one not in "the most cliché version" below; choose signals from the topic.
+- Numbers, proportions, and part relationships must be justified. Without engineering material, mark clearly "schematic"; values can be omitted, but random dimensions can't fake a professional feel.
 
-## 这个风格最俗的版本
+## The most cliché version of this style
 
-- 画面：蓝底网格、白线从左扫到右，正中一个机械物件，四周密密麻麻的尺寸和无意义编号。
-- 声音：画线必配电流声，数字跳动必配滴声，完成时来一下金属撞击。
-- brief 的 style 一栏写明翻掉了哪几条，或者为什么保留经典版。可以用无网格的局部详图、修订对比或图纸折叠建立重点。
+- Picture: blue grid background, white lines sweeping left to right, a mechanical object in the center, dense dimensions and meaningless numbers all around.
+- Sound: current buzz whenever a line draws, beep when numbers tick, a metal clank on completion.
+- The brief's style field states which were dropped, or why the classic version is kept. You can use grid-free detail callouts, revision comparison, or folded drawings to build focus.
 
-## 适配
+## Fit
 
-- 用途：产品原理讲解、结构展示、方案比较、工艺宣传、技术片头。
-- 内容：建筑、工程、模块化服务，以及能诚实表达为结构关系的概念。
-- 不适合：需要照片级材质判断的产品片、情绪主导的生活片，或把未知内部结构包装成事实的讲解。
+- Purpose: product principle explainer, structure showcase, proposal comparison, craft promo, tech intro.
+- Content: architecture, engineering, modular services, and concepts that can be honestly expressed as structural relationships.
+- Not suitable: product pieces needing photorealistic material judgment, mood-driven lifestyle pieces, or explanations that package unknown internal structure as fact.
 
-## 技术路线
+## Technical route
 
-- **平面制图**：SVG、Canvas 都可；DOM 可承载独立的标题与说明。路径求交、剖面裁切可考虑 Paper.js，线型与文字层级按本片图纸设计。
-- **多视图与装配**：若有授权模型，可探索 Three.js 正交相机、边线与剖切表现。多视图尽量来自同一个几何对象，避免手画三张彼此矛盾的图。
-- **纸面质感**：用局部纹理或轻量着色器表达晒图密度，PixiJS 可辅助遮罩；信息层先保持清晰，再加纸纹。
-- 任意时间独立恢复零件位置、引线端点与显现状态；纸纹固定种子。`--dpr` 以虚线和小字可读为准，`--subframes` 从轻，`--grain` 不得破坏虚实线差别。
+- **Flat drafting**: SVG, Canvas both fine; DOM can carry standalone titles and notes. Path intersection, section clipping: consider Paper.js; line styles and text hierarchy designed for this piece's drawing.
+- **Multi-view and assembly**: if an authorized model exists, explore Three.js orthographic camera, edge lines, and section rendering. Multi-views should come from the same geometric object; avoid hand-drawing three mutually contradictory views.
+- **Paper texture**: express blueprint density with local texture or lightweight shader; PixiJS can assist masks; keep the information layer clear first, then add paper grain.
+- Independently restore part position, leader endpoints, and reveal state at any moment; paper texture fixed seed. Set `--dpr` by dashed lines and small text readability, keep `--subframes` light, `--grain` mustn't break the visible/hidden line distinction.
 
-以上是可选路线；不预设 CAD 引擎、图纸标准或具体绘图代码，涉及专业标准时按资料采用。
+These are optional routes; no CAD engine, drawing standard, or specific plotting code is assumed; where professional standards apply, follow the source material.
 
-## 材质与渲染
+## Material and rendering
 
-- 工艺依据：传统蓝晒复制通过曝光与水洗留下蓝色底和浅色线。印好的图纸是平面材料，线本身不发光。
-- 可见轮廓最醒目，尺寸与辅助线次之，网格最弱。线宽有可见差别，不能靠一堆近似白线让观众猜层级。
-- 剖面排线在同一材料区域内方向和间距稳定，边界裁切干净；相邻零件可用不同方向区分，不把它当立体明暗。
-- 尺寸文字留在线的上方或断口内，引线终点准确贴住对象。镜头移动时，文字与图纸一起移动，不在屏幕上漂浮。
-- 折痕和曝光差只轻微影响底纸；前景主体也遵守制图线型，不在蓝图中间贴一张写实渲染图。
+- Craft basis: traditional cyanotype reproduction leaves a blue ground and light lines through exposure and washing. A printed drawing is a flat material; the lines themselves don't glow.
+- Visible outlines most prominent, dimensions and guides next, grid weakest. Line widths differ visibly; don't make viewers guess hierarchy with a pile of near-white lines.
+- Section hatching keeps stable direction and spacing within one material region; edges clip cleanly; adjacent parts may use different directions to distinguish, not as 3D shading.
+- Dimension text sits above the line or inside the break; leader endpoint touches the object accurately. When the camera moves, text moves with the drawing, not floating on screen.
+- Creases and exposure differences only lightly affect the ground paper; foreground subject also follows drafting line styles; don't paste a realistic render in the middle of the blueprint.
 
-## 配色
+## Palette
 
-下面的色值是示例，看思路，不要原样照抄。
+The values below are examples; read the idea, don't copy verbatim.
 
-- 深蓝晒图：底 `#153C68` / 主线 `#E5F0EB` / 修订 `#EDBB72`。
-- 浅底工作图：底 `#E8EEEA` / 主线 `#244B66` / 修订 `#B34E40`。
-- 暗青方案图：底 `#163F46` / 主线 `#D7E9DD` / 强调 `#E5C06D`。
-- 推导：底色从品牌色里取稳定的暗色或低饱和浅色，线与底保持反差。强调色只表示当前剖切、选中或修订的一类信息，并在全片保持同义。
+- Deep-blue blueprint: background `#153C68` / main line `#E5F0EB` / revision `#EDBB72`.
+- Light-background working drawing: background `#E8EEEA` / main line `#244B66` / revision `#B34E40`.
+- Dark teal proposal: background `#163F46` / main line `#D7E9DD` / accent `#E5C06D`.
+- Derivation: take a stable dark or low-saturation light from the brand color for the ground; keep line-to-ground contrast. Accent marks only the currently sectioned, selected, or revised category of information, keeping the same meaning across the piece.
 
-## 字体
+## Type
 
-英文和数值可选 IBM Plex Mono、Roboto Mono，中文用思源黑体，自托管 OFL 字体。数字保持等宽，单位与数值留出间隔。标题比标注大一档，标注先按最终手机尺寸定字号，再决定一镜能容纳多少条尺寸。
+Latin and numbers: IBM Plex Mono, Roboto Mono; CJK use Source Han Sans, self-hosted OFL fonts. Numbers keep tabular figures; leave spacing between unit and value. Titles one size larger than annotations; set annotation size from final mobile size first, then decide how many dimensions fit one shot.
 
-## 运动
+## Motion
 
-- 图形显现按理解顺序组织：可以先给整体轮廓，再揭示某一连接；不必每次从网格开始。
-- 爆炸装配沿真实或明确的示意轴移动，起止位置能对合。零件运动平稳，几乎不回弹，避免变成玩具散落。
-- 尺寸线在对应结构稳定后出现，更新结构时同步更新标注。离场可换视图、收起剖切或翻到下一版图纸。
+- Graphic reveal organized by comprehension order: whole outline first, then a connection revealed; not every time from the grid.
+- Exploded assembly moves along a real or clearly schematic axis; start and end positions match. Parts move steadily, barely rebounding, avoiding a toy scatter.
+- Dimension lines appear after the corresponding structure stabilizes; update annotations when structure updates. Exit can switch views, retract the section, or flip to the next drawing version.
 
-## 画面怎么活
+## How the picture stays alive
 
-- 图纸阅读时以静为主，已完成的尺寸与轮廓不闪烁。
-- 讲机械关系时，一个机构缓慢走完小幅工作行程，中心线与连接点保持一致。
-- 修订场景可让剖切面缓慢移动，或让局部详图的观察范围沿对象平移；每次只让一个重点变化。
+- Drawing reading is still-dominant; completed dimensions and outlines don't flicker.
+- Explaining a mechanical relationship: one mechanism slowly completes a small working stroke; center line and connection point stay consistent.
+- Revision scenes may let the section plane move slowly, or the detail callout's viewing range pan along the object; only one focus changes at a time.
 
-## 镜头语法
+## Shot grammar
 
-| 镜头运动 | 表达什么 | 适合哪类内容 |
+| Camera movement | What it expresses | Suitable content |
 |---|---|---|
-| 垂直图纸的固定机位 | 客观、方便比较 | 尺寸、结构、版本 |
-| 从全图推到一个节点 | 解释关键连接 | 产品细节、原理 |
-| 沿投影线从一个视图移到另一个 | 同一对象的不同观察面 | 建筑、多视图 |
-| 固定尺度，图层依次展开 | 各层如何配合 | 装配、模块、剖面 |
+| Fixed camera perpendicular to drawing | Objective, easy to compare | dimensions, structure, versions |
+| Push from full drawing to one node | Explaining a key joint | product detail, principle |
+| Move along projection lines from one view to another | Different observation faces of same object | architecture, multi-view |
+| Fixed scale, layers unfold in sequence | How layers fit together | assembly, module, section |
 
-## 声音调色板
+## Sound palette
 
-第 1 档可用短促的木质敲击、低音脉冲和少量干燥噪声，分别对应定位、移动和图层切换。需要铅笔、描图纸、量具拟音时，用第 2 档 Tone.js 配合授权采样。只给有意义的落位配音，尺寸文字出现不必逐字滴响；有口播时压低细碎高频。
+Tier 1 can use short wood taps, low pulses, and sparse dry noise, corresponding to positioning, movement, and layer switching. Need pencil, tracing paper, measuring-tool foley: tier 2 Tone.js with licensed samples. Voice only meaningful seatings; dimension text appearing needn't beep per character; with voiceover, lower fine high frequencies.
 
-律动与和声（举例，不止这些）：均匀而稀疏的脉冲、带停顿的机械节奏，或温和的室内乐分句。技术内容可以有温度，不必统一成警报式科幻音轨。
+Groove and harmony (examples, not limited to): even sparse pulses, mechanical rhythm with rests, or gentle chamber-music phrasing. Technical content can have warmth; no need to unify into an alarm-like sci-fi track.
 
-## 原生手法
+## Native techniques
 
-- 轮廓完成后，尺寸与引线分组补齐：适合结构建立和片头（经典）。
-- 剖切线穿过外壳，露出截面，再转成局部详图：适合内部原理。
-- 同一零件在正视与侧视间沿投影基准对应：适合解释空间关系。
-- 修订云线包住改动，旧线退去、新线就位：适合版本升级和方案对比。
-- 爆炸图沿装配轴收拢，同时让标注归入标题栏：适合从组成走到整体结论。
+- After outline completes, dimensions and leaders are filled in by group: suited to structure establishment and intro (classic).
+- Section line crosses the shell, exposes the cross-section, then turns into a detail callout: suited to internal principle.
+- Same part corresponds between front and side views along the projection baseline: suited to explaining spatial relationships.
+- Revision cloud wraps the change, old lines recede, new lines take position: suited to version upgrade and proposal comparison.
+- Exploded view gathers along the assembly axis while annotations return to the title block: suited to moving from composition to whole conclusion.
 
-## 变化空间
+## Variation space
 
-- 结构：围绕一个关键节点深入；多视图逐个回答问题；两张方案图并列比较。
-- 开场：先出现一条需要解释的剖切线；从局部错配开始；展示完整图纸后拿掉一层。
-- 结尾：保留可读的定稿；只留最关键的结构关系；图纸收起，转到下一章的局部。
+- Structure: dig in around one key node; multi-views answer questions one by one; two proposal drawings side by side.
+- Opening: a section line needing explanation appears first; start from a local mismatch; show the full drawing then remove one layer.
+- Ending: keep a readable final version; keep only the key structural relationships; drawing retracts, cutting to the next chapter's detail.
 
-## 坑
+## Pitfalls
 
-- 随机编号和尺寸看似专业却互相矛盾：依据资料填写，未知项删去或标示意。
-- 三个视图形状对不上：共用几何依据，至少核对对应长度与孔位。
-- 引线端点随动画脱离对象：端点与对象位置一起求取。
-- 所有线一样亮：先拉开轮廓、标注、辅助线的层级。
-- 剖面排线穿过空腔：按实体区域裁切，空腔保持空白。
-- 镜头缩小后小字无法读：减少同时出现的标注，另开详图，不只提高分辨率。
-- 蓝底加发光遮住晒图质感：把光晕去掉，先看图纸是否仍成立。
+- Random numbers and dimensions look professional but contradict each other: fill from source material; delete unknown items or mark schematic.
+- Three views don't match in shape: share a geometric basis; verify at least corresponding lengths and hole positions.
+- Leader endpoints detach from the object during animation: compute endpoints with object position together.
+- All lines equally bright: first set apart the hierarchy of outline, annotation, and guide.
+- Section hatching passes through cavities: clip by solid regions; keep cavities blank.
+- Small text unreadable after zooming out: reduce simultaneous annotations, open a separate detail view; don't just raise resolution.
+- Blue ground plus glow hides the blueprint texture: remove the halo, check whether the drawing still holds up.

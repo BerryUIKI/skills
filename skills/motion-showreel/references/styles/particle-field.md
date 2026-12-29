@@ -1,96 +1,113 @@
-# 粒子场（particle-field）
+# Particle field (particle-field)
 
-> 成千上万个点：从混沌中聚成一个词，沿着看不见的力场流动，在重拍上炸开，再重新组合。
-> 参照（只学语法）：数据可视化中的粒子动画、品牌片里的粒子组字、流场艺术。不照搬具体作品。
+> Thousands of points: gathering from chaos into a word, flowing along an unseen force field, bursting on the downbeat, then recombining.
+> Reference (study grammar only): particle animation in data visualization, particles forming lettering in brand films, flow-field art. Do not copy specific works.
 
-## 本质 / 不是什么
-- 本质：**粒子有目的**：组字、组形、沿场流动、跟随主体；整体像一种物质，而不是到处飞的亮点。
-- 不是：通用的「粒子爆炸 + 镜头光晕」模板；也不是没有结构的星空背景。
+## What it is / What it is not
 
-## 辨识信号：每支片子挑 2–3 个
-| 信号 | 长什么样 | 适合的主题 |
+- What it is: **particles have purpose**: forming words, forming shapes, flowing along a field, following a subject; the whole behaves like a substance, not scattered bright dots.
+- What it is not: a generic "particle explosion + lens flare" template; nor a structureless starfield background.
+
+## Telltale signals: pick 2–3 per film
+
+| Signal | What it looks like | Suited themes |
 |---|---|---|
-| 粒子组字 | 混沌中的点聚成一个词或 logo | drop、记忆点 |
-| 流场 | 粒子沿看不见的力场流动 | 流动、趋势 |
-| 重拍炸开 | 一个点在重拍上炸成粒子 | 冲击、爆发 |
-| 尾迹 | 粒子跟着主体拖出轨迹 | 速度、路径 |
-| 尘埃和光点 | 慢慢漂浮的颗粒，有景深 | 氛围、宁静 |
-| 沙和颗粒 | 粒子像沙一样堆积、塌落 | 时间、侵蚀 |
-| 群集 | 粒子像鸟群或鱼群一样聚散 | 群体、协作 |
-| 数据粒子 | 一个粒子代表一个单位，按数据聚成形状 | 规模、数量 |
-| 点云 | 粒子组成一个三维物体，镜头绕着转 | 产品、空间 |
-| 墨点和水彩点 | 粒子是不规则的墨点而不是光点 | 手作、东方 |
+| Particles form lettering | Points in chaos gather into a word or logo | Drop, memory point |
+| Flow field | Particles flow along an unseen force field | Flow, trend |
+| Burst on the beat | One point bursts into particles on the downbeat | Impact, eruption |
+| Trail | Particles trail after a subject | Speed, path |
+| Dust and light motes | Slowly floating grains with depth of field | Atmosphere, calm |
+| Sand and grains | Particles pile and collapse like sand | Time, erosion |
+| Flocking | Particles gather and disperse like a bird or fish flock | Group, collaboration |
+| Data particles | One particle represents one unit, clustering into a shape by data | Scale, quantity |
+| Point cloud | Particles compose a three-dimensional object the camera orbits | Product, space |
+| Ink and watercolor dots | Particles are irregular ink dots rather than light points | Handmade, Eastern |
 
-规则：
-- 每支挑 2–3 个，至少一个不在下面「最俗的版本」里。
-- 信号从主题里选，不按顺序全上。
-- 粒子要有目的：每一次运动都说得出它们要去哪。
+Rules:
 
-## 这个风格最俗的版本
-- 画面：黑底上一团发光的粒子炸开、旋转、聚成 logo，四周再加一点镜头光晕。
-- 声音：上升的 riser、炸开的 impact、闪烁的 shimmer。
-- brief 的 style 一栏写明这支片子翻掉了哪几条，或者为什么刻意保留（比如用户要的就是经典版）。保留时，把力气花在构图、镜头、节奏或一个意外的记忆点上。
+- Pick 2–3 per film, at least one not in "The most clichéd version" below.
+- Choose signals from the theme; don't deploy all of them in order.
+- Particles must have purpose: every movement should say where they are going.
 
-## 适配
-- 用途：签名时刻、Logo 演绎、片头、宣传片里的「汇聚」时刻。
-- 内容：AI、数据、网络、社区、品牌、宇宙和自然主题。
+## The most clichéd version of this style
 
-## 技术路线
-- ≤ 5000 个粒子：Canvas 2D `fillRect`。
-- 5000–100000：WebGL 点精灵或者 Three.js `InstancedMesh` / `Points`，位置在顶点着色器里由 `t` 和每个粒子的属性（种子、目标）算出来。
-- **无状态**：每个粒子的位置是 `f(序号, t)`（recipes.md 第 7、8 节），不要逐帧积分速度。
-- 目标形状：字体加载完后，在离屏画布上写字或画 logo，按网格采样得到目标点（一次性、确定性）。
+- Frame: a glowing clump of particles exploding and rotating on a black ground, gathering into a logo, with a bit of lens flare around it.
+- Sound: rising riser, bursting impact, shimmering sparkle.
+- In the brief's style field, state which clichés this film breaks, or why it deliberately keeps them (e.g., the user asked for the classic version). When keeping them, spend the effort on composition, camera, rhythm, or one unexpected memory point.
 
-## 材质与渲染
-- 粒子小（2–5px），大小和亮度有一点随机（固定种子）；10–15% 的粒子用强调色。
-- 密度决定形状的可读性：采样步长 5–8px（1080p）。
-- 可选拖尾：用 recipes.md 第 13 节的时间回采，或者运动模糊 `--subframes 4`。
-- 深色背景上粒子用加法混合（`lighter`）会更亮；浅色背景用正常混合。
+## Fit
 
-## 配色
-下面的色值是示例，看思路，不要原样照抄。
-- 近黑 `#0B0B0D` / 纸色粒子 `#EFEBE3` / 强调 `#16C172`
-- 白底 `#F7F6F2` / 墨色粒子 `#151515` / 强调 `#FF4A1C`
-- 规则：粒子最多两种颜色；强调色的粒子比例固定。
-- 推导：粒子最多两种颜色，强调色粒子的比例固定；浅底深粒子、深底浅粒子都可以，从品牌来。黑底发光粒子是最常见的那组。
+- Uses: signature moments, logo interpretation, title cards, the "gathering" moment in a promo.
+- Content: AI, data, networks, communities, brand, cosmic and natural themes.
 
-## 字体
-组字用超粗的展示字体（笔画越粗，粒子字越清晰）：Archivo Black、Anton、Unbounded Black。
+## Technical approach
 
-## 运动
-- 聚合：弹簧 `{1.5, 0.82}`，每个粒子有随机延迟（0–0.9 秒），聚合前带一点噪声漂移。
-- 炸开：`outExpo`，0.4–0.8 秒，方向从中心向外加一点随机。
-- 流动：粒子位置 = 起点 + 沿流场的解析路径（比如沿一组正弦曲线），或者周期性的噪声偏移。
-- 在一个形状停留足够久让人读清（≥ 1.5 秒），再变成下一个。
+- ≤ 5000 particles: Canvas 2D `fillRect`.
+- 5000–100000: WebGL point sprites or Three.js `InstancedMesh` / `Points`; positions computed in the vertex shader from `t` and each particle's attributes (seed, target).
+- **Stateless**: each particle's position is `f(index, t)` (sections 7 and 8 of recipes.md); don't integrate velocity frame by frame.
+- Target shape: once the font loads, write the word or draw the logo on an offscreen canvas, then sample the grid for target points (one-off, deterministic).
 
-## 画面怎么活
-- 组成一个形状后，粒子不完全静止：每个粒子在目标点附近小幅漂移（2–4px，噪声在圆上采样，可循环），整体看起来在呼吸。
-- 边缘偶尔有几颗粒子脱落飘走，提示这个形状是由粒子聚成的。
+## Material and rendering
 
-## 镜头语法
-| 镜头运动 | 表达什么 | 适合哪类内容 |
+- Particles are small (2–5 px), with some random size and brightness (fixed seed); 10–15% of particles use the accent color.
+- Density determines shape legibility: sampling step 5–8 px (1080p).
+- Optional trail: use time-recapture from section 13 of recipes.md, or motion blur `--subframes 4`.
+- On a dark background, additive blending (`lighter`) makes particles brighter; use normal blending on a light background.
+
+## Color palette
+
+The values below are examples; follow the idea, don't copy them verbatim.
+
+- Near black `#0B0B0D` / paper-colored particles `#EFEBE3` / accent `#16C172`
+- White ground `#F7F6F2` / ink particles `#151515` / accent `#FF4A1C`
+- Rule: at most two particle colors; the proportion of accent-colored particles is fixed.
+- Derivation: at most two particle colors, with a fixed proportion of accent particles; light ground with dark particles or dark ground with light particles both work, taken from the brand. Glowing particles on black is the most common grouping.
+
+## Typography
+
+Use an extra-bold display face for formed lettering (the thicker the strokes, the clearer the particle lettering): Archivo Black, Anton, Unbounded Black.
+
+## Motion
+
+- Gathering: spring `{1.5, 0.82}`, each particle with random delay (0–0.9 s), some noise drift before gathering.
+- Burst: `outExpo`, 0.4–0.8 s, directions outward from center with some randomness.
+- Flow: particle position = start + analytic path along the flow field (e.g., along a set of sine curves), or periodic noise offset.
+- Hold on a shape long enough to read (≥ 1.5 s) before becoming the next.
+
+## How the frame stays alive
+
+- After forming a shape, particles don't fully stop: each drifts slightly around its target point (2–4 px, noise sampled on a looped circle), so the whole looks like it is breathing.
+- Now and then a few particles peel off the edge and drift away, hinting that the shape is gathered from particles.
+
+## Camera grammar
+
+| Camera move | What it expresses | Suited content |
 |---|---|---|
-| 急推 + 震屏（炸开时） | 冲击 | drop |
-| 缓慢拉远，粒子组成更大的形状 | 尺度 | 揭示 |
-| 穿过粒子云 | 沉浸 | 转场 |
+| Hard push + screen shake (on burst) | Impact | Drop |
+| Slow pull back, particles form a larger shape | Scale | Reveal |
+| Passing through the particle cloud | Immersion | Transition |
 
-## 声音调色板
-炸开用 `impact` + `crash`；聚合用 shimmer、上升的 riser；流动用铺底和颗粒感的高频。drop 前留一拍静音。第 1 档合成即可。
+## Sound palette
 
-律动与和声（举例，不止这些）：四踩的推进，或者复节奏的颗粒感（三连音琶音压在四拍上）；小调、Dorian，或者一个和弦只靠滤波变化；累加（粒子越聚越多，声部越叠越厚）和吸气 → 爆发都合适。
+Burst uses `impact` + `crash`; gathering uses shimmer and a rising riser; flow uses bed and grainy high end. Leave one beat of silence before the drop. Tier 1 synthesis is enough.
 
-## 原生手法
-- 一个点炸成粒子，粒子聚成一个词：适合 drop 和记忆点。
-- 一个词的粒子流动着重组成另一个词：适合「A 变成 B」。
-- 粒子跟随一个主体形成尾迹：适合速度和路径。
+Groove and harmony (examples only, not exhaustive): four-on-the-floor drive, or a polyrhythmic grain (triplet arpeggio over four beats); minor, Dorian, or one chord changed only by filtering; accumulation (particles gather more, layers stack thicker) and inhale → explosion both fit.
 
-## 变化空间
-- 结构：混沌 → 秩序 → 再混沌；一个词变三个词；粒子从画面四角汇聚到中心。
-- 开场：一个点；一团漂浮的尘埃。
-- 结尾：粒子组成 logo 后静止；粒子散开、只剩一个点（循环）。
+## Native moves
 
-## 坑
-- 粒子没有目的，就是模板：每次运动都要回答「它们要去哪」。
-- 中心留出一个「洞」：炸开的起始距离从 0 开始分布。
-- 形状停留太短看不清字。
-- 粒子太多、帧时间暴涨：超过 5000 个就换 WebGL。
+- One point bursts into particles that gather into a word: suited to drops and memory points.
+- A word's particles flow and regroup into another word: suited to "A becomes B."
+- Particles follow a subject in a trail: suited to speed and path.
+
+## Room to vary
+
+- Structure: chaos → order → chaos again; one word becomes three; particles converge to the center from the four corners.
+- Opening: a single point; a floating clump of dust.
+- Ending: particles hold still after forming the logo; particles disperse to leave one point (loop).
+
+## Pitfalls
+
+- Particles without purpose, just a template: every movement must answer "where are they going."
+- Leave a "hole" in the center: the burst's start distance should distribute from 0.
+- Shape held too short to read the lettering.
+- Too many particles, frame time spikes: switch to WebGL above 5000.

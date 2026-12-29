@@ -39,14 +39,14 @@ export async function createEditorServer(target, options = {}) {
   const stateFile = path.join(root, '.showreel-editor', 'session.json');
   let session = initialSession(project), restoreWarning = '';
   try { const saved = readJSON(stateFile); if (saved) session = validateSession(saved, project); }
-  catch { restoreWarning = '源音频或规格已变化，旧编辑未自动套用。已载入原始状态；旧记录仍在磁盘。'; }
+  catch { restoreWarning = 'The source audio or settings changed; previous edits were not applied automatically. The original state is loaded; old records remain on disk.'; }
   let active = null; const jobs = new Map(), waves = new Map();
   const quality = options.quality || {};
   const limits = { workers: [1, 16], subframes: [1, 16], shutter: [0, 1], dpr: [1, 4], grain: [0, 100], crf: [0, 51] };
   for (const [key, value] of Object.entries(quality)) if (!limits[key] || !Number.isFinite(value) || value < limits[key][0] || value > limits[key][1] || (['workers', 'subframes'].includes(key) && !Number.isInteger(value))) throw new Error(`Invalid quality option ${key}`);
   const publicJob = j => {
     const frameProgress = [...j.log.matchAll(/(\d+)\/(\d+) frames/g)].at(-1);
-    const progress = j.phase === '渲染画面' && frameProgress ? 0.15 + 0.73 * Number(frameProgress[1]) / Number(frameProgress[2]) : j.progress;
+    const progress = j.phase === 'Rendering frames' && frameProgress ? 0.15 + 0.73 * Number(frameProgress[1]) / Number(frameProgress[2]) : j.progress;
     return { id: j.id, type: j.type, status: j.status, phase: j.phase, progress, log: j.log, result: j.result, error: j.error };
   };
   const server = http.createServer(async (req, res) => {
@@ -61,18 +61,18 @@ export async function createEditorServer(target, options = {}) {
       }
       if (pathname === '/api/session' && req.method === 'POST') {
         const next = validateSession(await body(req), project);
-        if (project.readOnly && !isOriginalSession(next, project)) { send(res, 403, { error: '阶段预览只读，最终预览时可调整声音' }); return; }
+        if (project.readOnly && !isOriginalSession(next, project)) { send(res, 403, { error: 'Stage previews are read-only; audio can be adjusted at the final review' }); return; }
         session = next; atomicJSON(stateFile, session); send(res, 200, { session }); return;
       }
       if (pathname === '/api/jobs' && req.method === 'POST') {
-        if (active?.status === 'running') { send(res, 409, { error: '已有任务正在进行', job: publicJob(active) }); return; }
+        if (active?.status === 'running') { send(res, 409, { error: 'A task is already running', job: publicJob(active) }); return; }
         const data = await body(req);
         if (!['mix', 'export'].includes(data.type)) throw new Error('Unknown task type');
-        if (data.type === 'export' && !project.canExport) { send(res, 403, { error: '制作中的阶段预览不能导出，请等待最终预览' }); return; }
+        if (data.type === 'export' && !project.canExport) { send(res, 403, { error: 'Production stage previews cannot be exported; wait for the final preview' }); return; }
         const snapshot = validateSession(data.session, project);
-        if (project.readOnly && !isOriginalSession(snapshot, project)) { send(res, 403, { error: '阶段预览只读' }); return; }
+        if (project.readOnly && !isOriginalSession(snapshot, project)) { send(res, 403, { error: 'Stage preview is read-only' }); return; }
         const current = await discoverEditorProject(root, projectOptions);
-        if (current.sourceSignature !== project.sourceSignature) throw new Error('源音频已变化，请重启工作区后重试');
+        if (current.sourceSignature !== project.sourceSignature) throw new Error('The source audio changed; restart the workspace and try again');
         const job = newJob(data.type); active = job; jobs.set(job.id, job);
         while (jobs.size > 20) jobs.delete(jobs.keys().next().value);
         send(res, 202, publicJob(job));
@@ -81,8 +81,8 @@ export async function createEditorServer(target, options = {}) {
             job.result = data.type === 'mix' ? await prepareEditorAudio(root, project, snapshot, job) : await exportEditor(root, project, snapshot, job, quality);
             if (job.result.file) job.result.url = '/project/' + job.result.file.split('/').map(encodeURIComponent).join('/');
             job.result.key = sessionKey(snapshot, project);
-            job.status = job.cancelled ? 'cancelled' : 'complete'; job.progress = 1; job.phase = job.cancelled ? '已取消' : '完成';
-          } catch (error) { job.error = error.message; job.status = job.cancelled ? 'cancelled' : 'failed'; job.phase = job.cancelled ? '已取消' : '失败'; }
+            job.status = job.cancelled ? 'cancelled' : 'complete'; job.progress = 1; job.phase = job.cancelled ? 'Cancelled' : 'Done';
+          } catch (error) { job.error = error.message; job.status = job.cancelled ? 'cancelled' : 'failed'; job.phase = job.cancelled ? 'Cancelled' : 'Failed'; }
         })(); return;
       }
       if (pathname.startsWith('/api/jobs/')) {
@@ -125,7 +125,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
       const quality = Object.fromEntries(qualityKeys.filter(k => opt[k] !== undefined).map(k => [k, +opt[k]]));
       const options = { size: opt.size, fps: opt.fps === undefined ? 30 : +opt.fps, duration: opt.duration === undefined ? undefined : +opt.duration, audio: opt.audio, quality };
       const app = opt.progress ? await (await import('./lib/editor-progress.mjs')).createProgressServer(pos[0], options, createEditorServer) : await createEditorServer(pos[0], options);
-      console.log(`Editor: ${app.url}\n先在工作区预览，确认后点击导出；原始场景与 build.sh 保持不变。按 Ctrl-C 关闭。`);
+      console.log(`Editor: ${app.url}\nPreview in the workspace, then click Export once satisfied. The original scene and build.sh stay unchanged. Press Ctrl-C to close.`);
       for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.once(signal, () => app.close().then(() => process.exit(0)));
     }
   } catch (error) { console.error(`editor failed: ${error.message}`); process.exitCode = 1; }

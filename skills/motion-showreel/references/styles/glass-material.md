@@ -1,98 +1,98 @@
-# 玻璃金属材质（glass-material）
+# Glass Metal Material (glass-material)
 
-> 一个由玻璃、金属和光构成的主体悬浮在无限延伸的暗场里，条形灯扫过它的轮廓，镜头缓慢而精确地运动。
-> 参照（只学语法）：高端产品发布片里的暗场条形灯摄影、透明硬件的爆炸图、微距转焦。不照搬任何真实产品的外形、品牌和字体。
+> A subject made of glass, metal, and light floats in an infinitely extended dark field; strip lights sweep its outline, the camera moves slowly and precisely.
+> References (learn the grammar only): dark-field strip-light photography in high-end product launch films, transparent hardware exploded views, macro focus shifts. Do not copy any real product's form, brand, or font.
 
-## 本质 / 不是什么
-- 本质：**材质和光是主角**：透明玻璃的轮廓、色散边缘、金属的光带、内部零件透出来；一切缓慢、精确、落在拍上。
-- 不是：白底商品图；线框 HUD；也不是用代码搭一个真实品牌产品的仿制品。
+## Essence / What It Is Not
+- Essence: **material and light are the protagonists**: the outline of transparent glass, dispersion edges, metal light bands, internal parts showing through; everything slow, precise, on the beat.
+- Not: white-background product photos; wireframe HUD; nor a code-built replica of a real branded product.
 
-## 辨识信号：每支片子挑 2–3 个
-| 信号 | 长什么样 | 适合的主题 |
+## Recognition Signals: Pick 2–3 per Piece
+| Signal | What It Looks Like | Suited Themes |
 |---|---|---|
-| 条形灯扫轮廓 | 暗场里一道长条灯光沿边缘扫过 | 产品亮相 |
-| 透明外壳 | 透过外壳看到里面的零件 | 原理、工艺 |
-| 色散边缘 | 厚玻璃边上一圈细细的彩虹 | 光学、精密 |
-| 焦散光环 | 地面上扩散、跳动的光环 | 范围、信号 |
-| 爆炸图 | 零件沿轴线拉开、悬浮、再合拢 | 结构、组成 |
-| 磨砂变透明 | 粗糙度降到 0，内部显现 | 隐私、坦诚 |
-| 内部的光 | 能量或数据变成在内部流动的光 | 电池、网络、处理器 |
-| 透镜放大 | 厚玻璃放大后面的东西 | 镜头、过滤 |
-| 金属光带 | 拉丝金属上移动的高光 | 工艺、质感 |
-| 微距转焦 | 焦点在两个细节之间移动 | 细节、对比 |
-| 玻璃里的液体或气泡 | 透明容器里慢慢流动的液体 | 饮品、香氛、化学 |
+| Strip light tracing outline | A long strip of light sweeps along the edge in the dark field | Product debut |
+| Transparent shell | Parts inside visible through the shell | Principle, craft |
+| Dispersion edge | A thin rainbow ring along thick glass edges | Optics, precision |
+| Caustic ring | A halo spreading and rippling on the ground | Range, signal |
+| Exploded view | Parts pulled apart along the axis, floating, then closing up | Structure, composition |
+| Frosted to transparent | Roughness drops to 0, interior revealed | Privacy, candor |
+| Inner light | Energy or data becoming light flowing inside | Battery, network, processor |
+| Lens magnification | Thick glass enlarging what lies behind | Lens, filter |
+| Metal light band | Highlight moving across brushed metal | Craft, texture |
+| Macro focus shift | Focus moves between two details | Detail, contrast |
+| Liquid or bubbles in glass | Slowly flowing liquid in a transparent vessel | Beverage, fragrance, chemistry |
 
-规则：
-- 每支挑 2–3 个，至少一个不在下面「最俗的版本」里。
-- 信号从主题里选，不按顺序全上。
+Rules:
+- Pick 2–3 per piece, at least one of which does not appear in the "most cliché version" below.
+- Select signals from the theme; do not use them all in order.
 
-## 这个风格最俗的版本
-- 画面：黑底上一个玻璃球或立方体慢慢转、彩虹色散铺满表面、蓝紫色光、结尾 logo 浮现。
-- 声音：低频 drone、玻璃叮的一声、上升的 riser。
-- brief 的 style 一栏写明这支片子翻掉了哪几条，或者为什么刻意保留（比如用户要的就是经典版）。保留时，把力气花在构图、镜头、节奏或一个意外的记忆点上。
+## The Most Cliché Version of This Style
+- Visuals: a glass sphere or cube slowly rotating on black, rainbow dispersion spread over the surface, blue-purple light, logo emerging at the end.
+- Sound: low-frequency drone, a glass ding, rising riser.
+- In the brief's style field, state which clichés this piece breaks down, or why it deliberately keeps them (e.g., the user explicitly wants the classic version). When keeping them, spend the effort on composition, camera, pacing, or one unexpected memorable detail.
 
-## 适配
-- 用途：产品宣传短片、Logo 演绎（把 logo 做成玻璃）、科技主题片头。
-- 内容：硬件、可穿戴、能源、高端品牌、抽象概念的「实体化」。
+## Fit
+- Uses: product promo shorts, Logo interpretation (make the logo out of glass), tech-themed opening titles.
+- Content: hardware, wearables, energy, premium brands, "materializing" abstract concepts.
 
-## 技术路线
-Three.js（本地安装，importmap）。`MeshPhysicalMaterial`：透明玻璃用 transmission 1、roughness ≈ 0.02、ior ≈ 1.5、thickness 控制折射强度；磨砂玻璃 transmission ≈ 0.85、roughness ≈ 0.4，并在内部或背后放亮的东西，否则在暗场里会变成灰塑料。金属用低粗糙度。环境光不要用照相棚 HDRI（窗户和杂物会印在玻璃上），用代码搭一个由自发光平面组成的条形灯小场景，用 `PMREMGenerator.fromScene` 烘成环境贴图。后期：景深（微距时浅）、bloom 只给亮度 > 1 的部分。渲染 `--dpr 2`，不加颗粒。
+## Technical Approach
+Three.js (local install, importmap). `MeshPhysicalMaterial`: transparent glass uses transmission 1, roughness ≈ 0.02, ior ≈ 1.5, thickness controls refraction strength; frosted glass transmission ≈ 0.85, roughness ≈ 0.4, and place something bright inside or behind it, otherwise it turns into gray plastic in the dark field. Metal uses low roughness. Do not use studio HDRI for ambient light (windows and clutter will print on the glass); instead build a small strip-light scene from emissive planes in code, and bake it into an environment map with `PMREMGenerator.fromScene`. Post-processing: depth of field (shallow in macro), bloom only on parts with luminance > 1. Render `--dpr 2`, no grain.
 
-## 材质与渲染
-- 条形灯：高而窄的自发光平面放在主体后方和侧面（勾勒轮廓），一块很弱的顶光，一块随时间扫过的「扫光」平面（真实几何体，所以高光、折射、色散都会物理地移动，不要画 2D 高光）。
-- 地面：黑色光泽地面，模糊反射，径向淡出，没有地平线。
-- 内部零件：透明外壳里的东西必须是不透明材质（透射通道只能看到不透明物体）。
-- 光在内部流动：沿导光条的 UV 方向移动的自发光脉冲（`onBeforeCompile` 修改着色器）。
+## Material and Rendering
+- Strip lights: tall, narrow emissive planes behind and beside the subject (to trace the outline), one very weak top light, one "sweep" plane that sweeps over time (real geometry, so highlights, refraction, and dispersion move physically; do not draw 2D highlights).
+- Ground: black glossy floor, blurred reflection, radial fade, no horizon line.
+- Internal parts: things inside the transparent shell must use opaque material (the transmission channel only sees opaque objects).
+- Light flowing inside: an emissive pulse moving along the UV direction of the light guide (`onBeforeCompile` to modify the shader).
 
-## 配色
-下面的色值是示例，看思路，不要原样照抄。
-- 世界是中性的：黑、灰、条形灯的白、金属本身的色调。
-- **一个强调色系，只给光**（发光、焦散环、色散线）：冰蓝 → 淡紫；琥珀 → 玫瑰；绿 → 青。
-- 色散彩虹只出现在厚玻璃的边缘和焦散里，不出现在表面和文字上。
-- 推导：世界保持中性（黑、灰、条形灯的白、金属本色），一个强调色系只给光。强调色从品牌或产品材质来；冰蓝到淡紫是最常见的那组。
+## Color Palette
+The values below are examples; follow the idea, do not copy them verbatim.
+- The world is neutral: black, gray, strip-light white, the metal's own tone.
+- **One accent color family, given to light only** (glow, caustic ring, dispersion lines): ice blue → pale purple; amber → rose; green → cyan.
+- The dispersion rainbow appears only on thick glass edges and in caustics, not on surfaces or text.
+- Derivation: keep the world neutral (black, gray, strip-light white, metal's own tone), one accent color family given to light only. The accent comes from the brand or product material; ice blue to pale purple is the most common combination.
 
-## 字体
-超细字重（200）的宽字距无衬线体做标题，放在画面上三分之一，一道斜向的光和扫光同步扫过字；小字用宽字距的大写。
+## Typography
+Ultra-thin weight (200), wide-tracked sans for titles, placed in the upper third of the frame; a diagonal light sweeps across the type in sync with the sweep; small type uses wide-tracked uppercase.
 
-## 运动
-- 所有状态在 `render(t)` 里设置，不用 `THREE.Clock`。
-- 镜头一直在漂（缓慢环绕或推近），从不锁死，也不手持。
-- 爆炸图：零件沿轴线拉开（ease-out，约产品尺寸的 2 倍），短暂悬浮，在一个重拍上用很短的 ease-in 合拢。
-- 光的脉冲和扫光都是拍点上的事件。
+## Motion
+- Set all states in `render(t)`, do not use `THREE.Clock`.
+- The camera keeps drifting (slow orbit or push-in), never locked off, nor handheld.
+- Exploded view: parts pull apart along the axis (ease-out, about 2× the product size), float briefly, and close up on a downbeat with a very short ease-in.
+- Light pulses and the sweep are events on the beat.
 
-## 画面怎么活
-- 环境贴图慢慢转，玻璃和金属上的反射一直在流；地面上的焦散光斑缓慢游移。
-- 镜头不停漂（已在运动规则里），物体本身可以完全静止。
+## How the Picture Comes Alive
+- The environment map slowly rotates, reflections keep flowing on glass and metal; caustic patches drift slowly on the ground.
+- The camera keeps drifting (already covered in motion rules); the object itself may be fully still.
 
-## 镜头语法
-| 镜头运动 | 表达什么 | 适合哪类内容 |
+## Camera Grammar
+| Camera Movement | Expresses | Suited Content |
 |---|---|---|
-| 扫光掠过暗中的主体 + 慢推 | 先见轮廓，再见内容 | 未知之物、揭示 |
-| 高位 3/4 缓慢环绕 | 一次看全 | 机构展开、多个版本 |
-| 微距，焦点从外壳转到内部零件 | 没有隐藏 | 成分、传感器 |
-| 爆炸图，轴线与视线约 40° | 技术之美、悬停 | 结构、转折前的停顿 |
-| 低机位仰拍 | 纪念碑感 | 耐用、旗舰 |
-| 缓慢拉远进入负空间 | 给字留位置 | slogan、结尾 |
+| Sweep passes the dark subject + slow push | Outline first, content after | Unknown thing, reveal |
+| High 3/4 slow orbit | See it all at once | Mechanism unfold, multiple versions |
+| Macro, focus shifting from shell to internal parts | Nothing hidden | Ingredients, sensors |
+| Exploded view, axis at ~40° to sightline | Technical beauty, hovering | Structure, pause before turning |
+| Low-angle upward shot | Monumental feel | Durability, flagship |
+| Slow pull back into negative space | Reserve room for type | Slogan, ending |
 
-## 声音调色板
-极简电子：玻璃感的 FM 钟声（`bell`，ratio 3.5）、颗粒 shimmer、精确的 tick 网格、温暖的铺底、sub drone、短促柔和的底鼓；扫光配带通噪声的玻璃摩擦声，合拢配一簇间隔几毫秒的 click 加一个非谐和的玻璃和弦。合拢前留一段完全的静音。空间感要求高时用第 2 档（Tone.js 卷积混响）。
+## Sound Palette
+Minimal electronic: glassy FM chime (`bell`, ratio 3.5), grain shimmer, precise tick grid, warm pad, sub drone, short soft kick; the sweep pairs with glass-friction band-pass noise, closing up with a cluster of clicks a few milliseconds apart plus a dissonant glass chord. Leave a stretch of complete silence before closing up. Use Tier 2 (Tone.js convolution reverb) when spatial requirements are high.
 
-律动与和声（举例，不止这些）：慢而精确，或者无拍；Lydian、maj7#11、四度叠置；`vox`（vowel 'o' / 'u'）可以做透明的人声铺底。曲线常用抽空。亮而长的空间（`S.space({ room: 0.88, damp: 0.1 })`）。
+Groove and harmony (examples, not exhaustive): slow and precise, or beatless; Lydian, maj7#11, fourth stacking; `vox` (vowel 'o' / 'u') can make a transparent vocal pad. Arrangements commonly strip down. Bright, long space (`S.space({ room: 0.88, damp: 0.1 })`).
 
-## 原生手法
-- 透明：焦点从外壳转到里面的零件。适合「看得见原理」。
-- 透镜：厚玻璃放大后面的东西。适合镜头、过滤、放大类功能。
-- 光在内部流动：能量、数据、热量变成可见的光。适合电池、网络、处理器。
-- 焦散：内部的脉冲变成地面上扩散的光环。适合范围、信号、香气。
-- 磨砂变透明：粗糙度动画到 0，内部显现。适合隐私、透明、坦诚。
+## Native Techniques
+- Transparency: focus shifts from shell to the parts inside. Suits "seeing the principle clearly".
+- Lens: thick glass enlarging what lies behind. Suits lens, filter, magnification features.
+- Light flowing inside: energy, data, heat becoming visible light. Suits battery, network, processor.
+- Caustic: internal pulse becoming a spreading halo on the ground. Suits range, signal, aroma.
+- Frosted to transparent: roughness animates to 0, interior revealed. Suits privacy, transparency, candor.
 
-## 变化空间
-- 结构：三个版本逐一比较里面亮的是什么；一个物体从清晨到夜晚的光；一层一层拆掉外壳直到核心。
-- 开场：先看到一个内部零件，外壳在它周围成形；先看到地面上的焦散，再顺着光找到物体。
-- 结尾：物体离开，焦散还在跳动；光慢慢熄灭，只剩轮廓。
+## Variation Space
+- Structure: three versions compared one by one for what glows inside; a single object's light from morning to night; layers of shell stripped down to the core.
+- Opening: an internal part seen first, the shell forms around it; caustic on the ground seen first, then follow the light to the object.
+- Ending: the object leaves, caustics still rippling; the light slowly dies, leaving only the outline.
 
-## 坑
-- 磨砂玻璃在黑底上像黑塑料：内部或背后放亮的东西。
-- AgX 色调映射会把强调色洗成白：用 Neutral 色调映射。
-- 爆炸图垂直于视线时只剩一排线：轴线和视线约 40°。
-- 软件渲染下极慢：`check-env` 提示软件渲染时，先降分辨率测时间。
+## Pitfalls
+- Frosted glass looks like black plastic on a black base: place something bright inside or behind it.
+- AgX tone mapping washes the accent out to white: use Neutral tone mapping.
+- Exploded view perpendicular to sightline leaves only a row of lines: axis at ~40° to sightline.
+- Very slow under software rendering: when `check-env` reports software rendering, first lower resolution and measure time.

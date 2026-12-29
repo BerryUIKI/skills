@@ -1,96 +1,113 @@
-# 瑞士编辑（swiss-editorial）
+# Swiss editorial (swiss-editorial)
 
-> 国际主义排版风格动起来：模块网格、一种字体、一个信号色，运动像印刷机一样精确。
-> 参照（只学语法）：1950–70 年代苏黎世海报（Müller-Brockmann、Hofmann、Gerstner、Crouwel）的网格和尺寸对比；现代动态识别系统（Experimental Jetset、Pentagram）卡在拍上的版式跳变。不照搬具体海报的构图，不用 Helvetica / Akzidenz 字体文件。
+> The International Typographic Style in motion: modular grid, one typeface, one signal color, motion as precise as a printing press.
+> Reference (study grammar only): grids and size contrasts of 1950s–70s Zurich posters (Müller-Brockmann, Hofmann, Gerstner, Crouwel); layout jumps on the beat in modern identity systems (Experimental Jetset, Pentagram). Do not copy specific poster compositions, and don't use Helvetica / Akzidenz font files.
 
-## 本质 / 不是什么
-- 本质：纸面上的二维平面设计在网格上运动；**所有元素贴网格、所有动作落在拍上、什么都不回弹**；整个画面服从一套系统，唯一不服从的那个元素就是主角。
-- 不是：发布会 keynote（没有渐变、发光、设备渲染图）；歌词视频（字不飞、不转、不弹）；包豪斯三原色拼贴。
+## What it is / What it is not
 
-## 辨识信号：每支片子挑 2–3 个
-| 信号 | 长什么样 | 适合的主题 |
+- What it is: two-dimensional graphic design on paper moving on a grid; **all elements adhere to the grid, all actions land on the beat, nothing rebounds**; the whole frame obeys one system, and the one element that doesn't is the protagonist.
+- What it is not: a keynote (no gradients, glow, device renders); a lyric video (type doesn't fly, rotate, or bounce); a Bauhaus primary-color collage.
+
+## Telltale signals: pick 2–3 per film
+
+| Signal | What it looks like | Suited themes |
 |---|---|---|
-| 可见的模块网格 | 细线网格、栏号、基线本身出现在画面里 | 体系、方法论、工具 |
-| 巨大的数字 | 一个数字占半个画面，视觉上左对齐 | 数据、年份、价格 |
-| 唯一的信号色块 | 整个画面只有一个元素带颜色 | 主角、产品、结论 |
-| 极端尺寸对比 | 巨字旁边是 12–16px 的技术注释 | 标题、品牌 |
-| 左对齐的文字栏 | 右侧不齐的小字说明，像说明书 | 说明、规格 |
-| 几何基本形 | 圆、方、条按网格排布、跳位 | 抽象、品牌识别 |
-| 时刻表 / 表格 | 行列逐行填满，数字等宽 | 流程、时间、清单 |
-| 竖排或旋转 90° 的字 | 标题或注释换一个阅读方向 | 转折、节奏变化 |
-| 对页结构 | 左页放规则，右页放作品 | 作品集、案例 |
-| 整块色块擦除 | 一整块颜色扫过，版式换掉 | 章节切换 |
+| Visible modular grid | Thin grid lines, column numbers, baseline appearing in the frame | System, methodology, tool |
+| Giant numeral | One number occupying half the frame, optically left-aligned | Data, year, price |
+| Single signal color block | Only one element in the whole frame carries color | Protagonist, product, conclusion |
+| Extreme size contrast | Huge type beside 12–16 px technical notes | Title, brand |
+| Left-aligned text column | Ragged-right small explanatory text, like a spec sheet | Explanation, specs |
+| Geometric primitives | Circles, squares, bars arranged on the grid, jumping positions | Abstract, brand identity |
+| Timetable / table | Rows and columns filled line by line, monospaced figures | Process, time, list |
+| Vertical or 90° rotated type | Title or note switching to another reading direction | Turn, rhythm change |
+| Spread structure | Rules on the left page, work on the right | Portfolio, case |
+| Whole color block wipe | A whole color block sweeps across, swapping the layout | Section change |
 
-规则：
-- 每支挑 2–3 个，至少一个不在下面「最俗的版本」里。
-- 信号从主题里选，不按顺序全上。
-- 网格可以只在骨子里：元素都贴网格，网格线本身不一定要画出来。
+Rules:
 
-## 这个风格最俗的版本
-- 画面：白底黑字的新怪诞体大字 + 一个红色方块或圆 + 网格线全程可见 + 字从基线往上揭开 + 结尾居中的 logo。
-- 声音：只有 click 和 tick 的极简电子节拍。
-- brief 的 style 一栏写明这支片子翻掉了哪几条，或者为什么刻意保留（比如用户要的就是经典版）。保留时，把力气花在构图、镜头、节奏或一个意外的记忆点上。
+- Pick 2–3 per film, at least one not in "The most clichéd version" below.
+- Choose signals from the theme; don't deploy all of them in order.
+- The grid may live only underneath: elements adhere to it, but grid lines themselves needn't be drawn.
 
-## 适配
-- 用途：作品集、Logo 演绎、数据爆点、排版卡点。宣传片也可以，但需要截图时要把截图当作网格里的一块。
-- 内容：理性、专业、设计感强的主题；机构、工具、方法论。
+## The most clichéd version of this style
 
-## 技术路线
-Canvas 2D（或者 DOM 排版）+ 一个二维相机矩阵。不加 WebGL 质感层，不加颗粒（`--grain 0`）。运动多为硬切和滑移，`--subframes 2` 足够。
+- Frame: black-on-white neo-grotesque giant type + one red square or circle + grid lines visible throughout + type revealed upward from the baseline + centered logo at the end.
+- Sound: a minimal electronic beat of only clicks and ticks.
+- In the brief's style field, state which clichés this film breaks, or why it deliberately keeps them (e.g., the user asked for the classic version). When keeping them, spend the effort on composition, camera, rhythm, or one unexpected memory point.
 
-## 材质与渲染
-- 画面网格：1920 宽用 12 栏，左右边距约 96px，栏间距 24px，基线 24px。画面可以当作一个对页：左页放规则（数字、说明、注释），右页放作品。
-- 网格的含义由内容决定（Gerstner 的「设计程序」）：栏和行代表什么是设计决定。模块要大到让元素有分量，栏太细会像图表。
-- 平面色块和条：相邻的同类单元合并成一根条，接缝处多画 1px，避免抗锯齿露出细缝。
-- 第二个声部用浅灰元素放在黑色元素下面，可以增加层次，不需要第二个颜色。
+## Fit
 
-## 配色
-下面的色值是示例，看思路，不要原样照抄。
-- 纸 `#EAE9E5` / 白 `#FFFFFF` / 墨 `#111111` / 信号红 `#E30613`
-- 纸 `#F2F0EA` / 墨 `#141414` / 信号橙 `#FF5A00`
-- 纸 `#E9ECEF` / 墨 `#0B0B0B` / 信号群青 `#1F3FFF`
-- 规则：**只有一个东西带信号色**，它就是主角，也是唯一允许不精确的元素。墨可以叠印在信号色上。
-- 推导：纸色（暖白、冷白、浅灰，也可以是一个很浅的品牌色）+ 墨 + 一个信号色。信号色从品牌或主题里来，红色是最常见的那个，先想想别的。
+- Uses: portfolio, logo interpretation, data beats, layout-on-beat cuts. Promos work too, but any screenshot must be treated as one block in the grid.
+- Content: rational, professional, design-forward themes; institutions, tools, methodology.
 
-## 字体
-- 全片一个 OFL 新怪诞体家族，用多个字重：Archivo、Schibsted Grotesk、Instrument Sans、Inter Tight。字号 ≥ 90px 时字距约 −2%。
-- 左对齐、右侧不齐，所有东西落在网格线上；巨大的数字在视觉上左对齐（减掉字形的左侧余白）。
-- 注释用同一家族的小字号或等宽字体，像技术说明。
+## Technical approach
 
-## 运动
-- 缓动：`snap`（硬起步、长滑行）和 `whip`；弹簧只用阻尼 ≥ 0.9 的那档。
-- 元素按网格跳位，切换卡在重拍上；遮罩擦除（从基线往上揭开）比淡入好。
-- 节奏：静止和精确的跳变交替，安静本身就是设计。
+Canvas 2D (or DOM layout) + a 2D camera matrix. No WebGL texture layer, no grain (`--grain 0`). Motion is mostly hard cuts and slides; `--subframes 2` is enough.
 
-## 画面怎么活
-- 以静为主：版式落定后整块不动，生命在跳变的那一下（这是这种风格的语法，落定段写进 `HOLDS`）。
-- 可以活的只放在角落：一根信号色细线沿网格慢慢延伸；页码、坐标注释每拍跳一个数；遮罩边缘一个小方块踩拍闪一下。幅度小，不抢主字。
+## Material and rendering
 
-## 镜头语法
-| 镜头运动 | 表达什么 | 适合哪类内容 |
+- Frame grid: 12 columns on 1920 width, side margins about 96 px, column gutter 24 px, baseline 24 px. Treat the frame as a spread: rules on the left page (numerals, notes, annotations), work on the right.
+- The grid's meaning is decided by content (Gerstner's "design program"): what columns and rows represent is a design decision. Modules should be large enough to give elements weight; columns too thin look like charts.
+- Flat color blocks and bars: merge adjacent same-type units into one bar, overdraw the seam by 1 px so antialiasing doesn't expose a thin gap.
+- A second voice in light gray beneath black elements adds depth without needing a second color.
+
+## Color palette
+
+The values below are examples; follow the idea, don't copy them verbatim.
+
+- Paper `#EAE9E5` / white `#FFFFFF` / ink `#111111` / signal red `#E30613`
+- Paper `#F2F0EA` / ink `#141414` / signal orange `#FF5A00`
+- Paper `#E9ECEF` / ink `#0B0B0B` / signal ultramarine `#1F3FFF`
+- Rule: **only one thing carries the signal color**; it is the protagonist and the only element allowed to be imprecise. Ink may overprint on the signal color.
+- Derivation: paper color (warm white, cool white, light gray, or a very pale brand color) + ink + one signal color. The signal color comes from the brand or theme; red is the most common; think of others first.
+
+## Typography
+
+- One OFL grotesque family across the film, in several weights: Archivo, Schibsted Grotesk, Instrument Sans, Inter Tight. Tracking about −2% at sizes ≥ 90 px.
+- Left-aligned, ragged right, everything on grid lines; giant numerals optically left-aligned (trim the glyph's left side bearing).
+- Notes in the same family at small size or a monospace face, like technical documentation.
+
+## Motion
+
+- Easing: `snap` (hard start, long glide) and `whip`; springs only in the damping ≥ 0.9 tier.
+- Elements jump positions on the grid; switches land on the downbeat; mask wipes (revealing upward from baseline) beat fade-ins.
+- Rhythm: stillness alternates with precise jumps; quiet itself is the design.
+
+## How the frame stays alive
+
+- Mostly still: once the layout settles, the whole thing holds; life lives in that one jump (this is the style's grammar; settled segments go into `HOLDS`).
+- Anything alive stays in the corner: one signal-color thin line extending slowly along the grid; page numbers and coordinate notes tick up one per beat; a small square at the mask edge flashing on the beat. Low amplitude, not competing with the main type.
+
+## Camera grammar
+
+| Camera move | What it expresses | Suited content |
 |---|---|---|
-| 固定机位、版式自己变化 | 系统在运转 | 规则、步骤、对比 |
-| 网格对齐的平移 | 翻到下一页 | 章节切换、列表 |
-| 拉远揭示 | 原来是一个细节 | 巨大数字其实是小版式里的一部分 |
-| 90° 旋转 | 换一个阅读方向 | 转折、反转 |
+| Locked-off, layout changes itself | The system is running | Rules, steps, comparison |
+| Grid-aligned pan | Turning to the next page | Section change, list |
+| Pull-back reveal | It was a detail | The giant numeral is part of a small layout after all |
+| 90° rotation | Switch reading direction | Turn, reversal |
 
-## 声音调色板
-干净的电子鼓、精确的 tick 网格、短促的 pluck、click；混响少（≤ 0.15）。第 1 档合成就够用。可以留出很多静音，让每一次跳变都听得见。
+## Sound palette
 
-律动与和声（举例，不止这些）：直拍，或者 5/4、7/8 的精确不对称；一个和弦、四度叠置、无调性的音高网格；`rim`、`tick`、`mallet({ material: 'wood' })` 做精确的打击。几乎不用混响。
+Clean electronic drums, a precise tick grid, short pluck, click; little reverb (≤ 0.15). Tier 1 synthesis is enough. Leave plenty of silence so every jump is audible.
 
-## 原生手法
-- 网格从一个点长出来：适合「从零开始」「体系」类主题。
-- 巨大数字其实是一个小版式的局部：适合数据、年份、价格。
-- 色块擦除换版：适合列表、对比、章节。
-- 例外元素离开画面，系统合拢：适合结尾和收束。
+Groove and harmony (examples only, not exhaustive): straight beat, or precise asymmetry in 5/4, 7/8; one chord, fourths stacking, atonal pitch grid; `rim`, `tick`, `mallet({ material: 'wood' })` as precise percussion. Almost no reverb.
 
-## 变化空间
-- 结构：一张时刻表（24 行网格逐行填满）；一份字母表（A 到 Z，每个字母一个模块）；左右两套系统对比，直到一个元素越过栏间距。
-- 开场：页面上放下一个点，网格从它长出来；先给出完成的作品，再把它拆回规则；一个巨大数字铺满画面。
-- 结尾：所有元素被切走后的空网格；角落里一个左对齐的词；例外元素离场。
+## Native moves
 
-## 坑
-- 栏太细，画面像图表；元素没贴网格，就显得随意。
-- 加了第二个强调色，系统就散了。
-- 用了回弹弹簧或者到处淡入，会变成普通的 PPT 动画。
+- Grid grows from one point: suited to "from zero" and "system" themes.
+- The giant numeral is actually a local part of a small layout: suited to data, year, price.
+- Color-block wipe swapping layout: suited to lists, comparison, sections.
+- The exceptional element leaves the frame, the system closes: suited to endings and closure.
+
+## Room to vary
+
+- Structure: a timetable (24-row grid filled line by line); an alphabet (A to Z, one module per letter); two systems compared left and right until one element crosses the gutter.
+- Opening: one point placed on the page, grid growing from it; present the finished work first, then disassemble it back to rules; a giant numeral filling the frame.
+- Ending: empty grid after all elements are cut away; one left-aligned word in the corner; the exceptional element exits.
+
+## Pitfalls
+
+- Columns too thin, frame looking like a chart; elements off the grid look arbitrary.
+- A second accent color added, and the system falls apart.
+- Rebound springs or fade-ins everywhere, and it becomes ordinary PPT animation.

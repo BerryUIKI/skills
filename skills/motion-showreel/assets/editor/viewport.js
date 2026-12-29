@@ -1,7 +1,7 @@
 /** Preview-only controls. They never change scene timing, render size or session data. */
 export function setupViewport({ project, scene, viewer, frameWrap, workspace, divider, zoomOut, zoomIn, zoomSelect, fit, maximize }) {
   const [width, height] = String(project.size).split('x').map(Number);
-  if (!(width > 0 && height > 0)) throw new Error('预览画面尺寸无效');
+  if (!(width > 0 && height > 0)) throw new Error('Invalid preview dimensions');
 
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
   const padding = 16, zoomStops = [.1, .125, .1667, .25, .3333, .5, .6667, .75, 1, 1.25, 1.5, 2, 3, 4];
@@ -29,7 +29,7 @@ export function setupViewport({ project, scene, viewer, frameWrap, workspace, di
       zoomSelect.append(option);
     }
     zoomSelect.value = value;
-    zoomSelect.title = fitted ? `适应窗口 · ${Math.round(scale * 100)}%` : `${Math.round(scale * 100)}%`;
+    zoomSelect.title = fitted ? `Fit to window · ${Math.round(scale * 100)}%` : `${Math.round(scale * 100)}%`;
   }
 
   function render() {
@@ -67,7 +67,7 @@ export function setupViewport({ project, scene, viewer, frameWrap, workspace, di
   function setMaximized(value) {
     document.body.classList.toggle('preview-maximized', value);
     maximize?.setAttribute('aria-pressed', String(value));
-    if (maximize) { maximize.title = value ? '还原布局（Esc）' : '最大化预览'; maximize.setAttribute('aria-label', value ? '还原布局' : '最大化预览'); }
+    if (maximize) { maximize.title = value ? 'Restore layout (Esc)' : 'Maximize preview'; maximize.setAttribute('aria-label', value ? 'Restore layout' : 'Maximize preview'); }
     requestLayout();
   }
 
@@ -84,7 +84,7 @@ export function setupViewport({ project, scene, viewer, frameWrap, workspace, di
     divider?.setAttribute('aria-valuemin', String(Math.round(bounds.min)));
     divider?.setAttribute('aria-valuemax', String(Math.round(bounds.max)));
     divider?.setAttribute('aria-valuenow', String(next));
-    divider?.setAttribute('aria-valuetext', `时间线高度 ${next} 像素`);
+    divider?.setAttribute('aria-valuetext', `Timeline height ${next} px`);
   }
 
   function readTimelineHeight() {
@@ -155,7 +155,7 @@ export function setupViewport({ project, scene, viewer, frameWrap, workspace, di
   if (divider) {
     divider.setAttribute('role', 'separator'); divider.setAttribute('aria-orientation', 'horizontal');
     if (!divider.hasAttribute('tabindex')) divider.tabIndex = 0;
-    if (!divider.hasAttribute('aria-label')) divider.setAttribute('aria-label', '调整预览与时间线高度');
+    if (!divider.hasAttribute('aria-label')) divider.setAttribute('aria-label', 'Adjust viewer and timeline height');
     on(divider, 'pointerdown', event => {
       if (event.button !== 0) return;
       event.preventDefault();

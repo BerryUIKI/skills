@@ -1,122 +1,122 @@
-# 浮世绘木版（ukiyo-e）
+# Ukiyo-e woodblock (ukiyo-e)
 
-> 主版墨线框住平涂色面，水、云、衣褶各有概括方式，留白与斜向构图把观看顺序连起来。
-> 参照（只学语法）：浮世绘锦绘的主版与套色、名所绘的空间组织、木版渐层与纸墨工艺。不照搬具体名作构图、人物、题签和印章。
+> Key-block ink lines enclose flat color fields; water, clouds, and folds each have a summarized way; whitespace and diagonal composition connect the reading order.
+> Reference (study grammar only): key blocks and color blocks of ukiyo-e nishiki-e, spatial organization of meisho-e, woodblock gradation and paper-and-ink craft. Do not copy specific masterpiece compositions, figures, inscriptions, or seals.
 
-## 本质 / 不是什么
+## What it is / What it is not
 
-- 本质：**主版线条与分版套色共同构成画面**。轮廓有选择，色面相对平整，远近主要靠遮挡、大小和构图表达；纸、墨和局部渐层让平面有印出来的触感。
-- 不是：`ink-wash` 的自由晕染，也不是 `risograph-print` 的网点叠印。浮世绘有清楚的主版轮廓和按形体组织的套色，少量对版差不能代替绘画结构。
+- What it is: **key-block lines and separated color blocks together form the image**. Contours are selective, color fields relatively flat, depth expressed mainly through occlusion, size, and composition; paper, ink, and local gradation give the flat plane a printed touch.
+- What it is not: the free bleeding of `ink-wash`, nor the halftone overprint of `risograph-print`. Ukiyo-e has clear key-block outlines and color blocks organized by form; a little registration error can't stand in for the drawing structure.
 
-## 辨识信号：每支片子挑 2–3 个
+## Telltale signals: pick 2–3 per film
 
-| 信号 | 长什么样 | 适合的主题 |
+| Signal | What it looks like | Suited themes |
 |---|---|---|
-| 主版墨线 | 深色线概括形体，内部线有取舍 | 人物、器物、风景 |
-| 大块套色 | 少数平涂色面被轮廓组织起来 | 品牌、文化、叙事 |
-| 木版渐层 | 天空、水或色带局部由深到浅 | 时间、天气、情绪 |
-| 斜向截取 | 桥、坡、屋檐或岸线从画边切入 | 行进、城市、空间 |
-| 近大远小 | 前景形体被大胆截断，远处留小景 | 尺度、观察、旅程 |
-| 程式化水纹 | 波、涡或细流用重复而有方向的线表达 | 水、流动、力量 |
-| 纹样随形 | 衣纹或器物纹样顺着色面和褶皱排布 | 工艺、身份、材料 |
-| 纸墨咬合 | 色面有轻微纤维和印色差，边界仍清楚 | 手作、出版、文化 |
-| 竖向题签 | 少量文字在独立窄区，参与画面平衡 | 命名、章节、地点 |
-| 分版显现 | 墨线、色组、渐层分别叠入同一画面 | 制作、组成、解释 |
+| Key-block ink line | Dark line summarizes the form, internal lines chosen | Figure, object, landscape |
+| Large color blocks | A few flat color fields organized by outline | Brand, culture, narrative |
+| Woodblock gradation | Sky, water, or a color band going locally deep to light | Time, weather, mood |
+| Diagonal crop | Bridge, slope, eave, or shore cutting in from the frame edge | March, city, space |
+| Perspective size | Foreground form boldly truncated, small scenery in the distance | Scale, observation, journey |
+| Stylized water pattern | Waves, eddies, or streams expressed in repeated directional lines | Water, flow, force |
+| Pattern following form | Garment or object patterns following color fields and folds | Craft, identity, material |
+| Paper-ink grip | Color field with slight fiber and print variation, boundary still clear | Handmade, publishing, culture |
+| Vertical inscription | A little text in an independent narrow area, balancing the image | Naming, chapter, place |
+| Block reveal | Ink lines, color groups, gradation layered into the same image separately | Making, assembly, explanation |
 
-规则：
+Rules:
 
-- 每支挑 2–3 个，至少一个不在下面「最俗的版本」里；信号从主题里选。
-- 海浪、富士山、红日和印章均非必选。现代器物也能按木版逻辑处理，题材与工艺分开选择。
+- Pick 2–3 per film, at least one not in "The most clichéd version" below; choose signals from the theme.
+- Waves, Mount Fuji, red sun, and seals are not mandatory. Modern objects can be handled by woodblock logic too; subject and craft are chosen separately.
 
-## 这个风格最俗的版本
+## The most clichéd version of this style
 
-- 画面：巨浪、远山、红日挤在一起，纸面泛黄，角落盖一个意义不明的红印。
-- 声音：尺八与鼓点轮流响，所有运动都配风声或水声。
-- brief 的 style 一栏写明翻掉了哪几条，或者为什么保留经典版。可从城市截景、室内器物或安静天气入手。
+- Frame: great wave, distant mountains, red sun crammed together, yellowed paper, a red seal of unclear meaning in the corner.
+- Sound: shakuhachi and drum beats taking turns, every movement matched with wind or water sound.
+- In the brief's style field, state which clichés are broken, or why the classic version is kept. Start from a city crop, an indoor object, or quiet weather.
 
-## 适配
+## Fit
 
-- 用途：文化与工艺宣传、旅行片头、品牌故事、Logo 演绎、图解式章节。
-- 内容：日常生活、地点、自然力量、材料与劳动，也适合现代主题的平面重述。
-- 不适合：密集 UI 教程、连续自由旋转的三维镜头，或需要照片级材质与深度的展示。
+- Uses: culture and craft promotion, travel title cards, brand stories, logo interpretation, diagrammatic chapters.
+- Content: everyday life, places, natural forces, materials and labor; also suited to flat retellings of modern themes.
+- Not suited to: dense UI tutorials, continuously free-rotating 3D camera, or display needing photoreal material and depth.
 
-## 技术路线
+## Technical approach
 
-- **轮廓与色版**：Canvas、SVG 都可处理主版线、独立色面和遮挡。Paper.js 可辅助路径整理与裁切，图形仍需按主题重新设计。
-- **纸墨与渐层**：可探索 PixiJS 或 WebGL 的局部纹理与遮罩；渐层限制在对应色版区域，主版线单独保持清楚。
-- **分层运动**：前景、主体、远景分开组织，用轻微视差或局部形变表现运动。简单场景可全程二维，不需要为摄影效果搭完整三维世界。
-- 同一时刻独立恢复套色、局部动作与镜头；纸纹、色版边缘和轻微对版偏差固定种子。`--dpr` 检查细纹样，`--subframes` 从轻，`--grain` 避免与已有纸纹重复。
+- **Outline and color blocks**: Canvas, SVG both handle key-block lines, independent color fields, and occlusion. Paper.js assists path cleanup and trimming; the graphic still needs redesign by theme.
+- **Paper-ink and gradation**: explore PixiJS or WebGL local textures and masks; gradation stays within the corresponding color-block area, key-block lines stay separately clear.
+- **Layered motion**: foreground, subject, and background organized separately; motion expressed by slight parallax or local deformation. Simple scenes may stay 2D throughout; no need to build a full 3D world for photographic effect.
+- Color blocks, local action, and camera restore independently at any moment; paper grain, block edges, and slight registration offset use fixed seeds. `--dpr` checks fine patterns; start `--subframes` light; `--grain` avoids duplicating existing paper grain.
 
-以上是可选方向，不规定版面生成算法、着色器和素材库。
+These are optional directions; they don't prescribe layout generation algorithm, shaders, or asset library.
 
-## 材质与渲染
+## Material and rendering
 
-- 工艺依据：主版承载轮廓，各色版分别上色，纸张对位后用工具压印；局部渐层来自版上的上色方式。先有轮廓和色版，再有印刷痕迹。
-- 主版线有粗细与转折的力度，细节沿形体走。不能把所有边缘等粗描黑，变成现代卡通贴纸。
-- 色面可有轻微不均，但保持整体平整；纸纤维固定在纸上，不变成水墨扩散或满屏动态颗粒。
-- 渐层在天空、水面或特定色带里有方向，不能给每个物体套一层立体光照。明暗更多靠色组与构图处理。
-- 对版偏差很轻，按整张色版或局部工艺一致地表现，不每帧乱抖。主体也用同样的墨线与套色，官方标志可单独留在清楚的题签区。
+- Craft basis: the key block carries the outline, each color block gets its ink, paper registers and presses with tools; local gradation comes from how the block is inked. Outline and blocks come first, then print traces.
+- Key-block lines carry weight and turning force; details follow the form. Don't trace every edge equally thick in black, becoming a modern cartoon sticker.
+- Color fields may be slightly uneven but stay overall flat; paper fiber stays on the paper, not becoming ink wash or full-screen animated grain.
+- Gradation has direction within sky, water, or a specific band; don't wrap every object in a 3D lighting scheme. Chiaroscuro is handled more through color groups and composition.
+- Registration offset is very light, consistent across a whole block or local craft, not jittering every frame. The subject uses the same ink lines and color blocks; an official mark may stay alone in a clear inscription area.
 
-## 配色
+## Color palette
 
-下面的色值是示例，看思路，不要原样照抄。
+The values below are examples; follow the idea, don't copy them verbatim.
 
-- 蓝与暖纸：纸 `#EEE3C6` / 墨 `#253D4B` / 蓝 `#4C7B96` / 少量朱色 `#B45B44`。
-- 城市黄昏：纸 `#E5D4B3` / 墨 `#383C39` / 主色 `#8C7762` / 暖色 `#C98662`。
-- 青绿初夏：纸 `#EAE2C8` / 墨 `#2E4545` / 绿 `#6F9183` / 强调 `#C6A35D`。
-- 推导：从主题选少数墨色和套色，保留纸色参与亮部；品牌色可成为一块色版。颜色无需全部褪旧，关键是色组关系与平面层次。
+- Blue and warm paper: paper `#EEE3C6` / ink `#253D4B` / blue `#4C7B96` / a little vermilion `#B45B44`.
+- City dusk: paper `#E5D4B3` / ink `#383C39` / main `#8C7762` / warm `#C98662`.
+- Fresh early summer: paper `#EAE2C8` / ink `#2E4545` / green `#6F9183` / accent `#C6A35D`.
+- Derivation: pick a few ink and color-block colors from the theme, keeping paper color in the highlights; the brand color may become one block. Colors needn't all be aged; what matters is color-group relationship and flat layering.
 
-## 字体
+## Typography
 
-中文与日文可选相应语言版本的思源宋体，英文用 EB Garamond 或 Libre Baskerville，自托管 OFL 字体。竖排只在文字和布局适合时使用，长说明横排更易读。不要用伪日文笔画或无意义印章装饰；标题区的字比画内小注明显大。
+For Chinese and Japanese, use the Source Han Serif edition of the corresponding language; English, EB Garamond or Libre Baskerville, self-hosted OFL fonts. Vertical setting only when text and layout suit it; long explanation reads better horizontal. Don't decorate with fake Japanese strokes or meaningless seals; type in the title area is clearly larger than in-image notes.
 
-## 运动
+## Motion
 
-- 让主轮廓稳定，水纹、衣褶、云带按各自形态变化。动作可用少量关键形状，避免整张画连续软化。
-- 分层平移比大幅三维旋转更贴合版画；镜头可以穿过横向长图，空间靠遮挡与尺度自然交接。
-- 进场可分版套印，也可以从完整画面中发生一个动作；离场顺着岸线、屋檐或云带切到下一构图。
+- Keep the main outline stable; water patterns, folds, cloud bands change by their own forms. Action may use a few key shapes; avoid the whole picture softening continuously.
+- Layered panning suits woodblock more than large 3D rotation; the camera may pass through a horizontal long image, space handing off naturally through occlusion and scale.
+- Entry may print block by block, or one action arising from the complete image; exit cuts to the next composition along a shore, eave, or cloud band.
 
-## 画面怎么活
+## How the frame stays alive
 
-- 水纹沿已有流向缓慢更替，主浪形或岸线保持稳定。
-- 衣角、幡布或枝梢小幅摆动，印花与墨线跟着表面，不能在里面滑动。
-- 安静场景以静为主，可让一条薄云或远处小船缓慢经过，纸纹不闪烁。
+- Water patterns renew slowly along the existing current; the main wave shape or shoreline stays stable.
+- Hem, banner, or branch tips sway slightly; print and ink lines follow the surface, not sliding inside it.
+- Quiet scenes stay mostly still; one thin cloud or distant boat may pass slowly; paper grain doesn't flicker.
 
-## 镜头语法
+## Camera grammar
 
-| 镜头运动 | 表达什么 | 适合哪类内容 |
+| Camera move | What it expresses | Suited content |
 |---|---|---|
-| 沿横向画面平移 | 经过地点与日常事件 | 旅程、城市、叙事 |
-| 从前景截取拉到全幅 | 局部与远景的关系 | 尺度、构图、揭示 |
-| 固定机位，局部形状变化 | 平静中发生的事 | 天气、情绪、循环 |
-| 沿斜向主线轻推 | 动势与方向 | 行进、水流、力量 |
+| Pan along the horizontal image | Passing places and everyday events | Journey, city, narrative |
+| Crop from foreground to full frame | Local and distant relationship | Scale, composition, reveal |
+| Locked-off, local shapes change | What happens in calm | Weather, mood, loop |
+| Light push along the diagonal main line | Momentum and direction | March, water flow, force |
 
-## 声音调色板
+## Sound palette
 
-第 1 档可用干净拨弦、轻手鼓、低密度环境噪声与短敲击。需要真实三味线、笛或木版制作拟音时，用第 2 档 Tone.js 配合授权采样，不把普通合成音冒称传统乐器。套印声按一组色版组织，避免每条线刮响；口播下收掉持续高频风声。
+Tier 1 may use clean plucks, light hand drum, low-density ambient noise, and short taps. When real shamisen, flute, or woodblock-making foley is needed, use Tier 2 Tone.js with licensed samples; don't pass off ordinary synth tones as traditional instruments. Printing sounds organized by color-block group, avoiding a scrape per line; under voiceover, cut the continuous high wind noise.
 
-律动与和声（举例，不止这些）：自由留白的短句、轻快的行进节奏，或现代极简的重复音型。音乐从主题情绪来，传统配器和固定五声音阶都不必强制。
+Groove and harmony (examples only, not exhaustive): short phrases with free rests, a brisk march rhythm, or modern minimalist repeated figuration. Music comes from the theme's mood; traditional instrumentation and a fixed pentatonic scale aren't mandatory.
 
-## 原生手法
+## Native moves
 
-- 主版先立住轮廓，各组套色随后叠入：适合制作过程与组成（经典）。
-- 前景的大形沿画边经过，露出新的远景：适合旅程和地点交接。
-- 同一水纹或云带在不同场景中延续：适合自然关系和时间跨度。
-- 保留墨线，只改变一组色版与局部渐层：适合天气、季节和版本对比。
-- 图中一个纹样扩大，成为下一张画面的构图骨架：适合工艺细节与主题转场。
+- The key block sets the outline first, each color group then layering in: suited to making process and assembly (classic).
+- A large foreground form passes the frame edge, revealing new distant scenery: suited to journeys and place handoff.
+- The same water pattern or cloud band continues across scenes: suited to natural relationship and time span.
+- Keep ink lines, change only one color group and local gradation: suited to weather, season, and version comparison.
+- One pattern in the image enlarges to become the next picture's composition skeleton: suited to craft detail and theme transition.
 
-## 变化空间
+## Room to vary
 
-- 结构：沿一处地点观察日常；同一构图经历几种天气；由器物细节展开制作与使用。
-- 开场：完整画面中一处开始动；从被截断的近景拉远；只见一组套色，随后墨线补出形体。
-- 结尾：停在完整而可读的版面；收去题签保留风景；局部动势延续到下一幅画。
+- Structure: observe everyday life along one place; one composition through several weathers; unfolding making and use from object details.
+- Opening: something moves in the complete image first; pull back from a truncated foreground; only a color group shown first, then ink lines complete the form.
+- Ending: stop on a complete readable layout; remove the inscription keeping the landscape; local momentum continuing into the next print.
 
-## 坑
+## Pitfalls
 
-- 红日与巨浪代替风格规则：去掉地标后检查墨线、套色和构图是否成立。
-- 所有色边严重错位：控制对版差，别做成孔版印刷或数字故障。
-- 水彩晕染吞掉轮廓：保住主版线与明确色面。
-- 给色块加三维高光与软阴影：回到平面色组与遮挡关系。
-- 纸纹持续抖动：固定纸面纹理，只有画内对象运动。
-- 直接复刻熟悉名作的构图：从主题重新安排前景截取与远近层次。
-- 使用无意义题签或假印章：文字有内容，语言和名称据实填写。
+- Red sun and great wave replacing style rules: remove the landmarks and check whether ink lines, color blocks, and composition hold.
+- All color edges badly misregistered: control registration error; don't make it riso print or digital glitch.
+- Watercolor bleed swallowing outlines: preserve key-block lines and clear color fields.
+- Adding 3D highlights and soft shadows to color blocks: return to flat color groups and occlusion.
+- Paper grain jittering continuously: fix the paper texture; only in-image objects move.
+- Directly copying a familiar masterpiece's composition: rearrange foreground crop and distant layers from the theme.
+- Using meaningless inscriptions or fake seals: text has content; language and names filled in truthfully.

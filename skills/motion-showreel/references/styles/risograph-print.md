@@ -1,91 +1,108 @@
-# 孔版印刷（risograph-print）
+# Risograph print (risograph-print)
 
-> Risograph 孔版印刷的质感：有限的专色、套色错位、半调网点、颗粒和纸纹，像独立出版物在动。
-> 参照（只学语法）：独立杂志和 zine 的孔版印刷、日本和欧洲的 riso 工作室作品、波普半调网点。不照搬具体作品。
+> The texture of Risograph printing: limited spot colors, misregistration, halftone dots, grain and paper fiber, like an independent publication in motion.
+> Reference (study grammar only): risograph printing in indie magazines and zines, work from Japanese and European riso studios, pop-art halftone dots. Do not copy specific works.
 
-## 本质 / 不是什么
-- 本质：**2–3 个专色叠印**（重叠处混出第三色），**每个色版有轻微错位**，暗部是半调网点，边缘有颗粒和不均匀的油墨。
-- 不是：干净的矢量扁平插画；也不是滤镜一键加噪点。
+## What it is / What it is not
 
-## 辨识信号：每支片子挑 2–3 个
-| 信号 | 长什么样 | 适合的主题 |
+- What it is: **2–3 spot colors overprinted** (overlaps mixing a third color), **each color plate slightly misregistered**, shadows as halftone dots, edges with grain and uneven ink.
+- What it is not: a clean flat vector illustration; nor a one-click noise filter.
+
+## Telltale signals: pick 2–3 per film
+
+| Signal | What it looks like | Suited themes |
 |---|---|---|
-| 叠印混色 | 两个专色重叠的地方混出第三种颜色 | 组合、合作、混合 |
-| 套色错位 | 色版之间错开 1–3px，边上露出另一种颜色 | 手作、独立 |
-| 半调网点 | 暗部变成旋转网格上的圆点 | 印刷感、复古 |
-| 油墨不均和颗粒 | 色块里浓淡不匀，边缘毛糙 | 质感、温度 |
-| 荧光专色 | 荧光粉、荧光橙这类屏幕上也很跳的油墨色 | 潮流、活动 |
-| 双色调照片 | 一张照片只用两个专色印出来 | 人物、产品 |
-| 手绘线稿插图 | 粗细不匀的墨线，像钢笔画 | 故事、出版 |
-| zine 版式 | 订书钉、页码、裁切线、手写目录 | 出版、独立品牌 |
-| 印刷标记 | 套准十字、色标条、出血线留在画面里 | 制作过程、设计 |
-| 漏印和墨点 | 偶尔一块没印上、一个多余的墨点 | 不完美、真实 |
+| Overprint mixing | Where two spot colors overlap, a third color mixes through | Combination, cooperation, blend |
+| Misregistration | Plates offset 1–3 px, another color showing at the edges | Handmade, independent |
+| Halftone dots | Shadows become round dots on a rotated grid | Print feel, vintage |
+| Uneven ink and grain | Uneven density within color blocks, rough edges | Texture, warmth |
+| Fluorescent spot colors | Inks like fluorescent pink or orange that pop even on screen | Trendy, events |
+| Duotone photo | A photo printed in only two spot colors | Portrait, product |
+| Hand-drawn line illustration | Ink lines of uneven weight, like pen drawing | Story, publishing |
+| Zine layout | Staples, page numbers, crop marks, handwritten contents | Publishing, indie brand |
+| Printing marks | Registration crosses, color bars, bleed lines kept in frame | Making process, design |
+| Missed print and ink blots | An occasional missed patch, a stray ink dot | Imperfection, real |
 
-规则：
-- 每支挑 2–3 个，至少一个不在下面「最俗的版本」里。
-- 信号从主题里选，不按顺序全上。
-- 叠印、错位、网点是这种媒介的物理约束，作为材质始终都在；区别在于突出哪个。挑出来的 2–3 个信号放大做主角，其余的压到很轻，只当底色。
+Rules:
 
-## 这个风格最俗的版本
-- 画面：荧光粉加蓝两色、满屏大网点、错位一直在抖、版面是一张居中的海报。
-- 声音：lo-fi hip-hop 的鼓加黑胶底噪。
-- brief 的 style 一栏写明这支片子翻掉了哪几条，或者为什么刻意保留（比如用户要的就是经典版）。保留时，把力气花在构图、镜头、节奏或一个意外的记忆点上。
+- Pick 2–3 per film, at least one not in "The most clichéd version" below.
+- Choose signals from the theme; don't deploy all of them in order.
+- Overprint, misregistration, and dots are the physical constraints of this medium and stay present as material; the difference is which one is emphasized. The chosen 2–3 signals are amplified as the main characters; the rest are pressed very light, kept as ground.
 
-## 适配
-- 用途：宣传短片、Logo 演绎、排版卡点、活动海报动起来。
-- 内容：文化、创意、独立品牌、出版、音乐、活动。
+## The most clichéd version of this style
 
-## 技术路线
-Canvas 画出每个色版（灰度遮罩）→ WebGL 后期合成：每个色版用对应的专色以 multiply 叠印，加错位、半调和颗粒。也可以只用 Canvas（`multiply` 合成 + 预先生成的网点纹理），但 WebGL 更快。颗粒放在着色器里按帧固定种子，或者用 `--grain`。
+- Frame: fluorescent pink plus blue, big dots across the screen, misregistration jittering throughout, a centered poster layout.
+- Sound: lo-fi hip-hop drums with vinyl hiss.
+- In the brief's style field, state which clichés this film breaks, or why it deliberately keeps them (e.g., the user asked for the classic version). When keeping them, spend the effort on composition, camera, rhythm, or one unexpected memory point.
 
-## 材质与渲染
-- 色版：每个元素指定属于哪个色版；色版之间做 1–3px 的错位（可以随时间轻微漂移，但要确定性）。
-- 半调：在着色器里按亮度画旋转网格上的圆点（不同色版用不同角度，比如 15° / 45° / 75°）。
-- 油墨不均：用低频噪声调制每个色版的浓度；边缘用高频噪声做毛边。
-- 纸：暖白底，加一层非常淡的纤维纹理。
+## Fit
 
-## 配色
-下面的色值是示例，看思路，不要原样照抄。
-- 荧光粉 `#FF48B0` + 蓝 `#0078BF` + 纸 `#F6F1E7`（重叠处是紫）
-- 黄 `#FFE800` + 青 `#00A95C`（Riso 绿）+ 纸 `#F4EFE4`
-- 红 `#FF665E` + 中蓝 `#3255A4` + 黑 `#2B2B2B` + 纸 `#F7F3EA`
-- 规则：只用专色和它们的叠印色，不加别的颜色；不用渐变，渐变一律变成网点。
-- 推导：从真实的 Riso 油墨色里选 2–3 个（荧光粉、蓝、黄、Riso 绿、橙、紫、金属金……），重叠色由 multiply 自然产生，不要另外加。荧光粉加蓝是最常见的组合。
+- Uses: promo shorts, logo interpretation, layout-on-beat cuts, event posters in motion.
+- Content: culture, creative, indie brands, publishing, music, events.
 
-## 字体
-有性格的怪诞体或宽衬线体：Space Grotesk、Syne、Bricolage Grotesque、Fraunces 以外的衬线体（如 Young Serif、DM Serif Display）。字也走色版，可以有错位。
+## Technical approach
 
-## 运动
-- 适中的速度，弹簧 `{2.4, 0.75}`；元素像被「印」上来：先出一个色版，再出第二个色版（错开 2–4 帧）。
-- 可以用步进（12fps）增加印刷品的手作感，但镜头保持平滑。
+Canvas draws each color plate (grayscale mask) → WebGL post-composite: each plate overprinted in its spot color with multiply, plus misregistration, halftone, and grain. Canvas alone works too (`multiply` compositing + pre-generated dot texture), but WebGL is faster. Grain lives in the shader with a fixed seed per frame, or use `--grain`.
 
-## 画面怎么活
-- 两个色版之间的对版误差随时间轻轻漂移（0.5–2px，几秒一个周期），这就是孔版机器的呼吸。
-- 半调网点的点径或网角缓慢变化；纸纹固定不动，纸本身不会动。
+## Material and rendering
 
-## 镜头语法
-| 镜头运动 | 表达什么 | 适合哪类内容 |
+- Color plates: each element is assigned to a plate; plates offset 1–3 px (may drift slightly over time, but deterministically).
+- Halftone: shader draws round dots on a rotated grid by brightness (different plates use different angles, e.g., 15° / 45° / 75°).
+- Uneven ink: low-frequency noise modulates each plate's density; high-frequency noise roughens the edges.
+- Paper: warm white ground, with a very faint fiber texture.
+
+## Color palette
+
+The values below are examples; follow the idea, don't copy them verbatim.
+
+- Fluorescent pink `#FF48B0` + blue `#0078BF` + paper `#F6F1E7` (overlaps are purple)
+- Yellow `#FFE800` + cyan `#00A95C` (Riso green) + paper `#F4EFE4`
+- Red `#FF665E` + mid blue `#3255A4` + black `#2B2B2B` + paper `#F7F3EA`
+- Rule: only spot colors and their overprint mixes, no other colors; no gradients; gradients all become dots.
+- Derivation: pick 2–3 from real Riso inks (fluorescent pink, blue, yellow, Riso green, orange, purple, metallic gold...); overlaps arise naturally from multiply, don't add them separately. Fluorescent pink plus blue is the most common pairing.
+
+## Typography
+
+A characterful grotesque or wide serif: Space Grotesk, Syne, Bricolage Grotesque, or a serif other than Fraunces (e.g., Young Serif, DM Serif Display). The lettering also walks the color plates and may carry misregistration.
+
+## Motion
+
+- Moderate speed, spring `{2.4, 0.75}`; elements are "printed" on: one plate appears first, then the second (offset 2–4 frames).
+- Stepping (12 fps) may add the handmade print feel, but the camera stays smooth.
+
+## How the frame stays alive
+
+- Registration error between two plates drifts gently over time (0.5–2 px, one cycle every few seconds); that is the riso machine's breathing.
+- Dot size or screen angle of the halftone changes slowly; the paper grain stays fixed, the paper itself doesn't move.
+
+## Camera grammar
+
+| Camera move | What it expresses | Suited content |
 |---|---|---|
-| 平移过一张长版面 | 翻阅 | 列表、时间线 |
-| 推近到网点 | 质感、细节 | 记忆点、转场 |
-| 色版分离再合上 | 组成 | Logo、标题 |
+| Track past a long spread | Flipping through | Lists, timeline |
+| Push in to the dots | Texture, detail | Memory point, transition |
+| Plates separate then close | Assembly | Logo, title |
 
-## 声音调色板
-lo-fi 鼓（kick decay 短一点、hat 加 `lowpass`）、温暖的 keys、pluck；可以叠一层很轻的黑胶底噪（`ambience({ kind: 'vinyl' })`）。第 1 档合成即可。
+## Sound palette
 
-律动与和声（举例，不止这些）：lo-fi hip-hop 的 swing（`S.swing(n, 0.3, 0.25)`）、boom-bap；Dorian、m9 / maj7 这类柔和的七和弦；鼓 bus `crush: 10–12` + `lowpass`，music `wow: 0.3`。
+Lo-fi drums (shorter kick decay, hat with `lowpass`), warm keys, pluck; a very light vinyl hiss layer may be added (`ambience({ kind: 'vinyl' })`). Tier 1 synthesis is enough.
 
-## 原生手法
-- 色版分离：一个画面拆成两三个专色层错开，再合上变成下一个画面。适合「组成」「拼合」。
-- 推近到半调网点，网点变成下一镜的粒子或图案。适合转场和记忆点。
-- 套色错位随节拍跳一下。适合卡点。
+Groove and harmony (examples only, not exhaustive): lo-fi hip-hop swing (`S.swing(n, 0.3, 0.25)`), boom-bap; Dorian, m9 / maj7 soft seventh chords; drum bus `crush: 10–12` + `lowpass`, music `wow: 0.3`.
 
-## 变化空间
-- 结构：一本 zine 翻页；一张海报从单色印到三色；同一个图形换三种专色组合。
-- 开场：纸面上第一个色版印下来；推近网点然后拉远露出全貌。
-- 结尾：所有色版对齐、错位归零，变成一张干净的海报。
+## Native moves
 
-## 坑
-- 错位太大会像出错；1–3px 就够。
-- 每帧都随机变化的噪点会闪：所有噪声都要固定种子，按 t 或按步进帧取值。
-- 网点太细时会在视频编码后出现摩尔纹：网点直径 ≥ 6px（1080p），渲染后检查。
+- Plate separation: one image splits into two or three offset spot-color layers, then closes into the next image. Suited to "assembly" and "putting together."
+- Push in to the halftone dots, which become the next shot's particles or pattern. Suited to transitions and memory points.
+- Misregistration jumps on the beat. Suited to beat-cutting.
+
+## Room to vary
+
+- Structure: flipping through a zine; a poster printing from one to three colors; the same graphic in three spot-color combinations.
+- Opening: the first plate prints on the paper; push in to dots then pull back to reveal the whole.
+- Ending: all plates align, misregistration returns to zero, becoming a clean poster.
+
+## Pitfalls
+
+- Misregistration too large looks like an error; 1–3 px is enough.
+- Noise that re-randomizes every frame flickers: all noise uses a fixed seed, sampled by t or stepped frame.
+- Dots too fine moiré after video encoding: dot diameter ≥ 6 px (1080p); check after rendering.

@@ -7,15 +7,15 @@ const { pos, opt } = args(process.argv.slice(2));
 try {
   if (opt.help) console.log(`Stage progress (optional, when the user wants to watch production):
   node editor.mjs <project> --progress
-  node progress.mjs <project> --stage brief --confirm --message "需求已确认，正在整理脚本与分镜"
-  node progress.mjs <project> --stage style --confirm --next scenes --message "风格已确认，开始制作镜头"
-  node progress.mjs <project> --stage scenes --status running --done 2 --total 8 --message "已完成两个镜头"
-  node progress.mjs <project> --stage style --preview qa/style.png --message "风格帧"
+  node progress.mjs <project> --stage brief --confirm --message "Requirements confirmed; drafting script and storyboard"
+  node progress.mjs <project> --stage style --confirm --next scenes --message "Style confirmed; starting scene production"
+  node progress.mjs <project> --stage scenes --status running --done 2 --total 8 --message "Two shots completed"
+  node progress.mjs <project> --stage style --preview qa/style.png --message "Style frame"
   node progress.mjs <project> --stage scenes --publish . --size 1920x1080 --fps 30
   node progress.mjs <project> --stage review --publish . --size 1920x1080 --fps 30 --final
 Publication can also carry --audio and the same --workers/--subframes/--shutter/--dpr/--grain/--crf settings as editor.mjs.
 Publish each checked shot immediately (independent scene directory, no full-film dependency):
-  node progress.mjs <project> --stage scenes --shot s01 --total 8 --name "镜头1：种子" --publish shots/s01 --size 1920x1080 --fps 30
+  node progress.mjs <project> --stage scenes --shot s01 --total 8 --name "Shot 1: Seed" --publish shots/s01 --size 1920x1080 --fps 30
 --preview also accepts .md/.txt/.json results; --status waiting means awaiting user feedback.
 Use --confirm immediately after real user confirmation, before further production work.
 Use --status waiting --reopen for revised results that need another review; --confirm never exports MP4.

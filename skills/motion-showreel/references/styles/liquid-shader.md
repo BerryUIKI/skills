@@ -1,91 +1,91 @@
-# 液态着色器（liquid-shader）
+# Liquid Shader (liquid-shader)
 
-> 由片元着色器逐像素算出来的流体：融球相吸相融、液态金属反光、噪声场缓缓流动，一个形状像液体一样流进下一个形状。
-> 参照（只学语法）：Shadertoy 上的 SDF 和噪声作品、液态金属的品牌动效、熔岩灯。只学技法，不复制具体着色器代码。
+> A fluid computed pixel by pixel in a fragment shader: metaballs attracting and merging, liquid metal reflections, a slowly flowing noise field, one shape flowing into the next like a liquid.
+> References (learn the grammar only): SDF and noise works on Shadertoy, liquid metal brand animations, lava lamps. Learn the techniques only; do not copy specific shader code.
 
-## 本质 / 不是什么
-- 本质：**形状由距离场（SDF）定义**，用平滑并集（smooth min）让它们像液体一样融合；表面用法线 + 环境反射做出金属或玻璃感；或者用域扭曲噪声（domain warping）做流动的颜色场。
-- 不是：随便叠几个渐变圆；也不是一直在晃、没有结构的屏保。
+## Essence / What It Is Not
+- Essence: **shapes defined by signed distance fields (SDF)**, using smooth union (smooth min) to make them fuse like liquid; surface uses normals + environment reflection for metal or glass feel; or domain-warping noise to make a flowing color field.
+- Not: casually layered gradient circles; nor a screensaver constantly swaying with no structure.
 
-## 辨识信号：每支片子挑 2–3 个
-| 信号 | 长什么样 | 适合的主题 |
+## Recognition Signals: Pick 2–3 per Piece
+| Signal | What It Looks Like | Suited Themes |
 |---|---|---|
-| 融球 | 几个球靠近、拉丝、融成一体 | 合作、融合 |
-| 液态金属 | 铬银表面映着环境，像水银 | 高端、科技 |
-| 熔岩灯 | 慢慢上浮又下沉的暖色团块 | 放松、复古 |
-| 墨水入水 | 颜料在水里卷曲扩散 | 艺术、起源 |
-| 域扭曲色场 | 颜色像油彩一样缓缓流动 | 情绪、背景 |
-| 表面涟漪 | 一个点扰动，涟漪扩散 | 影响、触发 |
-| 液滴和飞溅 | 一滴落下，溅起后回落 | 冲击、饮品 |
-| 玻璃液体 | 透明的液体，折射后面的东西 | 清新、纯净 |
-| 凝固成形 | 流动的液体最后定成一个形状 | 落版、成型 |
-| 等高线 | 液体高度画成一圈圈等高线 | 数据、地形 |
+| Metaballs | Balls approach, string out, fuse into one | Cooperation, merger |
+| Liquid metal | Chrome-silver surface reflecting the environment, like mercury | Premium, tech |
+| Lava lamp | Warm color blobs slowly rising and sinking | Relaxation, retro |
+| Ink in water | Pigment curling and spreading in water | Art, origin |
+| Domain-warp color field | Colors flowing slowly like oil paint | Emotion, background |
+| Surface ripple | One point disturbed, ripples spreading | Influence, trigger |
+| Droplet and splash | One drop falls, splashes up then falls back | Impact, beverage |
+| Glass liquid | Transparent liquid refracting what lies behind | Fresh, pure |
+| Solidifying shape | Flowing liquid finally settles into one shape | End card, forming |
+| Contour lines | Liquid height drawn as rings of contour lines | Data, terrain |
 
-规则：
-- 每支挑 2–3 个，至少一个不在下面「最俗的版本」里。
-- 信号从主题里选，不按顺序全上。
+Rules:
+- Pick 2–3 per piece, at least one of which does not appear in the "most cliché version" below.
+- Select signals from the theme; do not use them all in order.
 
-## 这个风格最俗的版本
-- 画面：近黑底上一团铬银融球慢慢转、反射一圈彩虹、两滴液体融成 logo。
-- 声音：低频 drone、水滴声、大混响的铺底。
-- brief 的 style 一栏写明这支片子翻掉了哪几条，或者为什么刻意保留（比如用户要的就是经典版）。保留时，把力气花在构图、镜头、节奏或一个意外的记忆点上。
+## The Most Cliché Version of This Style
+- Visuals: a chrome-silver metaball slowly rotating on near-black, reflecting a ring of rainbow, two drops fusing into a logo.
+- Sound: low-frequency drone, water drops, heavily reverbed pad.
+- In the brief's style field, state which clichés this piece breaks down, or why it deliberately keeps them (e.g., the user explicitly wants the classic version). When keeping them, spend the effort on composition, camera, pacing, or one unexpected memorable detail.
 
-## 适配
-- 用途：片头、转场、Logo 演绎（logo 从液体中凝固出来）、作品集的签名时刻。
-- 内容：AI、音乐、美妆、饮料、抽象概念、品牌情绪片。
+## Fit
+- Uses: opening titles, transitions, Logo interpretation (logo solidifying out of liquid), portfolio signature moment.
+- Content: AI, music, beauty, beverages, abstract concepts, brand mood films.
 
-## 技术路线
-全屏 WebGL2 片元着色器（recipes.md 第 12 节的模板，把内容纹理换成纯计算）。uniform 传 `t`、分辨率、节拍脉冲。文字或 logo 可以先画到 Canvas，生成 SDF 纹理（或者直接用模糊后的 alpha 当近似距离场），在着色器里和其他形状融合。先渲一帧确认生效；软件渲染很慢。
+## Technical Approach
+Full-screen WebGL2 fragment shader (the template in section 12 of recipes.md, replacing the content texture with pure computation). Uniforms pass `t`, resolution, beat pulse. Text or logo may first be drawn to a Canvas, generate an SDF texture (or directly use blurred alpha as an approximate distance field), and fuse with other shapes in the shader. Render one frame first to confirm it works; software rendering is slow.
 
-## 材质与渲染
-- 融球：`smin(a, b, k)` 合并多个圆或球的 SDF，k 控制「黏稠度」。
-- 2D 液态金属：从 SDF 求法线（有限差分）→ 用法线去采样一张代码生成的「环境」渐变 → 加菲涅尔边缘高光。
-- 流动场：`fbm(p + fbm(p + t))` 域扭曲，映射到一条 3–4 色的调色板。
-- 边缘抗锯齿：用 `smoothstep(-px, px, d)`，px = 一个像素的距离。
+## Material and Rendering
+- Metaballs: `smin(a, b, k)` merges the SDFs of multiple circles or spheres; k controls "viscosity".
+- 2D liquid metal: compute normals from the SDF (finite difference) → use normals to sample a code-generated "environment" gradient → add Fresnel edge highlight.
+- Flow field: `fbm(p + fbm(p + t))` domain warping, mapped to a 3–4 color palette.
+- Edge antialiasing: use `smoothstep(-px, px, d)`, px = the distance of one pixel.
 
-## 配色
-下面的色值是示例，看思路，不要原样照抄。
-- 铬银 `#E6E8EB` 在近黑 `#08090B` 上，只用一个色相的环境反射（比如冰蓝 `#9FD8FF`）
-- 熔岩：深红 `#3A0A0A` → 橙 `#FF5A1F` → 奶油 `#FFE7C2`
-- 柔雾：薰衣草 `#CBB8FF` / 蜜桃 `#FFC9B5` / 奶白 `#FFF7F0`（低对比、雾面）
-- 规则：调色板用 OKLab 插值，3–4 个色标，不要彩虹。
-- 推导：3–4 个色标，用 OKLab 插值，不要彩虹。从品牌或主题推：金属的单色反射、熔岩的暖色阶、雾面的低对比柔色、高对比的双色都可以。铬银配冰蓝是最常见的那组。
+## Color Palette
+The values below are examples; follow the idea, do not copy them verbatim.
+- Chrome silver `#E6E8EB` on near-black `#08090B`, using a single-hue environment reflection only (e.g., ice blue `#9FD8FF`)
+- Lava: Deep red `#3A0A0A` → Orange `#FF5A1F` → Cream `#FFE7C2`
+- Soft mist: Lavender `#CBB8FF` / Peach `#FFC9B5` / Cream white `#FFF7F0` (low contrast, matte)
+- Rule: palette interpolated in OKLab, 3–4 color stops, no rainbow.
+- Derivation: 3–4 color stops interpolated in OKLab, no rainbow. Derive from brand or theme: monochrome metal reflection, warm lava ramp, matte low-contrast soft colors, high-contrast two-color all work. Chrome silver with ice blue is the most common combination.
 
-## 字体
-logo / 标题本身参与液态变形；静态说明文字用干净的无衬线体，放在液体之外。
+## Typography
+The logo / title itself participates in the liquid deformation; static explanatory text uses a clean sans, placed outside the liquid.
 
-## 运动
-- 流动缓慢（周期 4–12 秒），节拍到来时 k 值或尺寸脉冲一次。
-- 形状之间的转换：两个 SDF 用 `mix(d1, d2, ease(p))` 插值，配合 smooth min，过程中自然出现「拉丝」。
-- 循环片用周期函数（`sin(TAU * t / DUR)`），首尾天然衔接。
+## Motion
+- Flow slow (cycle 4–12 seconds); on the beat, the k value or size pulses once.
+- Shape transition: two SDFs interpolated with `mix(d1, d2, ease(p))`, paired with smooth min; "stringing" appears naturally during the process.
+- Looping pieces use periodic functions (`sin(TAU * t / DUR)`), naturally seamless end to start.
 
-## 画面怎么活
-- 这种风格本来就一直在流，要防的是加太多：液面上一点高光缓慢游走、表面细小的涟漪就够了。
-- 节拍上的 k 值或尺寸脉冲已经是「活」，不必再叠别的循环。
+## How the Picture Comes Alive
+- This style is always flowing by nature; guard against over-adding: one highlight slowly traveling the liquid surface, fine ripples on the surface suffice.
+- The beat pulse in k or size is already "alive"; no need to layer another loop.
 
-## 镜头语法
-| 镜头运动 | 表达什么 | 适合哪类内容 |
+## Camera Grammar
+| Camera Movement | Expresses | Suited Content |
 |---|---|---|
-| 固定，形状自己变化 | 流动本身就是主角 | 大多数场景 |
-| 缓慢推近到表面 | 沉浸 | 记忆点 |
-| 旋转坐标系 | 漩涡 | 转场 |
+| Fixed, shapes changing on their own | The flow itself is the protagonist | Most scenes |
+| Slow push in to the surface | Immersion | Memorable detail |
+| Rotate the coordinate system | Vortex | Transition |
 
-## 声音调色板
-流体感：慢速滤波扫频的铺底（`pad` 的 cutoff 随时间变化）、颗粒 shimmer、低沉的 sub、融合时的「水滴」声（快速下滑的 `pop`）。第 2 档的混响和合唱效果会更好。
+## Sound Palette
+Fluid feel: slow-filter sweep pad (pad cutoff changing over time), grain shimmer, low sub, "water drop" on fusion (fast-falling `pop`). Tier 2 reverb and chorus effects will sound better.
 
-律动与和声（举例，不止这些）：慢 half-time 或无拍；Dorian、Lydian、四度叠置、持续低音；波浪曲线。`vox` 做流动的人声铺底，music bus 加一点 `wow`，让音高也像液体。
+Groove and harmony (examples, not exhaustive): slow half-time or beatless; Dorian, Lydian, fourth stacking, sustained drone; wave curves. `vox` makes a flowing vocal pad; add a little `wow` to the music bus so the pitch also feels liquid.
 
-## 原生手法
-- 两滴液体靠近、拉丝、融合成 logo：适合品牌出场。
-- 整个画面像液体一样流进下一镜：适合转场。
-- 液态金属表面映出下一个场景：适合揭示。
+## Native Techniques
+- Two drops approach, string out, fuse into a logo: suits brand entrance.
+- The whole picture flowing into the next shot like liquid: suits transitions.
+- The liquid metal surface reflecting the next scene: suits reveal.
 
-## 变化空间
-- 结构：一滴液体的旅程；三个形状融合成一个；从混沌流动到凝固成形。
-- 开场：一滴液体落在平面上散开；画面中央一个呼吸的融球。
-- 结尾：液体凝固成 logo，表面最后一道反光扫过。
+## Variation Space
+- Structure: one droplet's journey; three shapes fusing into one; from chaotic flow to solidifying shape.
+- Opening: one drop falling and spreading on a plane; a breathing metaball in the center.
+- Ending: liquid solidifies into the logo, one last reflection sweeping the surface.
 
-## 坑
-- 每像素计算太重，渲染极慢：先在 960×540 测时间，循环次数（raymarch 步数）要有上限。
-- 没有抗锯齿的硬边在编码后锯齿明显：用 smoothstep 做像素级抗锯齿，或 `--dpr 2`。
-- 颜色太多、太饱和，变成迷幻屏保：严格控制调色板。
+## Pitfalls
+- Per-pixel computation too heavy, rendering extremely slow: measure time at 960×540 first; raymarch steps must have an upper limit.
+- Hard edges without antialiasing show obvious jaggedness after encoding: use smoothstep for pixel-level antialiasing, or `--dpr 2`.
+- Too many, too saturated colors turning into a psychedelic screensaver: strictly control the palette.

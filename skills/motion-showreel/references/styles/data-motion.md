@@ -1,98 +1,98 @@
-# 数据动态（data-motion）
+# Data Motion (data-motion)
 
-> 数字和图表本身就是主角：柱子长出来、线条画出来、数字滚动落定，每一个变化都对应一个事实。
-> 参照（只学语法）：数据新闻的动态图（The Pudding、NYT、Bloomberg 的可视化）、Tufte 的数据墨水比、Hans Rosling 式的动态图表。不照搬具体图表。
+> Numbers and charts are the protagonists themselves: bars grow, lines are drawn, numbers roll and settle; every change corresponds to one fact.
+> References (learn the grammar only): data-journalism motion graphics (The Pudding, NYT, Bloomberg visualizations), Tufte's data-ink ratio, Hans Rosling-style animated charts. Do not copy specific charts.
 
-## 本质 / 不是什么
-- 本质：**每个视觉变化都编码一个数据**（长度、面积、位置、颜色）；去掉一切不传达信息的装饰；图表一边动一边讲。
-- 不是：装饰性的「科技感」假图表；也不是 3D 饼图。
+## Essence / What It Is Not
+- Essence: **every visual change encodes a data value** (length, area, position, color); remove all decoration that does not convey information; the chart tells the story while moving.
+- Not: decorative "tech feel" fake charts; nor 3D pie charts.
 
-## 辨识信号：每支片子挑 2–3 个
-| 信号 | 长什么样 | 适合的主题 |
+## Recognition Signals: Pick 2–3 per Piece
+| Signal | What It Looks Like | Suited Themes |
 |---|---|---|
-| 长出来的柱子 | 从 0 开始长，同步计数 | 对比、排名 |
-| 画出来的折线 | 线条随时间画出，标签跟着线头走 | 趋势、时间 |
-| 滚动计数 | 一个数字滚动到终值，落定时轻轻砸一下 | 单一成绩 |
-| 高亮一个、其余变灰 | 一个数据保持颜色，其他退成灰 | 我们 vs 其他 |
-| 刻度变化 | 拉远改变刻度，大柱子变成小点 | 指数增长、规模 |
-| 单位图 | 一个点或一个小图标代表一个单位，堆成整体 | 人数、数量感 |
-| 面积和比例 | 圆、方块的面积表示占比 | 份额、构成 |
-| 地图 | 地图上的点、热区、连线 | 地域分布 |
-| 排名赛跑 | 条形图随时间交换位置 | 历史变化 |
-| 注释标注 | 引线指向一个点，写一句结论 | 拐点、关键事件 |
+| Growing bars | Grow from 0, counting in sync | Comparison, ranking |
+| Drawn line chart | The line draws itself over time, labels follow the line end | Trend, time |
+| Rolling count | A number rolls to its final value, landing with a light thud | Single result |
+| Highlight one, gray out the rest | One datum keeps its color, others recede to gray | Us vs. others |
+| Axis rescale | Pull back and change the scale, big bars become small dots | Exponential growth, scale |
+| Unit chart | One dot or small icon represents a unit, stacked into the whole | Headcount, sense of quantity |
+| Area and proportion | Area of circles and squares shows share | Share, composition |
+| Map | Points, heat zones, connections on a map | Geographic distribution |
+| Ranking race | Bar chart swaps positions over time | Historical change |
+| Annotation callout | A leader line points to a point, a conclusion written beside it | Inflection point, key event |
 
-规则：
-- 每支挑 2–3 个，至少一个不在下面「最俗的版本」里。
-- 信号从主题里选，不按顺序全上。
-- 图表类型由数据决定：时间序列用线，对比用柱，构成用面积或单位图。信号挑的是在数据允许的范围里怎么讲。
+Rules:
+- Pick 2–3 per piece, at least one of which does not appear in the "most cliché version" below.
+- Select signals from the theme; do not use them all in order.
+- Chart type is decided by the data: line for time series, bar for comparison, area or unit chart for composition. The signal picks how to tell the story within what the data allows.
 
-## 这个风格最俗的版本
-- 画面：深色底、发光的条形图赛跑、角落里一个滚动计数器、结尾一个大数字反色。
-- 声音：越来越密的 tick 加数字落定时的 impact。
-- brief 的 style 一栏写明这支片子翻掉了哪几条，或者为什么刻意保留（比如用户要的就是经典版）。保留时，把力气花在构图、镜头、节奏或一个意外的记忆点上。
+## The Most Cliché Version of This Style
+- Visuals: dark base, glowing bar-chart race, a rolling counter in the corner, one big inverted-color number at the end.
+- Sound: denser and denser ticks plus an impact on the number landing.
+- In the brief's style field, state which clichés this piece breaks down, or why it deliberately keeps them (e.g., the user explicitly wants the classic version). When keeping them, spend the effort on composition, camera, pacing, or one unexpected memorable detail.
 
-## 适配
-- 用途：数据爆点、产品宣传里的成绩展示、年度回顾。
-- 内容：增长、对比、排名、分布、时间变化。**数据必须来自用户或可靠来源**。
+## Fit
+- Uses: data highlights, results shown in product promos, year-in-review.
+- Content: growth, comparison, ranking, distribution, change over time. **Data must come from the user or a reliable source.**
 
-## 技术路线
-Canvas 2D 或 SVG，自己写比例尺（`scale = v => lerp(r0, r1, (v - d0) / (d1 - d0))`）。曲线用 SVG path + `stroke-dashoffset` 画出来，或者 Canvas 逐点画到当前进度。数字用等宽字体。
+## Technical Approach
+Canvas 2D or SVG, write your own scale (`scale = v => lerp(r0, r1, (v - d0) / (d1 - d0))`). Curves are drawn with an SVG path + `stroke-dashoffset`, or point by point on Canvas up to the current progress. Numbers use a monospace font.
 
-## 材质与渲染
-- 去掉多余的网格线和边框；坐标轴只保留必要的刻度，颜色很淡。
-- 柱子和面积从 0 开始长；线条有起点的圆点和终点的标签。
-- 高亮一个数据，其余变灰（这是最有力的手法）。
-- 标签直接贴在数据旁边，不要图例。
+## Material and Rendering
+- Remove redundant gridlines and borders; the axis keeps only necessary ticks, in a very light color.
+- Bars and areas grow from 0; lines have a dot at the start and a label at the end.
+- Highlight one datum, gray out the rest (the most powerful technique).
+- Labels sit directly beside the data; no legend.
 
-## 配色
-下面的色值是示例，看思路，不要原样照抄。
-- 底 `#FAFAF7` / 墨 `#1A1A1A` / 灰 `#BDBAB3` / 强调 `#E4572E`
-- 底 `#0E0F12` / 白 `#EDEDED` / 灰 `#4A4D55` / 强调 `#4FD1C5`
-- 规则：颜色只有语义（高亮 / 其他、增长 / 下降），不做装饰；最多两个语义色。
-- 推导：浅底或深底都可以；颜色只有语义，最多两个语义色（高亮和其他、增长和下降），从品牌或数据含义来。橙红加灰是最常见的组合。
+## Color Palette
+The values below are examples; follow the idea, do not copy them verbatim.
+- Base `#FAFAF7` / Ink `#1A1A1A` / Gray `#BDBAB3` / Accent `#E4572E`
+- Base `#0E0F12` / White `#EDEDED` / Gray `#4A4D55` / Accent `#4FD1C5`
+- Rule: color carries semantics only (highlight / rest, growth / decline), not decoration; at most two semantic colors.
+- Derivation: light or dark base both work; color carries semantics only, at most two semantic colors (highlight and rest, growth and decline), drawn from the brand or the data meaning. Orange-red plus gray is the most common combination.
 
-## 字体
-数字用等宽或带等宽数字的字体（JetBrains Mono、IBM Plex Sans、Inter Tight 的 tnum）；标题用编辑感的无衬线或衬线体。
+## Typography
+Numbers use monospace or fonts with tabular figures (JetBrains Mono, IBM Plex Sans, Inter Tight tnum); titles use an editorial sans or serif.
 
-## 运动
-- 柱子和面积：`glide` 或弹簧 `{2.4, 0.85}`，错峰 40–80 毫秒。
-- 线条：按时间匀速画出（时间轴是线性的，匀速在这里是正确的），画到当前点时标签跟着跑。
-- 数字滚动：`outExpo` 1.5–2.5 秒，落定时轻轻砸一下。
-- 排序变化：元素平滑交换位置（弹簧），不要瞬移。
+## Motion
+- Bars and areas: `glide` or spring `{2.4, 0.85}`, staggered 40–80 ms.
+- Lines: drawn at a constant speed over time (the time axis is linear, so constant speed is correct here); the label follows as the line reaches the current point.
+- Number rolling: `outExpo` 1.5–2.5 seconds, landing with a light thud.
+- Ranking changes: elements swap positions smoothly (spring), no teleporting.
 
-## 画面怎么活
-- 以静为主：在这种风格里运动编码数据，数据落定后还在晃，会被读成数值在变。
-- 可以活的只有「当前」：线条末端一个呼吸的圆点、最新那个数据点的轻微脉冲、标签跟着线头走。
+## How the Picture Comes Alive
+- Mostly still: in this style motion encodes data; if things still sway after the data settles, it reads as if the values are changing.
+- Only the "current" state may be alive: a breathing dot at the line end, a light pulse on the latest data point, the label following the line end.
 
-## 镜头语法
-| 镜头运动 | 表达什么 | 适合哪类内容 |
+## Camera Grammar
+| Camera Movement | Expresses | Suited Content |
 |---|---|---|
-| 固定机位 | 让数据自己说话 | 大多数图表 |
-| 推近到一个数据点 | 聚焦 | 关键数字、拐点 |
-| 拉远改变刻度 | 尺度的震撼 | 指数增长、「原来这么大」 |
-| 沿时间轴平移 | 时间推进 | 长时间序列 |
+| Fixed camera | Let the data speak for itself | Most charts |
+| Push in to one data point | Focus | Key number, inflection point |
+| Pull back and rescale | Scale awe | Exponential growth, "it was this big all along" |
+| Pan along the time axis | Time advancing | Long time series |
 
-## 声音调色板
-tick（每个数据点一下，越来越密）、数字落定时的 `impact` 或 `bell`、轻柔的铺底。第 1 档合成即可。
+## Sound Palette
+Tick (one per data point, getting denser), `impact` or `bell` on number landing, gentle pad. Tier 1 synthesis suffices.
 
-律动与和声（举例，不止这些）：直拍，或者让数据本身生成节奏（数值变化的密度就是 tick 的密度）；数值上升时音阶上行、下降时下行。累加曲线（每进一组数据进一个声部）很合适。
+Groove and harmony (examples, not exhaustive): straight beat, or let the data itself generate the rhythm (the density of value changes is the density of ticks); the scale rises as values rise and falls as they fall. Cumulative curves (each data group entering one voice) suit well.
 
-## 原生手法
-- 高亮一个、其余变灰：适合「我们 vs 其他」。
-- 拉远改变刻度，原来的大柱子变成小点：适合指数增长、规模对比。
-- 一个数字滚动到终值，画面反色：适合单一成绩。
+## Native Techniques
+- Highlight one, gray out the rest: suits "us vs. others".
+- Pull back and rescale, former big bars become small dots: suits exponential growth, scale comparison.
+- One number rolls to its final value, the picture inverts color: suits a single result.
 
-## 变化空间
-- 结构：一个数字讲完一个故事；前后对比；排名赛跑。
-- 开场：一个巨大的问号或者 0；坐标轴从一个点展开。
-- 结尾：最重要的那个数字定格，下面一行来源小字。
+## Variation Space
+- Structure: one number telling one story; before/after comparison; ranking race.
+- Opening: a huge question mark or 0; the axis expands from one point.
+- Ending: the most important number freezes, with a small source line below.
 
-## 坑
-- **编造数据**：不确定的数字一律标出来让用户核对；来源写在画面上。
-- 柱子不从 0 开始、坐标轴被截断，会误导观众。必须截断时，画面上写明「纵轴未从 0 开始」。
-- 数字停留太短读不完：关键数字至少停 2.5 秒。
-- 倍数说错：「涨了 9 倍」是原来的 10 倍，「涨到原来的 9 倍」才是 9 倍。画面上的结论要能从图上的数算出来，审片时真的算一遍。
-- 示意数据没有标：用户没给真实数据、只是演示效果时，每一个出现图表的镜头都标「示意数据」；真实数据不要出现这个角标。
-- 同一组数前后对不上：缩略图里的终值和展开后的终值不一致，或者推近、展开之后计数从 0 重来。
-- 单位、币种、时间范围漏写，或者跟用户给的不一致。
-- 先出数据再出坐标轴：顺序应该是坐标系先出，数据再长出来，最后只标一件事。
+## Pitfalls
+- **Fabricating data**: flag any uncertain number for the user to verify; write the source on the picture.
+- Bars not starting from 0 or a truncated axis mislead the audience. When truncation is unavoidable, write "the vertical axis does not start at 0" on the picture.
+- A number staying too short to read: key numbers stay at least 2.5 seconds.
+- Getting multiples wrong: "rose by 9 times" means 10× the original; "rose to 9× the original" is the true 9×. Conclusions on the picture must be computable from the numbers shown; actually recalculate during review.
+- Placeholder data unlabeled: when the user gave no real data and this is just a demo of the effect, label every shot containing a chart "illustrative data"; real data must not carry this badge.
+- The same numbers not matching up: final value in the thumbnail differs from the expanded one, or counting restarts from 0 after push-in or expansion.
+- Unit, currency, or time range omitted, or inconsistent with what the user provided.
+- Data appears before the axis: the order should be coordinate system first, then data grows, then only one thing is annotated.
