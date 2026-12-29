@@ -1,0 +1,15 @@
+{
+  "name": "academy-guide",
+  "version": "0.1.0",
+  "category": "Learning / Product Guide",
+  "description": "Recommends matching Claude Academy courses, tutorials, and use cases when the user asks how to use Claude or a Claude product.",
+  "homepage": "https://github.com/anthropics/skills/tree/main/skills/academy-guide",
+  "compat": [
+    "claude-code",
+    "claude-ai",
+    "cursor",
+    "codex-cli",
+    "gemini-cli",
+    "opencode"
+  ]
+}
