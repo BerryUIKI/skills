@@ -1,0 +1,13 @@
+{
+  "name": "adobe-after-effects",
+  "version": "0.1.0",
+  "category": "Video / After Effects",
+  "description": "Edit After Effects compositions and expressions, automate ExtendScript tasks, and verify Render Queue, aerender, and Motion Graphics template handoffs.",
+  "homepage": "https://github.com/Major-AI-Skills/tree/master/skills/adobe-after-effects",
+  "compat": [
+    "claude-code",
+    "cursor",
+    "codex-cli",
+    "gemini-cli"
+  ]
+}

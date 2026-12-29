@@ -12,6 +12,7 @@ Skills/
 ├── .gitignore
 └── skills/
     ├── academy-guide/
+    ├── adobe-after-effects/
     ├── adobe-photoshop/
     ├── algorithmic-art/
     ├── beautiful-article/
@@ -61,6 +62,7 @@ its root, so any agent that scans a skills directory can pick it up directly.
 | Skill | What it does | Source |
 |---|---|---|
 | `academy-guide` | Recommends matching Claude Academy courses, tutorials, and use cases when the user asks how to use Claude or a Claude product. | `anthropics/skills` |
+| `adobe-after-effects` | Edit After Effects compositions and expressions, automate ExtendScript tasks, and verify Render Queue, aerender, and Motion Graphics template handoffs. | `Major-AI-Skills` |
 | `adobe-photoshop` | Automate Photoshop with UXP or ExtendScript, Actions and Batch/Image Processor, Smart Object pipelines, and color-managed exports. | `Major-AI-Skills` |
 | `algorithmic-art` | Create generative and algorithmic art with p5.js: seeded randomness, flow fields, particle systems, and interactive parameter exploration. | `anthropics/skills` |
 | `beautiful-article` | Turn source material (URL, PDF, DOCX, Markdown, text, screenshots) into a beautifully designed, offline-friendly single-file HTML article. | `garden-skills` |
