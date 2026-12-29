@@ -1,0 +1,13 @@
+{
+  "name": "substance-painter",
+  "version": "0.1.0",
+  "category": "3D / Substance Painter",
+  "description": "Automate Substance 3D Painter texturing with the Python API, bake mesh maps safely, pack PBR exports for Unreal/Unity, and debug UDIM and color-space failures.",
+  "homepage": "https://github.com/Major-AI-Skills/tree/master/skills/substance-painter",
+  "compat": [
+    "claude-code",
+    "cursor",
+    "codex-cli",
+    "gemini-cli"
+  ]
+}

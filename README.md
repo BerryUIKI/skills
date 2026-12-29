@@ -42,6 +42,7 @@ Skills/
     ├── slack-gif-creator/
     ├── solidworks/
     ├── sound-studio/
+    ├── substance-painter/
     ├── theme-factory/
     ├── web-artifacts-builder/
     ├── web-design-engineer/
@@ -88,6 +89,7 @@ its root, so any agent that scans a skills directory can pick it up directly.
 | `slack-gif-creator` | Create animated GIFs optimized for Slack with constraints, validation tools, and animation concepts. | `anthropics/skills` |
 | `solidworks` | Troubleshoot SOLIDWORKS parts, assemblies, and drawings, or automate configuration-specific exports, custom properties, and mass reports with VBA or Windows COM. | `Major-AI-Skills` |
 | `sound-studio` | Synthesize, source, mix and deliver audio: UI sounds, transitions, stingers, loops, short music beds; loudness targets for podcast/streaming. | `garden-skills` |
+| `substance-painter` | Automate Substance 3D Painter texturing with the Python API, bake mesh maps safely, pack PBR exports for Unreal/Unity, and debug UDIM and color-space failures. | `Major-AI-Skills` |
 | `theme-factory` | Style artifacts with one of 10 preset themes (colors, fonts) or generate a new theme on the fly for slides, docs, reports, and HTML pages. | `anthropics/skills` |
 | `web-artifacts-builder` | Build elaborate multi-component claude.ai HTML artifacts with React, Tailwind CSS, and shadcn/ui: state, routing, and component workflows. | `anthropics/skills` |
 | `web-design-engineer` | Build or redesign polished browser-rendered artifacts with HTML/CSS/JS/React: pages, dashboards, prototypes, slide decks, animations, mockups, data visualizations. | `garden-skills` |
