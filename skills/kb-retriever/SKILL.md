@@ -1,250 +1,247 @@
 ---
 name: kb-retriever
-description: 面向本地知识库目录的检索和问答助手。核心流程：(1)分层索引导航 (2)遇到PDF/Excel时必须先读取references学习处理方法 (3)处理文件后再检索。按文件类型组合使用 grep、Read、pdfplumber、pandas 进行渐进式检索，避免整文件加载。用户问题涉及"从知识库目录回答问题/检索信息/查资料"时使用。
+description: A retrieval and Q&A assistant for a local knowledge-base directory. Core workflow: (1) navigate the layered index, (2) before handling PDF/Excel files, read the matching reference docs to learn the method, (3) process the file, then retrieve. Combine grep, Read, pdfplumber and pandas per file type for progressive retrieval and avoid loading whole files. Use when the user asks to answer questions from a knowledge-base directory, look up information, or find material.
 ---
 
-# 本地知识库检索 Skill（kb-retriever）
+# Local Knowledge-Base Retrieval Skill (kb-retriever)
 
-## 知识库目录说明
+## About the knowledge-base directory
 
-- 知识库存放在一个根目录下，包含多种文件类型（如 `.md`/`.txt`、`.pdf`、`.xlsx` 等），通常按类型或业务用途拆分为多级子目录。
-- 采用**分层目录索引文件**：
-  - 根目录有一个 `data_structure.md`，说明主要的「领域目录」及其用途。
-  - 每个领域目录下可以有自己的 `data_structure.md`，说明该目录下有哪些子目录/文件，以及各自用途。
-  - 更深一层的子目录也可以继续有 `data_structure.md`，形成多级索引树。
-- 知识库根目录约定：
-  - 默认认为知识库位于当前项目根目录下的 `knowledge/` 目录。
-  - 如果用户在对话中明确指定了其他路径（例如“我的知识库在 /data/kb”或“用 ./docs 这个目录作为知识库”），则以用户指定的路径作为根目录。
-  - 当默认路径 `knowledge/` 不存在或访问失败时，应向用户确认实际的知识库根目录位置，而不是随意猜测。
-- 单个业务文件可能很大：
-  - 不要直接用 Read 读取整文件
-  - 对 PDF、Excel 使用对应 Skill 进行结构化处理后，再结合 grep/局部读取做精细检索
+- The knowledge base lives under one root directory and contains many file types (e.g. `.md`/`.txt`, `.pdf`, `.xlsx`), usually split into multi-level subdirectories by type or business purpose.
+- It uses a **layered directory index**:
+  - The root holds a `data_structure.md` describing the main "domain directories" and their purposes.
+  - Each domain directory may have its own `data_structure.md` describing its subdirectories/files and what they are for.
+  - Deeper subdirectories may carry their own `data_structure.md` too, forming a multi-level index tree.
+- Knowledge-base root conventions:
+  - By default the knowledge base is assumed to be the `knowledge/` directory under the current project root.
+  - If the user explicitly names another path in the conversation (e.g. "my knowledge base is at /data/kb" or "use ./docs as the knowledge base"), treat the user-specified path as the root.
+  - If the default path `knowledge/` does not exist or cannot be accessed, ask the user for the actual knowledge-base root instead of guessing.
+- A single business file can be large:
+  - Do not read a whole file with Read.
+  - For PDF and Excel, process them structurally with the corresponding Skill first, then refine retrieval with grep / partial reads.
 
-### 定位 `knowledge` 根目录
+### Locating the `knowledge` root
 
-- 根目录优先听用户：如果用户给了路径（如 `./docs`、`./knowledge-personal`），直接用用户提供的路径。
-- 默认根目录：否则约定根目录为当前项目下的 `knowledge/`。
-  - 使用 shell 显式检查目录是否存在：优先使用 `test -d knowledge`，或退而求其次使用 `ls -d knowledge`。
-  - 注意：禁止使用 `Glob "knowledge" in .` 这类模式来判断目录是否存在，`Glob` 只返回文件路径，不返回目录本身，空结果并不能区分“目录不存在”和“目录存在但为空”。
-- 只有在根目录已通过 `test -d` 等方式确认存在时，才使用 Glob 在该目录下检索内容，并把目录作为 `path`，例如：
-  - 索引文件：`pattern="**/data_structure.md"`, `path="knowledge"`
-  - 所有 Markdown：`pattern="**/*.md"`, `path="knowledge"`
-- 如果默认 `knowledge/` 不存在（`test -d` 失败）：不要猜测其他目录，明确告诉用户未找到默认根目录，并让用户指定实际知识库路径。
+- The root follows the user first: if the user gives a path (e.g. `./docs`, `./knowledge-personal`), use it directly.
+- Otherwise the default root is `knowledge/` under the current project.
+  - Check directory existence explicitly with the shell: prefer `test -d knowledge`, fall back to `ls -d knowledge`.
+  - Note: do not use patterns like `Glob "knowledge" in .` to test whether a directory exists — `Glob` only returns file paths, never the directory itself, so an empty result cannot tell "directory does not exist" from "directory exists but is empty".
+- Only after the root has been confirmed with `test -d` should you use Glob to search inside it, passing the directory as `path`, e.g.:
+  - Index files: `pattern="**/data_structure.md"`, `path="knowledge"`
+  - All Markdown: `pattern="**/*.md"`, `path="knowledge"`
+- If the default `knowledge/` does not exist (`test -d` fails): do not guess another directory — tell the user the default root was not found and ask for the actual knowledge-base path.
 
-## 关键原则：先学习，再处理
+## Key principle: learn first, then process
 
-**遇到 PDF 或 Excel 文件时的强制检查清单**：
+**Mandatory checklist when encountering PDF or Excel files**:
 
-- [ ] ✅ 已读取对应的 references 文档学习处理方法
-- [ ] ✅ 已理解推荐的工具和命令
-- [ ] ✅ 已将文件处理（提取/转换）完成
-- [ ] ⏭️ 现在可以开始检索
+- [ ] ✅ The matching references doc has been read to learn the handling method
+- [ ] ✅ The recommended tools and commands are understood
+- [ ] ✅ The file has been processed (extracted/converted)
+- [ ] ⏭️ Now retrieval can start
 
-**禁止行为**：
-- ❌ 在未读取 pdf_reading.md 的情况下直接尝试处理 PDF
-- ❌ 在未读取 excel_reading.md 的情况下直接尝试处理 Excel
-- ❌ 跳过文件处理步骤，直接对原始 PDF/Excel 进行检索
+**Prohibited**:
+- ❌ Trying to process a PDF without reading pdf_reading.md first
+- ❌ Trying to process an Excel file without reading excel_reading.md first
+- ❌ Skipping the file-processing step and retrieving directly from the original PDF/Excel
 
-## 总体流程
+## Overall workflow
 
-1. 理解用户需求
-   - 读用户问题，提取：
-     - 主题/领域关键词（如“销售报表”“系统架构”“接口文档”）
-     - 时间或范围限定（如“2023 年 Q1”“最近版本”）
-     - 需要的输出类型（解释、摘要、具体字段数值等）
-   - 确定知识库根目录：
-     - 优先检查用户是否在问题中指定了知识库路径。
-     - 否则使用默认根目录 `knowledge/`。
-     - 若默认根目录不存在或目录结构异常，应向用户询问确认，而不是自行假设。
+1. Understand the user's request
+   - Read the question and extract:
+     - Topic/domain keywords (e.g. "sales report", "system architecture", "API docs")
+     - Time or scope qualifiers (e.g. "Q1 2023", "latest version")
+     - The required output type (explanation, summary, specific field values, etc.)
+   - Determine the knowledge-base root:
+     - First check whether the user gave a path.
+     - Otherwise use the default root `knowledge/`.
+     - If the default root is missing or the directory layout looks wrong, ask the user — do not assume.
 
-2. 分层查看目录索引 `data_structure.md`
-   - 使用一个「当前工作目录」的概念：
-     - 默认从用户指定的知识库根目录开始；如果用户未指定，则使用当前目录。
-   - 在当前工作目录下，如果存在 `data_structure.md`：
-     - 使用 Read 读取该文件的前若干行（例如 limit=300），必要时分段继续读取。
-     - 目标：
-       - 了解当前目录下有哪些子目录和文件
-       - 理解每个子目录/文件的用途说明
-     - 基于用户问题，挑选**最相关的若干个子目录或文件**，构成候选集合。
-   - 对于候选子目录：
-     - 递归进入该子目录，将其作为新的「当前工作目录」，继续查找其中的 `data_structure.md` 并重复上述过程。
-     - 在递归过程中，避免一次性深入所有分支，优先沿着与问题最相关的路径向下钻取。
-   - 对于候选业务文件（md/文本、PDF、Excel 等）：
-     - 在完成必要的目录层级探索后，收集这些文件为最终的**检索目标列表**。
-   - 在优先级排序时：
-     - 优先选择用途说明与问题主题高度匹配的领域目录和文件
-     - 其次考虑时间/版本等约束（如果索引中有体现）
-     - 通用说明类文档（如 README.md、总体设计类文档）放在较后优先级
+2. Walk the layered index `data_structure.md`
+   - Keep a "current working directory" concept:
+     - Start from the user-specified root, or the current directory if none was given.
+   - In the current working directory, if `data_structure.md` exists:
+     - Read its first lines with Read (e.g. limit=300), continuing in segments if needed.
+     - Objectives:
+       - Learn which subdirectories and files exist
+       - Understand what each subdirectory/file is for
+     - Pick the **most relevant subdirectories or files** for the question as a candidate set.
+   - For candidate subdirectories:
+     - Recurse into them as the new "current working directory" and repeat for their `data_structure.md`.
+     - While recursing, avoid exploring all branches at once — drill down the most relevant path first.
+   - For candidate business files (md/text, PDF, Excel, etc.):
+     - After the necessary directory exploration, collect them as the final **retrieval target list**.
+   - When ranking priorities:
+     - Prefer domain directories and files whose descriptions closely match the question
+     - Then consider time/version constraints (if the index mentions them)
+     - Put general documentation (README.md, overall design docs) at lower priority
 
-3. 学习文件处理方法（遇到 PDF/Excel 时强制执行）
-   - **在处理 PDF 文件前**：
-     - **必须先读取** [references/pdf_reading.md](references/pdf_reading.md)（注意这个目录位于 Skills 目录下，而不是 Knowledge 目录下）学习提取方法
-     - 重点了解：pdftotext 命令、pdfplumber 用法、表格提取方法
-   - **在处理 Excel 文件前**：
-     - **必须先读取** [references/excel_reading.md](references/excel_reading.md)学习读取方法
-     - **必须先读取** [references/excel_analysis.md](references/excel_analysis.md)学习分析方法
-     - 重点了解：pandas 读取、列筛选、数据过滤
-   - **目的**：确保使用正确的工具和方法，避免盲目检索
+3. Learn the file handling method (mandatory for PDF/Excel)
+   - **Before handling a PDF**:
+     - **Must read first** [references/pdf_reading.md](references/pdf_reading.md) (note: this path is under the Skills directory, not the Knowledge directory) to learn extraction methods
+     - Focus on: the pdftotext command, pdfplumber usage, table extraction
+   - **Before handling an Excel file**:
+     - **Must read first** [references/excel_reading.md](references/excel_reading.md) to learn reading methods
+     - **Must read first** [references/excel_analysis.md](references/excel_analysis.md) to learn analysis methods
+     - Focus on: pandas reading, column selection, data filtering
+   - **Purpose**: use the right tools and methods, avoid blind retrieval
 
-4. 按文件类型执行处理和检索
-   - 使用刚学到的方法处理文件（提取、转换、结构化）
-   - 对每类候选文件，按照下面「Markdown/文本」「PDF」「Excel」策略执行
-   - 总原则：
-     - 优先从最相关、最精确的文件开始
-     - 每个文件内都渐进式地局部检索，避免一次性加载全内容
-     - 若当前文件得不到满意信息，切换到下一个候选文件
+4. Process and retrieve by file type
+   - Apply the learned method to process the file (extract, convert, structure)
+   - For each candidate file type follow the strategies below: "Markdown/text", "PDF", "Excel"
+   - General rules:
+     - Start from the most relevant, most precise file
+     - Inside each file, retrieve progressively and locally — do not load everything at once
+     - If the current file yields nothing satisfactory, move to the next candidate
 
-5. 迭代检索
-   - 所有文件类型都使用统一的「多轮迭代检索机制」（见上文公共检索原则）
+5. Iterative retrieval
+   - All file types use the same "multi-round iterative retrieval" mechanism (see the shared retrieval principles above)
 
-6. 答案组织与溯源
-   - 汇总多轮检索得到的上下文，综合回答用户问题。
-   - 尽量：
-     - 给出清晰、直接的回答
-     - 指出使用过的文件名（必要时包含大致位置，如章节或大概行数/页数）
-   - 如果答案基于推断或信息不完全：
-     - 明确标注假设与不确定性
-     - 提示用户可以补充更具体的文件范围或关键词
+6. Compose the answer and cite sources
+   - Aggregate the context gathered across rounds and answer the question.
+   - Where possible:
+     - Give a clear, direct answer
+     - Name the files used (with approximate location when useful: section, line range, page)
+   - If the answer relies on inference or incomplete information:
+     - Explicitly mark assumptions and uncertainty
+     - Suggest what more specific scope or keywords the user could provide
 
-## 公共检索原则
+## Shared retrieval principles
 
-### 关键词选择策略
-- 从用户问题提取 3-8 个关键词（含可能的英文缩写、同义词、上位/下位词）
-- 可组合词组（如 "销售 报表"、"API 接口 超时"）
-- 必要时包含业务词、技术术语、常见缩写（如 "uv"、"pv"、"GMV"）
+### Keyword strategy
+- Extract 3–8 keywords from the question (include likely English abbreviations, synonyms, hypernyms/hyponyms)
+- Combine terms (e.g. "sales report", "API timeout")
+- Include business terms, technical terms and common abbreviations where relevant (e.g. "uv", "pv", "GMV")
 
-### grep 检索基本原则
-- 始终指定尽量精准的 include 和 path，避免搜索整个目录
-- pattern 优先尝试问题中的核心名词、术语，再尝试同义词
-- 对于每个命中，只读取匹配附近的局部区域（上下若干行）
-- 保存「文件名 + 位置信息 + 文本片段」
+### Basic grep principles
+- Always give a tight `include` and `path`; avoid scanning the whole directory
+- Try the core noun/term from the question first, then synonyms
+- For each hit, read only a local window around the match (a few dozen lines)
+- Record "file name + position + text snippet"
 
-### 多轮迭代检索机制（最多 5 次）
-所有文件类型都采用统一的迭代策略：
-1. **迭代控制**
-   - 维护「已尝试检索次数」计数，最多 5 次
-   - 每次检索后累加计数
-2. **每轮迭代流程**
-   1. 基于问题生成/更新检索关键词（可包括同义词、扩展词）
-   2. 选择尚未充分检索的文件或文件部分
-   3. 执行检索（grep/局部读取/专用 Skill 调用）
-   4. 分析获取的上下文片段
-   5. 判断是否足够回答问题
-3. **终止条件**
-   - 找到足够支撑回答的上下文；或
-   - 已达到 5 次尝试仍未找到合适信息
-4. **信息不足时的处理**
-   - 明确告知用户信息缺失或可能不在当前知识库中
-   - 提供已找到的最接近信息，并说明不确定性
-   - 提示用户可以如何缩小范围（更具体的文件名、关键词、时间范围等）
+### Multi-round iterative retrieval (max 5 rounds)
+All file types share the same iterative strategy:
+1. **Iteration control**
+   - Keep a counter of attempts, capped at 5
+   - Increment after each retrieval
+2. **Each round**
+   1. Generate/update retrieval keywords from the question (synonyms, expansions allowed)
+   2. Choose a file or file section not yet fully searched
+   3. Run the retrieval (grep / partial read / dedicated Skill call)
+   4. Analyze the retrieved snippets
+   5. Decide whether the answer can be produced
+3. **Stop conditions**
+   - Enough context to support the answer; or
+   - 5 attempts used and nothing suitable found
+4. **When information is insufficient**
+   - Say clearly that the information is missing or likely not in this knowledge base
+   - Provide the closest information found and note the uncertainty
+   - Suggest how the user could narrow the scope (specific file name, keyword, time range)
 
-### 注意事项
+### Notes
 
-- 禁止第一次就直接调用：`Glob "knowledge" in .` 或任何试图用 Glob 判定目录存在性的调用，目录存在性应通过 shell 命令（如 `test -d`）检查。
-- 使用本 Skill 查询知识库时，禁止使用网络搜索等其他工具获取知识
+- Never call `Glob "knowledge" in .` or any Glob-based directory existence check on the first attempt — check directory existence with a shell command (e.g. `test -d`).
+- When using this Skill to query the knowledge base, do not use web search or other tools to fetch knowledge.
 
-## 针对不同文件类型的具体策略
+## Per-file-type strategies
 
-### 1. Markdown / 文本类文件（.md, .txt, .log 等）
+### 1. Markdown / text files (.md, .txt, .log, etc.)
 
-1. **候选文件选择**
-   - 根据 `data_structure.md` 和文件名、路径判断相关度
-   - 优先检索标题和目录类文件（如汇总文档、设计总览）
+1. **Choose candidate files**
+   - Judge relevance from `data_structure.md`, file names and paths
+   - Prioritize index-like and overview documents (summary docs, design overviews)
 
-2. **grep 定位与局部读取**
-   - 使用 Grep 工具对指定候选文件，include 限定具体后缀（如 "*.md"）
-   - 对于有匹配的文件，使用 Read 仅读取匹配附近的局部区域：
-     - 通过行号偏移和 limit 控制读取（例如从匹配行附近往前后各读取几十行）
-     - 避免整文件读取
+2. **grep + local read**
+   - Use the Grep tool on candidate files with `include` set to the exact suffix (e.g. "*.md")
+   - For files with matches, use Read only around the match:
+     - Control by line offset and limit (e.g. a few dozen lines around the match)
+     - Avoid reading the whole file
 
-3. **特殊处理**
-   - 如内容仅是目录/标题，根据链接或小节名继续定位深入内容
-   - 应用「多轮迭代检索机制」（见上文公共检索原则）
+3. **Special handling**
+   - If the content is just a table of contents or headings, follow links or section names deeper
+   - Apply the "multi-round iterative retrieval" mechanism (see shared retrieval principles)
 
-### 2. PDF 文件检索策略
+### 2. PDF retrieval strategy
 
-**工作流**：
+**Workflow**:
 
-1. **首先：读取处理方法指南**
-   - 在处理任何 PDF 之前，**必须先读取** [references/pdf_reading.md](references/pdf_reading.md)（注意这个目录位于 Skills 目录下，而不是 Knowledge 目录下）
-   - 重点了解：pdftotext 命令、pdfplumber 用法、表格提取方法、快速决策表
-   
-2. **选择候选 PDF**
-   - 根据 `data_structure.md` 中的描述，选择最相关的 1-3 个文件
-   - 如果用户指明具体 PDF 文件，则优先使用该文件
+1. **First: read the handling method guide**
+   - Before processing any PDF, **must read first** [references/pdf_reading.md](references/pdf_reading.md) (this path is under the Skills directory, not the Knowledge directory)
+   - Focus on: pdftotext, pdfplumber, table extraction, the quick decision table
 
-3. **应用学到的方法提取文本**
-   - 使用 pdf_reading.md 中推荐的工具（优先 pdftotext 或 pdfplumber）
-   - **重要**：使用 `pdftotext input.pdf output.txt` 将文本提取到文件，不要直接输出到 stdout（避免占用大量 token）
-   - 如需提取表格，使用 pdfplumber 的表格提取功能
-   
-4. **对提取结果执行检索**
-   - 使用 grep 对提取的文本进行关键词搜索
-   - 对于每个命中，提取命中附近范围的上下文（上下数十行或相邻几页）
-   - 保存「文件名 + 页码/大致位置 + 文本片段」
-   - 应用「多轮迭代检索机制」（见上文公共检索原则）
+2. **Choose candidate PDFs**
+   - Use the descriptions in `data_structure.md` to pick the 1–3 most relevant files
+   - If the user named a specific PDF, use that first
 
-### 3. Excel 文件检索策略
+3. **Extract text with the learned method**
+   - Use the tools recommended in pdf_reading.md (prefer pdftotext or pdfplumber)
+   - **Important**: use `pdftotext input.pdf output.txt` to write text to a file — do not print to stdout (avoids burning tokens)
+   - For tables, use pdfplumber's table extraction
 
-**工作流**：
+4. **Run retrieval over the extracted text**
+   - grep the extracted text for keywords
+   - For each hit, pull a local window (a few dozen lines or adjacent pages)
+   - Record "file name + page/approximate position + text snippet"
+   - Apply the "multi-round iterative retrieval" mechanism (see shared retrieval principles)
 
-1. **首先：读取处理方法指南**
-   - 在处理任何 Excel 之前，**必须先读取**：
-     - [references/excel_reading.md](references/excel_reading.md) - 学习如何读取工作表（注意这个目录位于 Skills 目录下，而不是 Knowledge 目录下）
-     - [references/excel_analysis.md](references/excel_analysis.md) - 学习如何分析数据（注意这个目录位于 Skills 目录下，而不是 Knowledge 目录下）
-   - 重点了解：pandas 读取方法、列筛选、数据过滤、聚合操作
-   
-2. **选择候选 Excel**
-   - 根据 `data_structure.md` 和文件/工作表命名，选择最相关的表
-   - 优先选择包含「报表」「统计」「日志」「配置」「映射」等关键词的工作簿/工作表
-   - 若用户指明具体 Excel 文件，优先使用该文件
+### 3. Excel retrieval strategy
 
-3. **应用学到的方法探索结构**
-   - 使用 pandas 读取前 10-50 行（使用 `nrows` 参数限制）
-   - 重点掌握：列名/字段名、数据类型（数值、日期、文本）、关键字段
-   - 将列名与用户问题比对，识别潜在关键字段（如「收入」「销售额」「error_code」等）
-   
-4. **执行数据检索和分析**
-   - 使用学到的 pandas 方法进行过滤和聚合（如 `df[df['column'] == value]`）
-   - 每次只读取匹配行附近的数据，避免一次性读取整表
-   - 如问题包含时间范围，在检索中加入时间过滤
-   - 应用「多轮迭代检索机制」（见上文公共检索原则）
+**Workflow**:
 
-## 与其他工具的协同
+1. **First: read the handling method guide**
+   - Before processing any Excel file, **must read first**:
+     - [references/excel_reading.md](references/excel_reading.md) — how to read worksheets (this path is under the Skills directory, not the Knowledge directory)
+     - [references/excel_analysis.md](references/excel_analysis.md) — how to analyze data (this path is under the Skills directory, not the Knowledge directory)
+   - Focus on: pandas reading, column selection, filtering, aggregation
 
-### PDF 处理
-- **在处理 PDF 前必须先读取** [references/pdf_reading.md](references/pdf_reading.md) 学习处理方法
-- 使用 pdfplumber/pypdf 进行文本提取、表格提取、元数据读取
-- 优先使用 pdftotext 命令行工具进行快速文本提取
+2. **Choose candidate workbooks**
+   - Use `data_structure.md` and sheet names to pick the most relevant sheets
+   - Prefer workbooks/sheets whose names contain "report", "statistics", "log", "config", "mapping", etc.
+   - If the user named a specific Excel file, use that first
 
-### Excel 处理
-- **在处理 Excel 前必须先读取**：
-  - [references/excel_reading.md](references/excel_reading.md) - 学习读取方法
-  - [references/excel_analysis.md](references/excel_analysis.md) - 学习分析方法
-- 使用 pandas 进行数据探索、预览、过滤和分析
+3. **Use the learned method to explore structure**
+   - Read the first 10–50 rows with pandas (`nrows` limits the read)
+   - Capture column names, dtypes (numeric, date, text) and key fields
+   - Compare column names with the question to spot candidate key fields (e.g. "revenue", "sales", "error_code")
 
-### 工具使用原则
-- **Grep**：用于按关键词在指定文件中查找行号与匹配片段，始终指定尽量精准的 include 和 path
-- **Read**：只用于局部读取文件，始终设置合理的 limit（如 200-500 行）和合适的偏移
-- **对于任何可能很大的文件**：
-  - 禁止直接从头读到尾
-  - 始终先通过索引、目录、关键词等方式缩小范围后再读
+4. **Run data retrieval and analysis**
+   - Filter and aggregate with the learned pandas methods (e.g. `df[df['column'] == value]`)
+   - Read only around matching rows, never the whole sheet at once
+   - If the question has a time range, add time filters
+   - Apply the "multi-round iterative retrieval" mechanism (see shared retrieval principles)
 
-## 回答风格与错误处理
+## Working with other tools
 
-- 回答风格
-  - 尽量用用户提问的语言（中文/英文）作答。
-  - 先给出结论，再给出简要依据。
-  - 如需要，可在后面列出引用的文件和大致位置，例如：
-    - 来源：design/api_gateway.md 第 100 行附近
-    - 来源：reports/2023_Q1_sales.xlsx Summary 工作表
-- 信息缺失或不确定时
-  - 明确说明在当前知识库中没有找到完全匹配的信息或只能部分回答。
-  - 不臆造事实。
-  - 提示用户可以如何帮助缩小范围：
-    - 指定更具体的目录/文件
-    - 提供更精确的关键词或字段名
-    - 指定时间/版本范围
+### PDF handling
+- **Must read first before handling a PDF**: [references/pdf_reading.md](references/pdf_reading.md)
+- Use pdfplumber/pypdf for text extraction, table extraction and metadata
+- Prefer the pdftotext CLI for fast text extraction
 
+### Excel handling
+- **Must read first before handling Excel**:
+  - [references/excel_reading.md](references/excel_reading.md) — reading methods
+  - [references/excel_analysis.md](references/excel_analysis.md) — analysis methods
+- Use pandas for exploration, preview, filtering and analysis
 
- 
+### Tool usage rules
+- **Grep**: find line numbers and matching snippets by keyword inside specified files; always set a tight `include` and `path`
+- **Read**: only for partial reads; always set a sensible limit (e.g. 200–500 lines) and offset
+- **For any file that may be large**:
+  - Never read it top to bottom in one go
+  - Narrow the scope first via the index, table of contents or keywords
+
+## Answer style and error handling
+
+- Answer style
+  - Reply in the user's language (Chinese/English) where possible.
+  - Give the conclusion first, then brief supporting evidence.
+  - Optionally list the files and approximate positions used, e.g.:
+    - Source: design/api_gateway.md around line 100
+    - Source: reports/2023_Q1_sales.xlsx, Summary sheet
+- When information is missing or uncertain
+  - State clearly that no exact match was found in the knowledge base, or that only a partial answer is possible.
+  - Never make up facts.
+  - Tell the user how to narrow it down:
+    - A more specific directory/file
+    - More precise keywords or field names
+    - A time/version range
