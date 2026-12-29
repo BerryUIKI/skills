@@ -14,6 +14,7 @@ Skills/
     ├── academy-guide/
     ├── algorithmic-art/
     ├── beautiful-article/
+    ├── blender/
     ├── brand-guidelines/
     ├── canvas-design/
     ├── claude-api/
@@ -50,6 +51,7 @@ its root, so any agent that scans a skills directory can pick it up directly.
 | `academy-guide` | Recommends matching Claude Academy courses, tutorials, and use cases when the user asks how to use Claude or a Claude product. | `anthropics/skills` |
 | `algorithmic-art` | Create generative and algorithmic art with p5.js: seeded randomness, flow fields, particle systems, and interactive parameter exploration. | `anthropics/skills` |
 | `beautiful-article` | Turn source material (URL, PDF, DOCX, Markdown, text, screenshots) into a beautifully designed, offline-friendly single-file HTML article. | `garden-skills` |
+| `blender` | Build or repair Blender scenes and Geometry Nodes, automate renders with bpy and the Blender CLI, and validate glTF, FBX, USD, or Alembic exports. | `Major-AI-Skills` |
 | `brand-guidelines` | Apply Anthropic's official brand colors and typography to artifacts that need Anthropic's look and feel. | `anthropics/skills` |
 | `canvas-design` | Create original posters, static art, and visual designs as PNG or PDF documents using design philosophy. | `anthropics/skills` |
 | `claude-api` | Reference for the Claude API and Anthropic SDKs: model ids, pricing, parameters, streaming, tool use, MCP, agents, caching, token counting, and migration. | `anthropics/skills` |

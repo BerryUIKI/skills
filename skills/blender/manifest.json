@@ -1,0 +1,13 @@
+{
+  "name": "blender",
+  "version": "0.1.0",
+  "category": "3D / Blender",
+  "description": "Build or repair Blender scenes and Geometry Nodes, automate renders with bpy and the Blender CLI, and validate glTF, FBX, USD, or Alembic exports.",
+  "homepage": "https://github.com/Major-AI-Skills/tree/master/skills/blender",
+  "compat": [
+    "claude-code",
+    "cursor",
+    "codex-cli",
+    "gemini-cli"
+  ]
+}
