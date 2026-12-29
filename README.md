@@ -29,6 +29,7 @@ Skills/
     ├── pdf/
     ├── pptx/
     ├── skill-creator/
+    ├── slack-gif-creator/
     ├── sound-studio/
     ├── web-design-engineer/
     └── web-video-presentation/
@@ -59,6 +60,7 @@ its root, so any agent that scans a skills directory can pick it up directly.
 | `pdf` | Work with PDF files: extract text and tables, merge or split, rotate, watermark, fill forms, encrypt, extract images, and OCR scanned PDFs. | `anthropics/skills` |
 | `pptx` | Create, read, and edit PowerPoint presentations (.pptx/.potx): slide decks, templates, layouts, speaker notes, and comments. | `anthropics/skills` |
 | `skill-creator` | Create new skills, modify and improve existing ones, run evals, benchmark performance, and optimize skill descriptions for better triggering. | `anthropics/skills` |
+| `slack-gif-creator` | Create animated GIFs optimized for Slack with constraints, validation tools, and animation concepts. | `anthropics/skills` |
 | `sound-studio` | Synthesize, source, mix and deliver audio: UI sounds, transitions, stingers, loops, short music beds; loudness targets for podcast/streaming. | `garden-skills` |
 | `web-design-engineer` | Build or redesign polished browser-rendered artifacts with HTML/CSS/JS/React: pages, dashboards, prototypes, slide decks, animations, mockups, data visualizations. | `garden-skills` |
 | `web-video-presentation` | Turn an article or script into a click-driven 16:9 "video-like" web presentation, with optional voice-over audio. | `garden-skills` |

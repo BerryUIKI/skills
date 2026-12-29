@@ -1,0 +1,15 @@
+{
+  "name": "slack-gif-creator",
+  "version": "0.1.0",
+  "category": "Media / Animation",
+  "description": "Create animated GIFs optimized for Slack with constraints, validation tools, and animation concepts.",
+  "homepage": "https://github.com/anthropics/skills/tree/main/skills/slack-gif-creator",
+  "compat": [
+    "claude-code",
+    "claude-ai",
+    "cursor",
+    "codex-cli",
+    "gemini-cli",
+    "opencode"
+  ]
+}
