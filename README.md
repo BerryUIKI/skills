@@ -57,7 +57,8 @@ loaded on demand by `SKILL.md`.
    if the skill ships tooling or needs a version.
 3. Keep `SKILL.md` short and put the long reference material in `references/`.
 4. Add a `README.md` for humans.
-5. One commit per skill addition; commit messages in English.
+5. Run `npm run validate` (checks every folder under `skills/`), then commit — one skill
+   per commit; commit messages in English.
 
 ## Conventions
 
