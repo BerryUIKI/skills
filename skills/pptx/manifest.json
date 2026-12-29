@@ -1,0 +1,15 @@
+{
+  "name": "pptx",
+  "version": "0.1.0",
+  "category": "Documents / PowerPoint",
+  "description": "Create, read, and edit PowerPoint presentations (.pptx/.potx): slide decks, templates, layouts, speaker notes, and comments.",
+  "homepage": "https://github.com/anthropics/skills/tree/main/skills/pptx",
+  "compat": [
+    "claude-code",
+    "claude-ai",
+    "cursor",
+    "codex-cli",
+    "gemini-cli",
+    "opencode"
+  ]
+}

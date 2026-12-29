@@ -27,6 +27,7 @@ Skills/
     ├── mcp-builder/
     ├── motion-showreel/
     ├── pdf/
+    ├── pptx/
     ├── skill-creator/
     ├── sound-studio/
     ├── web-design-engineer/
@@ -56,6 +57,7 @@ its root, so any agent that scans a skills directory can pick it up directly.
 | `mcp-builder` | Build high-quality MCP (Model Context Protocol) servers in Python (FastMCP) or Node/TypeScript (MCP SDK) that expose external APIs as well-designed tools. | `anthropics/skills` |
 | `motion-showreel` | Code-rendered motion graphics and text/UI animation videos (MP4 + editable source), up to 20 minutes. | `garden-skills` |
 | `pdf` | Work with PDF files: extract text and tables, merge or split, rotate, watermark, fill forms, encrypt, extract images, and OCR scanned PDFs. | `anthropics/skills` |
+| `pptx` | Create, read, and edit PowerPoint presentations (.pptx/.potx): slide decks, templates, layouts, speaker notes, and comments. | `anthropics/skills` |
 | `skill-creator` | Create new skills, modify and improve existing ones, run evals, benchmark performance, and optimize skill descriptions for better triggering. | `anthropics/skills` |
 | `sound-studio` | Synthesize, source, mix and deliver audio: UI sounds, transitions, stingers, loops, short music beds; loudness targets for podcast/streaming. | `garden-skills` |
 | `web-design-engineer` | Build or redesign polished browser-rendered artifacts with HTML/CSS/JS/React: pages, dashboards, prototypes, slide decks, animations, mockups, data visualizations. | `garden-skills` |
