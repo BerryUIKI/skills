@@ -1,0 +1,15 @@
+{
+  "name": "frontend-design",
+  "version": "0.1.0",
+  "category": "Design / Frontend",
+  "description": "Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one: aesthetic direction, typography, and non-template choices.",
+  "homepage": "https://github.com/anthropics/skills/tree/main/skills/frontend-design",
+  "compat": [
+    "claude-code",
+    "claude-ai",
+    "cursor",
+    "codex-cli",
+    "gemini-cli",
+    "opencode"
+  ]
+}

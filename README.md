@@ -20,6 +20,7 @@ Skills/
     ├── discernment-nudge/
     ├── docx/
     ├── figure-studio/
+    ├── frontend-design/
     ├── gpt-image-2/
     ├── kb-retriever/
     ├── motion-showreel/
@@ -45,6 +46,7 @@ its root, so any agent that scans a skills directory can pick it up directly.
 | `discernment-nudge` | Appends two or three short follow-up questions after substantive answers so users can check key facts, probe assumptions, and notice missing context. | `anthropics/skills` |
 | `docx` | Create, read, edit, and manipulate Word documents (.docx) and templates (.dotx), including tracked changes, comments, and content extraction. | `anthropics/skills` |
 | `figure-studio` | One structure file, three deliverables: interactive HTML, publication figures (SVG/PDF/PNG), and editable PPTX / draw.io / Excalidraw diagrams. | `garden-skills` |
+| `frontend-design` | Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one: aesthetic direction, typography, and non-template choices. | `anthropics/skills` |
 | `gpt-image-2` | Image generation and editing with GPT Image 2 / OpenAI-compatible endpoints. Three runtime modes (local API, host-native delegation, prompt-only advisor) and 80+ structured prompt templates across 18 visual categories. | `garden-skills` |
 | `kb-retriever` | Progressive retrieval and Q&A over a local knowledge-base directory (layered index, grep / pdfplumber / pandas). | `garden-skills` |
 | `motion-showreel` | Code-rendered motion graphics and text/UI animation videos (MP4 + editable source), up to 20 minutes. | `garden-skills` |
