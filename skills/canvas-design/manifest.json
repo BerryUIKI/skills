@@ -1,0 +1,15 @@
+{
+  "name": "canvas-design",
+  "version": "0.1.0",
+  "category": "Design / Visual Art",
+  "description": "Create original posters, static art, and visual designs as PNG or PDF documents using design philosophy.",
+  "homepage": "https://github.com/anthropics/skills/tree/main/skills/canvas-design",
+  "compat": [
+    "claude-code",
+    "claude-ai",
+    "cursor",
+    "codex-cli",
+    "gemini-cli",
+    "opencode"
+  ]
+}
