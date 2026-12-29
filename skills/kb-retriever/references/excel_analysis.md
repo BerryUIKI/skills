@@ -1,31 +1,31 @@
-# Excel 数据分析
+# Excel Data Analysis
 
-> ⚠️ **使用本文档前请注意**：本文档应在实际分析 Excel 数据之前阅读，以了解正确的 pandas 分析方法。请先阅读 excel_reading.md 学习如何读取数据。
+> ⚠️ **Note before using this document**: Read this before actually analyzing Excel data, to learn the correct pandas analysis approach. First read excel_reading.md to learn how to read the data.
 
-使用 pandas 对 Excel 数据进行常规分析操作。
+Common analysis operations on Excel data with pandas.
 
-## 快速参考
+## Quick Reference
 
-| 任务 | 常用方法 | 代码示例 |
+| Task | Common Method | Code Example |
 |------|----------|----------|
-| 按条件过滤 | 布尔索引 | `df[df['sales'] > 10000]` |
-| 分组聚合 | groupby | `df.groupby('region')['sales'].sum()` |
-| 排序 | sort_values | `df.sort_values('sales', ascending=False)` |
-| 计算新列 | 直接赋值 | `df['profit'] = df['revenue'] - df['cost']` |
-| 统计汇总 | describe | `df.describe()` |
+| Filter by condition | Boolean indexing | `df[df['sales'] > 10000]` |
+| Grouped aggregation | groupby | `df.groupby('region')['sales'].sum()` |
+| Sort | sort_values | `df.sort_values('sales', ascending=False)` |
+| Compute new column | Direct assignment | `df['profit'] = df['revenue'] - df['cost']` |
+| Statistical summary | describe | `df.describe()` |
 
-## 分组聚合（GroupBy）
+## Grouped Aggregation (GroupBy)
 
 ```python
 import pandas as pd
 
 df = pd.read_excel("sales.xlsx")
 
-# 按列分组并聚合
+# Group by a column and aggregate
 sales_by_region = df.groupby("region")["sales"].sum()
 print(sales_by_region)
 
-# 多列分组和多重聚合
+# Group by multiple columns with multiple aggregations
 result = df.groupby(["region", "product"]).agg({
     "sales": "sum",
     "quantity": "count",
@@ -33,46 +33,46 @@ result = df.groupby(["region", "product"]).agg({
 })
 ```
 
-## 数据过滤
+## Data Filtering
 
 ```python
-# 按条件过滤行
+# Filter rows by condition
 high_sales = df[df["sales"] > 10000]
 
-# 多条件过滤
+# Multiple-condition filtering
 filtered = df[(df["sales"] > 10000) & (df["region"] == "North")]
 
-# 使用 isin 过滤
+# Filter with isin
 selected = df[df["product"].isin(["A", "B", "C"])]
 ```
 
-## 派生指标计算
+## Derived Metric Calculation
 
 ```python
-# 计算新列
+# Compute a new column
 df["profit_margin"] = (df["revenue"] - df["cost"]) / df["revenue"]
 
-# 百分比计算
+# Percentage calculation
 df["growth_rate"] = (df["current"] - df["previous"]) / df["previous"] * 100
 
-# 累计求和
+# Cumulative sum
 df["cumulative_sales"] = df["sales"].cumsum()
 ```
 
-## 排序
+## Sorting
 
 ```python
-# 按单列排序
+# Sort by a single column
 df_sorted = df.sort_values("sales", ascending=False)
 
-# 按多列排序
+# Sort by multiple columns
 df_sorted = df.sort_values(["region", "sales"], ascending=[True, False])
 ```
 
-## 数据透视表
+## Pivot Tables
 
 ```python
-# 创建数据透视表
+# Create a pivot table
 pivot = pd.pivot_table(
     df,
     values="sales",
@@ -85,45 +85,45 @@ pivot = pd.pivot_table(
 print(pivot)
 ```
 
-## 统计分析
+## Statistical Analysis
 
 ```python
-# 基本统计
+# Basic statistics
 print(df.describe())
 
-# 特定列统计
+# Statistics for a specific column
 print(df["sales"].mean())
 print(df["sales"].median())
 print(df["sales"].std())
 
-# 计数统计
+# Count statistics
 print(df["category"].value_counts())
 ```
 
-## 数据合并
+## Data Merging
 
 ```python
-# 垂直合并多个 DataFrame
+# Vertically concatenate multiple DataFrames
 combined = pd.concat([df1, df2], ignore_index=True)
 
-# 按公共列合并（类似 SQL JOIN）
+# Merge on a common column (similar to a SQL JOIN)
 merged = pd.merge(sales, customers, on="customer_id", how="left")
 ```
 
-## 数据清洗
+## Data Cleaning
 
 ```python
-# 删除重复行
+# Drop duplicate rows
 df = df.drop_duplicates()
 
-# 处理缺失值
-df = df.fillna(0)  # 填充为 0
-df = df.dropna()   # 删除含缺失值的行
+# Handle missing values
+df = df.fillna(0)  # Fill with 0
+df = df.dropna()   # Drop rows with missing values
 
-# 去除空格
+# Trim whitespace
 df["name"] = df["name"].str.strip()
 
-# 类型转换
+# Type conversion
 df["date"] = pd.to_datetime(df["date"])
 df["amount"] = pd.to_numeric(df["amount"], errors="coerce")
 ```

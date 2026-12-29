@@ -1,46 +1,46 @@
-# Excel 文件读取
+# Reading Excel Files
 
-> ⚠️ **使用本文档前请注意**：本文档应在实际处理 Excel 文件之前阅读，以了解正确的 pandas 读取方法。请配合 excel_analysis.md 一起使用。
+> ⚠️ **Note before using this document**: Read this before actually processing Excel files, to learn the correct pandas reading approach. Use it together with excel_analysis.md.
 
-使用 pandas 读取 Excel 文件的核心方法。
+Core methods for reading Excel files with pandas.
 
-## 快速入门
+## Quick Start
 
-**最常用的读取方式**：
+**Most common way to read:**
 ```python
 import pandas as pd
 
-# 读取第一个工作表（或指定工作表）
+# Read the first worksheet (or a specified worksheet)
 df = pd.read_excel("data.xlsx", sheet_name="Sheet1")
 
-# 只读取前几行查看结构
+# Read only the first few rows to inspect the structure
 df_preview = pd.read_excel("data.xlsx", nrows=10)
 
-# 只读取需要的列（提高性能）
-df = pd.read_excel("data.xlsx", usecols=["列1", "列2", "列3"])
+# Read only the columns you need (improves performance)
+df = pd.read_excel("data.xlsx", usecols=["column1", "column2", "column3"])
 ```
 
-## 读取单个工作表
+## Reading a Single Worksheet
 
 ```python
 import pandas as pd
 
-# 读取指定工作表
+# Read a specified worksheet
 df = pd.read_excel("data.xlsx", sheet_name="Sheet1")
 
-# 查看前几行
+# View the first few rows
 print(df.head())
 
-# 基本统计信息
+# Basic statistics
 print(df.describe())
 ```
 
-## 读取整个工作簿的所有工作表
+## Reading All Worksheets in a Workbook
 
 ```python
 import pandas as pd
 
-# 读取所有工作表
+# Read all worksheets
 excel_file = pd.ExcelFile("workbook.xlsx")
 
 for sheet_name in excel_file.sheet_names:
@@ -49,24 +49,24 @@ for sheet_name in excel_file.sheet_names:
     print(df.head())
 ```
 
-## 读取特定列
+## Reading Specific Columns
 
 ```python
 import pandas as pd
 
-# 只读取指定列（提高性能）
+# Read only the specified columns (improves performance)
 df = pd.read_excel("data.xlsx", usecols=["column1", "column2", "column3"])
 ```
 
-## 性能优化选项
+## Performance Options
 
-- 使用 `usecols` 只读取需要的列
-- 使用 `dtype` 参数指定列类型以加快读取速度
-- 根据文件类型选择合适的引擎：`engine='openpyxl'` 或 `engine='xlrd'`
+- Use `usecols` to read only the columns you need
+- Use the `dtype` parameter to specify column types and speed up reading
+- Choose the appropriate engine based on file type: `engine='openpyxl'` or `engine='xlrd'`
 
-## 处理大文件
+## Handling Large Files
 
-对于非常大的 Excel 文件，避免一次性读取整个文件：
-- 使用 `nrows` 参数限制读取的行数
-- 先读取前若干行了解数据结构
-- 按需分批处理数据
+For very large Excel files, avoid reading the whole file at once:
+- Use the `nrows` parameter to limit the number of rows read
+- Read the first few rows first to understand the data structure
+- Process the data in batches as needed
