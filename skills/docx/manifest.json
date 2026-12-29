@@ -1,0 +1,15 @@
+{
+  "name": "docx",
+  "version": "0.1.0",
+  "category": "Documents / Word",
+  "description": "Create, read, edit, and manipulate Word documents (.docx) and templates (.dotx), including tracked changes, comments, and content extraction.",
+  "homepage": "https://github.com/anthropics/skills/tree/main/skills/docx",
+  "compat": [
+    "claude-code",
+    "claude-ai",
+    "cursor",
+    "codex-cli",
+    "gemini-cli",
+    "opencode"
+  ]
+}
