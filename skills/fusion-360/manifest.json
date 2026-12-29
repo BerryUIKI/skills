@@ -1,0 +1,13 @@
+{
+  "name": "fusion-360",
+  "version": "0.1.0",
+  "category": "CAD / Fusion 360",
+  "description": "Automate Autodesk Fusion parametric models with the Python API, inspect timeline features, and prepare CAM workflows for review.",
+  "homepage": "https://github.com/Major-AI-Skills/tree/master/skills/fusion-360",
+  "compat": [
+    "claude-code",
+    "cursor",
+    "codex-cli",
+    "gemini-cli"
+  ]
+}
