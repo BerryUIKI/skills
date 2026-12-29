@@ -16,7 +16,7 @@ import { narrations as exampleNarrations } from "../chapters/01-example/narratio
 export const CHAPTERS: ChapterDef[] = [
   {
     id: "example",
-    title: "示例章节",
+    title: "Example chapter",
     narrations: exampleNarrations,
     Component: ExampleChapter,
   },

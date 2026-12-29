@@ -1,224 +1,260 @@
-# 章节开发指引（每章开发必读）
+# Chapter development guide (required reading for every chapter)
 
 ---
 
-## 这是视频，不是 PPT
+## This is a video, not a PPT
 
-正在做的是**视频网页** —— 讲者点击 + 口播 + 录屏发出去给观众看。
-判断每一步做对没有，标准非常朴素：
+What you are making is a **video web page** — the presenter clicks + voiceover +
+screen recording, sent out for viewers to watch. The standard for judging
+whether each step is done right is very simple:
 
-- **不像 PPT** —— 观众感觉是在看视频，不是在看翻页幻灯（页面中不得包含页眉页脚，突出主视觉元素）
-- **看起来舒服** —— 配色、字体、节奏都让人放松，不得出现大量的纯文字、不得出现字体太小的文字
-- **有视觉冲击** —— 画面在演事情，不只是文字堆砌，不得一次性全部罗列所有元素，关键元素随进度逐步推进展现
+- **Doesn't look like a PPT** — the viewer feels they are watching a video, not
+  flipping through slides (no header or footer on the page; the main visual
+  element stands out)
+- **Looks pleasant** — palette, typeface, and pacing all relax the viewer; no
+  large blocks of plain text, no text too small to read
+- **Has visual impact** — the screen shows something happening, not just piled-up
+  text; no listing every element at once; key elements appear progressively as
+  the recording advances
 
 ---
 
-## 必须用 CSS / SVG / Canvas / JS 大胆绘制视觉演示
+## Visual demos must be drawn boldly with CSS / SVG / Canvas / JS
 
-> **这是底线。**
+> **This is the bottom line.**
 >
-> 每一章都至少要有 1~2 处"动起来的图 / 演示元素"。
-> **整章只有纯文字 = 验收不过 = 回去重做。**
+> Every chapter must have at least 1~2 places with "moving figures / demo
+> elements". **A whole chapter of plain text = fails review = go back and redo.**
 
-视频感最强的来源 —— 用户**看见**了被讲解的东西在屏幕上演给他看：
+The strongest source of video feel — the user **sees** the thing being explained
+played out on the screen:
 
-- 数字在递增 / 横条在生长 / 排名在交换
-- 流程节点依次点亮 / 连线自绘
-- 对比被一刀切开 / 聚光灯扫过 / 形状在变形
-- 粒子聚拢成形 / 噪声背景流动 / 字符雨下落
-- 模拟终端交互
-- 模拟 AI 对话窗口
-- 模拟文件目录树
+- Numbers counting up / bars growing / rankings swapping
+- Flow nodes lighting up in sequence / connections drawing themselves
+- A comparison split open / a spotlight sweeping over / shapes morphing
+- Particles gathering into shape / noise background flowing / character rain
+- Simulated terminal interaction
+- Simulated AI chat window
+- Simulated file directory tree
 
-**怎么组合发挥都行 —— 但每章必须用，不允许整章纯文字。**
-
----
-
-## 逐步揭示，禁止一次全展示
-
-整页内容由**全局 `step` 计数器**驱动 —— 点击空白处或按 → 键推进
-一步。设计每一步时心里要默念：**这一步演什么，下一步演什么**。
-
-**最重要的一条**：
-
-> 当口播在说"第一是 X、第二是 Y、第三是 Z"这种**清单 / 列表**时，
-> **严禁**一个 step 把 X / Y / Z 全部 stagger 上来。
-
-正确做法：
-
-- 一项 = 一个 step
-- X 只在它自己的 step 里独自亮起
-- 讲到 Y 时，X 灰化保留作上下文 + Y 亮起
-- 讲到 Z 时，X / Y 都灰化 + Z 亮起
-
-**判断标准**：讲者会一个一个念出来吗？会 → 必须逐个揭示。
+**Combine them however you like — but every chapter must use them; a whole
+chapter of plain text is not allowed.**
 
 ---
 
-## 内容取舍：抓重点，不要原文搬运
+## Progressive reveal: never show everything at once
 
-视频是**音 + 画**：
+The whole page content is driven by a **global `step` counter** — click the
+blank area or press the arrow key to advance one step. When designing each
+step, keep asking yourself: **what does this step show, what does the next show**.
 
-- **口播**负责把信息线性讲清楚
-- **画面**负责把节拍重点放大、节奏感拉出来
+**The most important rule**:
 
-每个 step 屏幕上只挂这个节拍**最值得放大的 1~3 个东西** —— 一个
-hero 标语 / 一个数字 / 一组对比 + 必要的视觉演示。
+> When the voiceover says "first is X, second is Y, third is Z" — a **list /
+> enumeration** — **it is strictly forbidden** to stagger X / Y / Z all up in
+> one step.
 
-不要试图把原文每个字都搬上去。那是论文阅读，不是视频。
+The right approach:
+
+- One item = one step
+- X lights up alone only in its own step
+- When talking about Y, X is dimmed and kept as context + Y lights up
+- When talking about Z, X / Y are both dimmed + Z lights up
+
+**Judgment standard**: will the presenter read them out one by one? Yes -> must
+reveal one by one.
 
 ---
 
-## 双源：节奏跟口播稿，细节回原文章
+## Content selection: focus on the key points, do not copy the source verbatim
 
-> **节奏 / 顺序 / 节拍切分** 跟 **`script.md` 口播稿** —— **关键顺序不能乱**。
-> **画面细节 / 数据 / 引用 / 案例** 回 **`article.md` 原文章**抽。
+A video is **audio + picture**:
 
-`outline.md` 已经在每章首段抽了「信息池」做参考。但**实现章节时
-也必须回去翻 `article.md` 本章对应段落** —— 那里有比口播稿多得多的
-细节（具体数字、引用原话、案例维度、出处时间）。把这些挂到画面上，
-让**画面信息密度 > 口播信息密度**。
+- **Voiceover** handles explaining the information linearly
+- **Picture** amplifies the beat's key points and brings out the rhythm
 
-> **如果你只用了口播稿的内容做章节** —— 屏幕等于把口播打字打了一遍
-> —— 那就是 PPT，不是视频。
+On each step's screen, hang only the **1~3 things most worth amplifying** for
+that beat — one hero slogan / one number / one comparison + the necessary visual
+demo.
+
+Don't try to carry every character of the source onto the screen. That is paper
+reading, not a video.
+
+---
+
+## Dual sources: pacing follows the script, details go back to the source article
+
+> **Pacing / order / beat splitting** follow the **`script.md` voiceover
+> script** — **the key order must not change**. **On-screen details / data /
+> quotes / cases** are pulled back from the **`article.md` source article**.
+
+`outline.md` already extracted an "information pool" in the opening section of
+each chapter for reference. But **when implementing the chapter you must also
+go back and read the matching section of `article.md`** — it holds far more
+detail than the voiceover script (specific numbers, quoted lines, case
+dimensions, source dates). Hang these on the screen so that **on-screen
+information density > voiceover information density**.
+
+> **If you only used the script's content for the chapter** — the screen is just
+> typing the voiceover out — that is a PPT, not a video.
 >
-> 章节实现一定要回原始文章抽细节，不要嫌麻烦。
+> Chapter implementation must go back to the source article for details; don't
+> treat it as a bother.
 
 ---
 
-## 字体 / 配色 / 动画 / 留白 —— 视频演示基本审美
+## Typography / color / animation / whitespace — basic aesthetics for video demos
 
-视频观众离屏幕远、注意力浮动，所以：
+Video viewers are far from the screen and their attention drifts, so:
 
-- **字号要大** —— hero 文字至少 80px 起，远观也能看清
-- **留白要多** —— 舞台四边都要让出大留白，画面不要塞满
-- **配色要舒服** —— **颜色和字体家族必须用主题 token**（保证换主题不破）；
-  字号 / 间距 / 时长这些章节按内容自由发挥（详见下方「代码层最小约束」）
-- **动画要舒服 + 炫酷** —— 出现得干净利落，停下来不抢戏；炫酷靠
-  **设计巧思**（内容驱动的演示动画），不靠**速度暴力**或**密集闪烁**
-
----
-
-## 避免 AI 味
-
-AI 生成的网页有几种共有的"视觉指纹"，**全部不要**：
-
-- 紫粉 / 蓝紫对角渐变背景
-- 圆角卡片 + 彩色左边框装饰
-- 渐变按钮 + 大圆角药丸
-- emoji 当图标用
-- 假数据 / 假 logo / 假"X 万用户"
-- 整章 N 步用同一种入场动画（全场 fade / 全场 blur）
-- 每步都挂 ken burns / 光晕呼吸 / 持续闪烁
-- 每屏右下角都挂 mono 角标 / 序号
-
-缺的东西**承认缺** —— 用 placeholder 占位卡（一张写着"image · 16:9
-描述"的卡片，按真实比例留位）。**不要**用 emoji 凑、不要找无关图凑、
-不要编数字。**没有就承认没有**，比 fake 强一百倍。
+- **Large type** — hero text starts at least 80px, legible from afar
+- **Lots of whitespace** — leave generous whitespace on all four sides of the
+  stage; don't fill the screen
+- **Comfortable palette** — **colors and font families must use theme tokens**
+  (so swapping themes doesn't break things); font size / spacing / duration are
+  freely chosen per chapter by content (see "Minimal constraints at the code
+  layer" below)
+- **Comfortable + slick animation** — entrance clean and crisp; once stopped it
+  doesn't steal attention; slickness comes from **design ingenuity**
+  (content-driven demo animation), not from **brute speed** or **dense flicker**
 
 ---
 
-## 框架已经搭好的部分（理解就好，不需重写）
+## Avoid the AI tell
 
-- **16:9 固定舞台**：内容设计在 1920×1080 上，外层 transform scale
-  缩到任何视口，外围 letterbox 留黑 —— **没有响应式断点**
-- **舞台居中 + 大留白**：上下左右四边都让出至少 80px 的安全区
-- **隐形进度条**：屏幕底部默认完全透明，鼠标悬到底部边缘才出现，
-  支持点击跳转章节（录屏时摄像头看不到任何 chrome 控件）
-- **全局 step 驱动**：点击舞台空白处 / 键盘 ←/→ 推进；章节是 `step`
-  的纯函数，没有定时器、没有命令式状态
+AI-generated web pages share a few common "visual fingerprints"; **all of them
+are banned**:
+
+- Purple-pink / blue-purple diagonal gradient background
+- Rounded cards + colored left-border decoration
+- Gradient buttons + large-rounded pills
+- Emoji used as icons
+- Fake data / fake logo / fake "100k users"
+- Every step of the chapter uses the same entrance animation (whole-scene fade /
+  whole-scene blur)
+- Every step has ken burns / glow breathing / persistent flicker
+- Every screen has a mono corner tag / number in the bottom-right corner
+
+Admit what is **missing** — use a placeholder card (a card reading "image ·
+16:9 description", reserving space at the real aspect ratio). **Don't** fill
+with emoji, don't find unrelated images to fill, don't invent numbers. **Having
+nothing is a hundred times better than faking it.**
 
 ---
 
-## 代码层最小约束
+## What the framework already provides (understand it; do not rewrite)
 
-不能踩的红线，其它怎么写都行：
+- **Fixed 16:9 stage**: content designed at 1920x1080; the outer transform
+  scale shrinks it to any viewport, with black letterbox around it — **no
+  responsive breakpoints**
+- **Centered stage + generous whitespace**: leave at least an 80px safe area on
+  all four sides
+- **Hidden progress bar**: fully transparent at the bottom of the screen by
+  default; appears only when the mouse hovers the bottom edge; supports clicking
+  to jump to chapters (the recorder's camera sees no chrome controls)
+- **Global step-driven**: click the stage blank area / keyboard left-right arrow
+  to advance; chapters are pure functions of `step`, no timers, no imperative
+  state
 
-### 必须用 token（换主题不破的底线）
+---
 
-- **颜色**：`--shell` / `--surface` / `--surface-2` / `--surface-3` /
+## Minimal constraints at the code layer
+
+Red lines you must not cross; anything else is up to you:
+
+### Tokens are required (the baseline for surviving theme swaps)
+
+- **Colors**: `--shell` / `--surface` / `--surface-2` / `--surface-3` /
   `--text` / `--text-2` / `--text-mute` / `--text-faint` / `--rule` /
-  `--accent` / `--accent-soft` / `--accent-glow` ——
-  **禁硬编码 hex / rgb / 颜色名**
-- **字体家族**：`--font-display-cn` / `--font-display-en` / `--font-body`
-  / `--font-mono` —— **禁硬编码字体名**
-- **主题性格签名**通过 primitive class 自动接入，**不要在章节 CSS 里
-  重定义它们**：
-  - `.hero-num`（hero 数字风格 —— 主题决定衬线 / 等宽 / 粗黑）
-  - `.rule`（分割线 —— 主题决定 1px 实线 / 4px 实线 / 2px 虚线）
-  - `.card`（卡片 —— 主题决定圆角 + 阴影性格）
-  - `.stage-frame`（舞台底色 / 圆角 / 阴影 / 装饰图案 / vignette
-    全自动，章节什么都不用做）
+  `--accent` / `--accent-soft` / `--accent-glow` —
+  **hardcoded hex / rgb / color names are banned**
+- **Font families**: `--font-display-cn` / `--font-display-en` / `--font-body`
+  / `--font-mono` — **hardcoded font names are banned**
+- **Theme character signatures** are wired in automatically through primitive
+  classes; **do not redefine them in chapter CSS**:
+  - `.hero-num` (hero number style — theme decides serif / mono / heavy black)
+  - `.rule` (divider — theme decides 1px solid / 4px solid / 2px dashed)
+  - `.card` (card — theme decides radius + shadow character)
+  - `.stage-frame` (stage base color / radius / shadow / decoration pattern /
+    vignette all automatic; the chapter does nothing)
 
-### 可硬编码 / 可 token，按内容自由（解锁章节自由设计）
+### Hardcoded or token, free by content (unlocks chapter free design)
 
-- **字号**：想要 80px 就写 80px，想用 `var(--t-h1)` 也行
-- **间距 / padding / margin**：按画面节奏写具体值
-- **动画时长 / 缓动 / keyframe**：按动画意图写具体值
-  （**节奏气质**参考 `theme.json` 的 `mood` —— 慢主题别写 200ms 的快动画）
-- **边框宽度 / 非性格圆角 / 字距**：随手写
-- **gap / grid 布局尺寸**：按画面构图写
+- **Font size**: write 80px if you want 80px; `var(--t-h1)` is fine too
+- **Spacing / padding / margin**: write concrete values by the on-screen rhythm
+- **Animation duration / easing / keyframe**: write concrete values by the
+  animation intent (**rhythm character** references the theme's `mood` in
+  `theme.json` — a slow theme shouldn't get a 200ms fast animation)
+- **Border width / non-character radius / letter spacing**: write freely
+- **gap / grid layout sizes**: write by the on-screen composition
 
-### 其它工程红线
+### Other engineering red lines
 
-- 不用 `setTimeout` / `setInterval` 驱动动画 —— 用 CSS keyframes
-- 章节内的可交互元素（按钮 / 自定义控件）加 `data-no-advance`，
-  否则点了会被舞台误推进 step
-- 章节代码物理隔离：每章独立文件夹、独立 CSS 类前缀，不跨章 import
-- **每章必须有 `narrations.ts`**（与 `<Chapter>.tsx` 同目录）：
-  - 数组长度 **=** 章节代码里 `if (step === N)` 出现的最大 N + 1
-  - 每个元素 = 一个 string，该 step 要播的口播文本（来自 `script.md`
-    对应段，**语义一致**——可微调标点 / 断句以适配 TTS，但不能漏关键短语）
-  - 完全无音频的过场 step 用空串 `""`，Auto 模式会按字数估时撑过
-  - 这是**音频合成 + Auto 模式自动推进的唯一真相源**，写错或漏写
-    会让录屏对不上嘴
-- **动画时长必须 ≤ 该 step 的口播时长**——Auto 模式严格按音频结束推进，
-  没有"等动画跑完"的兜底。动画太长 → 三选一：**写更长口播 / 拆 step
-  / 调动画速度**。详细机制见 [`AUDIO.md`](AUDIO.md)
+- Do not use `setTimeout` / `setInterval` to drive animation — use CSS keyframes
+- Interactive elements inside the chapter (buttons / custom controls) must
+  carry `data-no-advance`, otherwise clicking them will be misread by the stage
+  as a step advance
+- Chapter code is physically isolated: independent folder per chapter,
+  independent CSS class prefix, no cross-chapter imports
+- **Every chapter must have a `narrations.ts`** (same directory as
+  `<Chapter>.tsx`):
+  - Array length **=** the largest N appearing in `if (step === N)` in the
+    chapter code + 1
+  - Each element = one string, the voiceover text for that step (from the
+    matching `script.md` section, **semantically consistent** — punctuation /
+    sentence breaks may be tuned for TTS, but key phrases must not be dropped)
+  - A transition step with no audio at all uses an empty string `""`; Auto mode
+    carries it through by word-count estimation
+  - This is the **single source of truth for audio synthesis + Auto-mode auto
+    advance**; writing it wrong or missing it makes the recording out of sync
+    with the voice
+- **Animation duration must be <= the step's voiceover duration** — Auto mode
+  advances strictly on audio end, with no "wait for the animation to finish"
+  fallback. Animation too long -> choose one of three: **write longer voiceover /
+  split the step / speed up the animation**. Detailed mechanism in
+  [`AUDIO.md`](AUDIO.md)
 
 ---
 
-## 完工自检（写完每章**强制**执行，不可跳过）
+## Completion checklist (mandatory after every chapter; cannot skip)
 
-> ⚠️ **硬性流程**：章节实现完成后**必须**走完下面的自检 → 修复 → 汇报
-> 三步。**禁止**"实现完成 → 直接汇报给用户"。
+> ⚠️ **Hard process**: after chapter implementation you **must** complete the
+> self-check -> fix -> report three steps. **"Implementation done -> report to
+> the user directly" is banned.**
 >
-> **执行方式**（按能力降级）：
+> **Execution order** (falling back by capability):
 >
-> 1. **优先 Agent Teams**：开一个独立的 reviewer agent，传入本章代码路径
->    + 本文件 Part「完工自检」清单，让它**逐项核查 + 出结论**（哪几条
->    pass / 哪几条 fail + 证据）。
-> 2. **其次 subAgent**：当前 agent 没有 Teams 能力但能开 subagent，用 subagent
->    走同样的流程。
-> 3. **都没有**：当前 agent 自己**严格逐项**核查，不允许目测一遍就放行。
+> 1. **Prefer Agent Teams**: spin up an independent reviewer agent, pass it this
+>    chapter's code path + the "Completion checklist" list in this file, and
+>    have it **verify item by item + produce conclusions** (which pass / which
+>    fail + evidence).
+> 2. **Then subAgent**: if the current agent has no Teams capability but can
+>    spawn a subagent, use a subagent for the same flow.
+> 3. **Neither**: the current agent verifies **strictly item by item** itself;
+>    a quick glance is not allowed to pass.
 >
-> **拿到自检结论后**：先按 fail 项**改完代码**，然后再向用户汇报"做完
-> 了 + 自检结论 + 改了什么"。**直接拿原始结论汇报但不修复 = 违规**。
+> **After getting the self-check conclusions**: first **fix the code** per the
+> failing items, then report to the user "done + self-check conclusions + what
+> was changed". **Reporting the raw conclusions without fixing = violation.**
 
-写完一章 + 在浏览器点完一遍后逐项过：
+After writing a chapter and clicking through it in the browser, check item by
+item:
 
-- [ ] **每章至少 1~2 处 CSS / SVG / Canvas / JS 视觉演示** —— 没有 = 回去补
-- [ ] **不同 step 的主导动作不一样** —— 全章一种动画 = 回去重做
-- [ ] 字号大、留白舒服、配色舒服
-- [ ] 清单 / 列表逐个揭示，**1 项 = 1 step**
-- [ ] 画面信息比口播稿多（回了原文章抽细节挂上来）
-- [ ] 没有紫粉渐变 / 圆角彩色边框 / emoji / 假数据 / 假 logo
-- [ ] 缺的素材用 placeholder，不是 fake
-- [ ] **颜色和字体家族全部走 token**（无硬编码 hex / 字体名）；hero 数字
-      / 卡片 / 分割线 / 舞台用 primitive class 接入主题性格 —— 这两条不
-      达标 = 换主题就破
-- [ ] 章节交付时**主动告诉用户**："本章还缺这些素材"
-- [ ] 禁止出现小号字体，大量纯文字（出现后必须回去改）
-- [ ] 禁止出现任何形式的页眉页脚，仅展示关键内容（出现后必须回去改）
-- [ ] **`npx tsc --noEmit` 通过** —— 不通过禁止汇报"做完了"
-- [ ] 章节代码物理隔离：独立 CSS 类前缀（`.cd-` / `.mg-` / ...），
-      未跨章 import，未修改 `chapters.ts` 之外的共享文件
-- [ ] **`narrations.ts` 存在**且 `narrations.length` === 章节代码里
-      `if (step === N)` 用到的最大 N + 1（不一致 = Auto 模式录屏会错位）
-- [ ] **每条 narration 文本与 `script.md` 对应段落语义一致**（关键短语 /
-      数字 / 引用全部保留，可为 TTS 微调标点断句）—— 录屏画外音应当能被
-      观众听成同一段稿子
-- [ ] **每个 step 的视觉动画时长 ≤ 口播时长**（口播 `字数 ÷ 4` ≈ 秒数）—— 
-      超出会被 Auto 模式当场切断，动画演到一半就跳下一步
+- [ ] **At least 1~2 CSS / SVG / Canvas / JS visual demos per chapter** — none = go back and add
+- [ ] **The dominant action differs between steps** — one animation for the whole chapter = go back and redo
+- [ ] Large type, comfortable whitespace, comfortable palette
+- [ ] Lists / enumerations revealed one by one, **1 item = 1 step**
+- [ ] On-screen information is more than the voiceover script (went back to the source article for details to hang on)
+- [ ] No purple-pink gradient / rounded colored borders / emoji / fake data / fake logo
+- [ ] Missing assets use placeholders, not fakes
+- [ ] **All colors and font families go through tokens** (no hardcoded hex / font names); hero numbers / cards / divider / stage connect to the theme character via primitive classes — missing these two = breaks when swapping themes
+- [ ] When delivering the chapter, **proactively tell the user**: "these assets are still missing from this chapter"
+- [ ] No small type, no large blocks of plain text (if they appear, must go back and fix)
+- [ ] No header or footer in any form; only key content shown (if they appear, must go back and fix)
+- [ ] **`npx tsc --noEmit` passes** — if it fails, reporting "done" is banned
+- [ ] Chapter code physically isolated: independent CSS class prefix (`.cd-` / `.mg-` / ...), no cross-chapter imports, no shared files outside `chapters.ts` modified
+- [ ] **`narrations.ts` exists** and `narrations.length` === the largest N used in `if (step === N)` in the chapter code + 1 (mismatch = Auto-mode recording misaligns)
+- [ ] **Each narration's text is semantically consistent** with the matching `script.md` section (key phrases / numbers / quotes all preserved; punctuation and breaks may be tuned for TTS) — the recorded voiceover should be heard by viewers as the same script passage
+- [ ] **Each step's visual animation duration <= voiceover duration** (voiceover `word count / 4` ≈ seconds) — exceeding it gets cut off on the spot by Auto mode, jumping to the next step mid-animation
 
-任一未过 → 回去改。**不要**"先放着以后修"。
+Any unchecked -> go back and fix. **Don't** "leave it to fix later".

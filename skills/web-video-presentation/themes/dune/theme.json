@@ -1,9 +1,9 @@
 {
   "id": "dune",
   "name": "Dune",
-  "nameZh": "沙丘",
+  "nameZh": "Dune",
   "description": "Charcoal-brown on desert sand — near-accent-less restraint. Inter sans display + Source Serif body. Architecture portfolio / gallery brochure / desert dusk aesthetic — quiet, sophisticated, design-first.",
-  "descriptionZh": "炭褐当墨 + 沙底，几乎不用 accent —— 克制、高级。Inter 显示 + Source Serif 正文。像建筑作品集、画廊手册、沙漠黄昏的色温。",
+  "descriptionZh": "Charcoal brown as ink + sand base, almost no accent — restrained, premium. Inter display + Source Serif body. Reads like an architecture portfolio, gallery brochure, desert dusk color temperature.",
   "mood": [
     "light",
     "dune",
@@ -13,11 +13,11 @@
     "gallery"
   ],
   "bestFor": [
-    "建筑 / 室内 / 空间",
-    "艺术展览 / 画廊手册",
-    "设计师 / 工作室作品集",
-    "时尚 / 高端品牌",
-    "审美优先的私享会"
+    "Architecture / interior / space",
+    "Art exhibition / gallery brochure",
+    "Designer / studio portfolio",
+    "Fashion / premium brand",
+    "Aesthetics-first private showcase"
   ],
   "preview": {
     "shell": "#dcc8a5",

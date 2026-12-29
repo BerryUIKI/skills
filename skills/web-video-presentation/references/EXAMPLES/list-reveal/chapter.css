@@ -1,6 +1,6 @@
 /* ─────────────────────────────────────────────────────────────────
- * list-reveal · 完整章节示例样式
- * 默认绑 newsroom 主题。零硬编码视觉属性。
+ * list-reveal · complete chapter example styles
+ * Bound to the newsroom theme by default. Zero hardcoded visual properties.
  * ───────────────────────────────────────────────────────────────── */
 
 .lr-scene {
@@ -72,7 +72,7 @@
               border-color var(--dur-base) var(--ease-quart);
 }
 
-/* ghost: 虚线边 + 大灰序号 */
+/* ghost: dashed border + large dimmed number */
 .lr-slot-ghost {
   border: var(--rule-w) dashed var(--rule);
   background: transparent;
@@ -82,7 +82,7 @@
   color: var(--text-faint);
 }
 
-/* active: 红框 + 实心面板 + 巨号砸下 */
+/* active: red border + solid panel + oversized number slam */
 .lr-slot-active {
   border: var(--rule-w) solid var(--accent);
   background: var(--surface);
@@ -98,7 +98,7 @@
   100% { transform: translateY(0) scale(1); }
 }
 
-/* past: 灰化 */
+/* past: dimmed */
 .lr-slot-past {
   border: var(--rule-w) solid var(--rule);
   background: transparent;

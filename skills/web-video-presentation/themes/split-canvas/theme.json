@@ -1,9 +1,9 @@
 {
   "id": "split-canvas",
   "name": "Split Canvas",
-  "nameZh": "双拼画布",
+  "nameZh": "Split Canvas",
   "description": "Two-tone canvas: warm peach + cool lavender as paired surfaces. Outfit sans display, magenta accent. Signature: dual-tone surface (left peach / right lavender) — built for contrast and dialog chapters.",
-  "descriptionZh": "双色画布：暖蜜桃 + 冷薰衣草作为成对底色 + Outfit 几何无衬线 + 玫红强调。签名：双调底色（左桃 / 右紫），适合做对照与对话型章节。",
+  "descriptionZh": "Two-tone canvas: warm peach + cool lavender as paired surfaces + Outfit geometric sans + magenta accent. Signature: dual-tone base (peach left / lavender right), built for contrast and dialog chapters.",
   "mood": [
     "light",
     "playful",
@@ -13,11 +13,11 @@
     "warm-cool"
   ],
   "bestFor": [
-    "双主题对比 / 辩论",
-    "故事讲述 / 对话",
-    "创意分享",
-    "轻量品牌片",
-    "概念对照型科普"
+    "Two-topic contrast / debate",
+    "Storytelling / dialog",
+    "Creative share",
+    "Lightweight brand film",
+    "Concept-comparison explainer"
   ],
   "preview": {
     "shell": "#dcc7b8",

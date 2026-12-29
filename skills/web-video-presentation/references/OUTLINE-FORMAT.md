@@ -1,203 +1,223 @@
-# `outline.md` 格式 spec
+# `outline.md` format spec
 
-视频章节规划的产出文件。**用户可以直接编辑**，所以格式必须人类友好
-（用 markdown 不用 JSON / YAML）。
+The deliverable file for video chapter planning. **The user can edit it
+directly**, so the format must be human-friendly (Markdown, not JSON / YAML).
 
-!重要：阅读此文件后必须继续阅读 [`CHAPTER-CRAFT.md`](CHAPTER-CRAFT.md) 的全部内容，了解对网页效果的真实需求，然后再开始编写 outline
+!Important: after reading this file, continue reading the whole of
+[`CHAPTER-CRAFT.md`](CHAPTER-CRAFT.md) to understand the real requirements for
+the web visuals, before starting to write the outline.
 
-> ## ⚠️ outline 是开发计划，不是视觉规划
+> ## ⚠️ The outline is a development plan, not a visual plan
 >
-> outline 只规划**节奏 + 内容 + 信息密度**：
+> The outline plans only **pacing + content + information density**:
 >
-> - 章节切分 / 每章 step 数 / 每步估时
-> - 每步屏幕内容（hero / 标语 / 数据 / 列表项）
-> - 章节级**信息池**（从 article 抽的数字 / 引用 / 案例 / 标签）
+> - Chapter split / step count per chapter / estimated time per step
+> - On-screen content per step (hero / slogan / data / list item)
+> - Chapter-level **information pool** (numbers / quotes / cases / tags extracted
+>   from the article)
 >
-> **outline 里的 step 数是初始预估**。最终 step 数以章节实现时的
-> `narrations.ts` 为准——后者既是 step 数源，也是音频合成源
-> （详见 [`CHAPTER-CRAFT.md`](CHAPTER-CRAFT.md) 「代码层最小约束」+
-> [`AUDIO.md`](AUDIO.md)）。如果实现时章节 step 数和 outline 不一致，
-> 回过来同步 outline 即可，不需要纠结"对得严丝合缝"。
+> **The step count in the outline is an initial estimate.** The final step count
+> follows the chapter's `narrations.ts` at implementation time — the latter is
+> both the step-count source and the audio synthesis source (see
+> [`CHAPTER-CRAFT.md`](CHAPTER-CRAFT.md) "Minimal constraints at the code layer"
+> + [`AUDIO.md`](AUDIO.md)). If the implemented chapter step count disagrees
+> with the outline, just sync the outline back; there is no need to insist on a
+> perfect match.
 
-> **写 outline 前必读**（双源原则，[CHAPTER-CRAFT.md Part 0 原则 10](CHAPTER-CRAFT.md#10-双源原则scriptmd-定节拍--articlemd-定画面密度)）：
+> **Required reading before writing the outline** (dual-source principle,
+> [CHAPTER-CRAFT.md Part 0 principle 10](CHAPTER-CRAFT.md#dual-sources-pacing-follows-the-script-details-go-back-to-the-source-article)):
 >
-> - **`script.md`** —— 决定**节拍**：按 `---` 切节拍，每节拍 1~2 step、估时
-> - **`article.md`**（如有）—— 决定**画面信息密度**：每章首段抽**信息池**
+> - **`script.md`** — sets the **beats**: split by `---`, 1~2 steps per beat with
+>   estimated time
+> - **`article.md`** (if any) — sets the **on-screen information density**:
+>   extract the **information pool** in the opening section of each chapter
 
 ---
 
-## 抽象示例（看格式）
+## Abstract example (see the format)
 
 ````markdown
 # Video Outline
 
-> **主题**：`<theme-id>`（Checkpoint Plan 已选定）—— <一句话风格描述>
-> **总时长**：约 <T> 分 <S> 秒（口播 ~<X> 字 ÷ 4 字/秒）
-> **章节数**：<N> 章 / <M> 步
+> **Theme**: `<theme-id>` (selected at Checkpoint Plan) — <one-line style description>
+> **Total duration**: about <T> min <S> sec (voiceover ~<X> chars / 4 chars per second)
+> **Chapter count**: <N> chapters / <M> steps
 
 ---
 
-## 1. <chapter-id> — <章节标题>（<S> steps · ~<T>s）
+## 1. <chapter-id> — <chapter title> (<S> steps · ~<T>s)
 
-**信息池**（chapter agent 按需挂角标 / 副标 / pull-quote / mono cue）：
-- <类型：数字 / 引用 / 出处 / 案例 / 词义 / 时间 / 对比 / ...>：<内容> —— <来源 article §X / Lxx>
+**Information pool** (the chapter agent hangs corner tags / subtitles / pull-quotes / mono cues as needed):
+- <type: number / quote / source / case / glossary / date / comparison / ...>: <content> — <source article §X / Lxx>
 - ...
 
-**开发计划**：
+**Development plan**:
 
-- step 1 (~Ts) — <屏幕内容>
+- step 1 (~Ts) — <on-screen content>
 - ...
 
-口播节选：
-> <1~3 句节选，对应到 script.md 完整文本>
+Voiceover excerpt:
+> <1~3 excerpt lines, mapped to the full text in script.md>
 
 ---
 
 ## 2. <chapter-id> — ...
 ````
 
-> **关于时长**：outline 里**只**写 step 的 `(~Ts)` 口播估时（音画对齐
-> 用），**绝对不写**动画时长 / 错峰量 / keyframe 数值。这些都在章节开发
-> 阶段决定（[`CHAPTER-CRAFT.md`](CHAPTER-CRAFT.md) Part 3 时长参考）。
+> **About duration**: the outline **only** writes the `(~Ts)` voiceover estimate
+> per step (for audio-video alignment); **never** writes animation duration /
+> stagger offset / keyframe values. Those are decided at chapter development time
+> ([`CHAPTER-CRAFT.md`](CHAPTER-CRAFT.md) Part 3 duration reference).
 
-> **想看具象示例**：
-> - 钩子型开场结构 → [`EXAMPLES/hook-chapter/`](EXAMPLES/hook-chapter/)
-> - 列举型章节结构 → [`EXAMPLES/list-reveal/`](EXAMPLES/list-reveal/)
-> - 科技测评类（实测 / 对比 / 跑分） → [`EXAMPLES/case-tech-review/`](EXAMPLES/case-tech-review/)
+> **Want a concrete example**:
+> - Hook-style opening structure -> [`EXAMPLES/hook-chapter/`](EXAMPLES/hook-chapter/)
+> - List-style chapter structure -> [`EXAMPLES/list-reveal/`](EXAMPLES/list-reveal/)
+> - Tech review style (hands-on / comparison / benchmarks) -> [`EXAMPLES/case-tech-review/`](EXAMPLES/case-tech-review/)
 
 ---
 
-## 字段约定
+## Field conventions
 
-### 顶部 metadata block
+### Top metadata block
 
-用引用块（`>`）形式，方便扫一眼整体规模：
+Use a blockquote (`>`) so the overall scale can be scanned at a glance:
 
-| 字段 | 必填 | 说明 |
+| Field | Required | Description |
 |---|---|---|
-| **主题** | ✓ | Checkpoint Plan 必须已选定。chapter agent 实现时按主题颜色 / 字体 token 走，动画 / 节奏 / 视觉演示由章节自由发挥 |
-| **总时长** | ✓ | 估算口播时长（中文 ~ 250 字 / 分钟） |
-| **章节数** | ✓ | `N 章 / M 步` |
+| **Theme** | ✓ | Must be selected at Checkpoint Plan. The chapter agent follows the theme color / font tokens at implementation; animation / pacing / visual demos are freely designed per chapter |
+| **Total duration** | ✓ | Estimated voiceover duration (Chinese ~250 chars / minute) |
+| **Chapter count** | ✓ | `N chapters / M steps` |
 
-### 章节标题：`## N. <id> — <title>（<S> steps · ~<T>s）`
+### Chapter title: `## N. <id> — <title> (<S> steps · ~<T>s)`
 
-| 部分 | 规则 |
+| Part | Rule |
 |---|---|
-| `N` | 1-indexed 顺序，对齐 `chapters.ts` 的注册顺序 |
-| `<id>` | **小写 + 连字符**。会成为 React `key` / 文件夹名 (`src/chapters/0N-<id>/`) / 音频子目录 (`public/audio/<id>/`) |
-| `<title>` | 给人看的中文标题。**不会**进 React 代码 |
-| `<S> steps` | 该章 step 总数 |
-| `~<T>s` | 该章口播总估时（中文 ~ 4 字/秒） |
+| `N` | 1-indexed order, aligned with the registration order in `chapters.ts` |
+| `<id>` | **lowercase + hyphens**. Becomes the React `key` / folder name (`src/chapters/0N-<id>/`) / audio subdirectory (`public/audio/<id>/`) |
+| `<title>` | Human-readable title. **Does not** enter the React code |
+| `<S> steps` | Total step count for the chapter |
+| `~<T>s` | Estimated total voiceover time for the chapter (Chinese ~4 chars/sec) |
 
-合法 id：`coldopen`、`hook`、`why-good`、`why-good-text-render`。
-不合法：`why_good`（用连字符）、`Hook`（小写）、`第一章`（拉丁字符）。
+Valid ids: `coldopen`, `hook`, `why-good`, `why-good-text-render`.
+Invalid: `why_good` (use hyphens), `Hook` (lowercase), `chapter-one` (must be
+Latin characters).
 
-### 章节首段「信息池」（**双源原则核心落地**）
+### Opening "information pool" of each chapter (**core implementation of the dual-source principle**)
 
-每章独立列出从 `article.md` 抽的细节集合，**让 chapter agent 实现每步
-画面时按需取用**——可能挂成右下角 mono 角标 / 副标小字 /
-pull-quote 引用 / 数据浮层。
+Each chapter lists the detail set extracted from `article.md` independently,
+**so the chapter agent can draw on it as needed** when implementing each step's
+screen — it may hang as a bottom-right mono corner tag / small subtitle /
+pull-quote / data overlay.
 
-#### 信息池条目格式
-
-```
-- <类型>：<具体内容> —— <来源 article §X / Lxx 或简注>
-```
-
-> **没 article（用户直接给 script）**：信息池退化为"主动设计画面信息
-> 密度"——靠数字 / 对比 / 元数据等让画面比口播信息密。可以列"画面
-> 装饰元素池"而非"article 抽取池"。
-
-### Step 列表：每步 **1 行**
+#### Information pool entry format
 
 ```
-- step N (~Ts) — <屏幕内容>
+- <type>: <concrete content> — <source article §X / Lxx or brief note>
 ```
 
-| 规则 | 原因 |
+> **No article (user supplied the script directly)**: the information pool
+> degrades to "proactively design on-screen information density" — rely on
+> numbers / comparisons / metadata so the screen is denser than the voiceover.
+> You may list a "screen decoration element pool" rather than an "article
+> extraction pool".
+
+### Step list: **1 line per step**
+
+```
+- step N (~Ts) — <on-screen content>
+```
+
+| Rule | Reason |
 |---|---|
-| `step N` 1-indexed | agent 实现时 `if (step === N - 1) ...`（注意零基偏移） |
-| **`(~Ts)`** 必填 | 按 script.md 本步对应口播段字数 ÷ 4 估算（中文 ~ 4 字/秒）。范围 3~10s |
-| **屏幕内容** | 一句话讲清楚这一步舞台上有什么：hero / 标语 / 数据 / 装饰元素。**≤ 1 行**，再多就该拆 step |
-| **不写动画** | 写死 = 翻译机化（详见本文件顶部框） |
-| **不写时长数值 / 错峰量** | 这些在章节开发阶段决定 |
-| **不写实现手段** | filter / SVG / Canvas 选型留给 chapter agent |
+| `step N` 1-indexed | At implementation the agent writes `if (step === N - 1) ...` (mind the zero-based offset) |
+| **`(~Ts)`** required | Estimated from the matching script.md voiceover segment's char count / 4 (Chinese ~4 chars/sec). Range 3~10s |
+| **On-screen content** | One sentence describing what is on the stage at this step: hero / slogan / data / decoration element. **<= 1 line**; anything more should be split into steps |
+| **No animation** | Hardcoding = turning the agent into a translator (see the top box of this file) |
+| **No duration values / stagger offsets** | These are decided at chapter development time |
+| **No implementation means** | The filter / SVG / Canvas choice is left to the chapter agent |
 
 
-### 口播节选（每章末尾，可选但推荐）
+### Voiceover excerpt (end of each chapter, optional but recommended)
 
-精炼 1~3 句，**不是完整稿子**，仅供章节规划阶段对照"这章在讲什么"。
-完整文本回 `script.md`。`outline.md` 章节 = `script.md` 中两个明显
-主题切换之间的段落。
+Condense 1~3 lines; **not the full script**, for the chapter planning stage to
+check "what this chapter is about". The full text goes back to `script.md`. An
+`outline.md` chapter = the passage in `script.md` between two clear topic
+switches.
 
-> 音频合成（[`AUDIO.md`](AUDIO.md)）会**回到 `script.md`** 切分完整
-> 文本，**不**用 outline 节选。
+> Audio synthesis ([`AUDIO.md`](AUDIO.md)) **goes back to `script.md`** to split
+> the full text; it **does not** use the outline excerpt.
 
 ---
 
-## 命名规则速查
+## Naming rules quick reference
 
-| 对象 | 规则 | 示例 |
+| Object | Rule | Example |
 |---|---|---|
-| 章节 id | 小写 + 连字符 | `coldopen`, `why-good` |
-| 章节文件夹 | `0N-<id>` | `src/chapters/01-coldopen/` |
-| 章节组件 | PascalCase | `Coldopen.tsx`, `WhyGood.tsx` |
-| 章节 CSS 类前缀 | 章节缩写（避免跨章冲突） | `.cd-` / `.wg-` / `.mg-` |
-| 音频子目录 | `<id>/` | `public/audio/coldopen/` |
-| 音频文件 | `<step-N>.mp3` (1-indexed) | `public/audio/coldopen/1.mp3` |
+| Chapter id | Lowercase + hyphens | `coldopen`, `why-good` |
+| Chapter folder | `0N-<id>` | `src/chapters/01-coldopen/` |
+| Chapter component | PascalCase | `Coldopen.tsx`, `WhyGood.tsx` |
+| Chapter CSS class prefix | Chapter abbreviation (avoid cross-chapter clashes) | `.cd-` / `.wg-` / `.mg-` |
+| Audio subdirectory | `<id>/` | `public/audio/coldopen/` |
+| Audio file | `<step-N>.mp3` (1-indexed) | `public/audio/coldopen/1.mp3` |
 
 ---
 
-## 章节切分的经验法则
+## Rules of thumb for chapter splitting
 
-- **每章 3~8 步**。少于 3 步太薄；多于 8 步观众会忘记这章在讲啥
-- **总时长 ÷ 30 秒** ≈ 章节数（一章约 30~60 秒讲完）
-- **每章 = 一个聚焦主题**。"为什么强 + 怎么用" 是两章，不是一章
-- **章节边界 = 口播稿里讲者会换语气 / 换主题的位置**。读 `script.md`
-  时哪里你下意识想"咳一声接下一段"，那里就是章节边界
-- **慢节奏 / 长镜头风主题**（midnight-press / 电影感片头）每章可少到
-  2~3 step；**信息密集型**（科技测评 / 对比表）每章可放宽到 8~10 step
+- **3~8 steps per chapter.** Fewer than 3 is too thin; more than 8 and viewers
+  forget what the chapter is about
+- **Total duration / 30 seconds** ≈ chapter count (about 30~60 seconds per
+  chapter)
+- **One chapter = one focused topic.** "Why it's strong + how to use it" is two
+  chapters, not one
+- **Chapter boundary = where the presenter changes tone / topic in the script.**
+  When reading `script.md`, wherever you instinctively want to "clear your
+  throat and move to the next passage" is the chapter boundary
+- **Slow-pace / long-take style topics** (midnight-press / cinematic opening)
+  may go down to 2~3 steps per chapter; **information-dense** (tech review /
+  comparison tables) may widen to 8~10 steps per chapter
 
 ---
 
-## 素材清单（outline.md 末尾）
+## Asset list (end of outline.md)
 
 ```markdown
-## 素材清单
+## Asset list
 
 ### 1. coldopen
-- ✓ <资源 1 描述> （<已就位路径>）
-- ⚠️ <资源 2 描述>（待提供）
-- ⚠️ <资源 3 描述>（待提供）
+- ✓ <asset 1 description> (<in-place path>)
+- ⚠️ <asset 2 description> (to be provided)
+- ⚠️ <asset 3 description> (to be provided)
 
 ---
 
-## 自检（写完 outline **强制**执行，不可跳过）
+## Self-check (mandatory after writing the outline; cannot skip)
 
-> ⚠️ **硬性流程**：outline 写完后**必须**走自检 → 修改 → 提交 三步。
-> **禁止**写完直接进入 Checkpoint Plan 让用户对齐。
+> ⚠️ **Hard process**: after writing the outline you **must** run the self-check
+> -> revise -> submit three steps. **Writing it and going straight to Checkpoint
+> Plan for user alignment is banned.**
 >
-> **执行方式**（按能力降级）：
+> **Execution order** (falling back by capability):
 >
-> 1. **优先 Agent Teams**：开一个独立 reviewer agent，传入 `outline.md`
->    + 本节自检清单 + `script.md` / `article.md` 路径，让它**逐项核查 +
->    出结论**（哪几条 fail + 证据）。
-> 2. **其次 subAgent**：当前 agent 没 Teams 但能开 subagent，用 subagent
->    走同样流程。
-> 3. **都没有**：自己**严格逐项**核查。
+> 1. **Prefer Agent Teams**: spin up an independent reviewer agent, pass it
+>    `outline.md` + this section's checklist + the `script.md` / `article.md`
+>    paths, and have it **verify item by item + produce conclusions** (which fail
+>    + evidence).
+> 2. **Then subAgent**: if the current agent has no Teams but can spawn a
+>    subagent, use a subagent for the same flow.
+> 3. **Neither**: verify yourself **strictly item by item**.
 >
-> 拿到结论后**先按 fail 项改 outline，再进入 Checkpoint Plan**。
+> After getting the conclusions, **first fix the outline per the failing items,
+> then enter Checkpoint Plan**.
 
-- [ ] 每个 step 都是**单一句屏幕内容描述**，没有"动画"行 / "手段"行
-- [ ] 没有任何 step 写了具体毫秒 / 秒数（除 `(~Ts)` 口播估时）
-- [ ] 每章首段都有「信息池」block，至少 3 条 article 抽取项，**每条
-      必带来源标注**（`—— 来源 article §X / Lxx`）—— 没标注 chapter agent
-      回不到原文
-- [ ] **所有 step `(~Ts)` 累加 ≈ 顶部声明的总时长**（误差 < 10%）—— 不
-      一致说明节奏规划失真
-- [ ] 章节切分符合"每章 3~8 步 / 30~60s 一聚焦主题"经验
-- [ ] 末尾「素材清单」分章节列出，✓ / ⚠️ 标注清楚
-- [ ] 脚本不得包含标题、序号等非口播内容，仅包含人类正常可读的内容
+- [ ] Every step is a **single on-screen content description**, with no "animation" line / "means" line
+- [ ] No step states a specific milliseconds / seconds count (except the `(~Ts)` voiceover estimate)
+- [ ] The opening section of each chapter has an "information pool" block with at least 3 article extraction entries, **each carrying a source annotation** (`— source article §X / Lxx`) — without the annotation the chapter agent can't go back to the source
+- [ ] **The sum of all step `(~Ts)` ≈ the total duration declared at the top** (margin < 10%) — a mismatch means the pacing plan is off
+- [ ] Chapter split follows the "3~8 steps / 30~60s one focused topic" rule of thumb
+- [ ] The end "asset list" is split by chapter, clearly marked ✓ / ⚠️
+- [ ] The script contains no titles, numbers, or other non-voiceover content; only normally readable human content
 
-写完看一眼：**outline 是不是干净到 chapter agent 看了能立刻开工 + 还有
-设计空间**？是 = 合格。如果你看了都觉得"太空，agent 不知道动画选什么"
+Take a look after writing: **is the outline clean enough that the chapter agent
+can start immediately from it, while still leaving design room**? Yes = passes.
+If even you feel it's "too empty, the agent won't know what animation to pick",

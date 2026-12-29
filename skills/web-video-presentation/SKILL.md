@@ -1,451 +1,500 @@
 ---
 name: web-video-presentation
-description: 把一篇文章或口播稿，做成"看起来像视频"的点击驱动 16:9 网页演示，可选合成口播音频。流程：原始文章 → **一次产出**口播稿 + outline 开发计划 → 用户**一次对齐** 5 件事（稿子 / outline / 主题 / 素材 / 开发模式）→ 网页开发（逐章 / 顺序 / 并行）→ 可选音频合成（provider-agnostic：内置 MiniMax mmx-cli + OpenAI TTS，可换 ElevenLabs / edge-tts / Azure / 自带 TTS）。**outline 只规划节奏与信息密度，不规划动画** —— 动画由章节开发时按 PRINCIPLES + ANTI-AI 法则即时设计。每次点击推进口播稿的一个节拍，每一步独占整屏，进度条平时隐藏只在悬浮时出现。适用场景：用网页做视频（动态 PPT 但不像 PPT）、把口播稿 / 文章变成可交互的解说、为 B 站 / YouTube / 视频号录屏教程、做有电影感的产品 / talk demo。本 Skill 沉淀的是设计方法论 + 协作流程 —— 不绑定任何特定样式 / 字体 / 颜色 —— 因此能复用到任意主题与美学。
+description: Turn an article or a spoken script into a click-driven 16:9 web presentation that "looks like a video", with optional synthesized voiceover audio. Workflow: source article -> produce the voiceover script + outline development plan in one pass -> one-time alignment with the user on 5 items (script / outline / theme / assets / development mode) -> web development (per-chapter / sequential / parallel) -> optional audio synthesis (provider-agnostic: built-in MiniMax mmx-cli + OpenAI TTS, swappable for ElevenLabs / edge-tts / Azure / your own TTS). The outline plans only pacing and information density, not animation — animation is designed on the fly during chapter development following the PRINCIPLES + ANTI-AI rules. Each click advances one beat of the voiceover script; each step owns the whole screen; the progress bar stays hidden by default and appears only on hover. Use cases: making videos on the web (a dynamic PPT that doesn't look like a PPT), turning a script / article into an interactive explainer, screen-recorded tutorials for Bilibili / YouTube / WeChat Channels, cinematic product / talk demos. This Skill captures a design methodology + collaboration flow — it is not tied to any particular style / font / color — so it can be reused for any theme and aesthetic.
 ---
 
 # Web Video Presentation
 
-把一篇文章或口播稿，一步步做成可录屏的"伪装成视频的网页"，可选合成
-口播音频。产出物 = Vite + React + TS 项目 + 按章节切分的音频。
+Turn an article or a spoken script, step by step, into a screen-recordable
+"web page disguised as a video", with optional synthesized voiceover audio.
+Deliverable = a Vite + React + TS project + chapter-split audio files.
 
-## 适用场景
+## Use cases
 
-- "我有口播稿 / 一篇文章，帮我做成视频" —— 口播驱动的内容
-- 想做 "动态 PPT"
-- 16:9 横屏录屏，大字、留白、每屏都要有动效
-- 教学 / 产品演示 / keynote 想要电影感
-- B 站 / YouTube /抖音视频内容
+- "I have a script / an article, help me turn it into a video" — voiceover-driven content
+- Want to make a "dynamic PPT"
+- 16:9 landscape screen recording, big type, whitespace, every screen needs motion
+- Teaching / product demo / keynote that wants a cinematic feel
+- Bilibili / YouTube / Douyin video content
 
-本 Skill **以方法论 + 协作流程为核心**。脚手架模板提供 token 和原语，
-但每个美学决策（配色、字型、动效气质）都应该针对你的主题重新设计 ——
-不要照搬。
+This Skill is centered on the methodology + collaboration flow. The scaffold
+template provides tokens and primitives, but every aesthetic decision (palette,
+typeface, motion character) should be redesigned for your own subject — do not
+copy it verbatim.
 
 ---
 
-## 工作流总览
+## Workflow overview
 
 ```
-Phase 1   内容编写
-   1.1  识别用户输入
-   1.2  一次产出 script.md + outline.md
-        （口播稿 + 开发计划）
+Phase 1   Content writing
+   1.1  Identify the user input
+   1.2  Produce script.md + outline.md in one pass
+        (voiceover script + development plan)
    ▼
-[Checkpoint Plan]      ← 必须停。一次对齐 5 件事：
-                         稿子 / outline / 主题 / 素材 / 开发模式
+[Checkpoint Plan]      ← Must stop. Align on 5 items in one pass:
+                         script / outline / theme / assets / development mode
    ▼
-Phase 2   网页开发
-   2.1  脚手架（按选定主题）
-   2.2  第 1 章 = 主线程 + 完整版本（强制 anchor）
+Phase 2   Web development
+   2.1  Scaffold (with the selected theme)
+   2.2  Chapter 1 = main thread + complete version (mandatory anchor)
         ▼
-        [硬节点] 用户验收第 1 章 ← 不可跳过
+        [Hard gate] User reviews Chapter 1 ← cannot skip
         ▼
-   2.3  第 2~N 章（按选定模式：A 逐章 / B 顺序 / C 并行）
+   2.3  Chapters 2~N (per selected mode: A per-chapter / B sequential / C parallel)
    ▼
-[Checkpoint Audio]     ← 必须停。是否合成音频
+[Checkpoint Audio]     ← Must stop. Whether to synthesize audio
    ▼
-Phase 3   音频合成（可选）
+Phase 3   Audio synthesis (optional)
    ▼
-Phase 4   录屏 + 后期
+Phase 4   Screen recording + post-production
 ```
 
-工作目录约定（agent 在用户当前目录下创建 / 编辑）：
+Working directory convention (the agent creates / edits under the user's current
+directory):
 
 ```
 my-video/
-├── article.md          # 用户给原文时必有 —— 不删！开发阶段画面信息源
-├── script.md           # 必有：保持原文语言的平台化口播稿（决定节拍）
-├── outline.md          # 必有：开发计划（章节切分 + 每步内容 + 信息池）
-└── presentation/       # 脚手架产出的 Vite + React + TS 项目
+├── article.md          # Always present when the user supplied a source — do NOT delete! Source of on-screen content during development
+├── script.md           # Always present: platform-adapted voiceover script in the source language (drives the beats)
+├── outline.md          # Always present: development plan (chapter split + per-step content + information pool)
+└── presentation/       # Vite + React + TS project produced by the scaffold
     ├── src/chapters/<NN>-<id>/
-    │   ├── <Chapter>.tsx     # 视觉实现
+    │   ├── <Chapter>.tsx     # Visual implementation
     │   ├── <Chapter>.css
-    │   └── narrations.ts     # ★ step 数 + 口播文本的唯一真相源
+    │   └── narrations.ts     # ★ Single source of truth for step count + voiceover text
     ├── scripts/
-    │   ├── extract-narrations.ts   # 扫所有 narrations.ts → audio-segments.json
-    │   ├── synthesize-audio.sh     # provider-agnostic runner（循环 segments）
-    │   └── tts-providers/          # 每 provider 一个 .sh（内置 2 个）
-    │       ├── README.md           # 三函数契约 + 5 段现成代码片段（11labs / edge-tts / say / azure / gcloud）
-    │       ├── minimax.sh          # 默认 provider，用 mmx-cli
-    │       └── openai.sh           # 内置 OpenAI TTS（curl + OPENAI_API_KEY）
-    ├── audio-segments.json         # extract 产出（合成前 review）
-    └── public/audio/<id>/<N>.mp3   # 可选：合成的音频
+    │   ├── extract-narrations.ts   # Scans all narrations.ts -> audio-segments.json
+    │   ├── synthesize-audio.sh     # Provider-agnostic runner (loops segments)
+    │   └── tts-providers/          # One .sh per provider (2 built in)
+    │       ├── README.md           # Three-function contract + 5 ready-made snippets (11labs / edge-tts / say / azure / gcloud)
+    │       ├── minimax.sh          # Default provider, uses mmx-cli
+    │       └── openai.sh           # Built-in OpenAI TTS (curl + OPENAI_API_KEY)
+    ├── audio-segments.json         # Produced by extract (review before synthesis)
+    └── public/audio/<id>/<N>.mp3   # Optional: synthesized audio
 ```
 
-> **关键**：`narrations.ts` 是 step 数和音频合成的**唯一真相源**。
-> 章节 `.tsx` 里的 `if (step === N)` 出现的最大 N + 1 必须等于
-> `narrations.length`。这保证 5 处地方（script / outline / 章节代码 /
-> chapters.ts / 音频文件）永远不会漂。
+> **Key point**: `narrations.ts` is the single source of truth for the step
+> count and audio synthesis. The largest N appearing in `if (step === N)` in
+> the chapter `.tsx` must be +1 equal to `narrations.length`. This guarantees
+> the 5 places (script / outline / chapter code / chapters.ts / audio files)
+> never drift apart.
 
 ---
 
-## 硬性自检协议（贯穿整个 Skill）
+## Hard self-check protocol (applied throughout the Skill)
 
-下面三个产出，每一个**完成后必须走自检 → 修复 → 再汇报 / 推进**：
+For each of the three deliverables below, after completion you **must** run
+self-check -> fix -> report / proceed:
 
-| 产出 | 自检清单出处 |
+| Deliverable | Self-check checklist source |
 |---|---|
-| `script.md` | [`SCRIPT-STYLE.md`](references/SCRIPT-STYLE.md) 三层自检（形式 / 风骨 / 念出来） |
-| `outline.md` | [`OUTLINE-FORMAT.md`](references/OUTLINE-FORMAT.md) 自检 |
-| 单章实现完成 | [`CHAPTER-CRAFT.md`](references/CHAPTER-CRAFT.md) 完工自检 |
+| `script.md` | [`SCRIPT-STYLE.md`](references/SCRIPT-STYLE.md) three-layer self-check (form / voice / read aloud) |
+| `outline.md` | [`OUTLINE-FORMAT.md`](references/OUTLINE-FORMAT.md) self-check |
+| Single chapter implementation complete | [`CHAPTER-CRAFT.md`](references/CHAPTER-CRAFT.md) completion checklist |
 
-**执行方式**（按能力降级，**优先用更隔离的方式**）：
+**Execution order** (falling back by capability, **prefer the most isolated
+option**):
 
-1. **Agent Teams（最优）**：开一个独立的 reviewer agent，给它"产出文件
-   路径 + 对应清单 + 关键上下文"，让它逐项核查并**严格汇报结论**
-   （哪几条 pass / 哪几条 fail + 证据 + 改写建议）。
-2. **subAgent（次优）**：没有 Teams 能力但能开 subagent 就用 subagent
-   走同样流程。
-3. **自检（兜底）**：当前 agent 都没有上述能力，就自己**严格逐项**
-   核查 —— 不允许目测一遍就放行。
+1. **Agent Teams (best)**: spin up a separate reviewer agent, give it the
+   "deliverable file path + corresponding checklist + key context", and have it
+   verify item by item and **report conclusions strictly** (which items pass /
+   which fail + evidence + rewrite suggestions).
+2. **subAgent (second best)**: if there is no Teams capability but subagents
+   can be spawned, use a subagent to run the same flow.
+3. **Self-check (fallback)**: if the current agent has neither capability,
+   verify item by item yourself **strictly** — a quick glance is not allowed to
+   pass.
 
-**铁律**：拿到结论后**先按 fail 项把产出改完**，再向用户汇报"做完了
-+ 自检结论 + 改了什么"。**直接拿原始结论汇报但不修复 = 违规**。
+**Iron rule**: after getting the conclusions, **first fix the deliverable
+according to the failing items**, then report to the user "done + self-check
+conclusions + what was changed". **Reporting the raw conclusions without
+fixing = violation**.
 
 ---
 
-## 各阶段文件读取指南
+## File reading guide per phase
 
-不同阶段读不同的文件。**长会话里 agent 容易遗忘原则**，特别是
-Phase 2.4 的"实现单章"会重复 N 次 —— 每次都要回看核心约束。
+Different phases read different files. **In long sessions the agent tends to
+forget the principles**, especially Phase 2.4 "implement a single chapter",
+which repeats N times — each time go back over the core constraints.
 
-| 阶段 | 必读（每次都看） | 一次性看完 / 按需查 |
+| Phase | Required reading (every time) | One-time / on-demand |
 |---|---|---|
-| Phase 1.1-1.2 内容编写 | `references/SCRIPT-STYLE.md` + `references/OUTLINE-FORMAT.md` + `article.md`（用户原文，如有） | —— |
-| **Checkpoint Plan 选主题** | —— | `themes/*/theme.json`（动态读全部，列清单 + `bestFor` 推荐 + `descriptionZh`）；`references/THEMES.md`（用户想了解主题系统时） |
-| Phase 2.1 脚手架 | —— | SKILL.md 本节看一次 |
-| **Phase 2.4 实现单章（×N 次，被 2.2 / 2.3 调用）** | **`references/CHAPTER-CRAFT.md`** 单一入口 —— Part 0 十条原则 / Part 1 开工 5 问 / Part 2 关系→动作决策树 / Part 3 视觉工具箱 / Part 4 时长参考 / Part 5 反 AI 味反模式 / Part 6 代码硬规则（**含 narrations.ts 强制约束**）/ Part 7 完工自检 / Part 8 反馈速查 + 当前主题的 `themes/<id>/theme.json` + 当前章节的 outline.md 段落 + **`article.md` 本章对应段落** + 素材清单 | `references/EXAMPLES/`（结构示意，不是抄袭模板）；`references/THEMES.md` 完整 token 契约 |
-| Phase 3 音频合成 | `references/AUDIO.md`（含 narrations.ts → segments.json → 任意 provider 流程，内置 minimax + openai） | `templates/scripts/tts-providers/README.md`（换 provider / 自带 TTS 时） |
-| Phase 4 录屏 + 后期 | `references/RECORDING.md`（含 `?auto=1` 自动录屏） | —— |
-| 选 / 造 / 切主题 | —— | `references/THEMES.md` |
+| Phase 1.1-1.2 content writing | `references/SCRIPT-STYLE.md` + `references/OUTLINE-FORMAT.md` + `article.md` (user's source, if any) | — |
+| **Checkpoint Plan theme selection** | — | Read all `themes/*/theme.json` dynamically (list + `bestFor` recommendation + `descriptionZh`); `references/THEMES.md` (when the user wants to understand the theme system) |
+| Phase 2.1 scaffold | — | Read this section of SKILL.md once |
+| **Phase 2.4 implement a chapter (xN times, invoked by 2.2 / 2.3)** | **`references/CHAPTER-CRAFT.md`** single entry — Part 0 ten principles / Part 1 five opening questions / Part 2 relation -> action decision tree / Part 3 visual toolbox / Part 4 duration reference / Part 5 anti-AI tell anti-patterns / Part 6 hard code rules (**including the mandatory narrations.ts constraint**) / Part 7 completion checklist / Part 8 feedback quick reference + the current theme's `themes/<id>/theme.json` + the current chapter's outline.md section + **the `article.md` section for this chapter** + asset list | `references/EXAMPLES/` (structural sketches, not templates to copy); `references/THEMES.md` full token contract |
+| Phase 3 audio synthesis | `references/AUDIO.md` (narrations.ts -> segments.json -> any provider flow, built-in minimax + openai) | `templates/scripts/tts-providers/README.md` (when switching provider / bringing your own TTS) |
+| Phase 4 recording + post | `references/RECORDING.md` (includes `?auto=1` auto recording) | — |
+| Select / create / switch theme | — | `references/THEMES.md` |
 
-> **写章节时只读一份 `CHAPTER-CRAFT.md`**。十条原则 / 开工 self-prompting /
-> 决策树 / 反 AI 味反模式 / 完工自检全部并入这一份单一入口。`EXAMPLES/`
-> **不是必读** —— 先按内容自由设计，卡壳才翻（按 anchor 翻"形"，不要照搬）。
-
----
-
-## Phase 1 —— 内容编写（一次产出）
-
-### 1.1 识别用户输入
-
-| 用户给的东西 | 该做的 |
-|---|---|
-| 原始文章（书面语 / 公众号 / 论文 / 博客） | 一次产出 `script.md` + `outline.md`（1.2），过 Checkpoint Plan |
-| 直接的口播稿 / 视频脚本 | 落盘成 `script.md`，一次产出 `outline.md`（1.2 简化版），过 Checkpoint Plan |
-| 啥都没有，只说"帮我做个 X 主题的视频" | **反问**：先给一段素材或大纲。Skill 不替用户构思内容 |
-
-### 1.2 一次产出 script.md + outline.md
-
-**两份产出物在一次思考中完成**：
-
-1. **生成 `script.md`**：按 [`references/SCRIPT-STYLE.md`](references/SCRIPT-STYLE.md)
-   的规则把 article 转成保持原文语言的平台化口播稿。**保留 `article.md` 不删**——它是
-   outline 写信息池和章节实现画面时的细节源（双源原则）。
-2. **生成 `outline.md`**：按 [`references/OUTLINE-FORMAT.md`](references/OUTLINE-FORMAT.md)
-   规则切章节 + 切 step + 每章首段抽**信息池**。
-
-**outline 的边界**（关键）：
-
-| outline 必须写 | outline 不要写 |
-|---|---|
-| 章节切分 / 每章 step 数 / 估时 | 具体动画类型（blur clear / wipe / 弹簧） |
-| 每步屏幕内容（hero / 数据 / 标语 / 列表项） | CSS 实现手段（filter / SVG / clip-path） |
-| 章节级**信息池**：从 article 抽的数字 / 引用 / 案例 / 标签 | 时长数值（不写 ~2.5s / 80~120ms） |
-| 步级关系名前缀（"反差对照" / "递进列表" / "金句" 等可选 hint） | 持续微动 / 错峰量等微观节奏 |
-
-> **outline 不写动画的理由**：写死动画 = chapter agent 退化为翻译机；
-> 留白让 chapter agent 在每步开工时按 [`CHAPTER-CRAFT.md`](references/CHAPTER-CRAFT.md)
-> 的"内容驱动决策树"自由设计，才有真正的视频感。详见
-> [`CHAPTER-CRAFT.md`](references/CHAPTER-CRAFT.md) Part 0 原则 7。
-
-**落盘后必须先走自检再进 Checkpoint Plan**：按上文「硬性自检协议」分别
-对 `script.md` / `outline.md` 执行（优先 Agent Teams → subAgent → 自检），
-按结论修复完成后再进入 Checkpoint Plan。
+> **Read only the single `CHAPTER-CRAFT.md` when writing a chapter.** The ten
+> principles / opening self-prompting / decision tree / anti-AI-tell anti-patterns
+> / completion checklist are all merged into this one entry. `EXAMPLES/` is
+> **not required reading** — design freely from content first; only flip to it
+> when stuck (copy the "form" by anchor, do not copy it verbatim).
 
 ---
 
-## Checkpoint Plan —— 5 件事一次对齐（**硬节点**）
+## Phase 1 — Content writing (one pass)
 
-`script.md` + `outline.md` 写完后必须停下来。**用户在这一个节点同时确认
-5 件事**。
+### 1.1 Identify the user input
 
-### agent 此时要做的预备工作
+| What the user gives | What to do |
+|---|---|
+| Source article (formal prose / blog post / paper / blog) | Produce `script.md` + `outline.md` in one pass (1.2), pass Checkpoint Plan |
+| Direct voiceover script / video script | Save as `script.md`, produce `outline.md` in one pass (simplified 1.2), pass Checkpoint Plan |
+| Nothing at all, just "help me make a video on topic X" | **Ask back**: first provide a source excerpt or outline. The Skill does not invent content for the user |
 
-1. 读所有 `themes/*/theme.json` 拿 `nameZh` / `descriptionZh` / `bestFor`
-   / `mood` —— **不要硬编码清单**
-2. 根据 `script.md` 的内容类型 / 关键词 / 语气，**主动**从主题里挑 2~3
-   套**最匹配的推荐**（匹配 `bestFor` 字段）
-3. 扫一遍 `outline.md` 末尾"素材清单"部分
+### 1.2 Produce script.md + outline.md in one pass
 
-### 总结模板（骨架，agent 按情况填充）
+**Both deliverables are completed in one thinking pass**:
+
+1. **Generate `script.md`**: follow the rules in
+   [`references/SCRIPT-STYLE.md`](references/SCRIPT-STYLE.md) to convert the
+   article into a platform-adapted voiceover script in the source language.
+   **Keep `article.md` and do not delete it** — it is the detail source for the
+   outline's information pool and the chapter implementation visuals (dual-source
+   principle).
+2. **Generate `outline.md`**: follow the rules in
+   [`references/OUTLINE-FORMAT.md`](references/OUTLINE-FORMAT.md) to split
+   chapters + split steps + extract an **information pool** in the opening
+   section of each chapter.
+
+**Outline boundaries (key)**:
+
+| The outline must state | The outline must NOT state |
+|---|---|
+| Chapter split / step count per chapter / estimated time | Specific animation type (blur clear / wipe / spring) |
+| On-screen content per step (hero / data / slogan / list item) | CSS implementation means (filter / SVG / clip-path) |
+| Chapter-level **information pool**: numbers / quotes / cases / tags extracted from the article | Duration values (no ~2.5s / 80~120ms) |
+| Step-level relation-name prefix (optional hint such as "contrast comparison" / "progressive list" / "punchline") | Micro-motion such as persistent subtle motion / stagger offsets |
+
+> **Why the outline does not state animation**: hardcoding animation reduces the
+> chapter agent to a translator. Leaving room lets the chapter agent freely
+> design at the opening of each step following the "content-driven decision
+> tree" in [`CHAPTER-CRAFT.md`](references/CHAPTER-CRAFT.md), which is what
+> produces a real video feel. See Part 0 principle 7 in
+> [`CHAPTER-CRAFT.md`](references/CHAPTER-CRAFT.md).
+
+**After saving, run the self-check before entering Checkpoint Plan**: per the
+"Hard self-check protocol" above, run it for `script.md` / `outline.md`
+respectively (prefer Agent Teams -> subAgent -> self-check), fix everything per
+the conclusions, then enter Checkpoint Plan.
+
+---
+
+## Checkpoint Plan — one-pass alignment on 5 items (**hard gate**)
+
+After `script.md` + `outline.md` are written, you must stop. **The user confirms
+5 items at this single gate**:
+
+### Prep work the agent does here
+
+1. Read all `themes/*/theme.json` to get `nameZh` / `descriptionZh` / `bestFor`
+   / `mood` — **do not hardcode the list**
+2. Based on the content type / keywords / tone of `script.md`, **proactively**
+   pick 2~3 **best-matching recommendations** from the themes (matching the
+   `bestFor` field)
+3. Scan the "asset list" section at the end of `outline.md`
+
+### Summary template (skeleton; the agent fills it in)
 
 ```
-内容计划写完，产出文件：
-  📄 article.md     {若用户给原文则保留}
-  📄 script.md      {X} 字 / ~{T} 分钟
-  📄 outline.md     {N} 章 / {M} 步 + 每章信息池 + 末尾素材清单
+Content plan written; deliverables:
+  📄 article.md     {kept if the user supplied a source}
+  📄 script.md      {X} chars / ~{T} minutes
+  📄 outline.md     {N} chapters / {M} steps + per-chapter information pool + asset list at the end
 
-章节速览：
-  1. <id>     <章节标题>    <S> 步 ~<T>s
+Chapter overview:
+  1. <id>     <chapter title>    <S> steps ~<T>s
   2. ...
 
-接下来一次对齐 5 件事：
+Now align on 5 items in one pass:
 
-  1. 稿子 (script.md) 要不要改？
-     可以直接编辑文件，或口头告诉我修改方向。
+  1. Does the script (script.md) need changes?
+     You can edit the file directly, or tell me the direction verbally.
 
-  2. 开发计划 (outline.md) 要不要改？重点看：
-     - 章节切分 / step 数 / 估时是否合理（合理判断：每章 30~60s）
-     - 每步屏幕内容是否清晰
-     - 每章首段「信息池」是否有足够的 article 细节供画面挂
-     - 末尾素材清单是否完整
+  2. Does the development plan (outline.md) need changes? Focus on:
+     - Whether the chapter split / step count / estimated time are reasonable (reasonable = 30~60s per chapter)
+     - Whether each step's on-screen content is clear
+     - Whether the opening "information pool" of each chapter has enough article detail to hang visuals on
+     - Whether the asset list at the end is complete
 
-  3. 选哪个主题？我的推荐：
-     ★ <推荐 1：nameZh (id)> — 因为 <bestFor 命中>；<descriptionZh 摘要>
-     ★ <推荐 2 / 推荐 3>
-     其它可选：<剩余主题，nameZh + 一句话>
-     也可以让我帮你做新主题（详见 references/THEMES.md）。
+  3. Which theme? My recommendations:
+     ★ <recommendation 1: nameZh (id)> — because <bestFor match>; <descriptionZh summary>
+     ★ <recommendation 2 / 3>
+     Other options: <remaining themes, nameZh + one line>
+     I can also build a new theme for you (see references/THEMES.md).
 
-  4. 真素材怎么准备？粗看本视频要的图：<列粗略清单>
-     a) 我从 <现有素材路径> 帮你挑   b) 你自己提供   c) 全部 placeholder
+  4. How to prepare real assets? Rough look at the images this video needs: <rough list>
+     a) I'll pick from <existing asset path>   b) You provide them   c) All placeholders
 
-  5. 开发模式选哪个？
+  5. Which development mode?
 
-     **第 1 章无论哪种模式都必须主线程做完 + 用户验收**（强制 anchor）。
-     差异在第 2 章及之后：
+     **Regardless of mode, Chapter 1 must be completed on the main thread + reviewed by the user** (mandatory anchor).
+     The difference starts at Chapter 2:
 
-     A) 默认 · 逐章确认（推荐）
-        每章做完都暂停验收 → 风险可控 / 节奏最稳
-     B) 第 1 章后顺序开发（不并行）
-        第 2~N 章主线程顺序做完后统一验收 → 速度中 / 适合 agent 不支持并行
-     C) 第 1 章后并行开发（subagent）
-        第 2~N 章用 subagent 并行 → 最快 / 用户控并行数（一次几章）
-        ⚠️ 风格各章会有差异（这是预期，主题禁区兜底）
+     A) Default · per-chapter confirmation (recommended)
+        Pause for review after each chapter -> controllable risk / steadiest pace
+     B) Sequential development after Chapter 1 (no parallelism)
+        Chapters 2~N completed sequentially on the main thread, reviewed all together at the end -> medium speed / fits agents that don't support parallelism
+     C) Parallel development after Chapter 1 (subagent)
+        Chapters 2~N done in parallel with subagents -> fastest / user controls parallelism (how many chapters at a time)
+        ⚠️ Style will vary between chapters (expected; theme constraints keep it safe)
 ```
 
-收到反馈后：
-- 稿子 / outline 要改：直接编辑文件，编辑完 ping 一次（或口头描述 agent 改）
-- **主题必须明确**才进入 Phase 2。用户说"主题你帮我选" → 取你推荐的第 1 个，
-  **告诉用户你选了什么、为什么**，给反悔机会
-- 模式选定 → 进 Phase 2
+After receiving feedback:
+- Script / outline changes: edit the files directly, then ping once when done (or
+  describe the changes verbally for the agent to make)
+- **The theme must be explicit** before entering Phase 2. If the user says "you
+  pick the theme", take your first recommendation, **tell the user what you
+  picked and why**, and give them a chance to reverse it
+- Mode selected -> enter Phase 2
 
 ---
 
-## Phase 2 —— 网页开发
+## Phase 2 — Web development
 
-### 2.1 脚手架
+### 2.1 Scaffold
 
 ```bash
 bash <path-to-web-video-presentation>/scripts/scaffold.sh \
   ./presentation \
-  --theme=<用户选的主题 id>
+  --theme=<theme id selected by the user>
 
 bash <path-to-web-video-presentation>/scripts/scaffold.sh --list-themes
 ```
 
-> 自定义主题 → 先按 [`references/THEMES.md`](references/THEMES.md)
-> "创作新主题"流程做一个 `themes/<my-theme>/`，再 `--theme=<my-theme>`。
+> Custom theme -> first follow the "Create a new theme" flow in
+> [`references/THEMES.md`](references/THEMES.md) to make a `themes/<my-theme>/`,
+> then use `--theme=<my-theme>`.
 
-脚手架带一个 `01-example` demo。在写第一章真实内容前**删掉**：
+The scaffold ships with a `01-example` demo. **Delete it** before writing the
+first real chapter:
 
 ```bash
 rm -rf presentation/src/chapters/01-example
 ```
 
-并把 `presentation/src/registry/chapters.ts` 里 `EXAMPLE_CHAPTER`
-的 import 和数组项移除。
+And remove the import and array entry for `EXAMPLE_CHAPTER` in
+`presentation/src/registry/chapters.ts`.
 
-### 2.2 第 1 章 —— 主线程 + 强制验收
+### 2.2 Chapter 1 — main thread + mandatory review
 
-**核心**：第 1 章 = 完整版本一次到位（节奏 + 视觉 + 真素材齐全）。
-**没有"骨架版"概念** —— 第一章就要做出**用户能直接验收**的样板。
+**Core**: Chapter 1 = a complete version done in one pass (pacing + visuals +
+real assets all present). **There is no "skeleton version" concept** — the first
+chapter must be a sample the **user can review directly**.
 
-为什么第 1 章必须主线程：
+Why Chapter 1 must be on the main thread:
 
-- 它是 [`CHAPTER-CRAFT.md`](references/CHAPTER-CRAFT.md) 这套指引在**当前
-  主题 + 当前题材**下的第一次落地
-- 如果指引有盲区 / 主题颜色 / 字体 token 不够用，第 1 章一定会暴露 ——
-  这时候有人类反馈就能修指引 / 调主题，**早改成本最低**
-- 后续章节（无论顺序 / 并行）都要参考第 1 章的代码模式，所以第 1 章 =
-  当次项目的"风格锚点（不强求章节间一致，但单章自身得有完整说服力）"
+- It is the first landing of this guidance from
+  [`CHAPTER-CRAFT.md`](references/CHAPTER-CRAFT.md) under the **current theme +
+  current subject**
+- If the guidance has blind spots / the theme colors / font tokens fall short,
+  Chapter 1 will definitely expose them — at that point human feedback can fix
+  the guidance / adjust the theme, **early fixes cost the least**
+- Later chapters (sequential or parallel) all reference Chapter 1's code
+  patterns, so Chapter 1 = the "style anchor" of this project (chapters need
+  not be identical to each other, but a single chapter must be complete and
+  convincing on its own)
 
-**做完第 1 章后必须停下来**等用户验收：
+**After finishing Chapter 1 you must stop** and wait for user review:
 
 ```
-第 1 章 <id> 做完了，dev server 在 localhost:5173 运行。
+Chapter 1 <id> is done; the dev server is running at localhost:5173.
 
-验收重点：
-  □ 视觉气质对不对？符合 <theme nameZh> 的预期吗？
-  □ 节奏对不对？某些步太快 / 太慢 / 信息太薄？
-  □ 内容驱动动画是否到位？还是有几步是无脑入场动画？
-  □ 双源原则：屏幕画面有没有"口播没念但 article 能挂"的细节？
-  □ 反 AI 味检查：紫粉渐变 / 圆角彩色边框 / 假插画 / emoji 是否有？
+Review focus:
+  □ Is the visual character right? Does it match the expectations of <theme nameZh>?
+  □ Is the pacing right? Any steps too fast / too slow / too thin on content?
+  □ Is the content-driven animation in place? Or are some steps mindless entrance animations?
+  □ Dual-source principle: does the screen have details the voiceover doesn't read but the article can support?
+  □ Anti-AI tell check: any purple-pink gradient / rounded colored borders / fake illustration / emoji?
 
-问题告诉我，我针对性改。OK 了告诉我"继续"，我按选定模式做第 2 章及之后。
+Tell me the issues and I'll fix them targeted. When OK, say "continue" and I'll do Chapter 2 onward in the selected mode.
 ```
 
-### 2.3 第 2~N 章 —— 按选定模式
+### 2.3 Chapters 2~N — per the selected mode
 
-**所有模式下的共同规则**：每章独立按 [`CHAPTER-CRAFT.md`](references/CHAPTER-CRAFT.md)
-开发。**风格不强求章节间完全一致** —— 主题颜色 / 字体 token 兜底视觉
-统一，动画 / 节奏 / 视觉演示由章节自由发挥是设计预期。
+**Common rule across all modes**: each chapter is developed independently per
+[`CHAPTER-CRAFT.md`](references/CHAPTER-CRAFT.md). **Chapters are not required
+to be fully identical** — the theme colors / font tokens keep the visual
+unified as a baseline; animation / pacing / visual demos are left to each
+chapter's free design, which is the intended design expectation.
 
-#### 模式 A · 默认 · 逐章确认
+#### Mode A · default · per-chapter confirmation
 
-第 2 章做完 → 暂停验收 → OK → 第 3 章 → 暂停 → ... → 第 N 章。**每章
-独立验收**，问题随时改，**风险最低，节奏最稳**。**用户不明确选模式时
-默认走这个**。
+Chapter 2 done -> pause for review -> OK -> Chapter 3 -> pause -> ... -> Chapter
+N. **Each chapter is reviewed independently**, issues fixed anytime, **lowest
+risk, steadiest pace**. **This is the default when the user does not specify a
+mode**.
 
-#### 模式 B · 第 1 章后顺序开发
+#### Mode B · sequential development after Chapter 1
 
-第 2 章 → 第 3 章 → ... → 第 N 章 **主线程顺序做完，最后统一验收**。
-速度中等，适合 agent 不支持并行任务的环境。
+Chapter 2 -> Chapter 3 -> ... -> Chapter N **completed sequentially on the main
+thread, reviewed all together at the end**. Medium speed; fits environments
+where the agent does not support parallel tasks.
 
-#### 模式 C · 第 1 章后并行开发（subagent）
+#### Mode C · parallel development after Chapter 1 (subagent)
 
-用 subagent 把第 2~N 章并行做完，最大并行数由用户控制（"一次 4 章"
-/ "一次 2 章"）。**最快，但风格各章会有差异** —— 这是预期，因为：
+Use subagents to complete Chapters 2~N in parallel; maximum parallelism is
+controlled by the user ("4 chapters at a time" / "2 chapters at a time").
+**Fastest, but style will vary between chapters** — this is expected, because:
 
-1. 每个 subagent 看不到别的 subagent 产出，无法机械对齐
-2. 章节代码物理分离（每章一个文件夹 / 自己的 CSS 前缀），不会互相
-   破坏
-3. 主题 token 兜底视觉统一（颜色 / 字体 / hero 数字 / 卡片 / 分割线
-   性格 / 装饰），气质不会跑偏
-4. **风格不一致 = 人手写视频的呼吸感**（多 voice / 多视角）
+1. Each subagent cannot see the other subagents' output and cannot align mechanically
+2. Chapter code is physically separated (one folder per chapter / its own CSS
+   prefix) and won't break each other
+3. Theme tokens keep the visual unified as a baseline (color / font / hero
+   numbers / cards / divider character / decoration), so the character won't
+   drift
+4. **Inconsistent style = the breathing feel of a hand-made video** (multiple
+   voices / multiple viewpoints)
 
-并行 subagent 的 prompt 必须包含：
+The parallel subagent prompt must include:
 
-- 当前章节 outline 段落（含信息池）
-- `references/CHAPTER-CRAFT.md` 的路径（**单一必读** —— 视觉演示要求 +
-  逐步揭示 + 双源原则 + 反 AI 味 + 代码红线 + 完工自检全部在这一份里）
-- 当前主题 `theme.json` 的 `descriptionZh` / `mood` / `bestFor`（参考气质
-  即可，动画 / 时长 / 字号 / emoji 由 chapter agent 自由决定）
-- **第 1 章代码作为"代码风格"参考**（不是"视觉抄袭对象"）
-- 硬规则：每章独立 CSS 前缀（`.cd-` / `.mg-` / `.pm-` / ...）；
-  不修改 `chapters.ts`；完工跑 `npx tsc --noEmit`
+- The current chapter's outline section (including the information pool)
+- The path to `references/CHAPTER-CRAFT.md` (**single required reading** —
+  visual demo requirements + progressive reveal + dual-source principle +
+  anti-AI tell + code red lines + completion checklist all in this one file)
+- The current theme's `descriptionZh` / `mood` / `bestFor` from `theme.json`
+  (reference the character only; animation / duration / font size / emoji are
+  freely decided by the chapter agent)
+- **Chapter 1's code as a "code style" reference** (not a "visual copy target")
+- Hard rules: independent CSS prefix per chapter (`.cd-` / `.mg-` / `.pm-` /
+  ...); do not modify `chapters.ts`; run `npx tsc --noEmit` when done
 
-**重要**：无论选哪种模式，**用户随时可以中途切换模式**。第 2 章 OK
-后用户说"剩下的并行" / "剩下的逐章" 都行。
+**Important**: whichever mode is chosen, **the user can switch modes midway at
+any time**. After Chapter 1 is OK, the user can say "do the rest in parallel" /
+"do the rest per-chapter" — either works.
 
-### 2.4 实现单章（每章必走）
+### 2.4 Implement a chapter (mandatory for every chapter)
 
-详细指引见 [`references/CHAPTER-CRAFT.md`](references/CHAPTER-CRAFT.md) ——
-**单一必读入口**，覆盖：视觉演示要求 / 逐步揭示 / 内容取舍 / 双源原则
-/ 视频演示基本审美 / 反 AI 味 / 代码红线 / 完工自检。
+Detailed guidance in [`references/CHAPTER-CRAFT.md`](references/CHAPTER-CRAFT.md)
+— **single required entry**, covering: visual demo requirements / progressive
+reveal / content selection / dual-source principle / basic video-demo
+aesthetics / anti-AI tell / code red lines / completion checklist.
 
-**核心要点**（CHAPTER-CRAFT.md 详述）：
+**Core points** (detailed in CHAPTER-CRAFT.md):
 
-- **每章必须有 CSS / SVG / Canvas / JS 视觉演示**，禁纯文字章节
-- **逐步揭示**：清单 / 列表必须 1 项 = 1 step，禁一次全展示
-- **双源原则**：节奏跟口播稿（顺序不能乱），细节回原文章抽（信息池 +
-  本章 article 段落）
-- **完工自检逐项过**，不达标回去改 —— 按上文「硬性自检协议」执行
-  （优先 Agent Teams → subAgent → 自检），**改完再向用户汇报本章交付**
+- **Every chapter must have a CSS / SVG / Canvas / JS visual demo**; pure-text chapters are banned
+- **Progressive reveal**: lists must be 1 item = 1 step; showing everything at once is banned
+- **Dual-source principle**: pacing follows the voiceover script (order must not
+  change); details go back to the source article (information pool + this
+  chapter's article section)
+- **Run the completion checklist item by item**; if something falls short, go
+  back and fix — per the "Hard self-check protocol" above (prefer Agent Teams ->
+  subAgent -> self-check); **report the chapter delivery to the user only after
+  fixing**
 
-### 2.5 大改后 bump STORAGE_KEY
+### 2.5 Bump STORAGE_KEY after major changes
 
-改动 `chapters.ts`（增加 / 删除 / 重排章节，或某章 `narrations.ts`
-长度变化）后，**bump** `presentation/src/hooks/useStepper.ts` 的
-`STORAGE_KEY`（如 `v4` → `v5`），避免持久化游标落到不存在的 step 上。
+After changing `chapters.ts` (adding / deleting / reordering chapters, or a
+change in some chapter's `narrations.ts` length), **bump** the `STORAGE_KEY` in
+`presentation/src/hooks/useStepper.ts` (e.g. `v4` -> `v5`) to avoid the
+persisted cursor landing on a non-existent step.
 
 ---
 
-## Checkpoint Audio —— 是否合成音频（**硬节点**）
+## Checkpoint Audio — whether to synthesize audio (**hard gate**)
 
-Phase 2 结束后必须停下来，问用户：
+After Phase 2 ends, stop and ask the user:
 
 ```
-网页做完，{N} 章 {M} 步，dev server 在 localhost:5173 跑着。
+Web page done, {N} chapters {M} steps, dev server running at localhost:5173.
 
-要不要合成音频做"自动播放录屏"？
-  ✓ 合成 → 扫所有章节的 narrations.ts 出 audio-segments.json，
-           调 TTS provider 合成每步一个 mp3 到 public/audio/。
-           合成完后用 ?auto=1 模式可以一镜到底录屏（音视频天然同步）。
-           内置两个 provider：
-             • minimax (mmx-cli)    —— 默认，中文音色稳
-             • openai  (OPENAI_API_KEY) —— curl-based，多数已有 key
-           其它后端 (ElevenLabs / edge-tts 免费 / macOS say 离线 /
-           Azure / Google) 见 scripts/tts-providers/README.md 的现成片段。
-  ✗ 不合成 → 跳过 Phase 3，直接 Phase 4 用手动录屏 + 后期配音。
+Want to synthesize audio for a "auto-play recording"?
+  ✓ Synthesize -> scan all chapters' narrations.ts to produce audio-segments.json,
+     call the TTS provider to synthesize one mp3 per step into public/audio/.
+     After synthesis, ?auto=1 mode lets you record in one take (audio and video are naturally in sync).
+     Two built-in providers:
+       • minimax (mmx-cli)    — default, stable Chinese voices
+       • openai  (OPENAI_API_KEY) — curl-based, most already have a key
+     Other backends (ElevenLabs / edge-tts free / macOS say offline /
+     Azure / Google) have ready-made snippets in scripts/tts-providers/README.md.
+  ✗ No synthesis -> skip Phase 3, go straight to Phase 4 with manual recording + post voiceover.
 ```
 
-要合成 → Phase 3。不合成 → 直接 Phase 4。
+Synthesize -> Phase 3. No synthesis -> straight to Phase 4.
 
 ---
 
-## Phase 3 —— 音频合成（可选）
+## Phase 3 — Audio synthesis (optional)
 
-详细流程见 [`references/AUDIO.md`](references/AUDIO.md)。简版：
+Detailed flow in [`references/AUDIO.md`](references/AUDIO.md). Short version:
 
 ```bash
 cd presentation
-npm run extract-narrations   # 扫所有 narrations.ts → audio-segments.json
-# 让用户扫一眼 audio-segments.json 确认文本对
-npm run synthesize-audio                       # 默认 minimax provider，增量
-# 或用内置 openai (要 OPENAI_API_KEY):
+npm run extract-narrations   # Scan all narrations.ts -> audio-segments.json
+# Let the user glance over audio-segments.json to confirm the text is right
+npm run synthesize-audio                       # Default minimax provider, incremental
+# Or use the built-in openai (needs OPENAI_API_KEY):
 PRESENTATION_TTS=openai npm run synthesize-audio
-# 或自定义：写一个 scripts/tts-providers/<name>.sh，见该目录的 README.md
+# Or custom: write a scripts/tts-providers/<name>.sh, see README.md in that directory
 ```
 
-合成完告诉用户：输出位置 / 总段数 / 哪些段时长异常（太长 = 该 step 拆
-分；太短 = 文案太薄）—— 给最后一次校准节奏的机会。然后进入 Phase 4。
+After synthesis, tell the user: output location / total segment count / which
+segments have abnormal duration (too long = split that step; too short = thin
+copy) — give one last chance to calibrate the pacing. Then enter Phase 4.
 
 ---
 
-## Phase 4 —— 录屏 + 后期
+## Phase 4 — Recording + post-production
 
-详见 [`references/RECORDING.md`](references/RECORDING.md)。两种路径：
+See [`references/RECORDING.md`](references/RECORDING.md). Two paths:
 
-| 场景 | 推荐路径 |
+| Scenario | Recommended path |
 |---|---|
-| Phase 3 已合成音频 | **Auto 模式一镜到底**：浏览器开 `localhost:5173/?auto=1` → 按 SPACE → 整片自动播完 → 停录 → 裁头尾即成片，**无需后期对音轨** |
-| Phase 3 跳过 | 默认 Manual 模式手动点击推进 → 后期任意剪辑工具配音 |
+| Phase 3 synthesized audio | **Auto mode one-take recording**: open `localhost:5173/?auto=1` in the browser -> press SPACE -> the whole piece plays through automatically -> stop recording -> trim head and tail, done; **no post audio alignment needed** |
+| Phase 3 skipped | Default Manual mode: advance by clicking -> voiceover in any post-editing tool |
 
-> agent 在 Phase 3 / Checkpoint Audio 后**主动告诉用户**适合的录屏路径。
+> The agent **proactively tells the user** the suitable recording path after
+> Phase 3 / Checkpoint Audio.
 
 ---
 
-## 十条原则（一句话清单）
+## Ten principles (one-line list)
 
-完整展开见 [`references/CHAPTER-CRAFT.md`](references/CHAPTER-CRAFT.md)
-Part 0 —— **写章节时回那里查**，下面只是索引。
+Full expansion in [`references/CHAPTER-CRAFT.md`](references/CHAPTER-CRAFT.md)
+Part 0 — **look there when writing chapters**; the list below is just an index.
 
-| # | 原则 | 一句话 |
+| # | Principle | One line |
 |---|---|---|
-| 1 | 16:9 固定舞台 | 内容 1920×1080 + transform scale，没有响应式 |
-| 2 | 全局 step 计数器 | 章节是 step 的纯函数，无定时器 |
-| 3 | 每步独占整屏 | `if (step === N) return <FullScene />` |
-| 4 | 口播节拍 = step | 一节拍 = 一 step = 一聚焦想法 |
-| 5 | 隐藏的边角控件 | 进度条 / 翻页器默认 opacity 0 |
-| 6 | 舞台无 chrome | 没有 header / footer / 页码 / 品牌条 |
-| 7 | **内容驱动动画** | 先找内在动作，找不到才入场动画兜底；持续微动慎用 |
-| 8 | 多点逐个揭示 | 1 项 = 1 step，禁同步 stagger 上 N 项 |
-| 9 | 整片同一主题 | 章节间不翻表面色；**颜色 / 字体走 token**，其它尺度章节自由 |
-| 10 | 双源原则 | script 定节拍，**article 定画面密度**（落到信息池） |
+| 1 | Fixed 16:9 stage | Content at 1920x1080 + transform scale, no responsive layout |
+| 2 | Global step counter | Chapters are pure functions of step, no timers |
+| 3 | Each step owns the whole screen | `if (step === N) return <FullScene />` |
+| 4 | Voiceover beat = step | One beat = one step = one focused idea |
+| 5 | Hidden corner controls | Progress bar / pager at opacity 0 by default |
+| 6 | Stage has no chrome | No header / footer / page number / brand bar |
+| 7 | **Content-driven animation** | First find the intrinsic action; entrance animation only as a fallback; use persistent subtle motion sparingly |
+| 8 | Multi-item progressive reveal | 1 item = 1 step; banning a synchronized stagger of N items |
+| 9 | One theme throughout | Do not flip surface colors between chapters; **color / font go through tokens**; other scales are free per chapter |
+| 10 | Dual-source principle | script sets the beats; **article sets the visual density** (landed in the information pool) |
 
 ---
 
-## 常见用户反馈速查
+## Common user feedback quick reference
 
-简化表见 [`references/CHAPTER-CRAFT.md`](references/CHAPTER-CRAFT.md)
-Part 8「常见反馈速查」。**关键**：先定位是哪一层（节奏 / 视觉 / 内容
-/ 代码），再改最小切片，**不要重做整章**。
+Simplified table in [`references/CHAPTER-CRAFT.md`](references/CHAPTER-CRAFT.md)
+Part 8 "Common feedback quick reference". **Key**: first locate which layer it
+is (pacing / visual / content / code), then change the smallest slice; **do not
+redo the whole chapter**.
 
 ---
 
-## 相关资源
+## Related resources
 
-按"何时读"标注，避免一次性全读：
+Labeled by "when to read" to avoid reading everything at once:
 
-| 文件 | 何时读 | 内容 |
+| File | When to read | Content |
 |---|---|---|
-| [`references/SCRIPT-STYLE.md`](references/SCRIPT-STYLE.md) | Phase 1.2 必读 | 文章 → 口播稿规则、平台变体 |
-| [`references/OUTLINE-FORMAT.md`](references/OUTLINE-FORMAT.md) | Phase 1.2 必读 | outline.md 字段 spec、命名约定、章节切分、信息池 |
-| [`references/CHAPTER-CRAFT.md`](references/CHAPTER-CRAFT.md) | **Phase 2.4 每章单一必读入口** | Part 0 十条原则 / Part 1 开工 5 问 / Part 2 关系→动作决策树 / Part 3 视觉工具箱 / Part 4 时长 / Part 5 反 AI 味反模式 / Part 6 代码硬规则 / Part 7 完工自检 / Part 8 反馈速查 |
-| [`references/EXAMPLES/`](references/EXAMPLES/) | **可选** —— 看结构 | 章节结构示意（hook / list-reveal / case-tech-review）；**不是抄袭模板** |
-| [`references/THEMES.md`](references/THEMES.md) | 选 / 造 / 切主题时 | 完整 token 契约 + 内置主题清单 + 创作流程 |
-| [`references/AUDIO.md`](references/AUDIO.md) | Phase 3 才读 | provider-agnostic 音频合成流程、内置 minimax 用法、换 provider 路径、故障排查 |
-| [`templates/scripts/tts-providers/README.md`](templates/scripts/tts-providers/README.md) | 换 / 加 TTS provider 时 | 三函数契约 + 内置 2 个 (minimax / openai) + 5 种现成代码片段（ElevenLabs / edge-tts / macOS say / Azure / Google） |
-| [`references/RECORDING.md`](references/RECORDING.md) | Phase 4 才读 | 录屏工具 + 后期合成 |
-| [`themes/`](themes) | Checkpoint Plan / Phase 1.2 时翻 | 内置主题（每个含 `theme.json` + `tokens.css`） |
-| [`scripts/scaffold.sh`](scripts/scaffold.sh) | Phase 2.1 跑一次 | 一键项目脚手架 |
+| [`references/SCRIPT-STYLE.md`](references/SCRIPT-STYLE.md) | Required reading in Phase 1.2 | Article -> voiceover script rules, platform variants |
+| [`references/OUTLINE-FORMAT.md`](references/OUTLINE-FORMAT.md) | Required reading in Phase 1.2 | outline.md field spec, naming conventions, chapter split, information pool |
+| [`references/CHAPTER-CRAFT.md`](references/CHAPTER-CRAFT.md) | **Phase 2.4 single required entry per chapter** | Part 0 ten principles / Part 1 five opening questions / Part 2 relation -> action decision tree / Part 3 visual toolbox / Part 4 duration / Part 5 anti-AI-tell anti-patterns / Part 6 hard code rules / Part 7 completion checklist / Part 8 feedback quick reference |
+| [`references/EXAMPLES/`](references/EXAMPLES/) | **Optional** — look at structure | Chapter structural sketches (hook / list-reveal / case-tech-review); **not templates to copy** |
+| [`references/THEMES.md`](references/THEMES.md) | When selecting / creating / switching a theme | Full token contract + built-in theme list + creation flow |
+| [`references/AUDIO.md`](references/AUDIO.md) | Read only in Phase 3 | Provider-agnostic audio synthesis flow, built-in minimax usage, provider switch path, troubleshooting |
+| [`templates/scripts/tts-providers/README.md`](templates/scripts/tts-providers/README.md) | When switching / adding a TTS provider | Three-function contract + 2 built-in (minimax / openai) + 5 ready-made snippets (ElevenLabs / edge-tts / macOS say / Azure / Google) |
+| [`references/RECORDING.md`](references/RECORDING.md) | Read only in Phase 4 | Recording tools + post-production composition |
+| [`themes/`](themes) | Browse at Checkpoint Plan / Phase 1.2 | Built-in themes (each with `theme.json` + `tokens.css`) |
+| [`scripts/scaffold.sh`](scripts/scaffold.sh) | Run once in Phase 2.1 | One-click project scaffold |

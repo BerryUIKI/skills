@@ -1,9 +1,9 @@
 {
   "id": "chalk-garden",
   "name": "Chalk Garden",
-  "nameZh": "粉笔花园",
+  "nameZh": "Chalk Garden",
   "description": "Dark slate chalkboard backdrop with handwritten Patrick Hand typography and a chalk-yellow accent. Friendly classroom / explainer vibe.",
-  "descriptionZh": "深色石板底 + Patrick Hand 手写字体 + 粉笔黄强调色. 教室 / 课堂讲解风.",
+  "descriptionZh": "Dark slate base + Patrick Hand handwritten type + chalk-yellow accent. Classroom / explainer feel.",
   "mood": [
     "dark",
     "handwritten",
@@ -13,11 +13,11 @@
     "explainer"
   ],
   "bestFor": [
-    "科普讲解",
-    "教学课堂",
-    "知识分享",
-    "亲切口吻视频",
-    "面向初学者"
+    "Popular-science explainer",
+    "Teaching classroom",
+    "Knowledge sharing",
+    "Warm-tone video",
+    "Beginner audience"
   ],
   "preview": {
     "shell": "#1a1a1a",

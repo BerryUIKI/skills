@@ -1,9 +1,9 @@
 {
   "id": "newsroom",
   "name": "Newsroom",
-  "nameZh": "报社",
+  "nameZh": "Newsroom",
   "description": "Newsprint cream backdrop with ink-black serif type and a banner red accent. Old-school broadsheet / documentary feel — feels like a New York Times feature article.",
-  "descriptionZh": "报纸奶油底 + 墨黑 serif + 报头红强调色. 老派大报 / 纪录片气质, 像一篇 NYT 特稿.",
+  "descriptionZh": "Newsprint cream base + ink-black serif + banner-red accent. Old-school broadsheet / documentary feel, like a NYT feature article.",
   "mood": [
     "light",
     "newspaper",
@@ -13,11 +13,11 @@
     "warm"
   ],
   "bestFor": [
-    "纪录片 / 报道",
-    "深度评测",
-    "时事评论",
-    "AI 产品分析",
-    "热点解读"
+    "Documentary / reportage",
+    "In-depth review",
+    "Current-affairs commentary",
+    "AI product analysis",
+    "Trending topic breakdown"
   ],
   "preview": {
     "shell": "#ebe5d6",

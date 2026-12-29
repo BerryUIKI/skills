@@ -1,71 +1,75 @@
-# Outline 节选 · 科技测评类 case
+# Outline excerpt · tech review case
 
-> **节选**：前 2 章（10 step），用来展示 outline 在科技测评题材里的
-> 形状。完整版 7 章 36 步在调用此 Skill 的具体项目里，不进 spec。
+> **Excerpt**: first 2 chapters (10 steps), showing the outline's shape in a
+> tech-review subject. The full version, 7 chapters 36 steps, lives in the
+> specific project that calls this Skill, not in the spec.
 
-> **主题**：`midnight-press`（电影感慢镜、blur clear、暖橙 accent、
-> scanline；克制有重量。**禁**砸下 shake / 弹簧 / emoji）
+> **Theme**: `midnight-press` (cinematic slow take, blur clear, warm orange
+> accent, scanline; restrained and weighty. **Banned**: slam shake / spring /
+> emoji)
 >
-> **总时长**：约 6 分 30 秒
+> **Total duration**: about 6 min 30 sec
 
 ---
 
-## 1. coldopen — 登顶悬念（5 steps · ~30s）
+## 1. coldopen — opening suspense (5 steps · ~30s)
 
-- **step 1** (~5s) — 暗场远景粒子云 + 钩子字幕"我刷到一张图，愣了三秒"
-  · 动画：屏幕从纯黑慢速 fade 到暗暖底（1.5s ease-out）→ 远景光尘粒子云慢漂浮入（1.0s 错峰）→ 字幕 mono 打字机逐字打出（每字 100ms）；持续微动：粒子云永不停 brownian 漂移 + 暖橙暗角光晕 6s 周期慢呼吸 + ken burns 缓推
-  · 手段：CSS background 慢 fade + Canvas 粒子云慢漂 + JS typewriter + filter: drop-shadow 暖橙呼吸 + transform: scale 永动 ken burns
+- **step 1** (~5s) — dark opening distant particle cloud + hook subtitle "I
+  scrolled past an image and froze for three seconds"
+  · Animation: screen slow fades from pure black to dark warm base (1.5s ease-out) -> distant light-dust particle cloud drifts in slowly (1.0s stagger) -> subtitle mono typewriter types out char by char (100ms per char); persistent subtle motion: particle cloud drifts on nonstop Brownian motion + warm orange vignette glow breathing slowly on a 6s cycle + ken burns slow push
+  · Means: CSS background slow fade + Canvas particle cloud slow drift + JS typewriter + filter: drop-shadow warm orange breathing + transform: scale nonstop ken burns
 
-- **step 2** (~7s) — 排行榜慢镜景深聚焦 + 主分数 hero 数字 blur clear 浮出
-  · 动画：截图从 blur(12px) + scale(1.05) 慢速景深聚焦（1.5s ease-out）→ 主分数从 blur(20px) 慢慢锐化（1.2s 错峰 400ms）→ 王冠 SVG 沿数字外圈慢速 mask reveal（1.5s）；持续微动：主分数暖橙光晕 5s 呼吸 + ken burns 缓推
-  · 手段：filter: blur 反向 + transform scale 慢推 + clip-path 沿 path mask reveal + filter: drop-shadow 呼吸
-  · article 补：主分数（来自 article §1，具体数字）+ 测评窗口（"X 月 N 日 ~ Y 日"）+ 投票数（mono cue 角标）—— 口播只说"换榜首"，画面把"领先多少 / 多少票投出来的"全挂上
+- **step 2** (~7s) — leaderboard slow-take depth-of-field focus + main score hero number blur clear rising
+  · Animation: screenshot slow-take depth focus from blur(12px) + scale(1.05) (1.5s ease-out) -> main score slowly sharpens from blur(20px) (1.2s, 400ms stagger) -> crown SVG slowly mask reveals along the number's outer ring (1.5s); persistent subtle motion: main score warm orange glow breathing on 5s cycle + ken burns slow push
+  · Means: filter: blur reversal + transform scale slow push + clip-path mask reveal along path + filter: drop-shadow breathing
+  · Article supplement: main score (from article §1, specific number) + review window ("X month N day ~ Y day") + vote count (mono cue corner tag) — the voiceover only says "changed the top spot"; the screen hangs "how far ahead / how many votes"
+  · **step 3** (~6s) — #2 comparison bar + "+gap score" slow rise and sharpening
+  · Animation: first bar mask reveals slowly left-to-right to 100% (1.2s ease-out) -> second bar mask reveals same direction but only to ~70% (600ms stagger) -> gap score in the middle empty area slowly sharpens in from blur(15px) (staggered); persistent subtle motion: gap area warm orange glow slow breathing + accent horizontal line extending nonstop on 8s easing + faint scanline overlay slow drift
+  · Means: clip-path inset slow reveal + filter: blur reversal + linear-gradient warm glow + linear-gradient scanline nonstop
+  · Article supplement: #2 specific name (article §1) + gap score (specific number vs vague "much lower") + trend note ("first reversal in N weeks")
 
-- **step 3** (~6s) — 第 2 名对比横条 + "+差距分"慢浮锐化
-  · 动画：第一条从左向右慢速 mask reveal 拉到 100%（1.2s ease-out）→ 第二条同向 mask reveal 但只到 ~70%（错峰 600ms）→ 中间空缺区差距分从 blur(15px) 慢慢锐化进场（错峰）；持续微动：差距区暖橙光晕慢呼吸 + accent 横线 8s 缓延展永动 + scanline 极淡 overlay 慢移
-  · 手段：clip-path inset 慢 reveal + filter: blur 反向 + linear-gradient 暖光晕 + linear-gradient scanline 永动
-  · article 补：第 2 名具体名字（article §1）+ 差距分（具体数字 vs 模糊"低很多"）+ 趋势注释（"过去 N 周首次反超"）
+- **step 4** (~6s) — official quoted line pull-quote slow-take entrance (cinematic citation)
+  · Animation: two huge quote-mark SVGs slowly sharpen in from opacity 0 + blur(15px) (1.0s, 200ms stagger, **no slam**) -> citation text mono typewriter char by char (80ms per char) -> signature slowly blur clear rises (0.8s); persistent subtle motion: quote marks warm orange slow glow breathing + lens ken burns slow push
+  · Means: filter: blur reversal sharpening + JS typewriter + transform translateY slow push + filter: drop-shadow breathing
+  · Article supplement: direct quoted line (from article §1, 1~2 sentences) + signature source ("— Source.AI") — the citation is the "authority endorsement" the voiceover omits entirely from the article
 
-- **step 4** (~6s) — 官方原话 pull-quote 慢镜入场（电影感引文）
-  · 动画：左右两枚巨大引号 SVG 从 opacity 0 + blur(15px) 慢速锐化进场（1.0s 错峰 200ms，**无砸下**）→ 引文文字 mono 打字机逐字打出（每字 80ms）→ 落款慢速 blur clear 浮出（0.8s）；持续微动：引号暖橙慢光晕呼吸 + 镜头 ken burns 缓推
-  · 手段：filter: blur 反向锐化 + JS typewriter + transform translateY 慢推 + filter: drop-shadow 呼吸
-  · article 补：原话直引（来自 article §1，1~2 句）+ 落款来源（"— 出处.AI"）—— 引文是 article 里口播完全省略的"权威背书"
+- **step 5** (~5s) — presenter intro + 4-item preview quick overview
+  · Animation: first line self-intro blur clear slow entrance (1.2s ease-out) -> 4 placeholder cards focus in stagger from blur(15px) slowly (250ms stagger each, 1.0s slow take each), card interior mono numbers 01/02/03/04 + keywords; persistent subtle motion: each card warm orange edge line slow glow breathing (400ms stagger) + distant particles drifting nonstop
+  · Means: filter: blur reversal + opacity slow fade + transform scale slow push + filter: drop-shadow multi-instance staggered breathing
+  · Article supplement: keywords for the 4 items (from article chapter titles, simplified)
 
-- **step 5** (~5s) — 主持人介绍 + 4 件事预告速览
-  · 动画：第一行自我介绍 blur clear 慢入场（1.2s ease-out）→ 4 张占位卡分别从 blur(15px) 慢速景深聚焦 stagger 出现（每张 250ms 错峰，每张 1.0s 慢镜），卡内 mono 数字 01/02/03/04 + 关键词；持续微动：每张卡暖橙边线慢光晕呼吸（错峰 400ms）+ 远景粒子永漂
-  · 手段：filter: blur 反向 + opacity 慢 fade + transform scale 慢推 + filter: drop-shadow 多 instance 错峰呼吸
-  · article 补：4 件事的关键词（来自 article 章节标题，简化）
-
-口播节选：
-> 我刷到一张图，愣了三秒……今天讲清楚四件事。
-
----
-
-## 2. why-strong — 强在哪（5 steps · ~80s）
-
-- **step 1** (~6s) — hero"强在哪 · 四个方向" + 4 个 ghost 占位卡
-  · 动画：hero 字符整体从 blur(20px) + opacity 0 慢速景深聚焦（1.5s ease-out）→ 下方暖橙长横线从中心向两侧慢延展（0.8s）→ 4 张 ghost 卡片同步从 blur 慢镜出现（保持 opacity 0.3 占位状态）；持续微动：暖橙下划线 8s 周期慢光晕脉冲 + ghost 卡片暖暗边线慢闪
-  · 手段：filter: blur 反向 + transform scaleX 慢延展 + opacity 阶梯填充 + filter: drop-shadow 永动呼吸
-  · article 补：4 个方向各自的关键词（mono cue 标签，"01 X / 02 Y / 03 Z / 04 W"）
-
-- **step 2** (~16s) — 第 1/4 项填实 + 大图慢镜 takeover
-  · 动画：卡片 1 从 ghost 状态慢速 mask 填实（0.8s 暖暗底色 + 边线慢光晕亮起）→ 中央 hero 大图从 blur(15px) 慢速景深聚焦（1.5s ease-out）→ mono cue 标签从暗角慢速 blur clear 入场（0.8s）→ 副标打字机逐字打出（每字 80ms）；持续微动：暖橙 accent 高亮条永动呼吸 + 大图 ken burns 缓推（0.5% scale 12s 周期）+ scanline 慢移
-  · 手段：filter: blur 反向 + clip-path 慢 reveal + JS typewriter + transform scale 永动 ken burns + linear-gradient scanline 永动
-  · article 补：本项的具体表现（article §2 抽 1~2 个数据点 / 案例标签）—— 口播只说"它强在 X"，画面挂"具体强到 N% / 跑赢 M / 测评分数 K"
-
-- **step 3** (~16s) — 第 2/4 项填实 + 列表/演示
-  · 动画：卡片 2 慢速 mask 填实（0.8s）→ mono cue 标签 blur clear 慢入场（0.8s）→ 4 行具体细则 typewriter 逐行打出（每行 0.8s 错峰 350ms）→ 每行末尾 mono 光标闪烁后追加暖橙对勾 SVG path stroke 慢绘制；持续微动：mono 光标永闪烁（800ms blink）+ scanline 慢移
-  · 手段：JS typewriter + opacity blink 光标 + SVG path stroke-dashoffset 慢绘 + linear-gradient scanline overlay 永动
-  · article 补：4 行细则的具体内容（来自 article §2 第 N 段子列表）—— 口播只说"指令遵循好"，画面把 article 列出来的 4 个具体维度"主体放哪 / 背景怎么搭 / ..."逐行打出来
-
-- **step 4** (~16s) — 第 3/4 项填实 + before/after 慢镜对照 + 永动 cross-fade
-- **step 5** (~16s) — 第 4/4 项填实 + 多参数预览 + redacted 注释
-
-口播节选：
-> 实测下来强在四个方向 ……
+Voiceover excerpt:
+> I scrolled past an image and froze for three seconds ... today I'll lay out four things clearly.
 
 ---
 
-> **观察**：每个 step 的画面都做到"口播说一件事，画面挂多件事"。比如
-> step 2 口播只是"第一项很强"，画面同时呈现：本项关键词 / 大图实例 /
-> 具体数据点 / 副标补充 —— 这是双源原则的具象落地。
+## 2. why-strong — where it's strong (5 steps · ~80s)
+
+- **step 1** (~6s) — hero "where it's strong · four directions" + 4 ghost placeholder cards
+  · Animation: hero characters overall slow-take depth focus from blur(20px) + opacity 0 (1.5s ease-out) -> below, warm orange long line extends slowly from center to both sides (0.8s) -> 4 ghost cards appear in sync from blur slow take (held at opacity 0.3 placeholder state); persistent subtle motion: warm orange underline 8s cycle slow glow pulse + ghost cards warm dark edge slow blink
+  · Means: filter: blur reversal + transform scaleX slow extension + opacity stepped fill + filter: drop-shadow nonstop breathing
+  · Article supplement: keywords for each of the 4 directions (mono cue tag, "01 X / 02 Y / 03 Z / 04 W")
+
+- **step 2** (~16s) — #1/4 item filled in + large image slow-take takeover
+  · Animation: card 1 slowly mask-fills in from ghost state (0.8s warm dark base + edge line glow lights up) -> center hero large image slow-take depth focus from blur(15px) (1.5s ease-out) -> mono cue tag slow blur clear entrance from dark corner (0.8s) -> subtitle typewriter char by char (80ms per char); persistent subtle motion: warm orange accent highlight bar nonstop breathing + large image ken burns slow push (0.5% scale, 12s cycle) + scanline slow drift
+  · Means: filter: blur reversal + clip-path slow reveal + JS typewriter + transform scale nonstop ken burns + linear-gradient scanline nonstop
+  · Article supplement: this item's specific performance (extract 1~2 data points / case tag from article §2) — the voiceover only says "it's strong at X"; the screen hangs "specifically strong by N% / beats M / review score K"
+
+- **step 3** (~16s) — #2/4 item filled in + list/demo
+  · Animation: card 2 slowly mask-fills (0.8s) -> mono cue tag blur clear slow entrance (0.8s) -> 4 rows of specifics typewriter line by line (0.8s per row, 350ms stagger) -> at each row's end, mono cursor blinks then a warm orange checkmark SVG path stroke slowly draws; persistent subtle motion: mono cursor blinks nonstop (800ms blink) + scanline slow drift
+  · Means: JS typewriter + opacity blink cursor + SVG path stroke-dashoffset slow draw + linear-gradient scanline overlay nonstop
+  · Article supplement: specific content of the 4 rows (from the sub-list in article §2 paragraph N) — the voiceover only says "good instruction following"; the screen types out row by row the 4 specific dimensions the article lists: "where the subject goes / how the background is composed / ..."
+
+- **step 4** (~16s) — #3/4 item filled in + before/after slow-take comparison + nonstop cross-fade
+- **step 5** (~16s) — #4/4 item filled in + multi-parameter preview + redacted note
+
+Voiceover excerpt:
+> Hands-on, it's strong in four directions ...
+
+---
+
+> **Observation**: every step's screen achieves "the voiceover says one thing,
+> the screen hangs several things". For example step 2's voiceover is just "the
+> first item is strong", while the screen presents at the same time: this item's
+> keyword / large image instance / specific data point / subtitle supplement —
+> this is the concrete landing of the dual-source principle.

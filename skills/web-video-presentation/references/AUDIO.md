@@ -1,31 +1,35 @@
-# 音频合成
+# Audio synthesis
 
-把每个章节 `narrations.ts` 里的口播文字按 **step 颗粒度**合成 mp3，
-落到 `presentation/public/audio/<chapter-id>/<step-N>.mp3`。运行时
-Auto 模式会自动按 step 播放并自动推进——录屏可以一镜到底。
+Synthesize the voiceover text in each chapter's `narrations.ts` at **step
+granularity** into mp3 files, landing in
+`presentation/public/audio/<chapter-id>/<step-N>.mp3`. At runtime, Auto mode
+plays and advances by step automatically — the recording can be done in one take.
 
-> **真相源**：每个章节的 `src/chapters/<NN>-<id>/narrations.ts` 是 step
-> 数 + 口播文本的**唯一来源**。`outline.md` 不再参与音频合成，章节代码
-> 也不再手写 `totalSteps`。这一改根除了"网页 step 和音频文件数对不上"
-> 这个老问题。
+> **Source of truth**: each chapter's `src/chapters/<NN>-<id>/narrations.ts` is
+> the **single source** for the step count + voiceover text. `outline.md` no
+> longer participates in audio synthesis, and chapter code no longer hand-writes
+> `totalSteps`. This change eliminates the old problem of "web steps and audio
+> file counts not matching".
 
-合成器是 **provider-agnostic** 的：runner 本身不绑定任何 TTS 后端，每个
-后端是 `scripts/tts-providers/<name>.sh` 一个文件。**内置 2 个 provider**：
+The synthesizer is **provider-agnostic**: the runner itself is not tied to any
+TTS backend; each backend is one file in
+`scripts/tts-providers/<name>.sh`. **2 providers are built in**:
 
-| Provider | 默认 | 何时用 |
+| Provider | Default | When to use |
 |---|---|---|
-| `minimax` | ✓ | 中文口播首选（用 `mmx-cli`，要 MiniMax API key） |
-| `openai`  | —— | 多数 agent 已有 `OPENAI_API_KEY`；curl-based、响应快 |
+| `minimax` | ✓ | First choice for Chinese voiceover (uses `mmx-cli`, needs a MiniMax API key) |
+| `openai`  | — | Most agents already have an `OPENAI_API_KEY`; curl-based, fast response |
 
-换 / 加 provider 见
+For switching / adding a provider, see
 [`scripts/tts-providers/README.md`](../templates/scripts/tts-providers/README.md)
-（脚手架跑完后路径是 `presentation/scripts/tts-providers/README.md`）。
-README 里还附了 5 套**可粘贴**的现成片段（ElevenLabs / edge-tts / macOS say /
-Azure / Google Cloud）和写自定义 provider 的三函数契约。
+(after the scaffold runs, the path is `presentation/scripts/tts-providers/README.md`).
+The README also includes 5 sets of **paste-ready** snippets (ElevenLabs / edge-tts
+/ macOS say / Azure / Google Cloud) and the three-function contract for writing a
+custom provider.
 
 ---
 
-## 文件命名约定
+## File naming convention
 
 ```
 presentation/public/audio/
@@ -38,24 +42,26 @@ presentation/public/audio/
 └── ...
 ```
 
-- 章节子目录名 = `chapters.ts` 里的 `id`
-- 文件名 = `<step-N>.mp3`（**1-indexed**，对齐 narrations 数组的 index + 1）
-- 格式默认 mp3。如果你写的 provider 只能出 wav，在函数里加一步 `ffmpeg`
-  转 mp3（参见 `tts-providers/README.md` 的 `say.sh` 示例）
+- Chapter subdirectory name = the `id` in `chapters.ts`
+- File name = `<step-N>.mp3` (**1-indexed**, aligned to the narrations array
+  index + 1)
+- Format defaults to mp3. If your provider can only output wav, add an
+  `ffmpeg` step in the function to convert to mp3 (see the `say.sh` example in
+  `tts-providers/README.md`)
 
 ---
 
-## 标准流程
+## Standard flow
 
-### 1. 抽取 segments
+### 1. Extract segments
 
 ```bash
 cd presentation
 npm run extract-narrations
 ```
 
-这会扫所有章节的 `narrations.ts`，按 `chapters.ts` 注册顺序生成
-`audio-segments.json`：
+This scans all chapters' `narrations.ts` and generates
+`audio-segments.json` in registration order from `chapters.ts`:
 
 ```json
 [
@@ -65,129 +71,135 @@ npm run extract-narrations
 ]
 ```
 
-让用户**先扫一眼这个 json**，确认文本和切分都对，再开始烧 token 合成。
+Let the user **glance over this json first**, confirm the text and splits are
+right, before burning tokens on synthesis.
 
-> 空字符串的 narration 会被自动跳过（不烧 TTS token）——运行时 Auto 模式
-> 按字数估时撑过这种"无声过场"step。
+> A narration with an empty string is skipped automatically (no TTS token
+> burned) — at runtime Auto mode estimates the time from word count to carry
+> through such a "silent transition" step.
 
-### 2. 选 provider
-
-```bash
-ls scripts/tts-providers/    # 看本项目带了哪些
-```
-
-- 用默认 `minimax` → 走 [2.A](#2a-用内置-minimax-合成)
-- 用内置 `openai` → 走 [2.B](#2b-用内置-openai-合成)
-- 想用别的 TTS / 自带 TTS → 走 [2.C](#2c-换-provider--加自定义-provider)
-- 一个都没装好 → 走 [2.D](#2d-退化路径)
-
-#### 2.A 用内置 minimax 合成
+### 2. Choose a provider
 
 ```bash
-npm run synthesize-audio              # 增量：跳过已存在的 mp3
-npm run synthesize-audio -- --force   # 全部重合成
-npm run synthesize-audio -- --voice=<voice-id>  # 指定音色
+ls scripts/tts-providers/    # see what this project ships with
 ```
 
-启动时 runner 会先调 provider 的 `tts_check`：
+- Use the default `minimax` -> go to [2.A](#2a-synthesize-with-the-built-in-minimax-provider)
+- Use the built-in `openai` -> go to [2.B](#2b-synthesize-with-the-built-in-openai-provider)
+- Want another TTS / your own TTS -> go to [2.C](#2c-switching-or-adding-a-custom-provider)
+- None installed -> go to [2.D](#2d-fallback-path)
 
-- mmx 未安装 → 报 `mmx CLI not found in PATH`，并打印安装说明
-- mmx 未登录 → 报 `mmx is not authenticated`，并提示登录命令
+#### 2.A Synthesize with the built-in minimax provider
 
-修完再跑。每条段打印进度：
+```bash
+npm run synthesize-audio              # Incremental: skip existing mp3s
+npm run synthesize-audio -- --force   # Re-synthesize everything
+npm run synthesize-audio -- --voice=<voice-id>  # Specify a voice
+```
+
+On startup the runner first calls the provider's `tts_check`:
+
+- mmx not installed -> reports `mmx CLI not found in PATH` and prints install instructions
+- mmx not logged in -> reports `mmx is not authenticated` and prompts the login command
+
+Fix and re-run. Each segment prints progress:
 
 ```
 [  3/24] coldopen/3.mp3   ✓ 4s
 [  4/24] coldopen/4.mp3   skip (exists)
 ```
 
-合成串行（避免 rate limit），**自动跳过已存在文件**（断点续合，不烧
-重复 token）。
+Synthesis is serial (to avoid rate limits) and **skips existing files
+automatically** (resume after interruption; no duplicate tokens burned).
 
-#### 2.B 用内置 openai 合成
+#### 2.B Synthesize with the built-in openai provider
 
 ```bash
-export OPENAI_API_KEY=sk-...                   # 在 platform.openai.com 拿
+export OPENAI_API_KEY=sk-...                   # Get one at platform.openai.com
 PRESENTATION_TTS=openai npm run synthesize-audio
-# 换音色 + HD 模型
+# Switch voice + HD model
 OPENAI_TTS_MODEL=tts-1-hd PRESENTATION_TTS=openai \
   npm run synthesize-audio -- --voice=nova
 ```
 
-可选 env：
+Optional env vars:
 
-| 变量 | 默认 | 作用 |
+| Variable | Default | Purpose |
 |---|---|---|
-| `OPENAI_API_KEY` | —— **必须** | API key |
-| `OPENAI_BASE_URL` | `https://api.openai.com/v1` | 切代理 / Azure-OpenAI |
-| `OPENAI_TTS_MODEL` | `tts-1` | `tts-1` 快 / `tts-1-hd` 高质量约 2× 价 |
-| `--voice=` / `PRESENTATION_TTS_VOICE` | `alloy` | 可选 alloy / echo / fable / onyx / nova / shimmer |
+| `OPENAI_API_KEY` | — **required** | API key |
+| `OPENAI_BASE_URL` | `https://api.openai.com/v1` | Switch proxy / Azure-OpenAI |
+| `OPENAI_TTS_MODEL` | `tts-1` | `tts-1` fast / `tts-1-hd` high quality at about 2x the price |
+| `--voice=` / `PRESENTATION_TTS_VOICE` | `alloy` | Optional alloy / echo / fable / onyx / nova / shimmer |
 
-`tts_check` 会检查 curl / jq / `OPENAI_API_KEY` 三件套，缺哪个报哪个。
+`tts_check` verifies the three pieces: curl / jq / `OPENAI_API_KEY`, and reports
+whichever is missing.
 
-#### 2.C 换 provider / 加自定义 provider
+#### 2.C Switching or adding a custom provider
 
-内置之外的常见后端在 `scripts/tts-providers/README.md` 里有 5 段
-**可粘贴**代码片段（ElevenLabs / edge-tts / macOS `say` / Azure / Google
-Cloud）。
+Common backends beyond the built-ins have 5 **paste-ready** code snippets in
+`scripts/tts-providers/README.md` (ElevenLabs / edge-tts / macOS `say` / Azure /
+Google Cloud).
 
-挑一个 → 复制 README 里的代码块 → 保存为
-`scripts/tts-providers/<name>.sh` → 设好环境变量 → 切换 provider 跑：
+Pick one -> copy the code block from the README -> save as
+`scripts/tts-providers/<name>.sh` -> set the env vars -> switch provider and run:
 
 ```bash
 PRESENTATION_TTS=elevenlabs npm run synthesize-audio
-# 或
+# or
 npm run synthesize-audio -- --provider=edge-tts
 ```
 
-如果用户的 TTS 完全自研，**按三函数契约**写一个 `<name>.sh` 即可：
+If the user's TTS is fully custom, **following the three-function contract**,
+just write a `<name>.sh`:
 
-| 函数 | 必需 | 作用 |
+| Function | Required | Purpose |
 |---|---|---|
-| `tts_synthesize <text> <out_path> [<voice>]` | ✓ | 把一段文字写成 mp3 到指定路径 |
-| `tts_check` | 可选 | 启动时校验环境（CLI / key / auth），未就绪 return 非零 |
-| `tts_install_help` | 可选 | `tts_check` 失败时打印怎么修 |
+| `tts_synthesize <text> <out_path> [<voice>]` | ✓ | Write a text passage as an mp3 to the given path |
+| `tts_check` | Optional | Validate the environment at startup (CLI / key / auth); return non-zero if not ready |
+| `tts_install_help` | Optional | Print how to fix when `tts_check` fails |
 
-抄 `openai.sh`（HTTP-based）或 `minimax.sh`（CLI-based）起手最快。
-详细规范在 `scripts/tts-providers/README.md`。
+Copying `openai.sh` (HTTP-based) or `minimax.sh` (CLI-based) is the fastest
+start. The detailed spec is in `scripts/tts-providers/README.md`.
 
-#### 2.D 退化路径
+#### 2.D Fallback path
 
-如果两个内置 provider 都没就绪（没装 mmx 也没有 OpenAI key）告诉用户：
+If neither built-in provider is ready (mmx not installed and no OpenAI key),
+tell the user:
 
 ```
-我可以：
+I can:
 
-  1. 用内置 openai provider（如果你已有 OpenAI key）
+  1. Use the built-in openai provider (if you already have an OpenAI key)
      export OPENAI_API_KEY=sk-...
      PRESENTATION_TTS=openai npm run synthesize-audio
 
-  2. 帮你装 MiniMax CLI（默认 provider，中文音色更稳）
+  2. Help you install the MiniMax CLI (default provider, more stable Chinese voices)
      npm install -g mmx-cli && mmx auth login --api-key sk-xxxxx
-     API key 在 https://platform.minimaxi.com 获取
+     Get an API key at https://platform.minimaxi.com
 
-  3. 换其它 provider
-     scripts/tts-providers/README.md 里有 5 种现成代码片段：
-       • ElevenLabs  (要 ELEVENLABS_API_KEY，英文音色最佳)
-       • edge-tts    (免费 / 无 key / pip install edge-tts)
-       • macOS say   (零依赖离线，质量一般，适合预览)
-       • Azure       (要 AZURE_SPEECH_KEY)
-       • Google      (要 gcloud auth)
-     复制一段保存成 tts-providers/<name>.sh，
-     再 PRESENTATION_TTS=<name> npm run synthesize-audio
+  3. Switch to another provider
+     scripts/tts-providers/README.md has 5 ready-made snippets:
+       • ElevenLabs  (needs ELEVENLABS_API_KEY, best English voices)
+       • edge-tts    (free / no key / pip install edge-tts)
+       • macOS say   (zero-dependency offline, average quality, good for preview)
+       • Azure       (needs AZURE_SPEECH_KEY)
+       • Google      (needs gcloud auth)
+     Copy one snippet and save it as tts-providers/<name>.sh,
+     then PRESENTATION_TTS=<name> npm run synthesize-audio
 
-  4. 暂时跳过
-     稿子和 narrations 都在，你自己用任意 TTS 录制即可——文件
-     按 audio-segments.json 的 audio 字段命名就行。
+  4. Skip for now
+     The script and narrations are all there; you can record with any TTS
+     yourself — just name the files according to the audio field in
+     audio-segments.json.
 ```
 
-不要假装合成成功。
+Do not pretend synthesis succeeded.
 
 ---
 
-## 校验时长
+## Validate durations
 
-合成完后跑：
+After synthesis, run:
 
 ```bash
 for f in public/audio/*/*.mp3; do
@@ -196,81 +208,89 @@ for f in public/audio/*/*.mp3; do
 done
 ```
 
-把每条的实际秒数汇总告诉用户。**重点关注 ≥ 15s 的条目**——口播太长意味
-着该 step 的 narration 写得过密，或者 step 没拆够。让用户决定**改稿子
-重合**还是**回章节代码拆 step**。
+Summarize the actual seconds of each segment for the user. **Focus on entries
+>= 15s** — a too-long voiceover means that step's narration was written too
+densely, or the step wasn't split enough. Let the user decide whether to **edit
+the script and re-synthesize** or **go back to the chapter code and split the
+step**.
 
 ---
 
-## 运行时如何使用合成的音频
+## How the synthesized audio is used at runtime
 
-合成完成后，**不需要任何额外配置**——脚手架的 `App.tsx` 已经接好：
+After synthesis, **no extra configuration is needed** — the scaffold's `App.tsx`
+is already wired up:
 
-| 模式 | 触发方式 | 行为 |
+| Mode | Trigger | Behavior |
 |---|---|---|
-| **Manual**（默认） | 直接打开页面 | 不播音频，点击 / 方向键推进 |
-| **Audio**（半自动） | URL `?audio=1` 或按 `M` 键 | 进入 step 自动播音频，但你手动推进（点鼠标） |
-| **Auto**（全自动） | URL `?auto=1` 或按两次 `M` 键 | 进入 step 播音频 → 播完自动 next() → 进下个 step → ... |
+| **Manual** (default) | Open the page directly | No audio playback; advance by click / arrow keys |
+| **Audio** (semi-automatic) | URL `?audio=1` or press `M` | Plays audio automatically on entering a step, but you advance manually (mouse click) |
+| **Auto** (fully automatic) | URL `?auto=1` or press `M` twice | On entering a step, plays audio -> when it ends, next() automatically -> next step -> ... |
 
-Auto 模式首次需要按一次 `Space` 启动（绕过浏览器自动播放限制），之后
-全自动跑。**录屏时打开屏幕录制 → 按 Space → 整片自动跑完 → stop**。
+Auto mode needs one `Space` press to start the first time (to bypass the browser
+autoplay restriction); after that it runs fully automatically. **When recording,
+open the screen recorder -> press Space -> the whole piece plays through -> stop**.
 
-> **Auto 模式的推进规则就一句话**：每段音频播完 + 200ms 缓冲 → 自动 next。
-> **没有"等动画跑完"的兜底**——如果你写的视觉动画比口播长，会被当场切。
-> 解决办法：写更长口播 / 拆 step / 调动画速度（详见
-> [`CHAPTER-CRAFT.md`](CHAPTER-CRAFT.md) 「代码层最小约束」）。
+> **The Auto-mode advance rule in one sentence**: after each audio segment ends
+> + a 200ms buffer -> auto next. **There is no "wait for the animation to
+> finish" fallback** — if your visual animation is longer than the voiceover, it
+> gets cut off on the spot. Solutions: write longer voiceover / split the step /
+> adjust the animation speed (see
+> [`CHAPTER-CRAFT.md`](CHAPTER-CRAFT.md) "Minimal constraints at the code layer").
 >
-> 音频文件缺失（还没合成 / 404）或 narration 是空串 → 退化到字数估时
-> （`max(1500ms, 字数 × 250ms)`），保证预览也能整片跑通。
+> If an audio file is missing (not synthesized yet / 404) or the narration is an
+> empty string, fall back to word-count estimation
+> (`max(1500ms, word count x 250ms)`) so the preview can still play through
+> the whole piece.
 
 ---
 
-## 故障排查
+## Troubleshooting
 
-通用：
+General:
 
-| 现象 | 原因 / 修法 |
+| Symptom | Cause / fix |
 |---|---|
-| `chapter id "X" registered but no matching folder found` | 章节文件夹应命名为 `NN-<id>`；id 必须等于 chapters.ts 里注册的 |
-| `narrations.ts in X must export an array named "narrations"` | 该章节的 narrations.ts 没 export 名为 narrations 的数组 |
-| `TTS provider 'X' not found` | `scripts/tts-providers/X.sh` 不存在；列出来看哪些可用，或抄 README 加一个 |
-| `provider 'X' does not define tts_synthesize` | 你的 `<X>.sh` 没定义必需的函数。看 README 的契约部分 |
-| 中间断了几条没合成 | `npm run synthesize-audio` 重跑 —— 已存在文件会跳过 |
-| 浏览器没播音频 | Auto / Audio 模式下首次需要用户手势——确认你按了 SPACE 启动 Auto，或者点过页面 |
-| 音频 404 但 Auto 模式还能跑 | 找不到 mp3 时 useAudioPlayer 退化到字数估时（4 字/秒），保证预览不中断 |
+| `chapter id "X" registered but no matching folder found` | The chapter folder should be named `NN-<id>`; the id must match the one registered in chapters.ts |
+| `narrations.ts in X must export an array named "narrations"` | That chapter's narrations.ts does not export an array named narrations |
+| `TTS provider 'X' not found` | `scripts/tts-providers/X.sh` does not exist; list available ones, or copy the README to add one |
+| `provider 'X' does not define tts_synthesize` | Your `<X>.sh` does not define the required function. See the contract section of the README |
+| A few segments in the middle were not synthesized | Re-run `npm run synthesize-audio` — existing files are skipped |
+| Browser doesn't play audio | In Auto / Audio mode the first time needs a user gesture — confirm you pressed SPACE to start Auto, or clicked the page |
+| Audio 404 but Auto mode still runs | When the mp3 can't be found, useAudioPlayer falls back to word-count estimation (4 chars/sec) so the preview isn't interrupted |
 
-minimax 专属：
+minimax-specific:
 
-| 现象 | 原因 / 修法 |
+| Symptom | Cause / fix |
 |---|---|
-| `mmx: command not found` | `npm install -g mmx-cli`；npm 全局 bin 不在 PATH 时 `npm config get prefix` 看一下 |
-| `mmx is not authenticated` | `mmx auth login --api-key sk-xxxxx` 重新登录 |
-| 中文音色不自然 | mmx 默认音色未必最佳；查 `mmx speech --help` 看 `--voice` 可选项，传 `--voice=<id>` |
-| 整段合成被截断 | 单段过长（mmx 默认上限约 5000 字符）。在 narrations.ts 里把这条拆成两条（也意味着该 step 应该拆成两个 step） |
+| `mmx: command not found` | `npm install -g mmx-cli`; if the npm global bin is not in PATH, check with `npm config get prefix` |
+| `mmx is not authenticated` | Re-login with `mmx auth login --api-key sk-xxxxx` |
+| Chinese voice sounds unnatural | The mmx default voice may not be the best; check `mmx speech --help` for `--voice` options, pass `--voice=<id>` |
+| The whole segment is truncated | Single segment too long (mmx default limit about 5000 chars). Split this entry into two in narrations.ts (which also means that step should be split into two steps) |
 
-openai 专属：
+openai-specific:
 
-| 现象 | 原因 / 修法 |
+| Symptom | Cause / fix |
 |---|---|
-| `OPENAI_API_KEY is not set` | `export OPENAI_API_KEY=sk-...`，或者把它加到 shell rc / `.env` |
-| 全部段 FAILED + key 是对的 | 多半 model / voice 名字错。`--voice=alloy` 试默认值；`OPENAI_TTS_MODEL=tts-1` 试默认模型；用 `bash -x scripts/synthesize-audio.sh` 看请求体 |
-| 走代理 / 走 Azure-OpenAI | `export OPENAI_BASE_URL=https://your-proxy/v1` |
-| HD 太慢 | 改成 `OPENAI_TTS_MODEL=tts-1`（默认）；HD 大约慢 2 倍 |
-| 中文音色不像真人 | OpenAI 6 种音色都是英语偏向；中文角色用 `minimax` 更合适 |
+| `OPENAI_API_KEY is not set` | `export OPENAI_API_KEY=sk-...`, or add it to your shell rc / `.env` |
+| All segments FAILED but the key is correct | Most likely the model / voice name is wrong. Try the default `--voice=alloy`; try the default model `OPENAI_TTS_MODEL=tts-1`; inspect the request body with `bash -x scripts/synthesize-audio.sh` |
+| Going through proxy / Azure-OpenAI | `export OPENAI_BASE_URL=https://your-proxy/v1` |
+| HD too slow | Switch to `OPENAI_TTS_MODEL=tts-1` (default); HD is about 2x slower |
+| Chinese voice doesn't sound human | OpenAI's 6 voices are all English-biased; `minimax` is more suitable for Chinese narration |
 
-换其它（自定义）provider 之后：
+After switching to another (custom) provider:
 
-| 现象 | 原因 / 修法 |
+| Symptom | Cause / fix |
 |---|---|
-| `<X>_API_KEY not set` | 你的 provider 需要 API key，但 env 里没设。`export <X>_API_KEY=...` 或写到 `.env` 再 `set -a; source .env; set +a` |
-| 合成的 mp3 浏览器播不了 | 检查 provider 是否真的出了 mp3（不是 wav / opus / aac）。`file public/audio/*/*.mp3` 看 magic header |
-| 一切看起来都对，但全部 FAILED | `bash -x scripts/synthesize-audio.sh` 看每段实际调了什么 |
+| `<X>_API_KEY not set` | Your provider needs an API key but it isn't set in the env. `export <X>_API_KEY=...` or write it to `.env`, then `set -a; source .env; set +a` |
+| The synthesized mp3 can't play in the browser | Check whether the provider really output mp3 (not wav / opus / aac). `file public/audio/*/*.mp3` to inspect the magic header |
+| Everything looks right but all FAILED | `bash -x scripts/synthesize-audio.sh` to see what each segment actually called |
 
 ---
 
-## 相关链接
+## Related links
 
-- Provider 契约 + 现成片段：[`scripts/tts-providers/README.md`](../templates/scripts/tts-providers/README.md)
-- mmx-cli 仓库：<https://github.com/MiniMax-AI/cli>
-- mmx 官方文档：<https://platform.minimaxi.com/docs/token-plan/minimax-cli>
-- mmx 参数 / 音色查询：`mmx speech --help`
+- Provider contract + ready-made snippets: [`scripts/tts-providers/README.md`](../templates/scripts/tts-providers/README.md)
+- mmx-cli repo: <https://github.com/MiniMax-AI/cli>
+- mmx official docs: <https://platform.minimaxi.com/docs/token-plan/minimax-cli>
+- mmx parameters / voice lookup: `mmx speech --help`

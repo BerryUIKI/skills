@@ -26,7 +26,7 @@ export default function ExampleChapter({ step }: ChapterStepProps) {
           <div className="kicker">Chapter 01 — Example</div>
           <h1 className="ex-cover-h">
             <MaskReveal show duration={900}>
-              <span className="serif-cn">这是&nbsp;</span>
+              <span className="serif-cn">This&nbsp;</span>
             </MaskReveal>
             <MaskReveal show delay={300} duration={900}>
               <span className="serif-it ex-em">first&nbsp;step</span>
@@ -56,13 +56,13 @@ export default function ExampleChapter({ step }: ChapterStepProps) {
         <div className="ex-split">
           <div className="ex-split-num hero-num">02</div>
           <div className="ex-split-body">
-            <div className="kicker">每一步</div>
+            <div className="kicker">Each step</div>
             <h2 className="ex-split-h">
               <MaskReveal show duration={900}>
-                <span className="serif-cn">独占&nbsp;</span>
+                <span className="serif-cn">Owns&nbsp;</span>
               </MaskReveal>
               <MaskReveal show delay={300} duration={900}>
-                <span className="serif-it ex-em">整个屏幕</span>
+                <span className="serif-it ex-em">the whole screen</span>
               </MaskReveal>
               <MaskReveal show delay={650} duration={900}>
                 <span className="serif-cn">.</span>

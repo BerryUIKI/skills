@@ -20,9 +20,9 @@ import type { Narration } from "../../registry/types";
  */
 export const narrations: Narration[] = [
   // step 0 — magazine cover
-  "这是示例章节的第一步。把这一行换成你这一步的口播文案。",
+  "This is the example chapter's first step. Replace this line with the voiceover copy for this step.",
   // step 1 — split layout
-  "第二步。每个数组元素对应章节里 step === N 的那一屏。长度必须严格相等。",
+  "Second step. Each array element corresponds to the screen where step === N in the chapter. The lengths must match exactly.",
   // step 2 — pull-quote close
-  "第三步。这个数组就是音频合成 + 自动播放的唯一真相源——再也不会和章节代码漂移。",
+  "Third step. This array is the single source of truth for audio synthesis + auto-play; it can no longer drift from the chapter code.",
 ];

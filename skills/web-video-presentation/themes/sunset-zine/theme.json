@@ -1,9 +1,9 @@
 {
   "id": "sunset-zine",
   "name": "Sunset Zine",
-  "nameZh": "日落 Zine",
+  "nameZh": "Sunset Zine",
   "description": "Warm peach paper backdrop with a magenta accent and chunky Fraunces serif. Indie magazine / risograph zine vibe — playful, expressive, character-forward.",
-  "descriptionZh": "暖蜗色纸底 + 玫红强调色 + 厚体 Fraunces serif. 独立杂志 / 丝网印 zine 风, 俏皮有人情味.",
+  "descriptionZh": "Warm peach paper base + magenta accent + chunky Fraunces serif. Indie magazine / risograph zine feel, playful and personable.",
   "mood": [
     "light",
     "magazine",
@@ -13,11 +13,11 @@
     "expressive"
   ],
   "bestFor": [
-    "生活向 vlog",
-    "创意分享",
-    "趣味评测",
-    "小红书 / 抖音风",
-    "文化 / 表达型"
+    "Lifestyle vlog",
+    "Creative share",
+    "Fun review",
+    "Xiaohongshu / Douyin style",
+    "Culture / expressive"
   ],
   "preview": {
     "shell": "#f7d8b5",

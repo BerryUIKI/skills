@@ -1,6 +1,6 @@
 /* ─────────────────────────────────────────────────────────────────
- * hook-chapter · 完整章节示例样式
- * 默认绑 newsroom 主题。所有视觉属性走语义 token，零硬编码。
+ * hook-chapter · complete chapter example styles
+ * Bound to the newsroom theme by default. All visual properties go through semantic tokens, zero hardcoding.
  * ───────────────────────────────────────────────────────────────── */
 
 .hk-scene {
@@ -28,7 +28,7 @@
   background: var(--accent);
 }
 
-/* ── step 1 三 ghost ── */
+/* ── step 1 three ghosts ── */
 .hk-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -61,7 +61,7 @@
   align-self: end;
 }
 
-/* ── step 2-4 单图独占 ── */
+/* ── step 2-4 solo image ── */
 .hk-solo-frame {
   width: 78%;
   margin: 0 auto;

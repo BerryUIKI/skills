@@ -1,6 +1,6 @@
-// ⚠️ 这是 anchor 参考代码，不会被任何项目编译。
-//    抄到真实项目时（presentation/src/chapters/NN-hook/），
-//    把下面两个 import 改成：
+// ⚠️ This is anchor reference code; it is not compiled by any project.
+//    When copying into a real project (presentation/src/chapters/NN-hook/),
+//    change the two imports below to:
 //      import { MaskReveal } from "../../components/MaskReveal";
 //      import type { ChapterStepProps } from "../../registry/types";
 import { MaskReveal } from "../../../templates/src/components/MaskReveal";
@@ -8,28 +8,28 @@ import type { ChapterStepProps } from "../../../templates/src/registry/types";
 import "./chapter.css";
 
 /**
- * hook-chapter · 完整章节示例
+ * hook-chapter · complete chapter example
  * ─────────────────────────────────────────
- * 默认绑 newsroom 主题（serif + 报头红 + 印刷盖章 motion）。
+ * Bound to the newsroom theme by default (serif + banner red + print stamp motion).
  *
- * 关键手段：
- * - 真素材：<img src="/hook/{name}.png" /> 而不是 placeholder
- * - 字号狠对比：hero 用 --t-display-1（≥ 144px）+ 微微负字距
- * - 主导动作：mask reveal + 印章砸下（贴 newsroom 印刷气质）
- * - takeover：三张图缩入 + 巨字爆出 + accent 红条贯穿
- * - 收束：brush 划掉旧概念
+ * Key moves:
+ * - Real assets: <img src="/hook/{name}.png" /> instead of placeholder
+ * - Strong type contrast: hero uses --t-display-1 (>= 144px) + slight negative tracking
+ * - Dominant action: mask reveal + stamp slam (fitted to the newsroom print character)
+ * - Takeover: three images shrink in + oversized text bursts out + accent red bar runs through
+ * - Close: brush strikes out the old concept
  *
- * 切其它主题时按那个主题的气质自由换"印章砸下 / brush"等效动作，
- * 结构和字号节奏保持。
+ * When switching to another theme, freely swap the "stamp slam / brush" equivalent
+ * action to that theme's character; keep the structure and type size rhythm.
  */
 export default function HookChapter({ step }: ChapterStepProps) {
-  // step 1 — 三张 ghost（精修：加 kicker 引子 + accent 红条）
+  // step 1 — three ghosts (refined: add kicker intro + accent red bar)
   if (step === 0) {
     return (
       <div className="hk-scene scene-pad">
         <div className="hk-kicker">
           <span className="hk-kicker-line" />
-          <span className="hk-kicker-text">这几天</span>
+          <span className="hk-kicker-text">These days</span>
         </div>
         <div className="hk-grid" key={step}>
           {["01", "02", "03"].map((i, idx) => (
@@ -45,24 +45,25 @@ export default function HookChapter({ step }: ChapterStepProps) {
     );
   }
 
-  // step 2-4 — 每张图独占（真素材 + 角章 + 旁白）
-  // ⚠️ 这是结构示例。具体反例 caption / src 应该来自 outline.md 本章
-  //    article 补字段（双源原则）—— 别照抄下面这些占位字符串。
+  // step 2-4 — each image owns the visual (real assets + corner stamp + narration)
+  // ⚠️ This is a structural example. The concrete counterexample caption / src should
+  //    come from this chapter's article supplement field in outline.md (dual-source
+  //    principle) — don't copy the placeholder strings below.
   const reveals: Array<{ src: string; label: string; caption: string }> = [
     {
       src: "/hook/<asset-1>.png",
       label: "01 / 03",
-      caption: "<反例 1 caption，来自 article §X>",
+      caption: "<counterexample 1 caption, from article §X>",
     },
     {
       src: "/hook/<asset-2>.png",
       label: "02 / 03",
-      caption: "<反例 2 caption>",
+      caption: "<counterexample 2 caption>",
     },
     {
       src: "/hook/<asset-3>.png",
       label: "03 / 03",
-      caption: "<反例 3 caption>",
+      caption: "<counterexample 3 caption>",
     },
   ];
   if (step >= 1 && step <= 3) {
@@ -87,7 +88,7 @@ export default function HookChapter({ step }: ChapterStepProps) {
     );
   }
 
-  // step 5 — takeover：三张缩入 + 巨字爆出 + accent 红条
+  // step 5 — takeover: three shrink in + oversized text bursts out + accent red bar
   if (step === 4) {
     return (
       <div className="hk-scene scene-pad hk-takeover" key={step}>
@@ -105,19 +106,19 @@ export default function HookChapter({ step }: ChapterStepProps) {
         <span className="hk-accent-bar" />
         <h1 className="hk-hero">
           <MaskReveal show duration={1100}>
-            {/* hero 文案来自 outline 本章 step 5；这里只是占位 */}
-            &lt;主题大字 takeover&gt;
+            {/* Hero copy comes from outline chapter step 5; this is just a placeholder */}
+            &lt;big topic text takeover&gt;
           </MaskReveal>
         </h1>
       </div>
     );
   }
 
-  // step 6 — 钩子收束：brush 划掉
+  // step 6 — hook close: brush strike
   return (
     <div className="hk-scene scene-pad hk-close" key={step}>
       <div className="hk-quote-wrap">
-        <h2 className="hk-quote">&lt;下一句钩子&gt;</h2>
+        <h2 className="hk-quote">&lt;next hook&gt;</h2>
         <span className="hk-brush" aria-hidden />
       </div>
     </div>

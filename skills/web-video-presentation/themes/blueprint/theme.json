@@ -1,9 +1,9 @@
 {
   "id": "blueprint",
   "name": "Blueprint",
-  "nameZh": "蓝图",
+  "nameZh": "Blueprint",
   "description": "Deep navy backdrop with cyan accent and IBM Plex Mono. Engineering blueprint / industrial schematic vibe — best for system architecture and technical breakdowns.",
-  "descriptionZh": "深藏青底 + 青色强调色 + IBM Plex Mono. 工程蓝图 / 工业图纸气质, 适合系统架构与技术拆解.",
+  "descriptionZh": "Deep navy base + cyan accent + IBM Plex Mono. Engineering blueprint / industrial schematic feel, suited to system architecture and technical breakdowns.",
   "mood": [
     "dark",
     "engineering",
@@ -13,11 +13,11 @@
     "navy"
   ],
   "bestFor": [
-    "技术架构",
-    "系统拆解",
-    "技术评测",
-    "工程教程",
-    "API / SDK 介绍"
+    "Technical architecture",
+    "System breakdown",
+    "Tech review",
+    "Engineering tutorial",
+    "API / SDK intro"
   ],
   "preview": {
     "shell": "#0a121f",

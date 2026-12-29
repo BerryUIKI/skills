@@ -2,14 +2,14 @@
  * Theme · swiss-ikb
  *   Swiss International Style. The signature is two-fold:
  *     1) ALL display + hero text uses extra-light (200 weight) Inter /
- *        Helvetica. Tight tracking, big sizes — "越大越细" (bigger gets
- *        thinner). This is the opposite of bauhaus-bold's 900 weight.
+ *        Helvetica. Tight tracking, big sizes — "bigger gets thinner".
+ *        This is the opposite of bauhaus-bold's 900 weight.
  *     2) A 1px hairline grid (#e0e0e0) is baked into the stage as the
  *        designer's invisible-but-visible scaffolding.
  *   The single saturated accent is IKB (International Klein Blue) —
  *   crisp, deep, encyclopedic. Used for kicker / kpi / link emphasis.
  *
- *   Swap accent for the other 3 guizang Swiss flavors by changing
+ *   Swap accent for the other 3 Swiss accent variants by changing
  *   --accent only:
  *     • lemon yellow  #FFD500 — set --accent-on to #0a0a0a (yellow can't
  *       carry white text)

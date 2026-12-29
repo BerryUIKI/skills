@@ -1,110 +1,118 @@
 # TTS Providers
 
-`synthesize-audio.sh` 是 provider-agnostic 的 runner —— 它自己不知道
-怎么调任何 TTS，只知道循环 `audio-segments.json`、跳过已存在文件、
-打印进度。
+`synthesize-audio.sh` is a provider-agnostic runner — it itself doesn't know
+how to call any TTS; it only loops `audio-segments.json`, skips existing files,
+and prints progress.
 
-**每个 provider 是这个目录下的一个 `.sh` 文件**，定义一个
-`tts_synthesize` 函数（必需），以及可选的 `tts_check` 和
-`tts_install_help`。runner 根据 `PRESENTATION_TTS` 环境变量加载对应文件。
+**Each provider is one `.sh` file in this directory**, defining a
+`tts_synthesize` function (required), plus optional `tts_check` and
+`tts_install_help`. The runner loads the matching file based on the
+`PRESENTATION_TTS` environment variable.
 
 ---
 
-## 怎么用
+## How to use
 
 ```bash
-# 默认（minimax）
+# Default (minimax)
 npm run synthesize-audio
 
-# 换 provider
+# Switch provider
 PRESENTATION_TTS=openai npm run synthesize-audio
 npm run synthesize-audio -- --provider=elevenlabs
 
-# 指定音色（每个 provider 自己解析）
+# Specify a voice (each provider parses it itself)
 PRESENTATION_TTS_VOICE=alloy npm run synthesize-audio
 npm run synthesize-audio -- --voice=zh-CN-YunxiNeural
 
-# 强制全部重合成
+# Force re-synthesize everything
 npm run synthesize-audio -- --force
 ```
 
-`--provider` 和 `--voice` 的命令行参数会覆盖 env var。
+The `--provider` and `--voice` CLI arguments override the env var.
 
 ---
 
-## 内置 provider
+## Built-in providers
 
-| 文件 | 后端 | 鉴权 | 备注 |
+| File | Backend | Auth | Notes |
 |---|---|---|---|
-| `minimax.sh` | MiniMax `mmx` CLI | `mmx auth login --api-key` | **默认**；中文口播质量稳 |
-| `openai.sh` | OpenAI Audio Speech API | `OPENAI_API_KEY` env var | curl-based；多数 agent 已有 key |
+| `minimax.sh` | MiniMax `mmx` CLI | `mmx auth login --api-key` | **Default**; stable Chinese voiceover quality |
+| `openai.sh` | OpenAI Audio Speech API | `OPENAI_API_KEY` env var | curl-based; most agents already have a key |
 
-只内置这两个 —— 我们不替你做更多技术选型。其它后端的代码片段在下面，
-复制到 `tts-providers/<name>.sh` 即可启用。
+Only these two are built in — we don't make more technology choices for you.
+Code snippets for other backends are below; copy them into
+`tts-providers/<name>.sh` to enable.
 
 ---
 
-## 怎么加你自己的 TTS
+## How to add your own TTS
 
-1. 在这个目录建 `<name>.sh`（小写、kebab-case）
-2. 实现 `tts_synthesize text out_path [voice]`（必需）
-3. 可选实现 `tts_check`（启动前校验环境）和 `tts_install_help`（失败时打印怎么修）
+1. Create `<name>.sh` in this directory (lowercase, kebab-case)
+2. Implement `tts_synthesize text out_path [voice]` (required)
+3. Optionally implement `tts_check` (validate environment before launch) and `tts_install_help` (print how to fix on failure)
 4. `PRESENTATION_TTS=<name> npm run synthesize-audio`
 
 ---
 
-## 三函数契约
+## Three-function contract
 
-### `tts_synthesize <text> <out_path> [<voice>]` （required）
+### `tts_synthesize <text> <out_path> [<voice>]` (required)
 
-把一段文字写成 mp3 / 任意 web 可播的音频文件到 `<out_path>`。
+Write a text passage as an mp3 / any web-playable audio file to `<out_path>`.
 
-| 参数 | 说明 |
+| Parameter | Description |
 |---|---|
-| `$1` | 要合成的文本（已是 UTF-8 字符串，可能包含中英文混排和标点） |
-| `$2` | 目标文件绝对路径（runner 已 `mkdir -p` 它的父目录），扩展名 `.mp3` |
-| `$3` | 音色 id（可能为空字符串，provider 自行决定默认） |
+| `$1` | Text to synthesize (already a UTF-8 string, may contain mixed Chinese-English text and punctuation) |
+| `$2` | Absolute target file path (the runner has already `mkdir -p`'d its parent directory), extension `.mp3` |
+| `$3` | Voice id (may be an empty string; the provider decides the default itself) |
 
-成功 → exit 0 并把音频写到 `$2`。失败 → 非零退出（runner 会标 FAILED 继续下一段，不会终止全局合成）。
+Success -> exit 0 and write the audio to `$2`. Failure -> non-zero exit (the
+runner marks FAILED and continues to the next segment; it won't terminate the
+global synthesis).
 
-> 如果 backend 只能出 wav / ogg，自己在函数末尾用 `ffmpeg` 转一下：
+> If the backend can only output wav / ogg, convert it yourself at the end of
+> the function with `ffmpeg`:
 > `ffmpeg -y -i tmp.wav -codec:a libmp3lame -qscale:a 2 "$out" >/dev/null 2>&1`
 
-### `tts_check` （optional）
+### `tts_check` (optional)
 
-启动时被 runner 调一次（不是每段）。检查 CLI 是否装、API key 是否设、auth 是否通。
-未就绪 return 非零，runner 会立刻终止并打印 `tts_install_help`。
+Called once by the runner at startup (not per segment). Checks whether the CLI
+is installed, whether the API key is set, whether auth works. If not ready,
+return non-zero; the runner stops immediately and prints `tts_install_help`.
 
-### `tts_install_help` （optional）
+### `tts_install_help` (optional)
 
-`tts_check` 失败时被 runner 调，往 stderr 打印怎么装 / 怎么登录 / 在哪拿 key。
+Called by the runner when `tts_check` fails; prints to stderr how to install /
+how to log in / where to get the key.
 
 ---
 
-## 常见 TTS 后端的现成片段
+## Ready-made snippets for common TTS backends
 
-下面**不是**内置 provider —— 是你自己写 `tts-providers/<name>.sh` 时
-可以**直接抄过去**的代码片段。复制 → 保存为 `<name>.sh` → 调通了
-就 `PRESENTATION_TTS=<name>` 用。
+The below are **not** built-in providers — they are code snippets you can
+**copy directly** when writing your own `tts-providers/<name>.sh`. Copy -> save
+as `<name>.sh` -> once it works, use it with `PRESENTATION_TTS=<name>`.
 
-> 大多数云 TTS 的 API key 通过环境变量传入（例如 `OPENAI_API_KEY`、
-> `ELEVENLABS_API_KEY`）。把 `export` 加到你的 shell rc，或在
-> 同目录放一个 git-ignored 的 `.env` 文件并 `set -a; source .env; set +a`。
+> Most cloud TTS API keys are passed via environment variables (such as
+> `OPENAI_API_KEY`, `ELEVENLABS_API_KEY`). Add the `export` to your shell rc, or
+> place a git-ignored `.env` file in the same directory and
+> `set -a; source .env; set +a`.
 
 ### OpenAI TTS
 
-**已内置** —— 直接看 [`openai.sh`](./openai.sh)。
-该文件也是写 HTTP-based provider 的**官方参考实现**：jq 构造 JSON
-payload、curl `-fsS` 提交、可选 base URL（接 Azure-OpenAI / 代理）、
-可选 model env var、空音色 fallback 到默认值。新接 REST API 的
-provider 直接抄它起手最快。
+**Built in** — see [`openai.sh`](./openai.sh) directly.
+That file is also the **official reference implementation** for writing an
+HTTP-based provider: jq builds the JSON payload, curl `-fsS` submits, optional
+base URL (for Azure-OpenAI / proxy), optional model env var, empty voice falls
+back to the default. A new REST-API provider starts fastest by copying it.
 
-启用：
+Enable:
 
 ```bash
 export OPENAI_API_KEY=sk-...
 PRESENTATION_TTS=openai npm run synthesize-audio
-# 用 HD 模型 + 别的音色
+# HD model + a different voice
 OPENAI_TTS_MODEL=tts-1-hd npm run synthesize-audio -- --provider=openai --voice=nova
 ```
 
@@ -143,16 +151,16 @@ tts_synthesize() {
 }
 ```
 
-### edge-tts — `tts-providers/edge-tts.sh`（免费 / 无 API key）
+### edge-tts — `tts-providers/edge-tts.sh` (free / no API key)
 
 ```bash
 # Docs:   https://github.com/rany2/edge-tts
 # Install: pip install edge-tts
 # Voices: edge-tts --list-voices
-#   zh-CN-YunxiNeural     (男声)
-#   zh-CN-XiaoxiaoNeural  (女声)
-#   en-US-AriaNeural      (英文女声)
-#   en-US-GuyNeural       (英文男声)
+#   zh-CN-YunxiNeural     (male)
+#   zh-CN-XiaoxiaoNeural  (female)
+#   en-US-AriaNeural      (English female)
+#   en-US-GuyNeural       (English male)
 
 tts_check() {
   command -v edge-tts >/dev/null || { echo "✗ edge-tts not found" >&2; return 1; }
@@ -173,12 +181,12 @@ tts_synthesize() {
 }
 ```
 
-### macOS `say` — `tts-providers/say.sh`（离线 / 兜底）
+### macOS `say` — `tts-providers/say.sh` (offline / fallback)
 
 ```bash
-# 系统自带，零依赖，适合 CI 跑通流程 / 离线预览。
-# 中文音色：Tingting / Sinji / Meijia（看 `say -v ?` 全列表）
-# 输出是 aiff，要 ffmpeg 转 mp3（Auto 模式 audio 标签默认认 mp3）。
+# Built into the system, zero dependencies, good for getting the flow through CI / offline preview.
+# Chinese voices: Tingting / Sinji / Meijia (see the full list with `say -v ?`)
+# Output is aiff; ffmpeg converts to mp3 (the Auto mode audio tag defaults to mp3).
 
 tts_check() {
   command -v say     >/dev/null || { echo "✗ 'say' not available (macOS only)" >&2; return 1; }
@@ -187,7 +195,7 @@ tts_check() {
 
 tts_install_help() {
   cat <<'EOF' >&2
-macOS-only provider. Needs ffmpeg for aiff→mp3:
+macOS-only provider. Needs ffmpeg for aiff->mp3:
   brew install ffmpeg
 List voices:  say -v ?
 EOF
@@ -289,36 +297,57 @@ tts_synthesize() {
 
 ---
 
-## 设计要点（自己写 provider 时记住）
+## Design points (remember when writing your own provider)
 
-1. **`set -e` 友好**：runner 用 `set -euo pipefail`，所以你的函数里要么明确处理失败，要么让命令自然非零退出。不要吞错误。
+1. **`set -e` friendly**: the runner uses `set -euo pipefail`, so in your
+   function either handle failures explicitly or let commands exit non-zero
+   naturally. Don't swallow errors.
 
-2. **静默成功，喧闹失败**：成功时不打印任何东西到 stdout（runner 自己打进度条）；失败时往 stderr 打详细原因。把 CLI 工具的 stdout 重定向到 `/dev/null`，stderr 留着看。
+2. **Silent on success, loud on failure**: when successful, print nothing to
+   stdout (the runner prints the progress bar); on failure, print the detailed
+   reason to stderr. Redirect the CLI tool's stdout to `/dev/null`; keep stderr
+   visible.
 
-3. **mp3 输出**：浏览器里 `<audio>` 标签最稳吃 mp3。能直接出 mp3 就出 mp3；非 mp3 后端在函数末尾加一步 ffmpeg。
+3. **mp3 output**: the `<audio>` tag in the browser is most reliable with mp3.
+   Output mp3 if you can; for non-mp3 backends add an ffmpeg step at the end of
+   the function.
 
-4. **音色 fallback**：`$3` 可能是空字符串。给一个合理的默认值（你最常用的中文音色 / 英文音色），不要因为没传音色就报错。
+4. **Voice fallback**: `$3` may be an empty string. Provide a reasonable
+   default (your most-used Chinese / English voice); don't error just because no
+   voice was passed.
 
-5. **不要做并发**：runner 是串行的（避免 rate limit）。provider 函数也别在内部 fork 多线程。
+5. **No concurrency**: the runner is serial (to avoid rate limits). The provider
+   function should not fork threads internally either.
 
-6. **不要修改全局状态**：provider 文件被 `source` 进 runner 的 shell。别 `cd`、别改 `IFS`、别 `set -e/+e` 切换，否则会污染 runner。把局部变量都 `local`。
+6. **Don't modify global state**: the provider file is `source`d into the
+   runner's shell. Don't `cd`, don't change `IFS`, don't toggle `set -e/+e`,
+   or you'll pollute the runner. Mark all local variables `local`.
 
-   ⚠️ 一个坑：runner 用 `set -u`，**macOS 默认 bash 3.2 在 `"${arr[@]}"` 展开空数组时会炸 `unbound variable`**。如果你的 provider 需要"可选 --voice 参数"，**不要**用 `local args=(); [[ -n $voice ]] && args=(--voice $v); cmd "${args[@]}"` —— 直接写两个 if 分支调命令（看 `minimax.sh` 的写法）。
+   ⚠️ One pitfall: the runner uses `set -u`, and **macOS's default bash 3.2
+   blows up with `unbound variable` when expanding an empty array in
+   `"${arr[@]}"`**. If your provider needs an "optional --voice argument",
+   **don't** use `local args=(); [[ -n $voice ]] && args=(--voice $v); cmd
+   "${args[@]}"` — write two if branches to call the command directly (see how
+   `minimax.sh` does it).
 
-7. **API 长度上限**：单段大多数 API 都有上限（OpenAI ~4096 chars / MiniMax ~5000 / ElevenLabs ~5000）。Skill 的 narrations 单段一般 < 200 字符，正常不会撞到。如果你的 narration 撞到了，**先回去拆 step**——一个 step 的口播本来就不该这么长。
+7. **API length limit**: most APIs have a per-segment limit (OpenAI ~4096 chars
+   / MiniMax ~5000 / ElevenLabs ~5000). The Skill's narrations segment is
+   usually < 200 chars, so it won't hit the limit normally. If your narration
+   hits it, **first go back and split the step** — one step's voiceover shouldn't
+   be that long to begin with.
 
 ---
 
-## 调试
+## Debug
 
 ```bash
-# 看 runner 怎么调你的 provider
+# See how the runner calls your provider
 bash -x scripts/synthesize-audio.sh
 
-# 跑单段试试，不动 audio-segments.json
+# Test a single segment, without touching audio-segments.json
 source scripts/tts-providers/<name>.sh
-tts_check && tts_synthesize "测试一下" /tmp/test.mp3 ""
-afplay /tmp/test.mp3   # macOS 播一下听听
+tts_check && tts_synthesize "test" /tmp/test.mp3 ""
+afplay /tmp/test.mp3   # play on macOS to hear it
 ```
 
-跑通了再 `npm run synthesize-audio`。
+Once it works, run `npm run synthesize-audio`.

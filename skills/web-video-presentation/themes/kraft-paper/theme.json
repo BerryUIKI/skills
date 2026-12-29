@@ -1,9 +1,9 @@
 {
   "id": "kraft-paper",
   "name": "Kraft Paper",
-  "nameZh": "牛皮纸",
+  "nameZh": "Kraft Paper",
   "description": "Deep-brown ink on kraft beige — old notebook / hand-stamped envelope. Fraunces serif + Noto Serif SC + Source Serif body. Vintage, warm, hand-crafted, with a copper accent for editorial emphasis.",
-  "descriptionZh": "深棕当墨 + 牛皮米。像老笔记本或手戳信封：暖、有年代感、手作味。Fraunces + Noto Serif SC + Source Serif 正文 + 紫铜色 accent。",
+  "descriptionZh": "Deep brown as ink + kraft beige. Reads like an old notebook or hand-stamped envelope: warm, vintage, handcrafted. Fraunces + Noto Serif SC + Source Serif body + copper accent.",
   "mood": [
     "light",
     "vintage",
@@ -13,11 +13,11 @@
     "warm"
   ],
   "bestFor": [
-    "书评 / 文学随笔",
-    "历史 / 怀旧 / 老物",
-    "独立杂志 / zine",
-    "手工艺 / 食物 / 农产品",
-    "慢生活 / 人文"
+    "Book review / literary essay",
+    "History / nostalgia / vintage",
+    "Indie magazine / zine",
+    "Handcraft / food / produce",
+    "Slow living / humanities"
   ],
   "preview": {
     "shell": "#dccab0",

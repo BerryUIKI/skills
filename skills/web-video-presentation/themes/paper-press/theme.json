@@ -1,9 +1,9 @@
 {
   "id": "paper-press",
   "name": "Paper Press",
-  "nameZh": "亮色印刷",
+  "nameZh": "Paper Press",
   "description": "Warm cream backdrop with a single hot accent. Editorial magazine, gentle, daytime vibe.",
-  "descriptionZh": "暖色奶油底 + 单一热橙强调色。杂志气质、柔和日间审美。",
+  "descriptionZh": "Warm cream base + single hot orange accent. Magazine feel, soft daytime aesthetic.",
   "mood": [
     "light",
     "editorial",
@@ -12,11 +12,11 @@
     "daytime"
   ],
   "bestFor": [
-    "杂志型内容",
-    "生活方式",
-    "日常工具评测",
-    "温和教程",
-    "面向大众的科技解读"
+    "Magazine-style content",
+    "Lifestyle",
+    "Everyday tool review",
+    "Gentle tutorial",
+    "Mass-audience tech explainer"
   ],
   "preview": {
     "shell": "#d8cfb8",

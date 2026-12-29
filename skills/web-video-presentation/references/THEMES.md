@@ -1,82 +1,88 @@
-# 主题系统
+# Theme system
 
-每个演示从头到尾跑**一个主题**。我们**不**在章节间翻转明暗 —— 那会
-打断视频的视觉连贯性，录屏时看起来像很硬的剪辑。如果想要"暗一点的氛围"
-段落，请在**同一调色板内**降对比、收聚光，而不是翻转表面色。
+Every presentation runs **one theme** from start to finish. We **do not** flip
+light/dark between chapters — that breaks the video's visual coherence and
+looks like a hard edit in the recording. If you want a "darker mood" passage,
+lower contrast and gather the spotlight **within the same palette** rather
+than flipping the surface color.
 
-主题 = 一组 CSS 设计 token + 一个 `theme.json` 元数据。
+A theme = a set of CSS design tokens + one `theme.json` metadata file.
 
-**章节对 token 的消费分两层**：
+**Chapters consume tokens at two layers**:
 
-1. **必须用 token 的**（换主题不破的底线）—— 颜色 + 字体家族
-2. **章节自由发挥的**（按内容设计）—— 字号 / 间距 / 动画时长 / 缓动 /
-   边框宽度 / 一般圆角 / 字距等都可硬编码
+1. **Must use tokens** (the baseline for surviving theme swaps) — color + font family
+2. **Free per chapter** (designed by content) — font size / spacing / animation
+   duration / easing / border width / general radius / letter spacing etc. can
+   all be hardcoded
 
-主题**不只管**颜色和字体，但其他维度（hero 数字、分割线、卡片、舞台
-装饰）通过 **primitive class**（`.hero-num` / `.rule` / `.card` /
-`.stage-frame`）自动接入，章节用 class 即可，不需要手动 `var()`。
+The theme **doesn't only manage** color and font, but other dimensions (hero
+numbers, dividers, cards, stage decoration) connect automatically through
+**primitive classes** (`.hero-num` / `.rule` / `.card` / `.stage-frame`); the
+chapter uses the class, no manual `var()` needed.
 
-主题管的维度：
+Dimensions the theme manages:
 
-| 维度                       | 主题怎么管                                                        |
+| Dimension | How the theme manages it |
 | -------------------------- | ----------------------------------------------------------------- |
-| **调色板**                 | shell / surface 阶梯、text 阶梯、accent + 透明度衍生              |
-| **字型**                   | 中文 / 英文 / body / 等宽家族 + OpenType 特性集                     |
-| **舞台 padding 密度**      | `--stage-pad-x/y` —— 精炼主题 140×100，密集主题 80×60              |
-| **圆角性格**               | `--r-card` —— sharp (0) / refined (4) / soft (16) / keynote (32)  |
-| **分割线性格**             | `--rule-w` + `--rule-style` —— 细/粗 × 实/虚                       |
-| **hero 数字风格**          | `--hero-num-*` —— 编辑级斜体 / 终端等宽 / 粗黑 / 手写              |
-| **舞台 / 卡片阴影**        | `--shadow-stage` / `--card-shadow` —— 纸浮 / 偏移实色 / 内阴影     |
-| **装饰层**                 | `--surface-pattern*` / `--surface-vignette` / `--text-shadow`     |
-| **动效基线**               | `theme.json` 的 `mood` —— 电影感慢 / 弹簧 / 利落 / 安静            |
+| **Palette**                | shell / surface staircase, text staircase, accent + transparency derivatives |
+| **Typeface**               | Chinese / English / body / monospace families + OpenType feature set |
+| **Stage padding density**  | `--stage-pad-x/y` — refined themes 140x100, dense themes 80x60 |
+| **Radius character**       | `--r-card` — sharp (0) / refined (4) / soft (16) / keynote (32) |
+| **Divider character**      | `--rule-w` + `--rule-style` — thin/thick x solid/dashed |
+| **Hero number style**      | `--hero-num-*` — editorial italic / terminal mono / heavy black / handwritten |
+| **Stage / card shadow**    | `--shadow-stage` / `--card-shadow` — paper lift / offset solid / inner shadow |
+| **Decoration layer**       | `--surface-pattern*` / `--surface-vignette` / `--text-shadow`     |
+| **Motion baseline**        | `mood` in `theme.json` — cinematic slow / spring / crisp / quiet |
 
-> **`mood` 不写时长数值**。具体 ms / 缓动由 chapter agent 看 `mood`
-> 自己拍板（慢主题别写 200ms 快动画，仅此而已）。
+> **`mood` does not state duration values.** The concrete ms / easing is decided
+> by the chapter agent looking at `mood` (just: a slow theme shouldn't get a
+> 200ms fast animation).
 
-每个主题约 25~35 个 token。完整契约见下方。
+Each theme has about 25~35 tokens. Full contract below.
 
 ---
 
-## 内置主题
+## Built-in themes
 
-23 套主题，每个都有**独立的设计 DNA** —— 不是简单的换色版。挑一个
-匹配你主题情绪的，或者作为你自己主题的起点。
+23 themes, each with an **independent design DNA** — not simple recolors. Pick
+one that matches your topic mood, or use it as the starting point for your own
+theme.
 
-### 深色主题
+### Dark themes
 
-| id                | 性格                                                                                                                                                                                                            |
+| id                | Character                                                                                                                                                                                                            |
 | ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `midnight-press`  | 电影感编辑级深色。暖色 espresso（不是纯黑）+ 火热橙。Instrument Serif italic 英文 vs Noto Serif SC 中文。hero 数字：斜体衬线。慢速电影感节奏（1.6s 揭示）。140×100 padding。只有 vignette，没有颗粒。            |
-| `chalk-garden`    | 深石板黑板。Patrick Hand 全场手写，粉笔黄 accent。**2px 虚线 rule** 是签名。film grain（overlay）+ vignette。衬线带 chalk text-shadow。手绘节奏。                                                                |
-| `terminal-green`  | 80 年代磷光终端。纯黑 + JetBrains Mono only + 0px 直角。**CRT 扫描线**贴在舞台上。文字带磷光 text-shadow。利落线性动效（180/400/650ms）。hero 数字：等宽带发光。                                                  |
-| `blueprint`       | 工程蓝图。深海军蓝 + 绘图青 + IBM Plex Mono。**2px 虚线青色 rule + 60px 制图网格**是签名。hero 数字：等宽青色。等宽配对营造技术 / 蓝图感。                                                                       |
-| `dark-botanical`  | 高级感编辑暗底 —— 时尚刊物 / 博物馆图录。近黑 + 暖陶 / 玫粉 / 鎏金叠层。Cormorant italic + IBM Plex Sans。**柔光晕染（blurred light pool）作为签名**。慢速电影感节奏（1.7s）。140×100 padding。              |
-| `neon-cyber`      | 赛博朋克未来派。深海军底 + 电光青 + 玫红双霓虹。Clash Display + Satoshi。**青色发光网格 + 双色霓虹描边（cyan + magenta text-shadow）**是签名。snappy 节奏（380/650ms）。                                       |
-| `bold-signal`     | hero pitch-deck 暗底。Archivo Black + Space Grotesk。大橙色焦点色卡 + 制表数编号。**对角线深色渐变 + 大字标语**是签名。punchy 节奏（420/680ms）。                                                                |
-| `creative-voltage`| 复古朋克创意工作室。饱和电光蓝底 + 霓虹黄强调。Syne + Space Mono。**halftone 网点 + 偏移霓黄阴影**是签名。punchy + 能量节奏（450/720ms）。                                                                       |
+| `midnight-press`  | Cinematic editorial dark. Warm espresso (not pure black) + hot orange. Instrument Serif italic English vs Noto Serif SC Chinese. Hero numbers: italic serif. Slow cinematic pacing (1.6s reveal). 140x100 padding. Vignette only, no grain.            |
+| `chalk-garden`    | Dark slate chalkboard. Patrick Hand handwritten throughout, chalk-yellow accent. **2px dashed rule** is the signature. Film grain (overlay) + vignette. Serif with chalk text-shadow. Hand-drawn rhythm.                                                                |
+| `terminal-green`  | 80s phosphor terminal. Pure black + JetBrains Mono only + 0px right angles. **CRT scanlines** pasted on the stage. Text with phosphor text-shadow. Crisp linear motion (180/400/650ms). Hero numbers: mono with glow.                                                  |
+| `blueprint`       | Engineering blueprint. Deep navy + drafting cyan + IBM Plex Mono. **2px dashed cyan rule + 60px drafting grid** is the signature. Hero numbers: mono cyan. Mono pairing creates the technical / blueprint feel.                                                                       |
+| `dark-botanical`  | Premium editorial dark — fashion magazine / museum catalog. Near-black + warm terracotta / blush / gold layers. Cormorant italic + IBM Plex Sans. **Soft blurred light pool as signature**. Slow cinematic pacing (1.7s). 140x100 padding.              |
+| `neon-cyber`      | Cyberpunk futurist. Deep navy base + electric cyan + magenta dual neon. Clash Display + Satoshi. **Cyan glowing grid + dual-tone neon outline (cyan + magenta text-shadow)** is the signature. Snappy pacing (380/650ms).                                       |
+| `bold-signal`     | Hero pitch-deck dark base. Archivo Black + Space Grotesk. Large orange focal color card + tabular section numbers. **Diagonal dark gradient + oversized slogan** is the signature. Punchy pacing (420/680ms).                                                                |
+| `creative-voltage`| Retro-punk creative studio. Saturated electric blue base + neon yellow accent. Syne + Space Mono. **Halftone dots + offset neon-yellow shadow** is the signature. Punchy + energetic pacing (450/720ms).                                                                       |
 
-### 浅色主题
+### Light themes
 
-| id                   | 性格                                                                                                                                                                                                            |
+| id                   | Character                                                                                                                                                                                                            |
 | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `paper-press`        | midnight-press 的白天孪生兄弟。暖奶油 + 纸纹（multiply blend）。火热橙。hero 数字：斜体编辑级衬线。慢速电影感节奏。140×100 padding。                                                                              |
-| `warm-keynote`       | 现代 SaaS keynote。奶油 + 棕褐墨 + 青绿 + Inter。**大圆角（32px）glass slab** 配 backdrop blur。**粗黑 font-black hero 数字**。舞台上 40px 暖色网格。弹簧动效。                                                  |
-| `newsroom`           | NYT 报刊。报纸奶油 + 墨黑衬线 + 旗红。Playfair Display + Noto Serif SC。**0 圆角**（报纸不会圆角）。hero 数字：超大斜体显示衬线。安静的印刷节奏。淡纸纹。                                                        |
-| `bauhaus-bold`       | 现代主义宣言。米白 + 墨黑 + 原色蓝。Archivo Black + Inter。**0 圆角 + 4px 实色厚边 + 4px 黑色画框包住舞台 + 偏移实色阴影**。hero 数字：font-weight 900 巨字。利落快速动效。无装饰。                              |
-| `sunset-zine`        | 独立 risograph zine。暖桃 + riso 洋红 + Fraunces。**虚线剪贴线 + 偏移桃色阴影**。hero 数字：斜体 Fraunces。粗 riso 纸纹。弹簧 overshoot 动效。                                                                  |
-| `monochrome-print`   | 安静精炼的印刷杂志 —— Monocle / Wallpaper / MIT Press。米白 + 墨黑衬线 + 墨蓝 accent。Source Serif。**只有 1px 实线发丝、4px 精炼圆角**。hero 数字：斜体 tabular figures。**无装饰** —— 极简纯粹。极静节奏（1.7s 揭示）。 |
-| `vintage-editorial`  | 俏皮编辑奶油底。Fraunces italic + Work Sans + 暖陶 accent。**细线几何叠层（圆 + 线 + 点）**是签名。有性格、会说话，像专栏作家。中速带轻微 overshoot。                                                            |
-| `pastel-dream`       | 友好柔光。柔粉蓝灰底 + 奶油卡 + 鼠尾草绿。Plus Jakarta Sans。**大圆角（20px）+ 右侧多色 pill 色条**是签名。soft springy（520/820ms）。                                                                          |
-| `split-canvas`       | 双拼画布 —— 蜜桃 + 薰衣草 50/50 硬切分。Outfit + 玫红 accent。**屏幕本身就是双色底**，章节自由在哪一侧落内容。playful 中速（480/780ms）。                                                                       |
-| `electric-studio`    | 企业电光蓝。净白底 + 单一电光蓝 + Manrope。**贴底 4px 电蓝条**作为签名，B2B / 路演 / 财报场景的清晰自信。punchy 节奏（420/700ms）。                                                                              |
-| `indigo-porcelain`   | 靛蓝瓷 —— **靛蓝当墨**（不是 accent，是字色本身）+ 瓷白纸。Playfair Display italic + Noto Serif SC + IBM Plex Sans 正文。学术 / 研究气质，像一本当代思想期刊。无装饰 —— 纯粹。慢速（1.55s）。                       |
-| `forest-ink`         | 森林墨 —— **森林绿当墨** + 象牙暖纸。Source Serif 正文 + Playfair Display。旧版《国家地理》感，沉稳、文献感。faint warm grain。慢速（1.65s）。                                                                  |
-| `kraft-paper`        | 牛皮纸 —— **深棕当墨** + 牛皮米。Fraunces + Source Serif + 紫铜 accent。老笔记本 / 老信封感。**粗暖纸纹**是签名。慢速 tactile（1.55s）。                                                                       |
-| `dune`               | 沙丘 —— **炭褐当墨** + 沙底 + 几乎无 accent（muted clay）。Inter display + Source Serif 正文。**无装饰 + 极宽 padding（140×100）**是签名。建筑手册 / 画廊感。最慢节奏（1.75s）。                                |
-| `swiss-ikb`          | 瑞士国际主义。**极细 200 weight Inter / Helvetica** + 净暖白底 + IKB 克莱因蓝 + **1px 发丝网格 (64px)**。`r-card: 0` 直角。Massimo Vignelli / Helvetica Forever 能量。punchy + linear（400/650ms）。           |
+| `paper-press`        | Midnight-press's daytime twin. Warm cream + paper texture (multiply blend). Hot orange. Hero numbers: italic editorial serif. Slow cinematic pacing. 140x100 padding.                                                                              |
+| `warm-keynote`       | Modern SaaS keynote. Cream + brown-ink + teal + Inter. **Large-radius (32px) glass slab** with backdrop blur. **Heavy black font-black hero numbers**. 40px warm grid on the stage. Springy motion.                                                  |
+| `newsroom`           | Newspaper cream + ink-black serif + banner red. Playfair Display + Noto Serif SC. **0 radius** (newspapers don't round corners). Hero numbers: oversized italic display serif. Quiet print rhythm. Faint paper texture.                                                        |
+| `bauhaus-bold`       | Modernist manifesto. Off-white + ink black + primary blue. Archivo Black + Inter. **0 radius + 4px solid thick border + 4px black frame wrapping the stage + offset solid shadow**. Hero numbers: font-weight 900 oversized type. Crisp fast motion. No decoration.                              |
+| `sunset-zine`        | Indie risograph zine. Warm peach + riso magenta + Fraunces. **Dashed crop line + offset peach shadow**. Hero numbers: italic Fraunces. Coarse riso paper texture. Spring overshoot motion.                                                                  |
+| `monochrome-print`   | Quiet refined print magazine — Monocle / Wallpaper / MIT Press. Off-white + ink-black serif + ink-blue accent. Source Serif. **Only 1px solid hairline, 4px refined radius**. Hero numbers: italic tabular figures. **No decoration** — minimal and pure. Ultra-quiet pacing (1.7s reveal). |
+| `vintage-editorial`  | Playful editorial cream base. Fraunces italic + Work Sans + warm terracotta accent. **Thin geometric overlay (circle + line + dot)** is the signature. Characterful, talkative, like a columnist. Medium pace with slight overshoot.                                                            |
+| `pastel-dream`       | Friendly soft light. Soft pink-blue-gray base + cream card + sage green. Plus Jakarta Sans. **Large radius (20px) + multi-color pill ribbon on the right** is the signature. Soft springy (520/820ms).                                                                          |
+| `split-canvas`       | Split canvas — peach + lavender 50/50 hard split. Outfit + magenta accent. **The screen itself is the two-tone base**; chapters freely place content on either side. Playful medium pace (480/780ms).                                                                       |
+| `electric-studio`    | Corporate electric blue. Clean white base + single electric blue + Manrope. **Bottom-pinned 4px electric-blue bar** as the signature; clear and confident for B2B / roadshow / earnings scenarios. Punchy pacing (420/700ms).                                                                              |
+| `indigo-porcelain`   | Indigo porcelain — **indigo as ink** (not an accent, the text color itself) + porcelain white. Playfair Display italic + Noto Serif SC + IBM Plex Sans body. Academic / research feel, like a contemporary thought journal. No decoration — pure. Slow (1.55s).                       |
+| `forest-ink`         | Forest ink — **forest green as ink** + ivory warm paper. Source Serif body + Playfair Display. Old National Geographic feel, steady, documentary. Faint warm grain. Slow (1.65s).                                                                  |
+| `kraft-paper`        | Kraft paper — **deep brown as ink** + kraft beige. Fraunces + Source Serif + copper accent. Old notebook / old envelope feel. **Coarse warm paper texture** is the signature. Slow tactile (1.55s).                                                                       |
+| `dune`               | Dune — **charcoal brown as ink** + sand base + almost no accent (muted clay). Inter display + Source Serif body. **No decoration + ultra-wide padding (140x100)** is the signature. Architecture handbook / gallery feel. Slowest pacing (1.75s).                                |
+| `swiss-ikb`          | Swiss International Style. **Ultra-thin 200 weight Inter / Helvetica** + clean warm-white base + IKB Klein Blue + **1px hairline grid (64px)**. `r-card: 0` right angles. Massimo Vignelli / Helvetica Forever energy. Punchy + linear (400/650ms).           |
 
 
-随时列出可用主题：
+List available themes anytime:
 
 ```bash
 bash <path-to-web-video-presentation>/scripts/scaffold.sh --list-themes
@@ -84,202 +90,208 @@ bash <path-to-web-video-presentation>/scripts/scaffold.sh --list-themes
 
 ---
 
-## 脚手架时挑一个主题
+## Pick a theme at scaffold time
 
 ```bash
-# 默认（midnight-press）
+# Default (midnight-press)
 bash scripts/scaffold.sh ./presentation
 
-# 显式指定
+# Explicitly specify
 bash scripts/scaffold.sh ./talk --theme=newsroom
 ```
 
-脚手架会把所选主题的 `tokens.css` 拷到 `<project>/src/styles/tokens.css`，
-并把主题 id 写到 `<project>/.theme`，方便以后看是从哪个主题开始的。
+The scaffold copies the selected theme's `tokens.css` to
+`<project>/src/styles/tokens.css` and writes the theme id to `<project>/.theme`,
+so you can see which theme the project started from later.
 
 ---
 
-## 之后切换主题
+## Switching themes afterward
 
-切换 = 一次文件覆盖：
+Switching = one file overwrite:
 
 ```bash
 cp <path-to-web-video-presentation>/themes/newsroom/tokens.css \
    presentation/src/styles/tokens.css
 ```
 
-刷新 dev server。完成。章节代码一行没动。
+Refresh the dev server. Done. Not one line of chapter code changed.
 
-如果切换后某章节看起来有问题，那是该章节在某处硬编码了颜色 / 字体 /
-尺寸，而不是用语义 token。去找出来 —— bug 在章节里，不在主题里。
+If a chapter looks off after switching, that chapter hardcoded a color / font /
+size somewhere instead of using semantic tokens. Go find it — the bug is in the
+chapter, not the theme.
 
 ---
 
-## 完整 token 契约
+## Full token contract
 
-`base.css` 给**性格 token 都准备了合理的默认值**。主题的 `tokens.css`
-只需要覆盖**调色板 + 字体 + 性格旋钮 + 装饰**这四类。
+`base.css` **ships reasonable defaults for all character tokens**. The theme's
+`tokens.css` only needs to override these four groups: **palette + fonts +
+character knobs + decoration**.
 
-> **base.css 里的字号 / 间距 / 时长尺度只供 primitive class 自己用**
-> （`.label-mono` / `.kicker` / `.scene-pad` 等）。**不是**章节必须消费
-> 的契约——章节这一层要不要 `var(--t-h1)` 还是直接写 `font-size: 96px`
-> 完全自由。
+> **The font size / spacing / duration scales in base.css are only for the
+> primitive classes themselves** (`.label-mono` / `.kicker` / `.scene-pad`
+> etc.). They are **not** a contract chapters must consume — whether the chapter
+> layer uses `var(--t-h1)` or writes `font-size: 96px` directly is entirely free.
 
-### 必填（主题必须定义）
+### Required (the theme must define)
 
-#### 表面色（4 个）
+#### Surface colors (4)
 
-| token         | 作用                                                |
+| token         | Purpose                                                |
 | ------------- | --------------------------------------------------- |
-| `--shell`     | letterbox / 舞台外的页面背景                        |
-| `--surface`   | 舞台主背景                                          |
-| `--surface-2` | 凸起 —— 卡片、代码块、嵌入面板                      |
-| `--surface-3` | 最里层 —— surface-2 里再嵌一层时用                  |
+| `--shell`     | Letterbox / page background outside the stage                        |
+| `--surface`   | Stage main background                                          |
+| `--surface-2` | Raised — cards, code blocks, embedded panels                      |
+| `--surface-3` | Innermost — used when embedding another layer inside surface-2                  |
 
-#### 文字（4 个）
+#### Text (4)
 
-| token          | 作用                                  |
+| token          | Purpose                                  |
 | -------------- | ------------------------------------- |
-| `--text`       | 主                                    |
-| `--text-2`     | 次（副标题、正文）                    |
-| `--text-mute`  | 静音 —— 标签 / 元数据                 |
-| `--text-faint` | 三级 —— 提示 / 禁用                   |
+| `--text`       | Main                                    |
+| `--text-2`     | Secondary (subtitle, body)                    |
+| `--text-mute`  | Muted — tags / metadata                 |
+| `--text-faint` | Tertiary — hint / disabled                   |
 
-#### 线条（1 个）
+#### Line (1)
 
-| token    | 作用              |
+| token    | Purpose              |
 | -------- | ----------------- |
-| `--rule` | 发丝分割线颜色    |
+| `--rule` | Hairline divider color    |
 
-#### Accent（3 个）
+#### Accent (3)
 
-| token           | 作用                                          |
+| token           | Purpose                                          |
 | --------------- | --------------------------------------------- |
-| `--accent`      | accent 本体（一个品牌强色）                   |
-| `--accent-soft` | 低透明度叠层 —— pill 背景、悬浮光晕            |
-| `--accent-glow` | 中透明度叠层 —— text shadow、圆点发光          |
+| `--accent`      | Accent itself (one strong brand color)                   |
+| `--accent-soft` | Low-opacity layer — pill background, hover glow            |
+| `--accent-glow` | Medium-opacity layer — text shadow, dot glow          |
 
-#### 字型家族（4 个）
+#### Font families (4)
 
-| token               | 作用                                       |
+| token               | Purpose                                       |
 | ------------------- | ------------------------------------------ |
-| `--font-display-cn` | 中文显示家族                               |
-| `--font-display-en` | 拉丁显示家族（斜体强调声音）               |
-| `--font-body`       | 正文 / 段落家族                            |
-| `--font-mono`       | 等宽家族（终端、mono caps、badge）          |
+| `--font-display-cn` | Chinese display family                               |
+| `--font-display-en` | Latin display family (italic emphasis voice)               |
+| `--font-body`       | Body / paragraph family                            |
+| `--font-mono`       | Monospace family (terminal, mono caps, badge)          |
 
-### 可选的性格覆盖（主题应该定义来表达自己的性格）
+### Optional character overrides (the theme should define to express its personality)
 
-这些有 base 默认值；主题重新定义来表达性格。
+These have base defaults; the theme redefines them to express character.
 
-| token              | base 默认           | 作用                                                  |
+| token              | base default           | Purpose                                                  |
 | ------------------ | ------------------- | ----------------------------------------------------- |
-| `--font-features`  | `"tnum","ss01"`     | body 上的 OpenType 特性栈                             |
-| `--r-card`         | `--r-md`            | 默认卡片圆角（sharp / refined / keynote）              |
-| `--r-stage`        | `0`                 | 直接加在舞台本身的圆角                                 |
-| `--rule-w`         | `1px`               | rule 粗细（1=发丝，2=中等，4=厚重）                    |
-| `--rule-style`     | `solid`             | rule 样式（`solid` / `dashed` / `dotted`）             |
-| `--hero-num-font`  | `--font-display-en` | `.hero-num` 用什么字体（主题决定性格）                 |
+| `--font-features`  | `"tnum","ss01"`     | OpenType feature stack on body                             |
+| `--r-card`         | `--r-md`            | Default card radius (sharp / refined / keynote)              |
+| `--r-stage`        | `0`                 | Radius applied directly to the stage itself                                 |
+| `--rule-w`         | `1px`               | Rule thickness (1=hairline, 2=medium, 4=heavy)                    |
+| `--rule-style`     | `solid`             | Rule style (`solid` / `dashed` / `dotted`)             |
+| `--hero-num-font`  | `--font-display-en` | Font for `.hero-num` (theme decides character)                 |
 | `--hero-num-style` | `italic`            | `italic` / `normal`                                   |
-| `--hero-num-weight`| `400`               | 400（编辑级）/ 500（等宽）/ 900（粗黑）                |
-| `--hero-num-track` | `--track-tight`     | hero 数字的字距                                       |
-| `--stage-pad-x`    | `96px`              | 舞台横向内边距（密度旋钮）                            |
-| `--stage-pad-y`    | `80px`              | 舞台纵向内边距                                        |
-| `--card-shadow`    | none                | `.card` 的 box-shadow                                 |
-| `--card-glass-bg`  | `rgba(255,255,255,0.06)` | `.card-glass` 的背景                            |
-| `--card-glass-border` | `rgba(255,255,255,0.12)` | `.card-glass` 的边框                            |
-| `--shadow-stage`   | dark drop           | 舞台的 box-shadow                                     |
-| `--stage-border`   | `none`              | 舞台的可选边框（Bauhaus 用 `4px solid black`）         |
+| `--hero-num-weight`| `400`               | 400 (editorial) / 500 (mono) / 900 (heavy black)                |
+| `--hero-num-track` | `--track-tight`     | Hero number letter spacing                                       |
+| `--stage-pad-x`    | `96px`              | Stage horizontal padding (density knob)                            |
+| `--stage-pad-y`    | `80px`              | Stage vertical padding                                        |
+| `--card-shadow`    | none                | `.card` box-shadow                                 |
+| `--card-glass-bg`  | `rgba(255,255,255,0.06)` | `.card-glass` background                            |
+| `--card-glass-border` | `rgba(255,255,255,0.12)` | `.card-glass` border                            |
+| `--shadow-stage`   | dark drop           | Stage box-shadow                                     |
+| `--stage-border`   | `none`              | Optional stage border (Bauhaus uses `4px solid black`)         |
 
-### 可选的装饰层（主题可选用，给质感加签名）
+### Optional decoration layer (the theme may opt in; adds a signature to the texture)
 
-这些默认是 no-op；主题选择性启用。装饰画**在舞台上**（pattern 用
-`stage-frame::after`，vignette 用 `stage-frame::before`），所以会被屏幕
-录制器捕捉到。
+These default to no-op; the theme selectively enables them. Decoration lives
+**on the stage** (pattern uses `stage-frame::after`, vignette uses
+`stage-frame::before`), so it is captured by the screen recorder.
 
-| token                        | 作用                                                                                                       |
+| token                        | Purpose                                                                                                       |
 | ---------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `--surface-pattern`          | 叠在舞台上的 `background-image`。SVG 噪声 / 网格 / 扫描线。                                                |
-| `--surface-pattern-size`     | 配套的 `background-size`。可平铺渐变必填。                                                                  |
-| `--surface-pattern-blend`    | pattern 层的 `mix-blend-mode`（`normal` / `multiply` / `overlay`）。                                       |
-| `--surface-pattern-opacity`  | pattern 层的整体透明度乘子。                                                                                |
-| `--surface-vignette`         | vignette 叠层的 `background`（黑板 / 电影感边角的径向渐变）。                                              |
-| `--text-shadow`              | 应用在 `.serif-cn` / `.serif-it` / `.display-en` 上。如粉笔晕 / 磷光辉。                                    |
+| `--surface-pattern`          | `background-image` layered on the stage. SVG noise / grid / scanlines.                                                |
+| `--surface-pattern-size`     | Matching `background-size`. Required for tileable gradients.                                                                  |
+| `--surface-pattern-blend`    | `mix-blend-mode` of the pattern layer (`normal` / `multiply` / `overlay`).                                       |
+| `--surface-pattern-opacity`  | Overall opacity multiplier of the pattern layer.                                                                                |
+| `--surface-vignette`         | `background` of the vignette overlay (chalkboard / cinematic corner radial gradient).                                              |
+| `--text-shadow`              | Applied on `.serif-cn` / `.serif-it` / `.display-en`. Such as chalk bleed / phosphor glow.                                    |
 
-如果你需要的装饰找不到对应槽位，那就跨过"主题契约"边界进入"章节自定义
-CSS"领域 —— 在那里解决，别扩主题契约。
+If the decoration you need has no slot, you've crossed the "theme contract"
+boundary into "chapter custom CSS" territory — solve it there, don't extend the
+theme contract.
 
 ---
 
-## 创作新主题
+## Create a new theme
 
-### 1. 复制一个最接近的作为起点
+### 1. Copy the closest one as a starting point
 
-挑一个**最接近**你目标气质的：
+Pick the one **closest** to your target character:
 
-| 目标情绪                                | 起点                  |
+| Target mood                                | Starting point                  |
 | --------------------------------------- | --------------------- |
-| 阴郁、电影感、编辑级                    | `midnight-press`      |
-| 编辑级 - 浅色                           | `paper-press`         |
-| 现代 keynote / SaaS                     | `warm-keynote`        |
-| 教室 / 解说                             | `chalk-garden`        |
-| 终端 / 黑客 / 复古 CRT                  | `terminal-green`      |
-| 纪录片 / 严肃 / 新闻                    | `newsroom`            |
-| 工程 / 蓝图 / 技术                      | `blueprint`           |
-| 现代主义 / 布鲁塔利斯特 / 宣言          | `bauhaus-bold`        |
-| 独立 / 玩味 / zine                      | `sunset-zine`         |
-| 精炼 / 安静 / 印刷                      | `monochrome-print`    |
-| 高级感暗底 / 时尚 / 博物馆图录          | `dark-botanical`      |
-| 赛博朋克 / 未来感 / AI / web3           | `neon-cyber`          |
-| 俏皮编辑 / 有声音的博主 / 文化随笔      | `vintage-editorial`   |
-| 柔粉 / 友好 / onboarding / 女性向       | `pastel-dream`        |
-| 双色分屏 / 对照 / 辩论                  | `split-canvas`        |
-| pitch deck / 大字宣言 / 焦点色卡         | `bold-signal`         |
-| B2B / 企业 / 投资人路演                 | `electric-studio`     |
-| 复古朋克 / 创意工作室 / 设计周          | `creative-voltage`    |
-| 学术 / 研究 / 中国当代文化              | `indigo-porcelain`    |
-| 自然 / 可持续 / 户外 / 纪录             | `forest-ink`          |
-| 文学 / 怀旧 / 书评 / 手工艺             | `kraft-paper`         |
-| 建筑 / 艺术展览 / 高端画廊              | `dune`                |
-| 瑞士国际主义 / Helvetica / 信息驱动设计 | `swiss-ikb`           |
+| Brooding, cinematic, editorial                    | `midnight-press`      |
+| Editorial - light                           | `paper-press`         |
+| Modern keynote / SaaS                     | `warm-keynote`        |
+| Classroom / explainer                             | `chalk-garden`        |
+| Terminal / hacker / vintage CRT                  | `terminal-green`      |
+| Documentary / serious / news                    | `newsroom`            |
+| Engineering / blueprint / technical                      | `blueprint`           |
+| Modernist / brutalist / manifesto          | `bauhaus-bold`        |
+| Indie / playful / zine                      | `sunset-zine`         |
+| Refined / quiet / print                      | `monochrome-print`    |
+| Premium dark base / fashion / museum catalog          | `dark-botanical`      |
+| Cyberpunk / futurist / AI / web3           | `neon-cyber`          |
+| Playful editorial / voiced blogger / cultural essay      | `vintage-editorial`   |
+| Soft pink / friendly / onboarding / feminine       | `pastel-dream`        |
+| Two-tone split / contrast / debate                  | `split-canvas`        |
+| Pitch deck / oversized manifesto / focal color card         | `bold-signal`         |
+| B2B / enterprise / investor roadshow                 | `electric-studio`     |
+| Retro-punk / creative studio / design week          | `creative-voltage`    |
+| Academic / research / contemporary Chinese culture    | `indigo-porcelain`    |
+| Nature / sustainable / outdoor / documentary             | `forest-ink`          |
+| Literary / nostalgic / book review / handcraft             | `kraft-paper`         |
+| Architecture / art exhibition / high-end gallery              | `dune`                |
+| Swiss International / Helvetica / information-driven design | `swiss-ikb`           |
 
 ```bash
 cd <path-to-web-video-presentation>/themes
 cp -r monochrome-print my-theme
 ```
 
-### 2. 改 `my-theme/tokens.css`
+### 2. Edit `my-theme/tokens.css`
 
-按契约自上而下走一遍：调色板 → 字体 → 性格旋钮（`--r-card` /
-`--rule-*` / `--hero-num-*` / `--stage-pad-*`）→ 阴影 → 装饰。
-**不要**碰字号 / 间距 / 时长尺度 —— 那些是 base.css 给 primitive class
-用的内部默认值，不是主题契约的一部分。
+Go through the contract top to bottom: palette -> fonts -> character knobs
+(`--r-card` / `--rule-*` / `--hero-num-*` / `--stage-pad-*`) -> shadow ->
+decoration. **Don't touch** font size / spacing / duration scales — those are
+internal defaults base.css ships for the primitive classes, not part of the theme
+contract.
 
-**几条不那么显而易见的规则：**
+**A few less-obvious rules:**
 
-- 深色主题里 `--shell` **比 `--surface` 更深 / 更饱和**；浅色主题里
-  `--shell` **比 `--surface` 略灰一点** —— 这样舞台读起来是"主体"，
-  外围会退后。
-- 维持 `--text` 与 `--surface` **至少 4.5:1 对比度**。96px+ 的标题
-  可以放宽到 3:1，body / cue 必须 ≥ 4.5:1。
-- `--accent` 是**唯一的**饱和色。第二个饱和色会跟第一个打架。
-- `--accent-glow` 和 `--accent-soft` 是 `--accent` **同色相的透明度
-  叠层**，永远不要用别的色相。
-- `--text-faint` 在 `--surface` 上 13px 大写时**仍然要可读**。
-- 挑**一个设计签名**重重发力：虚线 rule、粗黑边、扫描线、纸纹、glass
-  slab。别同时叠三个。
+- In dark themes `--shell` is **deeper / more saturated than `--surface`**; in
+  light themes `--shell` is **slightly grayer than `--surface`** — this way the
+  stage reads as the "subject" and the surroundings recede.
+- Keep `--text` and `--surface` at **at least 4.5:1 contrast**. 96px+ headings
+  may relax to 3:1; body / cue must be >= 4.5:1.
+- `--accent` is the **only** saturated color. A second saturated color fights
+  the first.
+- `--accent-glow` and `--accent-soft` are **same-hue transparency layers** of
+  `--accent`; never use another hue.
+- `--text-faint` must **still be legible** at 13px uppercase on `--surface`.
+- Pick **one design signature** and push it hard: dashed rule, heavy black
+  border, scanlines, paper texture, glass slab. Don't stack three at once.
 
-### 3. 改 `my-theme/theme.json`
+### 3. Edit `my-theme/theme.json`
 
 ```json
 {
   "id": "my-theme",
   "name": "My Theme",
-  "nameZh": "我的主题",
-  "description": "一句英文描述它的气质。",
-  "descriptionZh": "一句中文描述它的气质。",
+  "nameZh": "My Theme",
+  "description": "One English line describing its character.",
+  "descriptionZh": "One Chinese line describing its character.",
   "mood": ["dark", "moody", "futuristic"],
-  "bestFor": ["<匹配场景 1>", "<匹配场景 2>"],
+  "bestFor": ["<matching scenario 1>", "<matching scenario 2>"],
   "preview": {
     "shell": "#080808",
     "surface": "#101010",
@@ -289,26 +301,29 @@ cp -r monochrome-print my-theme
 }
 ```
 
-`id` 必须等于目录名。
+`id` must equal the directory name.
 
-### 主题元数据字段说明
+### Theme metadata field reference
 
-| 字段 | 必填 | 取值 | 决定什么 |
+| Field | Required | Type | Decides |
 |---|---|---|---|
-| `id` / `name` / `nameZh` | ✓ | 字符串 | 主题标识 |
-| `description` / `descriptionZh` | ✓ | 一句话 | Checkpoint Plan 列清单时的简介 |
-| `mood` | ✓ | 标签数组 | 模糊匹配用 |
-| `bestFor` | ✓ | 场景数组 | Checkpoint Plan 智能推荐时的命中点 |
-| `preview` | ✓ | 4 色对象 | Checkpoint Plan 列清单时的视觉预览 |
+| `id` / `name` / `nameZh` | ✓ | String | Theme identifier |
+| `description` / `descriptionZh` | ✓ | One line | Blurb when listing themes at Checkpoint Plan |
+| `mood` | ✓ | Tag array | Fuzzy matching |
+| `bestFor` | ✓ | Scenario array | Match point for smart recommendations at Checkpoint Plan |
+| `preview` | ✓ | 4-color object | Visual preview when listing themes at Checkpoint Plan |
 
-> **主题不再约束动画选型 / 时长 / 字号 / emoji**。视觉风格由 `tokens.css`
-> 的颜色 / 字体 / 字号 token 决定，动画 / 节奏 / 视觉演示完全交给 chapter
-> agent 在每章实现时按内容自由发挥，避免主题字段过早限制创造力。
+> **The theme no longer constrains animation choice / duration / font size /
+> emoji.** Visual style is decided by the color / font / size tokens in
+> `tokens.css`; animation / pacing / visual demos are entirely left to the
+> chapter agent's free design per chapter implementation, so theme fields don't
+> prematurely limit creativity.
 >
-> 风格审美约束（不要紫粉渐变、不要 emoji 装饰、不要假数据等）由
-> [`CHAPTER-CRAFT.md`](CHAPTER-CRAFT.md) 统一规定，与具体主题无关。
+> Style aesthetic constraints (no purple-pink gradients, no emoji decoration,
+> no fake data, etc.) are set uniformly by
+> [`CHAPTER-CRAFT.md`](CHAPTER-CRAFT.md), independent of any specific theme.
 
-### 4. 用所有 demo 章节测试一遍
+### 4. Test with all demo chapters
 
 ```bash
 bash scripts/scaffold.sh /tmp/test-theme --theme=my-theme
@@ -316,36 +331,38 @@ cd /tmp/test-theme
 npm run dev
 ```
 
-把 demo 每一步点完。检查：
+Click through every demo step. Check:
 
-- 标题衬线在舞台上很清晰。
-- accent 圆点在发光但不爆。
-- 斜体强调有可读的背景。
-- 进度条（悬浮底边）能看到，是 accent 色。
-- masthead 行（`.masthead`）读起来像编辑 chrome，不像 navbar。
-- hero 数字（`.hero-num`）感觉**和整体字型同源**，不像贴上去的。
-- 卡片（`.card`）感觉是合适的材质（纸 / 玻璃 / cell）。
-- 装饰**被注意到一次然后被忘掉** —— 永远不打扰。
+- The heading serif is clear on the stage.
+- The accent dot glows but doesn't blow out.
+- Italic emphasis has a readable background.
+- The progress bar (hover bottom edge) is visible, in the accent color.
+- The masthead row (`.masthead`) reads as editorial chrome, not a navbar.
+- Hero numbers (`.hero-num`) feel **same-source with the overall typeface**, not
+  pasted on.
+- Cards (`.card`) feel like the right material (paper / glass / cell).
+- Decoration **is noticed once then forgotten** — never intrusive.
 
-哪里不对就改 `tokens.css`，刷新即可。无需重新构建。
+Whatever's off, edit `tokens.css` and refresh. No rebuild needed.
 
-### 5. 加到文档里
+### 5. Add it to the docs
 
-在本文件顶部"内置主题"表里追加一行。
+Append a row to the "Built-in themes" table at the top of this file.
 
 ---
 
-## 反模式
+## Anti-patterns
 
-- **章节 CSS 硬编码 hex 颜色 / 字体名** —— 缺哪个色彩 / 字体语义就在
-  契约里补一个，给所有主题加上（注意：**字号 / 间距 / 时长**硬编码不算
-  反模式，章节按内容自由设计）
-- **演示中途切换主题** —— 选一个，一以贯之
-- **第二个 accent 色** —— 只能有一个。用尺度 + 字重做层级
-- **在组件层 override 主题 token**（颜色 / 字体 / 性格签名）—— 只在
-  `:root` 里覆盖。一次性的颜色需求 = 提一个派生 token，让所有主题都
-  提供自己的值
-- **依赖主题的 TSX 条件分支** —— 章节必须主题无关。布局依赖明 vs 暗
-  = 布局脆弱，修布局
-- **一个主题叠三个设计签名** —— 选 ONE 个（虚线 rule / 扫描线 /
-  glass slab / 纸纹 / 粗边），三个会自己打架
+- **Chapter CSS hardcoding hex colors / font names** — whatever color / font
+  semantic is missing, add one to the contract and provide it for all themes
+  (note: hardcoding **font size / spacing / duration** is not an anti-pattern;
+  chapters design freely by content)
+- **Switching themes mid-demo** — pick one and stay consistent
+- **A second accent color** — only one. Build hierarchy with scale + weight
+- **Overriding theme tokens at the component layer** (color / font / character
+  signature) — only override in `:root`. A one-off color need = propose a
+  derived token and let all themes provide their own value
+- **Theme-dependent TSX conditionals** — chapters must be theme-agnostic. Layout
+  depending on light vs dark = fragile layout; fix the layout
+- **One theme stacking three design signatures** — pick ONE (dashed rule /
+  scanline / glass slab / paper texture / heavy border); three fight each other

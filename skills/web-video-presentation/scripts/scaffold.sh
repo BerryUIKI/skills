@@ -1,20 +1,21 @@
 #!/usr/bin/env bash
 # ─────────────────────────────────────────────────────────────
-# scaffold.sh —— 一键脚手架，创建一个 video-presentation 项目。
+# scaffold.sh — one-click scaffold that creates a video-presentation project.
 #
-# 用法：
+# Usage:
 #   bash scripts/scaffold.sh <target-dir> [--theme=<id>]
 #   bash scripts/scaffold.sh --list-themes
 #
-# 例子：
+# Examples:
 #   bash <path-to-web-video-presentation>/scripts/scaffold.sh ./presentation
 #   bash <path-to-web-video-presentation>/scripts/scaffold.sh ./talk --theme=paper-press
 #   bash <path-to-web-video-presentation>/scripts/scaffold.sh --list-themes
 #
-# 跑完后，看 SKILL.md "Phase 2.4 实现单章" + references/CHAPTER-CRAFT.md
-# 了解每章怎么写。卡壳时翻 references/EXAMPLES/ 找完整章节 anchor。
+# After running, see SKILL.md "Phase 2.4 implement a chapter" + references/CHAPTER-CRAFT.md
+# to learn how to write each chapter. Flip to references/EXAMPLES/ for complete chapter
+# anchors when stuck.
 #
-# 之后切换主题，覆盖一个文件即可：
+# To switch themes afterward, overwrite one file:
 #   cp <path-to-web-video-presentation>/themes/<id>/tokens.css \
 #      <project>/src/styles/tokens.css
 # ─────────────────────────────────────────────────────────────
@@ -26,23 +27,23 @@ THEMES_DIR="$SKILL_DIR/themes"
 DEFAULT_THEME="midnight-press"
 
 list_themes() {
-  echo "可用主题（来自 ${THEMES_DIR}）:"
+  echo "Available themes (from ${THEMES_DIR}):"
   echo
   for dir in "$THEMES_DIR"/*/; do
     [[ -d "$dir" ]] || continue
     local meta="$dir/theme.json"
     [[ -f "$meta" ]] || continue
-    # 没有 jq，简单 grep + sed 提字段
+    # No jq; extract fields with simple grep + sed
     local id name desc
     id=$(grep -E '"id"' "$meta" | head -n1 | sed -E 's/.*"id":[[:space:]]*"([^"]+)".*/\1/')
     name=$(grep -E '"nameZh"' "$meta" | head -n1 | sed -E 's/.*"nameZh":[[:space:]]*"([^"]+)".*/\1/')
     desc=$(grep -E '"descriptionZh"' "$meta" | head -n1 | sed -E 's/.*"descriptionZh":[[:space:]]*"([^"]+)".*/\1/')
     printf "  • %-18s %s\n      %s\n\n" "$id" "$name" "$desc"
   done
-  echo "用 --theme=<id> 选定一个。默认：${DEFAULT_THEME}。"
+  echo "Select one with --theme=<id>. Default: ${DEFAULT_THEME}."
 }
 
-# ── 解析参数 ──
+# ── Parse arguments ──
 TARGET=""
 THEME="$DEFAULT_THEME"
 for arg in "$@"; do
@@ -55,7 +56,7 @@ for arg in "$@"; do
       THEME="${arg#--theme=}"
       ;;
     --*)
-      echo "✗ 未知参数: $arg" >&2
+      echo "✗ Unknown argument: $arg" >&2
       exit 1
       ;;
     *)
@@ -69,7 +70,7 @@ THEME_DIR="$THEMES_DIR/$THEME"
 THEME_TOKENS="$THEME_DIR/tokens.css"
 
 if [[ ! -d "$THEME_DIR" || ! -f "$THEME_TOKENS" ]]; then
-  echo "✗ 找不到主题 '${THEME}'。可用主题：" >&2
+  echo "✗ Theme '${THEME}' not found. Available themes:" >&2
   echo >&2
   for dir in "$THEMES_DIR"/*/; do
     [[ -d "$dir" ]] || continue
@@ -79,29 +80,29 @@ if [[ ! -d "$THEME_DIR" || ! -f "$THEME_TOKENS" ]]; then
 fi
 
 if [[ -d "$TARGET" && -n "$(ls -A "$TARGET" 2>/dev/null || true)" ]]; then
-  echo "✗ 目标目录 '${TARGET}' 已存在且非空，已中止。" >&2
+  echo "✗ Target directory '${TARGET}' already exists and is non-empty; aborted." >&2
   exit 1
 fi
 
 if ! command -v npm >/dev/null; then
-  echo "✗ 需要 npm，但在 PATH 里没找到。" >&2
+  echo "✗ npm is required but was not found in PATH." >&2
   exit 1
 fi
 
-echo "▸ 在 $TARGET 创建 Vite + React + TS 项目"
-echo "▸ 使用主题：$THEME"
+echo "▸ Creating a Vite + React + TS project in $TARGET"
+echo "▸ Using theme: $THEME"
 npm create vite@latest "$TARGET" -- --template react-ts >/dev/null
 
 cd "$TARGET"
-echo "▸ 安装依赖（可能要等一会）..."
+echo "▸ Installing dependencies (may take a while)..."
 npm install >/dev/null 2>&1
 
-echo "▸ 安装 tsx（用于 extract-narrations 脚本）..."
+echo "▸ Installing tsx (used by the extract-narrations script)..."
 npm install --save-dev tsx >/dev/null 2>&1
 
-echo "▸ 用演示骨架替换默认 boilerplate"
+echo "▸ Replacing the default boilerplate with the demo skeleton"
 
-# 干掉我们不要的 Vite 默认 boilerplate
+# Remove the Vite default boilerplate we don't want
 rm -f \
   src/App.tsx src/App.css \
   src/main.tsx src/index.css \
@@ -110,7 +111,7 @@ rm -f \
   README.md
 rmdir src/assets 2>/dev/null || true
 
-# 把脚手架文件拷到项目根
+# Copy scaffold files to the project root
 mkdir -p \
   src/styles src/hooks src/components src/registry \
   src/chapters/01-example \
@@ -122,7 +123,7 @@ cp "$TEMPLATES/index.html" .
 cp "$TEMPLATES/src/main.tsx" src/main.tsx
 cp "$TEMPLATES/src/App.tsx"  src/App.tsx
 
-# tokens.css 来自所选主题
+# tokens.css comes from the selected theme
 cp "$THEME_TOKENS"                          src/styles/tokens.css
 cp "$TEMPLATES/src/styles/base.css"         src/styles/base.css
 cp "$TEMPLATES/src/styles/animations.css"   src/styles/animations.css
@@ -172,74 +173,74 @@ p.scripts = Object.assign({}, p.scripts, {
 fs.writeFileSync("package.json", JSON.stringify(p, null, 2) + "\n");
 '
 
-# 留个标记，以后能查这个项目从哪个主题起步的
+# Leave a marker so the project's starting theme can be looked up later
 {
   echo "$THEME"
 } > .theme
 
-# 跑一次 typecheck 确认接线 OK
-echo "▸ 跑 typecheck ..."
+# Run a typecheck once to confirm the wiring is OK
+echo "▸ Running typecheck ..."
 if npx tsc --noEmit; then
-  echo "✓ typecheck 通过"
+  echo "✓ typecheck passed"
 else
-  echo "✗ typecheck 失败 —— 请看上面的错误" >&2
+  echo "✗ typecheck failed — see the errors above" >&2
   exit 1
 fi
 
 cat <<EOF
 
-✓ 完成。下一步：
+✓ Done. Next steps:
 
   1. cd $TARGET
-  2. npm run dev      # 默认 http://localhost:5174（被占会自动换端口）
+  2. npm run dev      # default http://localhost:5174 (port switches automatically if taken)
 
-当前主题：${THEME}（见 .theme）
+Current theme: ${THEME} (see .theme)
 
-然后：
+Then:
 
-  • 点舞台任意位置推进全局 step 计数器。
-  • 鼠标移到底部边缘可显出进度条；鼠标移到右上角可显出播放模式切换。
-  • 把 src/chapters/01-example/ 替换成你自己的章节
-    （流程见 SKILL.md "Phase 2.4 实现单章" —— 每章一次到位完整版本，
-     不分骨架 / 精修两步；动画选型由 chapter agent 按 CHAPTER-CRAFT.md
-     Part 0 原则 7 + Part 1 五问决定）。
-  • 在 src/registry/chapters.ts 注册每个新章节。
-  • **每章必须有 narrations.ts**（与 Example.tsx 同目录），
-    数组长度 = step 数，是音频合成 + Auto 模式的唯一真相源。
-  • 章节改了就 bump src/hooks/useStepper.ts 的 STORAGE_KEY 末尾版本号。
+  • Click anywhere on the stage to advance the global step counter.
+  • Hover the bottom edge to reveal the progress bar; hover the top-right corner to reveal the playback mode toggle.
+  • Replace src/chapters/01-example/ with your own chapters
+    (flow in SKILL.md "Phase 2.4 implement a chapter" — a complete version per chapter
+    done in one pass, no skeleton / refinement two-step; the animation choice is decided by
+    the chapter agent per CHAPTER-CRAFT.md Part 0 principle 7 + Part 1 five questions).
+  • Register every new chapter in src/registry/chapters.ts.
+  • **Every chapter must have a narrations.ts** (same directory as Example.tsx);
+    array length = step count, the single source of truth for audio synthesis + Auto mode.
+  • When the chapter changes, bump the trailing version number of STORAGE_KEY in src/hooks/useStepper.ts.
 
-录制：
+Recording:
 
-  • 手动模式：直接打开 http://localhost:5174（点击 / 方向键推进）
-  • 半自动：URL 加 ?audio=1 — 音频跟 step 切，但你手动推进
-  • 全自动录屏：URL 加 ?auto=1 — 按一次 SPACE 启动，整片自动播 + 推进
-                按 M 键随时切换三种模式。
+  • Manual mode: open http://localhost:5174 directly (click / arrow keys advance)
+  • Semi-automatic: add ?audio=1 to the URL — audio follows the step, but you advance manually
+  • Fully automatic recording: add ?auto=1 to the URL — press SPACE once to start, the whole piece plays + advances automatically
+                Press M anytime to switch between the three modes.
 
-音频合成（可选，录制前做）：
+Audio synthesis (optional, before recording):
 
-  npm run extract-narrations    # 扫所有章节 narrations.ts → audio-segments.json
-  npm run synthesize-audio      # 默认 minimax provider 合成 → public/audio/<id>/<step>.mp3
-                                # 换 provider：PRESENTATION_TTS=<name> npm run synthesize-audio
-                                # 自定义 / 没装 mmx 见 scripts/tts-providers/README.md
+  npm run extract-narrations    # Scan all chapter narrations.ts -> audio-segments.json
+  npm run synthesize-audio      # Default minimax provider synthesizes -> public/audio/<id>/<step>.mp3
+                                # Switch provider: PRESENTATION_TTS=<name> npm run synthesize-audio
+                                # Custom / no mmx installed: see scripts/tts-providers/README.md
 
-写章节时必读（单一入口，路径在 SKILL 仓库内）：
+Required reading when writing chapters (single entry, paths inside the Skill repo):
 
   • $SKILL_DIR/references/CHAPTER-CRAFT.md
-      Part 0 十条原则 / Part 1 开工 5 问 / Part 2 关系→动作决策树 /
-      Part 3 视觉工具箱 / Part 4 时长 / Part 5 反 AI 味反模式 /
-      Part 6 代码硬规则 / Part 7 完工自检 / Part 8 反馈速查
+      Part 0 ten principles / Part 1 five opening questions / Part 2 relation -> action decision tree /
+      Part 3 visual toolbox / Part 4 duration / Part 5 anti-AI-tell anti-patterns /
+      Part 6 hard code rules / Part 7 completion checklist / Part 8 feedback quick reference
   • $SKILL_DIR/themes/$THEME/theme.json
-      看 descriptionZh / mood / bestFor —— 参考主题气质
-      （动画 / 时长 / 字号 / emoji 由 chapter agent 在每章自由决定）
+      See descriptionZh / mood / bestFor — reference the theme character
+      (animation / duration / font size / emoji are freely decided by the chapter agent per chapter)
 
-卡壳时可翻：
+Flip to when stuck:
 
   • $SKILL_DIR/references/EXAMPLES/
-      完整章节 anchor（钩子型 / 列举型）—— 看"形"，不要照搬
+      Complete chapter anchors (hook / list style) — look at the "form", don't copy verbatim
 
-要换一个主题，覆盖 tokens.css 即可：
+To switch to another theme, overwrite tokens.css:
   cp $SKILL_DIR/themes/<id>/tokens.css src/styles/tokens.css
 
-想自创主题，看 $SKILL_DIR/references/THEMES.md。
+To create your own theme, see $SKILL_DIR/references/THEMES.md.
 
 EOF
