@@ -2,7 +2,7 @@
 
 **Make, find, mix and deliver sound files. The agent cannot listen, so every step is measured, and every deliverable ships with a receipt and an audition page.**
 
-[简体中文](./README.zh-CN.md) · [Back to the collection](../../README.md)
+[Back to the collection](../../README.md)
 
 ![Sound Studio Skill](../../dist/imgs/covers/sound-studio.webp)
 

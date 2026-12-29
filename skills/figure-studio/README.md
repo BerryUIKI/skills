@@ -2,7 +2,7 @@
 
 **Diagrams as code, delivered three ways from one structure file: an interactive HTML page people can explore, a publication figure sized for where it is going, and a PPTX or draw.io file that is still editable.**
 
-[中文文档](./README.zh-CN.md) · [Back to the collection](../../README.md)
+[Back to the collection](../../README.md)
 
 ![Figure Studio Skill](../../dist/imgs/covers/figure-studio.webp)
 

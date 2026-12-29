@@ -2,7 +2,7 @@
 
 **Code-rendered motion videos, from logo stings to chapter-based films up to 20 minutes, with independent music/SFX sources, supplied narration or TTS, and editable source.**
 
-[中文文档](./README.zh-CN.md) · [Back to collection root](../../README.md)
+[Back to collection root](../../README.md)
 
 ![Motion Showreel Skill](../../dist/imgs/covers/motion-showreel.webp)
 
@@ -161,7 +161,6 @@ The two tiers can be layered (Tone.js music underneath, synthesized SFX on top, 
 ```text
 skills/motion-showreel/
 ├── SKILL.md                 workflow, baseline rules, tool cheat sheet
-├── README.md / README.zh-CN.md
 ├── manifest.json
 ├── references/
 │   ├── formats.md           Formats, including narration and chapter-based films

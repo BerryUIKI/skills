@@ -2,7 +2,7 @@
 
 > A skill for AI agents to efficiently answer questions over a **local, multi-format knowledge directory** using hierarchical index navigation and progressive retrieval — without ever loading whole files into context.
 
-[中文文档](./README.zh-CN.md) · [Back to collection root](../../README.md)
+[Back to collection root](../../README.md)
 
 ![Kb Retriever Skill](../../dist/imgs/covers/kb-retriever.webp)
 
@@ -32,7 +32,6 @@ Point the agent at a local directory full of mixed-format files (Markdown, PDF, 
 ```
 skills/kb-retriever/
 ├── SKILL.md                            Main skill (frontmatter name: kb-retriever)
-├── README.md  /  README.zh-CN.md       This document
 ├── references/
 │   ├── pdf_reading.md                  How to handle PDFs (pdftotext / pdfplumber / pypdf)
 │   ├── excel_reading.md                How to read Excel with pandas (nrows, dtype, etc.)

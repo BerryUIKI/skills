@@ -2,7 +2,7 @@
 
 **A method-driven agent skill for turning scripts and articles into click-driven 16:9 web presentations that can be screen-recorded as cinematic videos.**
 
-[中文文档](./README.zh-CN.md) · [Back to collection root](../../README.md)
+[Back to collection root](../../README.md)
 
 ![Web Video Presentation Skill](../../dist/imgs/covers/web-video-presentation.webp)
 
@@ -67,7 +67,6 @@ The checkpoints are part of the skill contract: the agent should not silently ru
 ```text
 skills/web-video-presentation/
 ├── SKILL.md
-├── README.md / README.zh-CN.md
 ├── references/
 │   ├── PRINCIPLES.md
 │   ├── CHAPTER-CRAFT.md

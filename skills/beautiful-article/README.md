@@ -2,7 +2,7 @@
 
 > A skill for AI agents to **edit and design** any source material (URL / PDF / DOCX / Markdown / plain text / screenshots / pasted notes) into a **beautiful, share-ready article** that is easier to read, archive, and pass around than the original.
 
-[中文文档](./README.zh-CN.md) · [Back to collection root](../../README.md)
+[Back to collection root](../../README.md)
 
 ![Beautiful Article Skill](../../dist/imgs/covers/beautiful-article.webp)
 
@@ -295,7 +295,6 @@ The agent owns a per-project workspace directory that is its **long-term memory*
 skills/beautiful-article/
 ├── SKILL.md                            Main skill (frontmatter name: beautiful-article)
 ├── manifest.json                       Release manifest
-├── README.md  /  README.zh-CN.md       This document
 ├── references/
 │   ├── article-types.md                Article-type router
 │   ├── article-types/                  briefing / dialogue / essay / explainer / full-report
