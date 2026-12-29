@@ -20,6 +20,7 @@ Skills/
     ├── claude-api/
     ├── davinci-resolve/
     ├── discernment-nudge/
+    ├── docker/
     ├── docx/
     ├── figma/
     ├── figure-studio/
@@ -59,6 +60,7 @@ its root, so any agent that scans a skills directory can pick it up directly.
 | `claude-api` | Reference for the Claude API and Anthropic SDKs: model ids, pricing, parameters, streaming, tool use, MCP, agents, caching, token counting, and migration. | `anthropics/skills` |
 | `davinci-resolve` | Automate DaVinci Resolve media and timelines with its scripting API, build Fusion workflows, and configure render jobs. | `Major-AI-Skills` |
 | `discernment-nudge` | Appends two or three short follow-up questions after substantive answers so users can check key facts, probe assumptions, and notice missing context. | `anthropics/skills` |
+| `docker` | Build reproducible container images with BuildKit, wire Compose service graphs with readiness gates, and debug networking, volumes, and layer-cache failures. | `Major-AI-Skills` |
 | `docx` | Create, read, edit, and manipulate Word documents (.docx) and templates (.dotx), including tracked changes, comments, and content extraction. | `anthropics/skills` |
 | `figma` | Build Figma plugins, export selected frames, audit components, and map variables to design tokens using the Plugin and REST APIs. | `Major-AI-Skills` |
 | `figure-studio` | One structure file, three deliverables: interactive HTML, publication figures (SVG/PDF/PNG), and editable PPTX / draw.io / Excalidraw diagrams. | `garden-skills` |

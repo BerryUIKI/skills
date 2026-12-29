@@ -1,0 +1,13 @@
+{
+  "name": "docker",
+  "version": "0.1.0",
+  "category": "DevOps / Docker",
+  "description": "Build reproducible container images with BuildKit, wire Compose service graphs with readiness gates, and debug networking, volumes, and layer-cache failures.",
+  "homepage": "https://github.com/Major-AI-Skills/tree/master/skills/docker",
+  "compat": [
+    "claude-code",
+    "cursor",
+    "codex-cli",
+    "gemini-cli"
+  ]
+}
