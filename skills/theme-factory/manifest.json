@@ -1,0 +1,15 @@
+{
+  "name": "theme-factory",
+  "version": "0.1.0",
+  "category": "Design / Theming",
+  "description": "Style artifacts with one of 10 preset themes (colors, fonts) or generate a new theme on the fly for slides, docs, reports, and HTML pages.",
+  "homepage": "https://github.com/anthropics/skills/tree/main/skills/theme-factory",
+  "compat": [
+    "claude-code",
+    "claude-ai",
+    "cursor",
+    "codex-cli",
+    "gemini-cli",
+    "opencode"
+  ]
+}
