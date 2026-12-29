@@ -1,0 +1,15 @@
+{
+  "name": "discernment-nudge",
+  "version": "0.1.0",
+  "category": "Communication / Reasoning",
+  "description": "Appends two or three short follow-up questions after substantive answers so users can check key facts, probe assumptions, and notice missing context.",
+  "homepage": "https://github.com/anthropics/skills/tree/main/skills/discernment-nudge",
+  "compat": [
+    "claude-code",
+    "claude-ai",
+    "cursor",
+    "codex-cli",
+    "gemini-cli",
+    "opencode"
+  ]
+}
