@@ -1,0 +1,13 @@
+{
+  "name": "cinema-4d",
+  "version": "0.1.0",
+  "category": "3D / Cinema 4D",
+  "description": "Build and troubleshoot Cinema 4D scenes, MoGraph and Fields setups, Redshift renders, and Commandline or c4dpy workflows.",
+  "homepage": "https://github.com/Major-AI-Skills/tree/master/skills/cinema-4d",
+  "compat": [
+    "claude-code",
+    "cursor",
+    "codex-cli",
+    "gemini-cli"
+  ]
+}

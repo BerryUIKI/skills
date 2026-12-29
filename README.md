@@ -18,6 +18,7 @@ Skills/
     ├── brand-guidelines/
     ├── canvas-design/
     ├── catia/
+    ├── cinema-4d/
     ├── claude-api/
     ├── davinci-resolve/
     ├── discernment-nudge/
@@ -62,6 +63,7 @@ its root, so any agent that scans a skills directory can pick it up directly.
 | `brand-guidelines` | Apply Anthropic's official brand colors and typography to artifacts that need Anthropic's look and feel. | `anthropics/skills` |
 | `canvas-design` | Create original posters, static art, and visual designs as PNG or PDF documents using design philosophy. | `anthropics/skills` |
 | `catia` | Inspect and automate CATIA V5 or 3DEXPERIENCE CATIA assemblies, diagnose surface and publication links, and verify STEP or 3D XML handoffs. | `Major-AI-Skills` |
+| `cinema-4d` | Build and troubleshoot Cinema 4D scenes, MoGraph and Fields setups, Redshift renders, and Commandline or c4dpy workflows. | `Major-AI-Skills` |
 | `claude-api` | Reference for the Claude API and Anthropic SDKs: model ids, pricing, parameters, streaming, tool use, MCP, agents, caching, token counting, and migration. | `anthropics/skills` |
 | `davinci-resolve` | Automate DaVinci Resolve media and timelines with its scripting API, build Fusion workflows, and configure render jobs. | `Major-AI-Skills` |
 | `discernment-nudge` | Appends two or three short follow-up questions after substantive answers so users can check key facts, probe assumptions, and notice missing context. | `anthropics/skills` |
