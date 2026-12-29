@@ -1,0 +1,15 @@
+{
+  "name": "pdf",
+  "version": "0.1.0",
+  "category": "Documents / PDF",
+  "description": "Work with PDF files: extract text and tables, merge or split, rotate, watermark, fill forms, encrypt, extract images, and OCR scanned PDFs.",
+  "homepage": "https://github.com/anthropics/skills/tree/main/skills/pdf",
+  "compat": [
+    "claude-code",
+    "claude-ai",
+    "cursor",
+    "codex-cli",
+    "gemini-cli",
+    "opencode"
+  ]
+}
