@@ -1,0 +1,13 @@
+{
+  "name": "adobe-premiere-pro",
+  "version": "0.1.0",
+  "category": "Video / Premiere Pro",
+  "description": "Edit and troubleshoot Adobe Premiere timelines, automate sequence markers with UXP, and prepare Premiere XML, AAF, EDL, or Media Encoder deliveries.",
+  "homepage": "https://github.com/Major-AI-Skills/tree/master/skills/adobe-premiere-pro",
+  "compat": [
+    "claude-code",
+    "cursor",
+    "codex-cli",
+    "gemini-cli"
+  ]
+}
