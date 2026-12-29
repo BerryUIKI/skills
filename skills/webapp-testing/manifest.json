@@ -1,0 +1,15 @@
+{
+  "name": "webapp-testing",
+  "version": "0.1.0",
+  "category": "Testing / Browser Automation",
+  "description": "Interact with and test local web applications using Playwright: verify frontend behavior, capture screenshots, and inspect browser logs.",
+  "homepage": "https://github.com/anthropics/skills/tree/main/skills/webapp-testing",
+  "compat": [
+    "claude-code",
+    "claude-ai",
+    "cursor",
+    "codex-cli",
+    "gemini-cli",
+    "opencode"
+  ]
+}

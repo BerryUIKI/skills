@@ -34,7 +34,8 @@ Skills/
     ├── theme-factory/
     ├── web-artifacts-builder/
     ├── web-design-engineer/
-    └── web-video-presentation/
+    ├── web-video-presentation/
+    └── webapp-testing/
 ```
 
 Every skill lives in exactly one directory under `skills/<name>/` and keeps `SKILL.md` at
@@ -68,6 +69,7 @@ its root, so any agent that scans a skills directory can pick it up directly.
 | `web-artifacts-builder` | Build elaborate multi-component claude.ai HTML artifacts with React, Tailwind CSS, and shadcn/ui: state, routing, and component workflows. | `anthropics/skills` |
 | `web-design-engineer` | Build or redesign polished browser-rendered artifacts with HTML/CSS/JS/React: pages, dashboards, prototypes, slide decks, animations, mockups, data visualizations. | `garden-skills` |
 | `web-video-presentation` | Turn an article or script into a click-driven 16:9 "video-like" web presentation, with optional voice-over audio. | `garden-skills` |
+| `webapp-testing` | Interact with and test local web applications using Playwright: verify frontend behavior, capture screenshots, and inspect browser logs. | `anthropics/skills` |
 
 Third-party imports keep their upstream license inside the skill folder: `anthropics/skills`
 skills ship their Apache-2.0 `LICENSE.txt`, and `Major-AI-Skills` skills ship the MIT `LICENSE`.
