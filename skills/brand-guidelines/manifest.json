@@ -1,0 +1,15 @@
+{
+  "name": "brand-guidelines",
+  "version": "0.1.0",
+  "category": "Design / Brand",
+  "description": "Apply Anthropic's official brand colors and typography to artifacts that need Anthropic's look and feel.",
+  "homepage": "https://github.com/anthropics/skills/tree/main/skills/brand-guidelines",
+  "compat": [
+    "claude-code",
+    "claude-ai",
+    "cursor",
+    "codex-cli",
+    "gemini-cli",
+    "opencode"
+  ]
+}
