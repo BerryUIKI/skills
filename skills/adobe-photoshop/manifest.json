@@ -1,0 +1,13 @@
+{
+  "name": "adobe-photoshop",
+  "version": "0.1.0",
+  "category": "Design / Photoshop",
+  "description": "Automate Photoshop with UXP or ExtendScript, Actions and Batch/Image Processor, Smart Object pipelines, and color-managed exports.",
+  "homepage": "https://github.com/Major-AI-Skills/tree/master/skills/adobe-photoshop",
+  "compat": [
+    "claude-code",
+    "cursor",
+    "codex-cli",
+    "gemini-cli"
+  ]
+}
