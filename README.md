@@ -1,0 +1,66 @@
+# Skills
+
+A personal collection of agent skills (`SKILL.md` format) that are useful enough to keep
+around — no categories, no hierarchy, just a flat shelf of skills that work.
+
+## Layout
+
+```
+Skills/
+├── LICENSE
+├── README.md
+├── .gitignore
+└── skills/
+    ├── beautiful-article/
+    ├── figure-studio/
+    ├── gpt-image-2/
+    ├── kb-retriever/
+    ├── motion-showreel/
+    ├── sound-studio/
+    ├── web-design-engineer/
+    └── web-video-presentation/
+```
+
+Every skill lives in exactly one directory under `skills/<name>/` and keeps `SKILL.md` at
+its root, so any agent that scans a skills directory can pick it up directly.
+
+## What's inside
+
+| Skill | What it does |
+|---|---|
+| `gpt-image-2` | Image generation and editing with GPT Image 2 / OpenAI-compatible endpoints. Three runtime modes (local API, host-native delegation, prompt-only advisor) and 80+ structured prompt templates across 18 visual categories. |
+| `web-design-engineer` | Build or redesign polished browser-rendered artifacts with HTML/CSS/JS/React: pages, dashboards, prototypes, slide decks, animations, mockups, data visualizations. |
+| `web-video-presentation` | Turn an article or script into a click-driven 16:9 "video-like" web presentation, with optional voice-over audio. |
+| `motion-showreel` | Code-rendered motion graphics and text/UI animation videos (MP4 + editable source), up to 20 minutes. |
+| `figure-studio` | One structure file, three deliverables: interactive HTML, publication figures (SVG/PDF/PNG), and editable PPTX / draw.io / Excalidraw diagrams. |
+| `beautiful-article` | Turn source material (URL, PDF, DOCX, Markdown, text, screenshots) into a beautifully designed, offline-friendly single-file HTML article. |
+| `sound-studio` | Synthesize, source, mix and deliver audio: UI sounds, transitions, stingers, loops, short music beds; loudness targets for podcast/streaming. |
+| `kb-retriever` | Progressive retrieval and Q&A over a local knowledge-base directory (layered index, grep / pdfplumber / pandas). |
+
+## How to use
+
+Copy a skill folder into your agent's skills directory, or point the agent at this repo's
+`skills/` directory:
+
+- Claude Code: `~/.claude/skills/<skill-name>/SKILL.md`
+- Codex: `~/.codex/skills/`
+- Doubao work mode: `C:\Users\ArtSu\Doubao\skills\<skill-name>\SKILL.md`
+
+Keep the whole skill folder — `references/`, `scripts/`, `templates/` and `assets/` are
+loaded on demand by `SKILL.md`.
+
+## Adding a skill
+
+1. Create `skills/<name>/` and put `SKILL.md` at its root (with `name` and `description`
+   front matter — the description is the trigger, write it as "when to use / when not to").
+2. Add `manifest.json` (`name`, `version`, `category`, `description`, `homepage`, `compat`)
+   if the skill ships tooling or needs a version.
+3. Keep `SKILL.md` short and put the long reference material in `references/`.
+4. Add a `README.md` for humans.
+5. One commit per skill addition; commit messages in English.
+
+## Conventions
+
+- All documentation in this repository is written in English.
+- Do not commit secrets: keep keys in `.env` locally, never in the repo.
+- Third-party skills keep their original license; do not strip license headers.
