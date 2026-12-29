@@ -169,11 +169,11 @@ After v0 is approved, write full components, add states, and implement motion. F
 
 Always run the lightweight **Pre-delivery Checklist** as a code/design self-check.
 
-Run an executable browser acceptance harness **only when the user explicitly asks for acceptance / 验收, QA, browser testing / 浏览器测试, visual regression, responsive testing / 响应式检查, cross-viewport verification, or equivalent hands-on validation**. Do not infer this request merely from “build,” “finish,” “polish,” or “verify your work.” When triggered, read and follow `references/browser-acceptance.md`; report evidence and repair failures before delivery.
+Run an executable browser acceptance harness **only when the user explicitly asks for acceptance, QA, browser testing, visual regression, responsive testing, cross-viewport verification, or equivalent hands-on validation**. Do not infer this request merely from “build,” “finish,” “polish,” or “verify your work.” When triggered, read and follow `references/browser-acceptance.md`; report evidence and repair failures before delivery.
 
 ### Step 7: Critique on Request (or as Self-Check Before Delivery)
 
-When the user asks "review this", "is it good?", "score this", "好不好看", or you want to do a self-check before declaring done, run a **5-dimension critique**:
+When the user asks "review this", "is it good?", "score this", "does it look good?", or you want to do a self-check before declaring done, run a **5-dimension critique**:
 
 | Dimension | What to evaluate |
 |---|---|
@@ -483,7 +483,7 @@ Read on demand based on task type — don't preload everything:
 | Infer Design Read + five dials; resolve dial conflicts; decide whether image-first exploration is justified | `references/design-calibration.md` |
 | Extend or redesign an existing project; classify Extension / Preserve / Overhaul; protect routes, IA, analytics, forms, accessibility, and brand | `references/redesign-protocol.md` |
 | Check recurring AI-design failure modes by artifact type; apply contextual detection and repairs | `references/failure-patterns.md` |
-| User explicitly asks for browser acceptance / 验收 / QA / responsive verification / visual regression | `references/browser-acceptance.md` |
+| User explicitly asks for browser acceptance / QA / responsive verification / visual regression | `references/browser-acceptance.md` |
 | Reuse a known working component pattern before inventing a new implementation | `references/block-library.md` → targeted section in `references/advanced-patterns.md` |
 | Slide engine, device frames, Tweaks panel, animation timeline, design canvas, dark mode, data viz, oklch color system, font recommendations | `references/advanced-patterns.md` |
 | Vague request → recommend 3 design directions; extended philosophy library + per-direction visual recipes + AI-prompt templates | `references/design-directions.md` |

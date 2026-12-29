@@ -12,7 +12,7 @@
 
 ## 1. Trigger Gate
 
-Run this harness only when the user explicitly requests acceptance / 验收, browser QA/testing / 浏览器测试, responsive verification / 响应式检查, cross-browser inspection, visual regression, interaction testing, or equivalent executable validation.
+Run this harness only when the user explicitly requests acceptance, browser QA/testing, responsive verification, cross-browser inspection, visual regression, interaction testing, or equivalent executable validation.
 
 Do **not** run it merely because the user says build, implement, polish, finish, review the code, or verify your work. Those requests receive the lightweight pre-delivery self-check unless browser execution is explicitly named or unmistakably requested.
 
