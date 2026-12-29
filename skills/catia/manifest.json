@@ -1,0 +1,13 @@
+{
+  "name": "catia",
+  "version": "0.1.0",
+  "category": "CAD / CATIA",
+  "description": "Inspect and automate CATIA V5 or 3DEXPERIENCE CATIA assemblies, diagnose surface and publication links, and verify STEP or 3D XML handoffs.",
+  "homepage": "https://github.com/Major-AI-Skills/tree/master/skills/catia",
+  "compat": [
+    "claude-code",
+    "cursor",
+    "codex-cli",
+    "gemini-cli"
+  ]
+}
