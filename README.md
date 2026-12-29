@@ -29,6 +29,7 @@ Skills/
     ├── frontend-design/
     ├── fusion-360/
     ├── gpt-image-2/
+    ├── houdini/
     ├── internal-comms/
     ├── kb-retriever/
     ├── mcp-builder/
@@ -74,6 +75,7 @@ its root, so any agent that scans a skills directory can pick it up directly.
 | `frontend-design` | Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one: aesthetic direction, typography, and non-template choices. | `anthropics/skills` |
 | `fusion-360` | Automate Autodesk Fusion parametric models with the Python API, inspect timeline features, and prepare CAM workflows for review. | `Major-AI-Skills` |
 | `gpt-image-2` | Image generation and editing with GPT Image 2 / OpenAI-compatible endpoints. Three runtime modes (local API, host-native delegation, prompt-only advisor) and 80+ structured prompt templates across 18 visual categories. | `garden-skills` |
+| `houdini` | Automate Houdini with VEX and hou/hython, cook PDG/TOPs graphs, tune Vellum/FLIP/Pyro solvers, and debug Solaris/Karma XPU renders. | `Major-AI-Skills` |
 | `internal-comms` | Write internal communications in company style: status reports, leadership updates, newsletters, FAQs, incident reports, and project updates. | `anthropics/skills` |
 | `kb-retriever` | Progressive retrieval and Q&A over a local knowledge-base directory (layered index, grep / pdfplumber / pandas). | `garden-skills` |
 | `mcp-builder` | Build high-quality MCP (Model Context Protocol) servers in Python (FastMCP) or Node/TypeScript (MCP SDK) that expose external APIs as well-designed tools. | `anthropics/skills` |

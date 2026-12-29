@@ -1,0 +1,13 @@
+{
+  "name": "houdini",
+  "version": "0.1.0",
+  "category": "3D / Houdini",
+  "description": "Automate Houdini with VEX and hou/hython, cook PDG/TOPs graphs, tune Vellum/FLIP/Pyro solvers, and debug Solaris/Karma XPU renders.",
+  "homepage": "https://github.com/Major-AI-Skills/tree/master/skills/houdini",
+  "compat": [
+    "claude-code",
+    "cursor",
+    "codex-cli",
+    "gemini-cli"
+  ]
+}
