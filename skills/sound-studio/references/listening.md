@@ -1,40 +1,40 @@
-# 不靠耳朵读声音
+# Reading Sound Without Ears
 
-你听不见。下面是能读的东西，以及每样东西能说明什么、不能说明什么。
+You cannot hear. Here is what can be read, and what each thing can and cannot tell you.
 
-## 三个命令各看什么
+## What Each Command Looks At
 
-| 命令 | 档 | 回答的问题 |
+| Command | Tier | Question It Answers |
 |---|---|---|
-| `inspect` | 0 | 这是个什么文件：格式、响度、峰值、静音段、单声道兼容、各频段电平 |
-| `check` | 1 | 它随时间怎么变化：每拍或每 0.25 秒的响度、命中前后的起伏、循环接缝，以及一张图 |
-| `probe` | 1 | 这个音色实际发出什么音高：起音、衰减、频谱峰 |
+| `inspect` | 0 | What kind of file this is: format, loudness, peak, silence, mono compatibility, band levels |
+| `check` | 1 | How it changes over time: loudness per beat or per 0.25 s, rise and fall around the hit, loop seam, plus a picture |
+| `probe` | 1 | What pitch this sound actually plays: attack, decay, spectral peaks |
 
-## 一行测量
+## One-line Measurement
 
-`get`、`make`、`mix`、`inspect` 都会打印这样一行：
+`get`, `make`, `mix`, and `inspect` all print a line like:
 
 ```
 48000 Hz/2ch  2.06s  peak -1.4 dBFS  TP -1.4 dBTP  -16.4 LUFS  onset 0.25s  tail 0.64s  floor -63 dB
 ```
 
-| 项 | 含义 | 值得注意的情况 |
+| Item | Meaning | What to watch for |
 |---|---|---|
-| `peak` | 采样峰值 | 0.0 dBFS：可能已经削波 |
-| `TP` | 真峰值（采样点之间的峰） | 比 `peak` 高 1 dB 以上：高频多或已被限幅；超过 0 会在转换时削波 |
-| `LUFS` | 综合响度 | 不显示：太短（不到 0.4 秒）或太轻，按峰值判断 |
-| `onset` | 起音前的空白 | UI 声音大于 0.02 秒会有延迟感 |
-| `tail` | 峰值之后还响多久 | 比预期长很多：带混响或后面还有内容 |
-| `floor` | 底噪 | 录音高于 -50 dB：嘶声明显；-120 表示数字静音（合成的） |
+| `peak` | Sample peak | 0.0 dBFS: possibly already clipped |
+| `TP` | True peak (peak between samples) | More than 1 dB above `peak`: lots of high end or already limited; above 0 will clip on conversion |
+| `LUFS` | Integrated loudness | Not shown: too short (under 0.4 s) or too quiet; judge by peak |
+| `onset` | Silence before the attack | UI sound over 0.02 s feels delayed |
+| `tail` | How long it keeps ringing after the peak | Much longer than expected: carries reverb or has later content |
+| `floor` | Noise floor | Recording above -50 dB: obvious hiss; -120 means digital silence (synthesized) |
 
-`inspect` 还给出：`LRA`（响度范围，语音一般 3 到 8，动态大的音乐十几以上）、`mono sum`（合成单声道的电平变化，接近 0 正常，-3 左右是很宽的立体声，再低是相位抵消）、`silent`（静音段的起止）。
+`inspect` also gives: `LRA` (loudness range; speech usually 3 to 8, dynamic music a dozen or more), `mono sum` (level change when folded to mono; near 0 is normal, around -3 is a very wide stereo, lower means phase cancellation), `silent` (start and end of silence segments).
 
-## check 的输出
+## check Output
 
 ```bash
 python3 $S check impact.wav --hit 1.5 --dip 4 --lift 6 --png impact.png
-python3 $S check groove.wav --bpm 140        # 按拍读响度
-python3 $S check rain_loop.wav --loop       # 看首尾接缝
+python3 $S check groove.wav --bpm 140        # Read loudness by beat
+python3 $S check rain_loop.wav --loop       # Check the start/end seam
 ```
 
 ```
@@ -48,46 +48,46 @@ arc at 1.50 s: before -15.5 dB, breath -73.4 dB (dip 57.9), hit -4.0 dB (lift 11
 PASS
 ```
 
-- **响度序列**是这段声音的轮廓。上面这个是「渐强、命中、衰减」：数字一路升到 -4.6（命中所在的那一格），然后回落。给了 `--bpm` 就按拍子分格，和编排计划逐拍对照。
-- **K 加权**的响度接近人耳的感受。不要用原始 RMS 比较段落，它被低频主导，一个底鼓就能盖过一切。
-- **`clipped`** 不是 0 说明有削波的采样。
-- **`L/R corr`** 接近 1 是近似单声道，0 附近是很宽，负数是反相（合成单声道会抵消）。
-- **`arc`**（给了 `--hit`）量三段：命中之前、命中前的空隙、命中。`--dip N` 要求空隙比前面低 N dB，`--lift N` 要求命中比前面高 N dB，不满足就 FAIL 并以退出码 1 结束。`loudest 50 ms at` 告诉你最响的时刻是不是真的落在计划的同步点上。
-- **`--loop`** 检查首尾相接：接缝处的跳变相对平常的采样间变化大多少、电平有没有下陷。硬切的文件跳变会高出几十 dB；首尾淡出过的文件接缝处会有下陷，循环时听得出一个「呼吸」。`end vs start` 是结尾和开头的电平差：平稳的铺底应该接近 0，差得多每转一圈就顿一下（只给警告，因为踩着拍子重新开始的节奏循环本来就会差很多）。
+- **Loudness sequence** is the contour of this sound. The example above is "crescendo, hit, decay": the numbers climb to -4.6 (the cell with the hit), then fall back. With `--bpm`, cells fall on beats, to compare against the arrangement plan beat by beat.
+- **K-weighted** loudness approximates the ear's impression. Do not compare segments with raw RMS; it is dominated by low end, and a single kick drum can overwhelm everything.
+- **`clipped`** not 0 means there are clipped samples.
+- **`L/R corr`** near 1 is near-mono; around 0 is very wide; negative is out of phase (cancels in mono).
+- **`arc`** (with `--hit`) measures three segments: before the hit, the gap before the hit, and the hit. `--dip N` requires the gap to be at least N dB below the preceding level; `--lift N` requires the hit to be at least N dB above; failing gives FAIL and exits code 1. `loudest 50 ms at` tells you whether the loudest moment actually lands on the planned sync point.
+- **`--loop`** checks the start/end join: how much the jump at the seam exceeds ordinary sample-to-sample change, and whether the level dips. A hard-cut file jumps tens of dB higher; a file with faded ends dips at the seam, and the loop reveals a "breath". `end vs start` is the level difference between ending and opening: a steady pad should be near 0; a large difference means each repeat stutters (only a warning, since rhythm loops that restart on the beat naturally differ a lot).
 
-## 频段
+## Bands
 
-| 频段 | 范围 | 里面是什么 |
+| Band | Range | What's in it |
 |---|---|---|
-| sub | 20 到 60 Hz | 低频下坠、轰鸣；小扬声器放不出来 |
-| bass | 60 到 200 Hz | 底鼓、贝斯、声音的重量 |
-| low-mid | 200 到 500 Hz | 厚度；多了发闷 |
-| mid | 500 Hz 到 2 kHz | 大多数乐器和人声的主体 |
-| presence | 2 到 5 kHz | 清晰度、咬字；多了刺耳 |
-| sibilance | 5 到 9 kHz | 齿音、镲片 |
-| air | 9 kHz 以上 | 空气感、嘶声 |
+| sub | 20 to 60 Hz | Low-end drop, rumble; small speakers cannot reproduce it |
+| bass | 60 to 200 Hz | Kick, bass, the weight of the sound |
+| low-mid | 200 to 500 Hz | Thickness; too much is muddy |
+| mid | 500 Hz to 2 kHz | The body of most instruments and voices |
+| presence | 2 to 5 kHz | Clarity, articulation; too much is harsh |
+| sibilance | 5 to 9 kHz | Sibilant speech, cymbals |
+| air | Above 9 kHz | Air, hiss |
 
-读法举例：一个 UI 点击的能量应该在 mid 到 presence，sub 和 bass 很低，否则在手机上要么听不见要么发闷。一个 impact 应该 sub 和 bass 最高。一个 whoosh 的能量随时间从低频段移到高频段，这在图上看更清楚。
+Reading example: a UI click's energy should be in mid to presence, with sub and bass very low; otherwise on a phone it is either inaudible or muddy. An impact should be highest in sub and bass. A whoosh's energy moves from low to high bands over time, which shows more clearly on the picture.
 
-## 看图
+## Reading the Picture
 
-`check --png` 和 `make --png` 画一张图：上面是波形，下面是对数频率的频谱图，带时间轴、拍线（给了 `--bpm`）和标记。**画完用 Read 工具看它。**
+`check --png` and `make --png` draw a picture: waveform on top, spectrogram on a log-frequency axis below, with a timeline, beat lines (with `--bpm`), and markers. **After drawing, look at it with the Read tool.**
 
-在图上找：
+On the picture, look for:
 
-- **形状对不对。** riser 是一条向右上方的亮带；whoosh 是一个拱形；impact 是一条竖线加向右的拖尾；纯音是水平线。
-- **意外的空白。** 中间有竖着的黑条说明那里断了。
-- **尾巴被切。** 亮度在右边缘突然截止而不是渐暗，说明文件结束得太早或淡出太短。
-- **能量在哪。** 全部挤在底部是闷的，全部在顶部是薄的。
-- **命中的位置。** 最亮的竖线应该在同步点上。
-- **水平的细线。** 持续的单一频率：嗡声（50 或 60 Hz 及其倍数）或啸叫。
+- **Whether the shape is right.** A riser is a bright band rising to the upper right; a whoosh is an arch; an impact is a vertical line with a tail to the right; a pure tone is a horizontal line.
+- **Unexpected gaps.** A vertical black bar in the middle means it broke there.
+- **Tail cut off.** Brightness ending abruptly at the right edge instead of fading means the file ended too early or the fade-out is too short.
+- **Where the energy is.** All bunched at the bottom is muddy; all at the top is thin.
+- **The hit location.** The brightest vertical line should be on the sync point.
+- **Horizontal thin lines.** A sustained single frequency: hum (50 or 60 Hz and multiples) or feedback whistle.
 
-图和数字要一起读：数字告诉你多少，图告诉你在哪。
+Read the picture and the numbers together: the numbers tell you how much, the picture tells you where.
 
-## 这些证据的边界
+## Limits of This Evidence
 
-测量能确认的：电平、响度、峰值、时长、格式、频谱分布、时间上的起伏、音高、循环接缝。
+Measurements can confirm: level, loudness, peak, duration, format, spectral distribution, rise and fall over time, pitch, loop seam.
 
-测量不能确认的：好不好听、音色合不合适、两个声音搭不搭、有没有让人不舒服的失真或杂音、节奏感、情绪。
+Measurements cannot confirm: whether it sounds good, whether the timbre fits, whether two sounds work together, whether there is discomforting distortion or noise, rhythm, or emotion.
 
-所以每次交付都附试听页，并在回复里说清楚哪些是量出来的。不要写「听起来很饱满」这类没有依据的描述；写量到的事实（「命中比前面高 11 dB，落在 1.51 秒」）和设计意图（「用了较暗的尾巴，避免盖住后面的旁白」）。
+So every delivery ships an audition page, and the reply states clearly what was measured. Do not write unsupported descriptions like "sounds full"; write the measured facts (the "hit is 11 dB above the preceding level, landing at 1.51 s") and the design intent ("used a darker tail to avoid masking the narration that follows").

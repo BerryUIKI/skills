@@ -1,100 +1,100 @@
-# 交付：母带、验收、对比
+# Delivery: Mastering, Acceptance Check, A/B Comparison
 
-原则只有一条：算数的是**成品文件解码回来之后**量到的数字。编码之前的读数说明不了听众拿到的那个文件。所以 `master` 写完文件一定重新测量，`verify` 可以对任何文件单独做同样的事。
+There is only one principle: the numbers that matter are the ones measured after the finished file is decoded. Readings taken before encoding say nothing about the file the listener actually receives. So `master` always re-measures after writing the file, and `verify` can run the same check on any single file.
 
 ```
 python3 $S presets
-python3 $S master <源> <成品> [--preset 名] [--lufs N] [--true-peak N] [--sample-rate N] [--bits 16|24|32]
+python3 $S master <source> <output> [--preset name] [--lufs N] [--true-peak N] [--sample-rate N] [--bits 16|24|32]
                               [--bitrate 192k] [--channels 1|2] [--strategy auto|loudnorm|limit|peak]
-python3 $S verify <文件>... [--preset 名] [同样的覆盖参数] [--duration 秒] [--no-receipt]
-python3 $S compare <文件> <文件>... --out <目录> [--labels a,b] [--lang zh]
-python3 $S audition <文件>... --out <目录>
+python3 $S verify <file>... [--preset name] [same overrides] [--duration seconds] [--no-receipt]
+python3 $S compare <file> <file>... --out <dir> [--labels a,b] [--lang zh]
+python3 $S audition <file>... --out <dir>
 ```
 
-成品格式由扩展名决定：`wav` `flac` `mp3` `m4a` `ogg` `opus` `aiff`。有损格式要看这台机器的 ffmpeg 带了哪些编码器（有的构建没有 libvorbis，就写不了 `.ogg`）：`doctor` 的 `output formats` 一行列出能写的格式，写不了时 `master` 会直接报错并给出可选的格式，不会悄悄换编码。`master` 拒绝覆盖源文件。
+The output format is determined by the extension: `wav` `flac` `mp3` `m4a` `ogg` `opus` `aiff`. For lossy formats, check which encoders this machine's ffmpeg ships (some builds lack libvorbis and cannot write `.ogg`): the `output formats` line in `doctor` lists the formats it can write; when a format cannot be written, `master` reports an error directly and suggests the available formats rather than silently switching the codec. `master` refuses to overwrite the source file.
 
-## 预设
+## Presets
 
-| 预设 | 性质 | 目标 | 格式 |
+| Preset | Kind | Target | Format |
 |---|---|---|---|
-| `program`（默认） | 惯例 | -16 LUFS ±0.5，真峰值 ≤ -1 dBTP | 48 kHz 24 位 WAV |
-| `podcast` | 平台建议 | -16 LUFS ±1（单声道 -19），≤ -1 dBTP | 44.1 kHz MP3 128k |
-| `streaming` | 平台建议 | -14 LUFS ±0.5，≤ -1 dBTP | 44.1 kHz 24 位 WAV |
-| `social` | 惯例 | -14 LUFS ±0.5，≤ -1 dBTP | 48 kHz 24 位 WAV |
-| `broadcast-r128` | 标准 | -23 LUFS ±0.5，≤ -1 dBTP | 48 kHz 24 位 WAV |
-| `broadcast-a85` | 标准 | -24 LKFS ±2，≤ -2 dBTP | 48 kHz 24 位 WAV |
-| `audiobook-acx` | 平台要求 | RMS -23 到 -18 dB，峰值 ≤ -3 dB，底噪 ≤ -60 dB | 44.1 kHz MP3 192k |
-| `sfx` | 惯例 | 峰值 -1 dBTP，开头空白 ≤ 0.02 秒 | 48 kHz 24 位 WAV |
-| `ui` | 惯例 | 峰值 -6 dBFS，开头空白 ≤ 0.01 秒 | 48 kHz 16 位 WAV |
-| `game-sfx` | 惯例 | 峰值 -3 dBFS，开头空白 ≤ 0.01 秒 | 48 kHz 16 位 WAV |
-| `loop` | 惯例 | 峰值 -3 dBFS，首尾相接 | 48 kHz 24 位 WAV |
+| `program` (default) | Practice | -16 LUFS ±0.5, true peak ≤ -1 dBTP | 48 kHz 24-bit WAV |
+| `podcast` | Platform recommendation | -16 LUFS ±1 (mono -19), ≤ -1 dBTP | 44.1 kHz MP3 128k |
+| `streaming` | Platform recommendation | -14 LUFS ±0.5, ≤ -1 dBTP | 44.1 kHz 24-bit WAV |
+| `social` | Practice | -14 LUFS ±0.5, ≤ -1 dBTP | 48 kHz 24-bit WAV |
+| `broadcast-r128` | Standard | -23 LUFS ±0.5, ≤ -1 dBTP | 48 kHz 24-bit WAV |
+| `broadcast-a85` | Standard | -24 LKFS ±2, ≤ -2 dBTP | 48 kHz 24-bit WAV |
+| `audiobook-acx` | Platform requirement | RMS -23 to -18 dB, peak ≤ -3 dB, noise floor ≤ -60 dB | 44.1 kHz MP3 192k |
+| `sfx` | Practice | Peak -1 dBTP, leading silence ≤ 0.02 s | 48 kHz 24-bit WAV |
+| `ui` | Practice | Peak -6 dBFS, leading silence ≤ 0.01 s | 48 kHz 16-bit WAV |
+| `game-sfx` | Practice | Peak -3 dBFS, leading silence ≤ 0.01 s | 48 kHz 16-bit WAV |
+| `loop` | Practice | Peak -3 dBFS, seamless start/end join | 48 kHz 24-bit WAV |
 
-「性质」一栏说明这个数字有多硬：
+The "Kind" column shows how hard the number is:
 
-- **标准**：公开发布的规范（EBU R 128、ATSC A/85）。
-- **平台建议、平台要求**：平台自己公布的数字，会变。交付前让用户核对平台当前的页面。
-- **惯例**：没有规格时常用的起点，不是规定。
+- **Standard**: a publicly published specification (EBU R 128, ATSC A/85).
+- **Platform recommendation / requirement**: a number the platform publishes itself, and it can change. Before delivery, have the user check the platform's current page.
+- **Practice**: a common starting point when no specification exists, not a rule.
 
-客户或平台有书面规格时以它为准，用覆盖参数。预设定义在 `assets/delivery.json`，里面每个预设都有一句说明。向用户报告时说清用的是哪个预设、它属于哪一类。
+When the client or platform provides a written spec, that spec takes precedence and the override flags are used. Presets are defined in `assets/delivery.json`, and each preset there has a one-line note. When reporting to the user, state clearly which preset was used and which category it belongs to.
 
-## 短声音不看 LUFS
+## Short sounds are not judged by LUFS
 
-综合响度需要至少 0.4 秒高于门限的声音才量得出来。按钮声、提示音这类短声音没有 LUFS 读数，按峰值和它在上下文里的位置判断。所以 `sfx`、`ui`、`game-sfx`、`loop` 是峰值预设。对一个太短的文件用响度预设时，`master` 会自动改成峰值归一并说明。
+Integrated loudness needs at least 0.4 seconds of sound above the threshold to be measurable. Short sounds such as button clicks and notification tones have no LUFS reading; judge them by peak and by their place in the context. That is why `sfx`, `ui`, `game-sfx`, and `loop` are peak presets. When a loudness preset is applied to a file that is too short, `master` automatically switches to peak normalization and says so.
 
-## 策略
+## Strategies
 
-`--strategy auto` 按目标选：
+`--strategy auto` chooses by the target:
 
-| 策略 | 做什么 | 什么时候 |
+| Strategy | What it does | When to use |
 |---|---|---|
-| `loudnorm` | ffmpeg 两遍 EBU R128 标准化：第一遍测量，第二遍带着测量值处理 | 目标是响度、素材 3 秒以上 |
-| `limit` | 整体增益，再用真峰值限幅器只削超出的峰 | 想保留动态；或素材太短 |
-| `peak` | 只做峰值归一 | 短音效 |
+| `loudnorm` | Two-pass ffmpeg EBU R128 normalization: the first pass measures, the second processes using the measured values | The target is loudness and the material is over 3 seconds |
+| `limit` | Overall gain, then a true-peak limiter that only cuts the peaks that exceed the ceiling | Preserving dynamics; or the material is too short |
+| `peak` | Peak normalization only | Short sound effects |
 
-读 `method` 那一行：
+Read the `method` line:
 
-- `loudnorm -> linear`：只做了一个整体增益，动态原样保留。这是想要的结果。
-- `loudnorm -> dynamic`：需要的增益会让峰值超过上限，loudnorm 改成了随时间变化的增益（相当于自动压缩）。输出会说明原因。两条路：降低响度目标；或用 `--strategy limit` 保持整体电平、只削峰。
-- `limit -> limited`：限幅器动了。削掉超过 3 dB 时会警告，这在瞬态上听得出来：回到混音里处理造成峰值的那一轨。
+- `loudnorm -> linear`: only a single overall gain was applied; dynamics are preserved as-is. This is the desired outcome.
+- `loudnorm -> dynamic`: the gain needed would push the peak over the ceiling, so loudnorm switched to a time-varying gain (equivalent to automatic compression). The output states why. Two paths: lower the loudness target, or use `--strategy limit` to hold the overall level and only cut peaks.
+- `limit -> limited`: the limiter engaged. It warns when more than 3 dB was cut, which is audible on transients: go back to the mix and address the track causing the peak.
 
-有损格式（MP3、AAC、Opus）编码后峰值会升高。`master` 发现解码后的峰值超过上限时，会降低内部上限重做，最多四遍，`notes` 里会记下每一遍。降到 16 位时只在最后一步加一次抖动。
+After encoding, lossy formats (MP3, AAC, Opus) can raise the peak. When `master` finds the decoded peak exceeds the ceiling, it lowers the internal ceiling and redoes the pass, up to four times, and records each pass in `notes`. Dithering is added only once, at the final step, when reducing to 16-bit.
 
-## 回执
+## Receipts
 
-`master` 和 `verify` 在成品旁边写 `<文件>.receipt.json`：
+`master` and `verify` write `<file>.receipt.json` next to the deliverable:
 
-| 字段 | 内容 |
+| Field | Content |
 |---|---|
-| `file` `sha256` `bytes` | 是哪个文件；交付后可以核对没被换过 |
-| `format` | 容器、编码、采样率、声道、位深、码率、时长 |
-| `measured` | 综合响度、响度范围、真峰值、采样峰值、RMS、底噪、直流偏移、起音位置、尾巴 |
-| `mono_loss_db` | 合成单声道损失多少 |
-| `target` | 用的预设和覆盖后的目标 |
-| `checks` | 逐条检查：名称、是否通过、量到的值、目标 |
-| `warnings` | 不挡交付但该知道的事 |
-| `pass` | 所有检查都通过才是 true |
-| `commands` | `master` 实际执行的 ffmpeg 命令 |
-| `measured_with` | 用什么量的 |
-| `not_verified` | 没验证的部分：没有人听过这个文件 |
+| `file` `sha256` `bytes` | Which file it is; can be checked after delivery to confirm it was not swapped |
+| `format` | Container, codec, sample rate, channels, bit depth, bit rate, duration |
+| `measured` | Integrated loudness, loudness range, true peak, sample peak, RMS, noise floor, DC offset, onset position, tail |
+| `mono_loss_db` | How much is lost when folded to mono |
+| `target` | Preset used and the target after overrides |
+| `checks` | Per-check list: name, pass/fail, measured value, target |
+| `warnings` | Things that do not block delivery but should be known |
+| `pass` | True only if all checks pass |
+| `commands` | The ffmpeg commands `master` actually ran |
+| `measured_with` | What was used to measure |
+| `not_verified` | What was not verified: nobody has listened to this file |
 
-`verify` 在 FAIL 时退出码为 1，可以放进脚本或 CI。检查项按目标而定：响度或 RMS 或峰值、真峰值上限、底噪（ACX）、采样率、声道、位深、格式、时长（给了 `--duration`）、开头空白（音效类预设）、循环接缝（`loop`）。
+`verify` exits with code 1 on FAIL, so it can be used in scripts or CI. The checks depend on the target: loudness or RMS or peak, true-peak ceiling, noise floor (ACX), sample rate, channels, bit depth, format, duration (when `--duration` is given), leading silence (sfx-style presets), loop seam (`loop`).
 
-警告不算失败：直流偏移大于 0.005、合成单声道损失超过 4.5 dB（相位抵消）、真峰值超过满刻度、循环文件用了会补空白的编码。
+Warnings are not failures: DC offset above 0.005, mono fold loss over 4.5 dB (phase cancellation), true peak above full scale, or a looping file encoded with a codec that pads the start and end.
 
-## 对比试听
+## A/B Auditioning
 
-更响的那个听起来总是更好。所以比较两个版本之前必须把响度拉平：
+The louder version always sounds better. So before comparing two versions, loudness must be matched:
 
 ```
-python3 $S compare mix_a.wav mix_b.wav --out ab/ --labels 原版,新版 --lang zh
+python3 $S compare mix_a.wav mix_b.wav --out ab/ --labels original,new --lang zh
 ```
 
-`compare` 把所有文件降到其中最轻那个的响度（只衰减，不会削波），写出对齐后的副本、`compare.json` 和 `audition.html`，并报告每个版本相对第一个在各频段的差异（例如「presence +2.5 dB」）。文件太短量不出 LUFS 时退而按 RMS 对齐，并说明。
+`compare` lowers all files to the loudness of the quietest one (attenuation only, no clipping), writes matched copies, `compare.json`, and `audition.html`, and reports each version's band differences relative to the first (for example "presence +2.5 dB"). When the file is too short for LUFS to be measurable, it falls back to RMS matching and says so.
 
-试听页是一个离线的 HTML 文件：数字键切换版本并保持播放位置、空格播放暂停、可以开盲听（打乱顺序隐藏名字）、可以循环、按 P 选定。把整个目录交给用户，用浏览器打开即可。
+The audition page is a standalone offline HTML file: number keys switch versions while keeping the playback position, space plays/pauses, blind listening can be enabled (order shuffled, names hidden), looping is available, and P picks a version. Hand the whole directory to the user; it opens in a browser.
 
-`audition` 生成同样的页面但不改电平，用于展示一组各不相同的声音（一包音效、几个搜索候选、混音的分轨）。
+`audition` generates the same page without changing levels, used to present a set of distinct sounds (a pack of effects, several search candidates, mix stems).
 
-## 交付时要说的话
+## What to say at delivery
 
-回执里的 `not_verified` 不是客套：响度、峰值、格式是量出来的，平衡、音色、时间感、有没有杂音，只有人耳能判断。交付时把这点告诉用户，并请他们听过试听页再定稿。
+The `not_verified` in the receipt is not a courtesy: loudness, peak, and format are measured, but balance, timbre, timing, and any unwanted noise can only be judged by the human ear. Tell the user this at delivery, and ask them to listen through the audition page before finalizing.

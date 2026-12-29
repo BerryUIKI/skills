@@ -92,8 +92,8 @@ class Identity(unittest.TestCase):
         description = m.group(2)
         self.assertLessEqual(len(description), 1024)
         self.assertIsNone(re.search(r"<[^>]*>", description), "no XML tags in the description")
-        self.assertIn("时使用", description, "the description must say when to use the skill")
-        self.assertIn("不用于", description, "the description must say what the skill is not for")
+        self.assertIn("Use when", description, "the description must say when to use the skill")
+        self.assertIn("Not for", description, "the description must say what the skill is not for")
         self.assertLess(len(text.splitlines()), 500, "keep SKILL.md short; detail lives in references/")
 
     def test_both_readmes_have_the_same_shape(self):
@@ -158,7 +158,7 @@ class Commands(unittest.TestCase):
 
     def test_command_count_in_the_readmes(self):
         for name in ("README.md", "README.zh-CN.md"):
-            for n in re.findall(r"(\d+) (?:commands|个命令)", read(os.path.join(SKILL, name))):
+            for n in re.findall(r"(\d+) (?:commands|\u4e2a\u547d\u4ee4)", read(os.path.join(SKILL, name))):
                 self.assertEqual(int(n), len(self.parsers), name)
 
 
@@ -190,9 +190,9 @@ class Synthesis(unittest.TestCase):
         instruments = len(self.builtin)
         for doc in DOCS + [os.path.join(SKILL, "manifest.json")]:
             text = read(doc)
-            for n in re.findall(r"(\d+) (?:个内置配方|个配方|built-in recipes|recipes\b)", text):
+            for n in re.findall(r"(\d+) (?:\u4e2a\u5185\u7f6e\u914d\u65b9|\u4e2a\u914d\u65b9|built-in recipes|recipes\b)", text):
                 self.assertEqual(int(n), recipes, doc)
-            for n in re.findall(r"(\d+) (?:件内置乐器|件乐器|built-in instruments)", text):
+            for n in re.findall(r"(\d+) (?:\u4ef6\u5185\u7f6e\u4e50\u5668|\u4ef6\u4e50\u5668|built-in instruments)", text):
                 self.assertEqual(int(n), instruments, doc)
 
     def test_every_recipe_and_instrument_is_documented(self):
@@ -294,7 +294,7 @@ class Evals(unittest.TestCase):
 
     def test_counts_in_the_readmes(self):
         for name in ("README.md", "README.zh-CN.md"):
-            for n in re.findall(r"(\d+) (?:tasks|道)", read(os.path.join(SKILL, name))):
+            for n in re.findall(r"(\d+) (?:tasks|\u9053)", read(os.path.join(SKILL, name))):
                 self.assertEqual(int(n), len(self.evals), name)
 
     def test_presets_named_in_checks_exist(self):

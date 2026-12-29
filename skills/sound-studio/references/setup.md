@@ -1,104 +1,104 @@
-# 安装
+# Installation
 
-分三档，按需要装。先跑 `doctor` 看现状：
+There are three tiers; install what you need. Run `doctor` first to see the current state:
 
 ```
 python3 <skill>/scripts/sound.py doctor
 ```
 
-它列出每一项是否就绪、缺的那项怎么装，并说明当前在第几档。`--net` 顺便测试各素材源能否连通，`--json` 给机器读。
+It lists whether each item is ready, how to install the missing one, and states which tier you are currently on. `--net` also tests whether each source is reachable; `--json` gives a machine-readable form.
 
-不要替用户安装系统级软件。把 `doctor` 打印的命令告诉用户，由他们决定。Python 包装进虚拟环境，不要装到系统 Python 里。
+Do not install system-level software for the user. Report the commands `doctor` prints to the user and let them decide. Install Python packages into a virtual environment; do not install into the system Python.
 
-## 第 0 档：Python 和 ffmpeg
+## Tier 0: Python and ffmpeg
 
-- Python 3.9 或更新。
-- ffmpeg 和 ffprobe 在 PATH 上。
+- Python 3.9 or newer.
+- ffmpeg and ffprobe on PATH.
 
-| 系统 | 命令 |
+| System | Command |
 |---|---|
 | macOS | `brew install ffmpeg` |
-| Debian、Ubuntu | `sudo apt install ffmpeg` |
+| Debian, Ubuntu | `sudo apt install ffmpeg` |
 | Windows | `winget install ffmpeg` |
 
-ffmpeg 不在 PATH 上时，用环境变量 `SOUND_FFMPEG` 和 `SOUND_FFPROBE` 指向可执行文件。
+When ffmpeg is not on PATH, use the `SOUND_FFMPEG` and `SOUND_FFPROBE` environment variables to point to the executables.
 
-到这里可以用：`inspect` `align` `mix` `master` `verify` `compare` `audition` `search` `get` `libs`。
+At this point you can use: `inspect` `align` `mix` `master` `verify` `compare` `audition` `search` `get` `libs`.
 
-## 第 1 档：numpy
+## Tier 1: numpy
 
 ```sh
 python3 -m venv .venv
-source .venv/bin/activate          # Windows PowerShell：.venv\Scripts\Activate.ps1
+source .venv/bin/activate          # Windows PowerShell: .venv\Scripts\Activate.ps1
 python -m pip install numpy
 ```
 
-之后用这个虚拟环境的 `python` 跑所有命令和脚本。到这里可以用全部合成功能（配方、内置乐器、`pack`）、内置 SFZ 采样器、`check`、`probe`。
+After this, run all commands and scripts with this virtual environment's `python`. At this point you can use all synthesis features (recipes, built-in instruments, `pack`), the built-in SFZ sampler, `check`, `probe`.
 
-不需要 scipy、soundfile、matplotlib：滤波、读写 WAV、响度计量、画图都是自带的实现。
+No scipy, soundfile, or matplotlib needed: filtering, WAV read/write, loudness metering, and plotting are all built-in implementations.
 
-## 第 2 档：插件（可选）
+## Tier 2: Plugins (Optional)
 
-只在任务需要 Surge XT 预设或想用 sfizz 播放 SFZ 时安装。第 0、1 档的任何功能都不依赖这一档。
+Install only when the task needs Surge XT presets or wants to play SFZ with sfizz. No Tier 0 or 1 feature depends on this tier.
 
-1. Python 3.10 或更新（pedalboard 的要求；系统自带的 3.9 不行，用 3.11 或 3.12 建虚拟环境）。
+1. Python 3.10 or newer (pedalboard's requirement; the system 3.9 will not do, build the virtual environment with 3.11 or 3.12).
 2. `python -m pip install numpy "pedalboard==0.9.26"`
-3. 按用途从官方渠道下载：
+3. Download from official channels by use:
 
-| 要什么 | 官方来源 | 装什么 |
+| Needed | Official Source | What to install |
 |---|---|---|
-| 合成器预设、电子鼓 | https://surge-synthesizer.github.io/downloads/ | 对应系统和处理器架构的 **VST3** 插件，以及出厂预设数据。适配器针对 1.3.4 |
-| 用 sfizz 播放 SFZ | https://sfz.tools/sfizz/downloads | **VST3** 插件。适配器针对 1.2.3 |
-| 管弦乐采样 | `sound.py libs fetch vsco2ce <乐器>` | 只下载一件乐器用到的采样 |
-| 键盘、世界乐器、打击乐采样 | `sound.py libs fetch vcsl <乐器>` | 同上 |
+| Synth presets, electronic drums | https://surge-synthesizer.github.io/downloads/ | The **VST3** plugin for the matching OS and processor architecture, plus the factory preset data. Adapter targets 1.3.4 |
+| Play SFZ with sfizz | https://sfz.tools/sfizz/downloads | **VST3** plugin. Adapter targets 1.2.3 |
+| Orchestral samples | `sound.py libs fetch vsco2ce <instrument>` | Download only the samples this one instrument uses |
+| Keyboard, world instruments, percussion samples | `sound.py libs fetch vcsl <instrument>` | Same as above |
 
-`libs list` 给出每个库的授权、大小和来源。VSCO 2 CE 和 VCSL 都是 CC0。本仓库不镜像插件和采样文件。
+`libs list` gives each library's license, size, and source. VSCO 2 CE and VCSL are both CC0. This repo does not mirror plugins and sample files.
 
-只装了独立版、AU 或 CLAP 不行，适配器要的是 VST3。Python 和插件的处理器架构要一致。
+Only the standalone, AU, or CLAP version installed does not work; the adapter needs VST3. Python and the plugin processor architecture must match.
 
-## 路径
+## Paths
 
-插件和数据会在各系统的常见位置自动查找。找不到，或者装在别处，就在启动 Python **之前**设环境变量：
+Plugins and data are looked up automatically in the common locations on each system. If not found, or installed elsewhere, set the environment variable **before** launching Python:
 
 ```sh
-export SOUND_SURGE_PLUGIN="<你的路径>/Surge XT.vst3"
-export SOUND_SURGE_DATA="<你的路径>/Surge XT 出厂数据目录"
-export SOUND_SFIZZ_PLUGIN="<你的路径>/sfizz.vst3"
-export SOUND_SAMPLE_DIR="<你的路径>/audio-assets"
+export SOUND_SURGE_PLUGIN="<your path>/Surge XT.vst3"
+export SOUND_SURGE_DATA="<your path>/Surge XT factory data directory"
+export SOUND_SFIZZ_PLUGIN="<your path>/sfizz.vst3"
+export SOUND_SAMPLE_DIR="<your path>/audio-assets"
 ```
 
-PowerShell 的写法是 `$env:SOUND_SAMPLE_DIR = "<你的路径>"`。
+The PowerShell form is `$env:SOUND_SAMPLE_DIR = "<your path>"`.
 
-| 变量 | 指向 | 默认 |
+| Variable | Points to | Default |
 |---|---|---|
-| `SOUND_SURGE_PLUGIN` | 具体的 `.vst3` 文件或插件包目录，不是它的上级目录 | 系统的 VST3 目录 |
-| `SOUND_SFIZZ_PLUGIN` | 同上 | 系统的 VST3 目录 |
-| `SOUND_SURGE_DATA` | 含 `.fxp` 出厂预设的目录或其上层，递归搜索 | 系统的 Surge XT 数据目录 |
-| `SOUND_SAMPLE_DIR` | 采样库所在目录，递归搜索其中的 `.sfz` | 当前目录下的 `audio-assets/` |
-| `SOUND_FFMPEG` `SOUND_FFPROBE` | ffmpeg、ffprobe 可执行文件 | PATH |
-| `SOUND_STUDIO_CACHE` | 缓存目录（搜索索引、Kenney 包、Pixabay 用的虚拟环境） | `~/.cache/sound-studio` |
-| `FREESOUND_API_KEY` | 可选。设了之后 Freesound 走官方 API | 不设，解析公开搜索页 |
-| `GITHUB_TOKEN` | 可选。`libs` 访问 GitHub 时提高限额 | 不设 |
+| `SOUND_SURGE_PLUGIN` | The specific `.vst3` file or plugin package directory, not its parent directory | System VST3 directory |
+| `SOUND_SFIZZ_PLUGIN` | Same as above | System VST3 directory |
+| `SOUND_SURGE_DATA` | Directory containing `.fxp` factory presets, or its parent; searched recursively | System Surge XT data directory |
+| `SOUND_SAMPLE_DIR` | Directory holding sample libraries; `.sfz` files searched recursively | `audio-assets/` under the current directory |
+| `SOUND_FFMPEG` `SOUND_FFPROBE` | ffmpeg, ffprobe executables | PATH |
+| `SOUND_STUDIO_CACHE` | Cache directory (search index, Kenney packs, virtual environment used by Pixabay) | `~/.cache/sound-studio` |
+| `FREESOUND_API_KEY` | Optional. When set, Freesound goes through the official API | Unset: public search pages are parsed |
+| `GITHUB_TOKEN` | Optional. Raises the limit when `libs` accesses GitHub | Unset |
 
-两个密钥类变量只从环境读取，不会被写进任何文件、回执、日志或命令输出。不要把它们写进脚本或提交到仓库。
+The two key-type variables are read from the environment only; they are never written to any file, receipt, log, or command output. Do not write them into scripts or commit them to the repo.
 
-## 检查
+## Check
 
 ```sh
 python sound.py doctor
 python sound.py find kick --kind surge
 python sound.py find harp --kind sfz
-python sound.py probe "<find 打印的规格>" 60
+python sound.py probe "<spec printed by find>" 60
 ```
 
-从 `find` 的真实输出里选音色，`probe` 成功才算这个引擎可用。安装和下载需要网络；装好之后的合成、混音、母带都离线运行，不需要声卡，也不会弹出插件界面。
+Pick instruments from `find`'s real output; an engine counts as usable only when `probe` succeeds. Installing and downloading need the network; after that, synthesis, mixing, and mastering run offline, need no sound card, and never pop a plugin interface.
 
-## 联网的部分
+## Network Parts
 
-只有三处会访问网络，都是用户明确要求时才发生：
+Only three places reach the network, and only when the user explicitly asks:
 
-- `search`、`get` 和各源命令：访问 Pixabay、Freesound、Mixkit、Kenney。
-- `libs search`、`libs fetch`：访问 GitHub 上的采样库仓库。
-- Pixabay 首次使用：在缓存目录里建一个虚拟环境并安装 `curl_cffi`。
+- `search`, `get`, and the per-source commands: reach Pixabay, Freesound, Mixkit, Kenney.
+- `libs search`, `libs fetch`: reach the sample library repos on GitHub.
+- First Pixabay use: builds a virtual environment in the cache directory and installs `curl_cffi`.
 
-没有遥测，不上传任何文件。
+There is no telemetry and no file is uploaded.

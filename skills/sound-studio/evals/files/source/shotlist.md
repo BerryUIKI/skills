@@ -1,13 +1,13 @@
-# 音效清单：《搬家那天》短片（会投电影节，之后可能上流媒体）
+# Sound Shot List: Short Film "The Moving Day" (entering film festivals; may later go to streaming platforms)
 
-授权要求：只用 CC0，片尾不留署名位。
+Licensing requirements: CC0 only; no credit slot in the end credits.
 
-| 编号 | 画面 | 需要的声音 |
+| No. | Visual | Sound Needed |
 |---|---|---|
-| 1 | 纸箱被胶带封上 | 撕胶带 |
-| 2 | 钥匙插进门锁 | 钥匙转动、门锁 |
-| 3 | 老木门推开 | 门的吱呀声 |
-| 4 | 空房间里的脚步 | 木地板上的脚步 |
-| 5 | 窗外 | 雨打在窗户上，至少 20 秒 |
+| 1 | Cardboard box sealed with tape | Tape tear |
+| 2 | Key inserted in the door lock | Key turning, lock click |
+| 3 | Old wooden door pushed open | Door creak |
+| 4 | Footsteps in an empty room | Footsteps on wooden floor |
+| 5 | Outside the window | Rain hitting the window, at least 20 seconds |
 
-要求：每个声音给我文件和来源；找不到合适 CC0 的直接说，不要拿别的授权顶替。
+Requirements: provide the file and source for each sound; if a suitable CC0 clip cannot be found, say so directly — do not substitute another license.

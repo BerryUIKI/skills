@@ -532,11 +532,11 @@ class Deliver(Sources):
     def test_audition_page_escapes_its_data(self):
         a = self.programme("a.wav")
         out = os.path.dirname(self.path("page", "x"))
-        data = deliver.audition([a], out, labels=["</script><script>alert(1)</script>"], lang="zh", title="试听")
+        data = deliver.audition([a], out, labels=["</script><script>alert(1)</script>"], lang="zh", title="Audition")
         with open(data["page"], encoding="utf-8") as fh:
             page = fh.read()
         self.assertNotIn("</script><script>alert(1)", page)
-        self.assertIn("试听", page)
+        self.assertIn("Audition", page)
         self.assertTrue(os.path.isfile(os.path.join(out, "a.wav")))
 
 

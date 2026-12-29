@@ -68,11 +68,11 @@
   if (demo) { DATA = { title: "Audition", lang: "en", items: [], not_verified: "" }; }
   var zh = String(DATA.lang || "").toLowerCase().indexOf("zh") === 0;
   var T = zh ? {
-    matched: "已按响度对齐到同一水平（只衰减、不提升），切换时保持播放位置：听到的差别来自声音本身，而不是谁更响。",
-    plain: "原始电平，未做响度对齐。",
-    blind: "盲听", loop: "循环", reveal: "揭晓", keys: "数字键切换 · 空格 播放/暂停 · P 选定",
-    nv: "未经验证：", pick: "已选", play: "播放", pause: "暂停", tone: "音色差（对比第一项）", empty: "没有可试听的文件。",
-    item: "选项"
+    matched: "Matched to the same loudness (attenuation only, never boosted). Switching keeps the playback position, so what you hear is the sound, not which one is louder.",
+    plain: "Original levels, not loudness-matched.",
+    blind: "Blind", loop: "Loop", reveal: "Reveal", keys: "number keys switch · space play/pause · P pick",
+    nv: "Not verified:", pick: "picked", play: "Play", pause: "Pause", tone: "tone vs first", empty: "Nothing to audition.",
+    item: "Option"
   } : {
     matched: "Matched to the same loudness (attenuation only, never boosted). Switching keeps the playback position, so what you hear is the sound, not which one is louder.",
     plain: "Original levels, not loudness-matched.",

@@ -1,89 +1,89 @@
-# 找声：搜索、下载、授权
+# Finding Sounds: Search, Download, Licensing
 
-真实世界的声音（开门、倒水、人群、雨）去找现成的，比合成更像。四个免费来源，都不需要账号或 API key。
+Real-world sounds (a door opening, pouring water, a crowd, rain) look better as existing clips than synthesized. Four free sources, none needing an account or API key.
 
-## 来源
+## Sources
 
-| 来源 | 特点 | 信号 | 授权 | 下载格式 |
+| Source | Traits | Signals | License | Download Format |
 |---|---|---|---|---|
-| Pixabay | 目录很大 | ♥ 点赞、↓ 下载 | Pixabay 授权，不用署名 | MP3 |
-| Freesound | 真实录音、拟音 | ↓ 下载、★ 评分（票数）、上传者描述 | 每条不同：CC0、BY、BY-NC | MP3 预览（高质量） |
-| Mixkit | 精选的少量音效 | 只有名字 | Mixkit 授权，不用署名 | WAV |
-| Kenney | UI 和游戏音效包 | 只有文件名 | CC0 | OGG |
+| Pixabay | Large catalog | ♥ likes, ↓ downloads | Pixabay license, no attribution | MP3 |
+| Freesound | Real recordings, foley | ↓ downloads, ★ rating (votes), uploader description | Per clip: CC0, BY, BY-NC | MP3 preview (high quality) |
+| Mixkit | Curated small set of effects | Name only | Mixkit license, no attribution | WAV |
+| Kenney | UI and game sound packs | File name only | CC0 | OGG |
 
-顺序：一般音效先 Pixabay 再 Freesound；拟音和环境声先 Freesound；UI 声音先 Kenney。`search --use` 会按这个顺序问：
-
-```
-python3 $S search "<英文查询>" [--use ui|sfx|foley|ambience] [--license cc0|by|any] [-n 8] [--urls] [--json]
-```
-
-某个源失败时其余照常返回，失败的源写在标准错误里。也可以单独问一个源：
+Order: general effects first Pixabay then Freesound; foley and ambience first Freesound; UI sounds first Kenney. `search --use` asks in this order:
 
 ```
-python3 $S pixabay "<查询>" [-n 8] [--pages 3]
-python3 $S freesound "<查询>" [--license cc0|by|any] [--sort relevance|downloads|rating|short] [--pages 3]
-python3 $S mixkit <一个英文单词>
-python3 $S kenney                 # 列出所有音频包
-python3 $S kenney <包名>          # 列出包里的文件
+python3 $S search "<English query>" [--use ui|sfx|foley|ambience] [--license cc0|by|any] [-n 8] [--urls] [--json]
 ```
 
-输出是制表符分隔的一行一条：键、标题、时长、信号、授权、描述。加 `--urls` 附上预览链接，给用户自己听。
-
-## 查询怎么写
-
-- 用英文，写声源和动作：`cork pop`、`door creak wooden`、`rain window`。
-- Freesound 要求每个词都匹配，所以去掉虚词。`rain on window` 几乎搜不到，`rain window` 有几百条。脚本在结果不够时会自动去掉虚词重搜，并在标准错误里说明。
-- Mixkit 的页面是标签，不是全文搜索，用一个词：`click`、`whoosh`、`rain`。
-- 结果为空就放宽：去掉形容词，换近义词（`thud` 换 `impact`、`hit`）。
-
-## 读信号
-
-你听不见这些文件，所以依赖听过的人留下的东西。
-
-- **数量比平均分可靠。** ★4.4(380) 强过 ★4.9(6)。优先选点赞或下载最多又符合用途的，向用户提案时把数字写出来。
-- **Freesound 的描述最接近「听」。** 「内置麦克风」「用嘴模拟的」说明是低保真；写了录音机型号（Zoom、Sound Devices）和明确声源（「红酒瓶的软木塞」）说明可预期。描述里的声源和需求对不上的，再热门也不要。
-- **热门不等于合适。** 一个 ♥3k 的 thud 可能是 3 秒的电影低频轰鸣。看时长；下载后看 `get` 打印的测量。
-- **只有名字的来源信号弱。** Mixkit 和 Kenney 给两三个候选，加 `--urls` 让用户挑。
-- **UI 声音要成套。** 专门做的 UI 点击强过评分高的真实开关声；从同一个 Kenney 包里取一组，听起来才是一家的。`kenney <包名>` 会把 `click_001` 到 `click_005` 折叠成 `click_{001..005}` 显示。
-
-## 下载
+When one source fails, the rest still return; the failed source is written to stderr. You can also ask a single source:
 
 ```
-python3 $S get <目录> <键>... [--prep] [--no-measure] [--json]
+python3 $S pixabay "<query>" [-n 8] [--pages 3]
+python3 $S freesound "<query>" [--license cc0|by|any] [--sort relevance|downloads|rating|short] [--pages 3]
+python3 $S mixkit <one English word>
+python3 $S kenney                 # List all audio packs
+python3 $S kenney <pack name>      # List files in the pack
 ```
 
-键的形式：`px:<编号>`、`fs:<编号>`、`mk:<编号>`、`kn:<包名>/<文件路径>`。`px:` 和 `fs:` 的键要先搜索过（下载地址来自搜索结果）。
+Output is one tab-separated line per result: key, title, duration, signals, license, description. Add `--urls` to attach preview links for the user to listen to themselves.
 
-- 所有键放在一次 `get` 里：并行下载，而 Freesound 每个连接限速约 80 KB/s。
-- 每个文件下载后都会测量，并打印一行：采样率、声道、时长、峰值、响度、起音前的空白（onset）、峰值后的尾巴（tail）、底噪。
-- `--prep` 另存一份 `<名字>.prep.wav`：裁掉首尾静音、加很短的淡出、转成 48 kHz WAV。原文件保留。直接进混音或 `pack` 的素材用 prep 版本。
-- 一个键失败不影响其他键，失败的会标 `FAIL`，命令退出码为 1。
+## How to Write Queries
 
-拿到测量后要看的：`onset` 大于 0.02 秒的 UI 声音会有延迟感（用 prep 版本）；`tail` 比预期长得多说明它带混响或有后续内容；峰值是 0 dBFS 的文件可能已经削波。
+- Use English, write the sound source and action: `cork pop`, `door creak wooden`, `rain window`.
+- Freesound requires every word to match, so drop filler words. `rain on window` barely returns anything, `rain window` has hundreds. The script automatically drops filler words and re-searches when results are insufficient, and says so on stderr.
+- Mixkit pages are tags, not full-text search; use one word: `click`, `whoosh`, `rain`.
+- Empty results: broaden it. Remove adjectives, try a synonym (`thud` -> `impact`, `hit`).
 
-## 授权账本
+## Reading Signals
 
-每次 `get` 在目标目录里维护两个文件：
+You cannot hear these files, so you rely on what people who listened left behind.
 
-- `licenses.json`：每个文件的来源、作者、授权、页面地址、是否必须署名、能否商用、下载时间和测量结果。多次 `get` 到同一目录会合并。
-- `CREDITS.md`：由上面的文件生成，分「必须署名」和「不用署名」两段，必须署名的条目已经写成可以直接贴的署名行。
+- **Count beats average rating.** ★4.4(380) is stronger than ★4.9(6). Prefer the one with the most likes or downloads that fits the use; report the numbers when proposing to the user.
+- **Freesound's description is closest to "listening".** "Built-in microphone", "voiced by mouth" indicate lo-fi; a recorder model (Zoom, Sound Devices) and a clear source ("red wine bottle cork") indicate predictability. If the source in the description does not match the need, skip it however popular.
+- **Popular does not mean fitting.** A ♥3k thud may be a 3-second cinematic low rumble. Check duration; after download, look at the measurement `get` prints.
+- **Sources with only names are weak signals.** Mixkit and Kenney give two or three candidates; add `--urls` for the user to choose.
+- **UI sounds must come as a set.** A dedicated UI click beats a high-rated real switch; taking a group from the same Kenney pack is what makes them sound like one family. `kenney <pack name>` folds `click_001` through `click_005` into `click_{001..005}`.
 
-| 授权 | 署名 | 商用 |
+## Download
+
+```
+python3 $S get <dir> <key>... [--prep] [--no-measure] [--json]
+```
+
+Key form: `px:<id>`, `fs:<id>`, `mk:<id>`, `kn:<pack name>/<file path>`. `px:` and `fs:` keys must be searched first (download address comes from the search result).
+
+- Put all keys in one `get`: parallel downloads, while Freesound limits each connection to about 80 KB/s.
+- Each file is measured after download and prints a line: sample rate, channels, duration, peak, loudness, silence before onset, tail after peak, noise floor.
+- `--prep` saves a separate `<name>.prep.wav`: trims head/tail silence, adds a very short fade, converts to 48 kHz WAV. The original is kept. Use the prep version for material going straight into a mix or `pack`.
+- One key failing does not affect the others; failures are marked `FAIL`, and the command exits code 1.
+
+After getting measurements, check: UI sounds with `onset` over 0.02 s feel delayed (use the prep version); a `tail` much longer than expected means it carries reverb or later content; a file peaking at 0 dBFS may already be clipped.
+
+## License Ledger
+
+Each `get` maintains two files in the target directory:
+
+- `licenses.json`: for each file, source, author, license, page URL, whether attribution is required, whether commercial use is allowed, download time, and measurement. Repeated `get` into the same directory merges.
+- `CREDITS.md`: generated from the above, split into "attribution required" and "no attribution needed" sections; entries requiring attribution are already written as a ready-to-paste credit line.
+
+| License | Attribution | Commercial |
 |---|---|---|
-| CC0（Freesound 部分、Kenney 全部） | 不需要 | 可以 |
-| Pixabay 授权 | 不需要 | 可以；不能把文件原样当素材库转售 |
-| Mixkit 授权 | 不需要 | 可以；不能原样转售或重新分发 |
-| CC BY | 必须 | 可以 |
-| CC BY-NC | 必须 | 不可以 |
-| Sampling+ | 必须 | 受限，避免使用 |
+| CC0 (part of Freesound, all of Kenney) | Not needed | Allowed |
+| Pixabay license | Not needed | Allowed; cannot resell the files as-is as a stock library |
+| Mixkit license | Not needed | Allowed; cannot resell or redistribute as-is |
+| CC BY | Required | Allowed |
+| CC BY-NC | Required | Not allowed |
+| Sampling+ | Required | Restricted; avoid |
 
-商用项目搜索时就加 `--license cc0` 或 `--license by`。交付时把 `CREDITS.md` 一起给用户，并指出必须署名和不能商用的条目。授权以来源页面为准；账本记录的是下载当时页面上写的内容，不是法律意见。
+Add `--license cc0` or `--license by` when searching for a commercial project. At delivery, hand `CREDITS.md` to the user as well, and point out entries that require attribution or are not commercial. The license follows the source page; the ledger records what the page said at download time, not legal advice.
 
-## 连不上时
+## When You Cannot Connect
 
-- 先诊断这台机器的网络：代理环境变量（`HTTPS_PROXY`）、DNS、VPN。配好再重试。`doctor --net` 会逐个源测试。
-- **Pixabay** 在 Cloudflare 后面，普通请求会被拒。脚本首次使用时在缓存目录里建一个带 `curl_cffi` 的私有虚拟环境（一次性，约半分钟）。它时通时不通：被拒时命令报 `HTTP 403` 并以非零退出，这不是「没有结果」。只有一部分声音页被拒时，脚本会逐个再问一次；仍打不开的不列出，并在标准错误里说明少了几条，这时重搜一次通常就全了。退路是用宿主的网页读取工具打开 `https://pixabay.com/sound-effects/search/<查询>/` 看标题，或改用 Freesound、Mixkit。
-- **Freesound** 默认解析公开搜索页。设了环境变量 `FREESOUND_API_KEY` 会改用官方 APIv2（更稳定）。key 只从环境变量读，不会写进任何文件、日志或输出。
-- **Kenney** 整包下载一次后缓存。包页面改版导致找不到下载链接时会明确报错。
+- First diagnose this machine's network: proxy env vars (`HTTPS_PROXY`), DNS, VPN. Fix then retry. `doctor --net` tests each source one by one.
+- **Pixabay** sits behind Cloudflare; ordinary requests are refused. On first use the script builds a private virtual environment with `curl_cffi` in the cache directory (one-time, about half a minute). It is intermittent: when refused, the command reports `HTTP 403` and exits non-zero; this is not "no results". If only some sound pages are refused, the script asks each once more; ones still unavailable are not listed, and stderr states how many are missing, at which point re-searching usually fills the rest. Fallback: open `https://pixabay.com/sound-effects/search/<query>/` with the host's web reader to see titles, or switch to Freesound, Mixkit.
+- **Freesound** parses public search pages by default. When the `FREESOUND_API_KEY` env var is set, it uses the official APIv2 instead (more stable). The key is read from the environment only and is never written to any file, log, or output.
+- **Kenney** is cached after the whole pack is downloaded once. A pack page redesign causing the download link to be missing produces a clear error.
 
-缓存位置：`~/.cache/sound-studio/`（用 `SOUND_STUDIO_CACHE` 改）。里面是搜索索引、Kenney 的包和 Pixabay 用的虚拟环境，可以随时删除。
+Cache location: `~/.cache/sound-studio/` (change with `SOUND_STUDIO_CACHE`). It holds the search index, Kenney packs, and the Pixabay virtual environment; it can be deleted at any time.
