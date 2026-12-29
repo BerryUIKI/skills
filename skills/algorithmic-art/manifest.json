@@ -1,0 +1,15 @@
+{
+  "name": "algorithmic-art",
+  "version": "0.1.0",
+  "category": "Design / Generative Art",
+  "description": "Create generative and algorithmic art with p5.js: seeded randomness, flow fields, particle systems, and interactive parameter exploration.",
+  "homepage": "https://github.com/anthropics/skills/tree/main/skills/algorithmic-art",
+  "compat": [
+    "claude-code",
+    "claude-ai",
+    "cursor",
+    "codex-cli",
+    "gemini-cli",
+    "opencode"
+  ]
+}

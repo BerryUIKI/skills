@@ -12,6 +12,7 @@ Skills/
 ├── .gitignore
 └── skills/
     ├── academy-guide/
+    ├── algorithmic-art/
     ├── beautiful-article/
     ├── figure-studio/
     ├── gpt-image-2/
@@ -31,6 +32,7 @@ its root, so any agent that scans a skills directory can pick it up directly.
 | Skill | What it does | Source |
 |---|---|---|
 | `academy-guide` | Recommends matching Claude Academy courses, tutorials, and use cases when the user asks how to use Claude or a Claude product. | `anthropics/skills` |
+| `algorithmic-art` | Create generative and algorithmic art with p5.js: seeded randomness, flow fields, particle systems, and interactive parameter exploration. | `anthropics/skills` |
 | `beautiful-article` | Turn source material (URL, PDF, DOCX, Markdown, text, screenshots) into a beautifully designed, offline-friendly single-file HTML article. | `garden-skills` |
 | `figure-studio` | One structure file, three deliverables: interactive HTML, publication figures (SVG/PDF/PNG), and editable PPTX / draw.io / Excalidraw diagrams. | `garden-skills` |
 | `gpt-image-2` | Image generation and editing with GPT Image 2 / OpenAI-compatible endpoints. Three runtime modes (local API, host-native delegation, prompt-only advisor) and 80+ structured prompt templates across 18 visual categories. | `garden-skills` |
