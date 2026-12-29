@@ -30,6 +30,7 @@ Skills/
     ├── pptx/
     ├── skill-creator/
     ├── slack-gif-creator/
+    ├── solidworks/
     ├── sound-studio/
     ├── theme-factory/
     ├── web-artifacts-builder/
@@ -65,6 +66,7 @@ its root, so any agent that scans a skills directory can pick it up directly.
 | `pptx` | Create, read, and edit PowerPoint presentations (.pptx/.potx): slide decks, templates, layouts, speaker notes, and comments. | `anthropics/skills` |
 | `skill-creator` | Create new skills, modify and improve existing ones, run evals, benchmark performance, and optimize skill descriptions for better triggering. | `anthropics/skills` |
 | `slack-gif-creator` | Create animated GIFs optimized for Slack with constraints, validation tools, and animation concepts. | `anthropics/skills` |
+| `solidworks` | Troubleshoot SOLIDWORKS parts, assemblies, and drawings, or automate configuration-specific exports, custom properties, and mass reports with VBA or Windows COM. | `Major-AI-Skills` |
 | `sound-studio` | Synthesize, source, mix and deliver audio: UI sounds, transitions, stingers, loops, short music beds; loudness targets for podcast/streaming. | `garden-skills` |
 | `theme-factory` | Style artifacts with one of 10 preset themes (colors, fonts) or generate a new theme on the fly for slides, docs, reports, and HTML pages. | `anthropics/skills` |
 | `web-artifacts-builder` | Build elaborate multi-component claude.ai HTML artifacts with React, Tailwind CSS, and shadcn/ui: state, routing, and component workflows. | `anthropics/skills` |

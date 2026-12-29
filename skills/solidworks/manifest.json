@@ -1,0 +1,13 @@
+{
+  "name": "solidworks",
+  "version": "0.1.0",
+  "category": "CAD / SOLIDWORKS",
+  "description": "Troubleshoot SOLIDWORKS parts, assemblies, and drawings, or automate configuration-specific exports, custom properties, and mass reports with VBA or Windows COM.",
+  "homepage": "https://github.com/Major-AI-Skills/tree/master/skills/solidworks",
+  "compat": [
+    "claude-code",
+    "cursor",
+    "codex-cli",
+    "gemini-cli"
+  ]
+}
