@@ -1,0 +1,13 @@
+{
+  "name": "zbrush",
+  "version": "0.1.0",
+  "category": "3D / ZBrush",
+  "description": "Automate ZBrush with ZScript macros, run ZRemesher and Decimation Master safely, extract displacement/normal maps, and debug GoZ and viewport failures.",
+  "homepage": "https://github.com/Major-AI-Skills/tree/master/skills/zbrush",
+  "compat": [
+    "claude-code",
+    "cursor",
+    "codex-cli",
+    "gemini-cli"
+  ]
+}

@@ -48,7 +48,8 @@ Skills/
     ├── web-design-engineer/
     ├── web-video-presentation/
     ├── webapp-testing/
-    └── xlsx/
+    ├── xlsx/
+    └── zbrush/
 ```
 
 Every skill lives in exactly one directory under `skills/<name>/` and keeps `SKILL.md` at
@@ -96,6 +97,7 @@ its root, so any agent that scans a skills directory can pick it up directly.
 | `web-video-presentation` | Turn an article or script into a click-driven 16:9 "video-like" web presentation, with optional voice-over audio. | `garden-skills` |
 | `webapp-testing` | Interact with and test local web applications using Playwright: verify frontend behavior, capture screenshots, and inspect browser logs. | `anthropics/skills` |
 | `xlsx` | Open, read, edit, and create spreadsheets (.xlsx/.xlsm/.xltx/.csv/.tsv): formulas, formatting, charts, and cleaning messy tabular data. | `anthropics/skills` |
+| `zbrush` | Automate ZBrush with ZScript macros, run ZRemesher and Decimation Master safely, extract displacement/normal maps, and debug GoZ and viewport failures. | `Major-AI-Skills` |
 
 Third-party imports keep their upstream license inside the skill folder: `anthropics/skills`
 skills ship their Apache-2.0 `LICENSE.txt`, and `Major-AI-Skills` skills ship the MIT `LICENSE`.
