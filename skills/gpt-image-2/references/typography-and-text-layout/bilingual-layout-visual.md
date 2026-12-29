@@ -1,186 +1,186 @@
-# 双语 / 多语版式视觉模板
+# Bilingual / Multilingual Layout Visual Template
 
-本文件用于"中英 / 中日 等双语并置的版式视觉"：
+This file is used for "bilingual side-by-side layout visuals such as Chinese-English / Chinese-Japanese":
 
-- 中英对照海报
-- 中日对照科普图
-- 双语展会 / 文化节物料
-- 跨文化品牌主视觉
-- 学术 / 文化机构出版物封面
+- Chinese-English bilingual poster
+- Chinese-Japanese bilingual science illustration
+- Bilingual expo / cultural festival materials
+- Cross-cultural brand key visual
+- Academic / cultural institution publication cover
 
-特征：
+Characteristics:
 
-- 两种语言并置（不是简单翻译，是设计语言）
-- 通常一种语言为主、一种为辅 / 注解
-- 字体严格分离（中文用中文字体 / 英文用英文字体）
-- 字号层级清晰
-- 重视留白与对齐
+- Two languages side by side (not a plain translation, but a design language)
+- Usually one language primary, one secondary / annotation
+- Strictly separated fonts (Chinese font for Chinese / English font for English)
+- Clear font-size hierarchy
+- Emphasis on whitespace and alignment
 
-## 适用范围
+## Applicable Scope
 
-- 中英 / 中日海报
-- 跨文化品牌物料
-- 学术 / 文化展览主视觉
+- Chinese-English / Chinese-Japanese poster
+- Cross-cultural brand materials
+- Academic / cultural exhibition key visual
 
-## 何时使用
+## When to Use
 
-- 用户提到"中英 / 中日 / 双语 / bilingual"
-- 用户希望文化 / 学术 / 高级感的双语视觉
+- The user mentions "Chinese-English / Chinese-Japanese / bilingual / bilingual"
+- The user wants a cultural / academic / premium bilingual visual
 
-不要使用：
+Do not use:
 
-- 单语大字海报（用 `title-safe-poster.md`）
-- 纯产品海报（用 `poster-and-packaging/brand-poster.md`）
-- 杂志封面（用 `poster-and-campaigns/editorial-cover.md`）
+- Single-language headline poster (use `title-safe-poster.md`)
+- Pure product poster (use `poster-and-packaging/brand-poster.md`)
+- Magazine cover (use `poster-and-campaigns/editorial-cover.md`)
 
-## 缺失信息优先提问顺序
+## Priority Order for Missing Information
 
-1. 主语言 + 辅语言
-2. 主标语 + 副标语（两种语言分别给）
-3. 主题 / 行业
-4. 字体风格（serif / sans / 衬线 / 圆体）
-5. 主色 1-2 个
-6. 比例
+1. Primary language + secondary language
+2. Main slogan + subtitle (given in both languages separately)
+3. Theme / industry
+4. Font style (serif / sans / serif / rounded)
+5. 1-2 primary colors
+6. Aspect ratio
 
-## 主模板：中英对照文化海报
+## Main Template: Chinese-English Bilingual Cultural Poster
 
-📖 描述
+📖 Description
 
-整体一张图，中文为主、英文为辅，通过严格的版式系统建立层级。
+One overall image, Chinese primary and English secondary, hierarchy established through a strict layout system.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "中英对照文化海报",
-  "goal": "生成一张设计感强的中英双语海报，可作为文化活动 / 展览 / 品牌主视觉",
+  "type": "Chinese-English bilingual cultural poster",
+  "goal": "Generate a design-forward Chinese-English bilingual poster for cultural events / exhibitions / brand key visual",
   "languages": {
-    "primary": "{argument name=\"primary language\" default=\"中文\"}",
-    "secondary": "{argument name=\"secondary language\" default=\"英文\"}"
+    "primary": "{argument name=\"primary language\" default=\"Chinese\"}",
+    "secondary": "{argument name=\"secondary language\" default=\"English\"}"
   },
   "title_block": {
-    "main_zh": "{argument name=\"main title zh\" default=\"东方不复\"}",
+    "main_zh": "{argument name=\"main title zh\" default=\"Reimagined East\"}",
     "main_en": "{argument name=\"main title en\" default=\"THE ORIENT REIMAGINED\"}",
-    "subtitle_zh": "{argument name=\"subtitle zh\" default=\"当代东方美学展\"}",
+    "subtitle_zh": "{argument name=\"subtitle zh\" default=\"Contemporary Eastern Aesthetic Exhibition\"}",
     "subtitle_en": "{argument name=\"subtitle en\" default=\"A Contemporary Eastern Aesthetic Exhibition\"}",
-    "alignment": "{argument name=\"title alignment\" default=\"左上对齐\"}",
-    "hierarchy_rule": "中文最大 → 英文中等 → 中文副标 → 英文副标"
+    "alignment": "{argument name=\"title alignment\" default=\"top-left aligned\"}",
+    "hierarchy_rule": "Chinese main title largest → English main title medium → Chinese subtitle → English subtitle"
   },
   "meta": {
     "date": "{argument name=\"date\" default=\"2026.5.1 - 2026.5.31\"}",
-    "venue": "{argument name=\"venue\" default=\"X 美术馆 · 上海\"}",
+    "venue": "{argument name=\"venue\" default=\"X Art Museum · Shanghai\"}",
     "presenter": "{argument name=\"presenter\" default=\"X CULTURAL FOUNDATION\"}"
   },
   "main_visual": {
-    "description": "{argument name=\"main visual\" default=\"东方山水 + 现代几何切割\"}",
-    "position": "{argument name=\"main visual position\" default=\"右下大区\"}"
+    "description": "{argument name=\"main visual\" default=\"Eastern landscape + modern geometric cuts\"}",
+    "position": "{argument name=\"main visual position\" default=\"large lower-right area\"}"
   },
   "design": {
-    "primary_color": "{argument name=\"primary color\" default=\"#A52A2A 朱砂红\"}",
-    "background_color": "{argument name=\"background\" default=\"#F4EEDC 古纸米黄\"}",
-    "zh_font": "{argument name=\"zh font\" default=\"宋体 / 楷体 / 现代衬线\"}",
-    "en_font": "{argument name=\"en font\" default=\"现代 serif（Playfair / Cormorant）\"}",
-    "grid": "{argument name=\"grid\" default=\"严格 12 栏栅格 + 细辅助线（最终输出隐藏）\"}"
+    "primary_color": "{argument name=\"primary color\" default=\"#A52A2A cinnabar red\"}",
+    "background_color": "{argument name=\"background\" default=\"#F4EEDC aged-paper beige\"}",
+    "zh_font": "{argument name=\"zh font\" default=\"Songti / Kaiti / modern serif\"}",
+    "en_font": "{argument name=\"en font\" default=\"modern serif (Playfair / Cormorant)\"}",
+    "grid": "{argument name=\"grid\" default=\"strict 12-column grid + fine guide lines (hidden in final output)\"}"
   },
   "aspect_ratio": "{argument name=\"aspect ratio\" default=\"3:4\"}",
   "constraints": {
     "must_keep": [
-      "中英文字体严格分离",
-      "层级清晰：标题 > 副标 > 元信息",
-      "留白充分",
-      "色板 ≤ 3 色"
+      "Chinese and English fonts strictly separated",
+      "clear hierarchy: title > subtitle > meta info",
+      "ample whitespace",
+      "palette ≤ 3 colors"
     ],
     "avoid": [
-      "中英用同一字体（最常见错误）",
-      "翻译错误（中英要等价不要错译）",
-      "中英文字号差异过大或过小",
-      "塞太多元素"
+      "same font for Chinese and English (most common mistake)",
+      "translation errors (Chinese and English must be equivalent, not mistranslated)",
+      "Chinese and English font-size difference too large or too small",
+      "cramming too many elements"
     ]
   }
 }
 ```
 
-### 参数策略
+### Parameter Strategy
 
-- 必问：主标语中英文、副标
-- 可默认：layout、字体、配色、栅格
-- 可随机：主视觉细节
+- Must ask: main slogan in both languages, subtitle
+- Can default: layout, fonts, colors, grid
+- Can randomize: main visual details
 
-### 自动补全策略
+### Auto-fill Strategy
 
-- 用户给中文主标语时：自动生成英文翻译 + 副标 + 元信息
-- 字体默认中文衬线 + 英文 serif 配对
-- 默认 3:4
+- When the user gives a Chinese main slogan, auto-generate English translation + subtitle + meta info
+- Default Chinese serif + English serif pairing
+- Default 3:4
 
-## 变体 1：中日对照设计
+## Variant 1: Chinese-Japanese Bilingual Design
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "中日对照设计",
+  "type": "Chinese-Japanese bilingual design",
   "languages": {
-    "primary": "日文",
-    "secondary": "中文"
+    "primary": "Japanese",
+    "secondary": "Chinese"
   },
   "title_block": {
-    "main_zh": "{argument name=\"zh\" default=\"漫步京都\"}",
-    "main_en": "{argument name=\"jp\" default=\"京を歩く\"}"
+    "main_zh": "{argument name=\"zh\" default=\"Strolling Kyoto\"}",
+    "main_en": "{argument name=\"jp\" default=\"Walking through Kyoto\"}"
   },
   "design": {
-    "zh_font": "黑体 / 思源宋体",
-    "en_font": "ヒラギノ明朝 / 源ノ明朝（注：实际是日文字体）"
+    "zh_font": "Heiti / Source Han Serif",
+    "en_font": "Hiragino Mincho / Source Han Mincho (note: these are Japanese fonts)"
   },
   "constraints": {
-    "must_feel": "日式杂志感"
+    "must_feel": "Japanese magazine feel"
   }
 }
 ```
 
-## 变体 2：科普 / 学术风双语
+## Variant 2: Science / Academic Style Bilingual
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "科普 / 学术风双语海报",
+  "type": "Science / academic style bilingual poster",
   "title_block": {
-    "main_zh": "{argument name=\"main zh\" default=\"光合作用\"}",
+    "main_zh": "{argument name=\"main zh\" default=\"Photosynthesis\"}",
     "main_en": "{argument name=\"main en\" default=\"PHOTOSYNTHESIS\"}"
   },
   "main_visual": {
-    "description": "示意图 + 标注线"
+    "description": "diagram + annotation lines"
   },
   "design": {
-    "primary_color": "学术墨绿",
-    "background_color": "白色"
+    "primary_color": "academic deep green",
+    "background_color": "white"
   },
   "constraints": {
-    "must_feel": "教科书插页 + 现代设计"
+    "must_feel": "textbook illustration + modern design"
   }
 }
 ```
 
-## 变体 3：自动补全模式
+## Variant 3: Auto-fill Mode
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "双语版式自动补全",
+  "type": "Bilingual layout auto-fill",
   "mode": "auto-fill",
-  "rule": "用户给主标语（一种语言），自动生成另一种语言 + 副标 + 元信息 + 设计",
+  "rule": "user gives the main slogan in one language; auto-generate the other language + subtitle + meta info + design",
   "constraints": {
-    "must_feel": "可发美术馆"
+    "must_feel": "gallery-ready"
   }
 }
 ```
 
-## 避免事项
+## Pitfalls to Avoid
 
-- 不要让中英用同一字体
-- 不要让中英翻译错位 / 错译
-- 不要让中英字号相同（应有主次层级）
-- 不要让两种语言塞满画面（要留白）
-- 不要混用 > 2 种字体家族（中文 1 + 英文 1 是上限）
-- 不要让英文用宋体或日文字体（错配）
+- Do not use the same font for Chinese and English
+- Do not let Chinese and English translations mismatch / mistranslate
+- Do not set Chinese and English at the same size (there should be a primary/secondary hierarchy)
+- Do not cram both languages across the whole canvas (keep whitespace)
+- Do not mix more than 2 font families (1 Chinese + 1 English is the cap)
+- Do not set English in a Songti or Japanese font (mismatch)

@@ -1,205 +1,205 @@
-# 食谱 / 流程步骤图模板
+# Recipe / Process Step Diagram Template
 
-本文件用于"按步骤图示展示一个流程"的视觉：
+This file is used for visuals that show a process through illustrated steps:
 
-- 食谱 / 烹饪步骤图
-- 产品使用步骤图
-- DIY 教程步骤图
-- 手工 / 化妆步骤图
-- 工艺流程图
+- Recipe / cooking step diagrams
+- Product usage step diagrams
+- DIY tutorial step diagrams
+- Craft / makeup step diagrams
+- Process flow diagrams
 
-特征：
+Characteristics:
 
-- 步骤分明（编号 + 描述 + 插图）
-- 有明显流向（→ 或编号顺序）
-- 强调"一图能跟着做"
-- 通常含食材 / 工具列表
-- 视觉清晰、信息密度适中
+- Clear steps (number + description + illustration)
+- Obvious flow direction (→ or numbered order)
+- Emphasizes "follow along in one image"
+- Usually includes an ingredients / tools list
+- Clear visuals, moderate information density
 
-## 适用范围
+## Applicable Scope
 
-- 食谱 / 烘焙步骤图
-- 产品使用 / 安装教程图
-- 手工 / DIY 教程图
-- 化妆 / 护肤步骤图
+- Recipe / baking step diagrams
+- Product usage / installation tutorial diagrams
+- Craft / DIY tutorial diagrams
+- Makeup / skincare step diagrams
 
-## 何时使用
+## When to Use
 
-- 用户提到"步骤图 / 流程图 / 食谱图 / 教程图 / how-to"
-- 用户希望"看图就能跟着做"
+- The user mentions "step diagram / flowchart / recipe diagram / tutorial diagram / how-to"
+- The user wants "follow-along from the image"
 
-不要使用：
+Do not use:
 
-- 教学示意图（用 `slides-and-visual-docs/educational-diagram-slide.md`）
-- 高密度信息图（用 `infographics/legend-heavy-infographic.md`）
-- 角色关系图（用 `character-relationship-diagram.md`）
+- Educational diagram (use `slides-and-visual-docs/educational-diagram-slide.md`)
+- High-density infographic (use `infographics/legend-heavy-infographic.md`)
+- Character relationship diagram (use `character-relationship-diagram.md`)
 
-## 缺失信息优先提问顺序
+## Priority Order for Missing Information
 
-1. 主题（什么食谱 / 什么教程）
-2. 步骤数量（4-8 步）
-3. 是否需要食材 / 工具列表
-4. 风格：手绘水彩 / 拟物 3D / 扁平卡通 / 摄影实拍
-5. 是否双语 / 含英文
-6. 比例
+1. Topic (what recipe / what tutorial)
+2. Step count (4-8)
+3. Whether an ingredients / tools list is needed
+4. Style: hand-drawn watercolor / skeuomorphic 3D / flat cartoon / real photography
+5. Whether bilingual / English included
+6. Aspect ratio
 
-## 主模板：食谱步骤图
+## Main Template: Recipe Step Diagram
 
-📖 描述
+📖 Description
 
-整体一张图，顶部有菜名 + 食材列表，主体为 4-6 个编号步骤插图，底部有最终成品图。
+One image overall: dish name + ingredients list at top, 4-6 numbered step illustrations as the main body, final dish image at the bottom.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "食谱步骤图",
-  "goal": "生成一张可作为公众号 / 小红书 / 食谱书页的食谱步骤图",
+  "type": "Recipe step diagram",
+  "goal": "Generate a recipe step diagram usable for an official account / Xiaohongshu / recipe book page",
   "recipe": {
-    "name": "{argument name=\"recipe name\" default=\"番茄炒蛋\"}",
-    "subtitle": "{argument name=\"subtitle\" default=\"5 分钟家常版\"}",
-    "servings": "{argument name=\"servings\" default=\"2 人份\"}",
-    "time": "{argument name=\"time\" default=\"5 分钟\"}"
+    "name": "{argument name=\"recipe name\" default=\"Tomato Scrambled Eggs\"}",
+    "subtitle": "{argument name=\"subtitle\" default=\"5-Minute Home-Style Version\"}",
+    "servings": "{argument name=\"servings\" default=\"Serves 2\"}",
+    "time": "{argument name=\"time\" default=\"5 minutes\"}"
   },
   "ingredients": {
     "enabled": "{argument name=\"ingredients enabled\" default=\"true\"}",
-    "position": "{argument name=\"ingredients position\" default=\"顶部右侧\"}",
+    "position": "{argument name=\"ingredients position\" default=\"top right\"}",
     "items": [
-      "{argument name=\"ing 1\" default=\"番茄 2 个\"}",
-      "{argument name=\"ing 2\" default=\"鸡蛋 3 个\"}",
-      "{argument name=\"ing 3\" default=\"葱花 适量\"}",
-      "{argument name=\"ing 4\" default=\"盐 / 糖 / 油 适量\"}"
+      "{argument name=\"ing 1\" default=\"2 tomatoes\"}",
+      "{argument name=\"ing 2\" default=\"3 eggs\"}",
+      "{argument name=\"ing 3\" default=\"chopped scallions, to taste\"}",
+      "{argument name=\"ing 4\" default=\"salt / sugar / oil, to taste\"}"
     ],
-    "design": "每项配小图标"
+    "design": "each item paired with a small icon"
   },
   "steps": {
     "count": "{argument name=\"step count\" default=\"5\"}",
     "items": [
-      {"id": 1, "scene": "{argument name=\"step 1\" default=\"番茄切块，鸡蛋打散\"}"},
-      {"id": 2, "scene": "{argument name=\"step 2\" default=\"热油下鸡蛋，炒到半熟盛出\"}"},
-      {"id": 3, "scene": "{argument name=\"step 3\" default=\"加油下番茄，炒到出汁\"}"},
-      {"id": 4, "scene": "{argument name=\"step 4\" default=\"倒回鸡蛋，加盐少许糖\"}"},
-      {"id": 5, "scene": "{argument name=\"step 5\" default=\"翻炒均匀，撒葱花出锅\"}"}
+      {"id": 1, "scene": "{argument name=\"step 1\" default=\"Cut tomatoes into pieces, beat the eggs\"}"},
+      {"id": 2, "scene": "{argument name=\"step 2\" default=\"Heat oil, pour in eggs, stir-fry until half-cooked, remove\"}"},
+      {"id": 3, "scene": "{argument name=\"step 3\" default=\"Add oil, tomatoes, stir-fry until juice comes out\"}"},
+      {"id": 4, "scene": "{argument name=\"step 4\" default=\"Return eggs, add salt and a little sugar\"}"},
+      {"id": 5, "scene": "{argument name=\"step 5\" default=\"Stir-fry evenly, sprinkle scallions, serve\"}"}
     ],
-    "step_block_style": "编号 + 插图 + 1 句说明"
+    "step_block_style": "number + illustration + one-sentence description"
   },
   "final_dish": {
     "enabled": "{argument name=\"final dish enabled\" default=\"true\"}",
-    "position": "{argument name=\"final dish position\" default=\"底部居中大图\"}"
+    "position": "{argument name=\"final dish position\" default=\"large centered image at the bottom\"}"
   },
   "style": {
-    "art_style": "{argument name=\"art style\" default=\"手绘水彩 + 米色纸纹\"}",
-    "color_palette": "{argument name=\"color palette\" default=\"番茄红 + 蛋黄 + 米白\"}"
+    "art_style": "{argument name=\"art style\" default=\"hand-drawn watercolor + beige paper texture\"}",
+    "color_palette": "{argument name=\"color palette\" default=\"tomato red + egg yolk + off-white\"}"
   },
   "aspect_ratio": "{argument name=\"aspect ratio\" default=\"3:4\"}",
   "constraints": {
     "must_keep": [
-      "步骤编号连续清晰",
-      "每个步骤插图与说明一致",
-      "食材列表与步骤呼应",
-      "成品图视觉抢眼"
+      "continuous clear step numbering",
+      "each step illustration matches its description",
+      "ingredients list corresponds to the steps",
+      "final dish image visually striking"
     ],
     "avoid": [
-      "步骤说明超过 15 字",
-      "插图与文字脱节",
-      "色板出现非食物自然色",
-      "字体多种类"
+      "step description over 15 characters",
+      "illustration disconnected from text",
+      "non-food natural colors in the palette",
+      "multiple font families"
     ]
   }
 }
 ```
 
-### 参数策略
+### Parameter Strategy
 
-- 必问：菜名、步骤数
-- 可默认：风格、配色、食材呈现
-- 可随机：背景纹理
+- Must ask: dish name, step count
+- Can default: style, palette, ingredient presentation
+- Can randomize: background texture
 
-### 自动补全策略
+### Auto-fill Strategy
 
-- 用户只给菜名时：自动列食材 + 自动展开 4-6 步
-- 默认手绘水彩
-- 步骤说明 ≤ 15 字 / 步
+- Given only the dish name, auto-list ingredients + auto-expand 4-6 steps
+- Default hand-drawn watercolor
+- Step description ≤ 15 characters each
 
-## 变体 1：产品使用 / 安装教程图
+## Variant 1: Product Usage / Installation Tutorial Diagram
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "产品使用 / 安装教程图",
+  "type": "Product usage / installation tutorial diagram",
   "recipe": {
-    "name": "{argument name=\"product\" default=\"AURORA Pro 耳机配对\"}"
+    "name": "{argument name=\"product\" default=\"AURORA Pro Headphone Pairing\"}"
   },
   "ingredients": { "enabled": false },
   "steps": {
     "count": 4,
     "items": [
-      {"id": 1, "scene": "打开充电盒"},
-      {"id": 2, "scene": "手机蓝牙开启"},
-      {"id": 3, "scene": "选择 'AURORA Pro'"},
-      {"id": 4, "scene": "听到提示音即配对成功"}
+      {"id": 1, "scene": "Open the charging case"},
+      {"id": 2, "scene": "Enable Bluetooth on the phone"},
+      {"id": 3, "scene": "Select 'AURORA Pro'"},
+      {"id": 4, "scene": "Pairing succeeds when the prompt tone sounds"}
     ]
   },
   "final_dish": { "enabled": false },
   "style": {
-    "art_style": "扁平矢量 + 品牌色"
+    "art_style": "flat vector + brand colors"
   },
   "constraints": {
-    "must_feel": "说明书级清晰"
+    "must_feel": "manual-grade clarity"
   }
 }
 ```
 
-## 变体 2：化妆 / 护肤步骤图
+## Variant 2: Makeup / Skincare Step Diagram
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "化妆 / 护肤步骤图",
+  "type": "Makeup / skincare step diagram",
   "recipe": {
-    "name": "{argument name=\"routine\" default=\"晨间护肤 5 步\"}"
+    "name": "{argument name=\"routine\" default=\"5-Step Morning Skincare\"}"
   },
   "steps": {
     "count": 5,
     "items": [
-      {"id": 1, "scene": "洁面"},
-      {"id": 2, "scene": "化妆水"},
-      {"id": 3, "scene": "精华"},
-      {"id": 4, "scene": "面霜"},
-      {"id": 5, "scene": "防晒"}
+      {"id": 1, "scene": "Cleanser"},
+      {"id": 2, "scene": "Toner"},
+      {"id": 3, "scene": "Serum"},
+      {"id": 4, "scene": "Moisturizer"},
+      {"id": 5, "scene": "Sunscreen"}
     ]
   },
   "style": {
-    "art_style": "极简插画 + 柔粉色"
+    "art_style": "minimalist illustration + soft pink"
   },
   "constraints": {
-    "must_feel": "干净、女性向、可分享"
+    "must_feel": "clean, feminine, shareable"
   }
 }
 ```
 
-## 变体 3：自动补全模式
+## Variant 3: Auto-fill Mode
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "流程图自动补全",
+  "type": "Process flow diagram auto-fill",
   "mode": "auto-fill",
-  "rule": "用户给主题，自动决定步骤数、食材 / 工具、风格、配色",
+  "rule": "Given a topic, auto-decide step count, ingredients / tools, style, palette",
   "constraints": {
-    "must_feel": "可直接发公众号 / 小红书"
+    "must_feel": "ready to post to official account / Xiaohongshu"
   }
 }
 ```
 
-## 避免事项
+## Pitfalls to Avoid
 
-- 不要让步骤数超过 8（注意力会断）
-- 不要让单步说明超过 15 字
-- 不要让插图与说明描述不一致
-- 不要让色板与主题脱节（食物图不应出现荧光蓝）
-- 不要漏掉编号 / 漏步
-- 不要让食材列表喧宾夺主
+- Do not exceed 8 steps (attention breaks)
+- Do not let a single step description exceed 15 characters
+- Do not let illustration and description mismatch
+- Do not let the palette drift from the theme (food images should not show neon blue)
+- Do not omit numbers / miss steps
+- Do not let the ingredients list overshadow the steps

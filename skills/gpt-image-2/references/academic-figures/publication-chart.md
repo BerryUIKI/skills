@@ -1,69 +1,69 @@
-# Publication-Ready 数据图表模板
+# Publication-Ready Data Chart Template
 
-本文件用于生成"论文 / 报告里出现的标准数据图表"：
+This file generates "standard data charts appearing in papers / reports":
 
-- Bar chart / grouped bar chart（消融实验、方法对比）
-- Line chart / 训练曲线（loss / accuracy 随 epoch）
-- Scatter plot（性能-效率 trade-off）
-- Box plot / Violin plot（统计分布）
-- Heatmap（confusion matrix / attention map / 相关性矩阵）
+- Bar chart / grouped bar chart (ablation studies, method comparison)
+- Line chart / training curves (loss / accuracy over epoch)
+- Scatter plot (performance-efficiency trade-off)
+- Box plot / Violin plot (statistical distribution)
+- Heatmap (confusion matrix / attention map / correlation matrix)
 
-特征：
+Characteristics:
 
-- matplotlib / seaborn / R ggplot2 出版物风
-- 含坐标轴 + 标签 + 单位 + 图例 + 误差棒 + 显著性标记
-- 字体 ≥ 10pt（确保打印可读）
-- 配色克制（≤ 6 色），可单色印刷
-- 网格线极淡或无
+- matplotlib / seaborn / R ggplot2 publication style
+- Includes axes + labels + units + legend + error bars + significance markers
+- Font ≥ 10pt (ensures print readability)
+- Restrained palette (≤6 colors), printable in single color
+- Gridlines very faint or absent
 
-> ⚠️ 重要免责声明：**本模板生成的是"出版级图表的视觉呈现"，不是真实数据可视化**。GPT Image 2 不能保证坐标和数据的精确对应。
+> ⚠️ Important disclaimer: **this template produces the "visual presentation of a publication-grade chart", not real data visualization.** GPT Image 2 cannot guarantee an exact correspondence between coordinates and data.
 >
-> - 如果你需要"展示一张论文图表的样子" / "做封面 / hero 配图" → 用本模板
-> - 如果你需要"用真实数据生成可发表的图表" → 请用 matplotlib / seaborn / ggplot2 / Plotly
+> - If you need to "show what a paper chart looks like" / "make a cover / hero illustration" -> use this template
+> - If you need to "generate a publishable chart from real data" -> use matplotlib / seaborn / ggplot2 / Plotly instead
 
-## 适用范围
+## Applicable scope
 
-- 论文方法对比 chart 的视觉示例
-- 教学 slide 中"看一眼这个图就懂"的演示图
-- Blog / 公众号配图 — "我们的方法在这个 chart 上表现"
-- 投资人 deck 中的"数据 mock"
-- 演示用、可视化教学用的图表
+- Visual example of a paper method-comparison chart
+- Demo figure in teaching slides that "speaks at a glance"
+- Blog / official-account illustration — "how our method performs on this chart"
+- "Data mock" in investor decks
+- Charts for demonstration and visual teaching
 
-## 何时使用
+## When to use
 
-- 用户提到 "publication chart / matplotlib 风 / seaborn 风 / 论文图表 / bar chart / line chart / scatter / heatmap / confusion matrix"
-- 用户希望「白底、克制、可单色、像 NeurIPS 论文那种图表」
-- 用户**明确知道**这只是视觉呈现，不依赖坐标精度
+- The user mentions "publication chart / matplotlib style / seaborn style / paper chart / bar chart / line chart / scatter / heatmap / confusion matrix"
+- The user wants a "white background, restrained, single-color, NeurIPS-paper-style chart"
+- The user **explicitly understands** this is only a visual presentation and does not rely on coordinate precision
 
-不要使用：
+Do not use:
 
-- 用户要的是「真实数据可视化产出」 → 推荐 matplotlib / seaborn / Plotly
-- 用户要的是「KPI 仪表盘 / 数据回顾」 → 用 `infographics/kpi-dashboard-infographic.md`
-- 用户要的是「商业 PPT 数据页」 → 用 `slides-and-visual-docs/visual-report-page.md`
-- 用户要的是「手绘风信息图」 → 用 `infographics/hand-drawn-infographic.md`
+- The user wants "real data visualization output" -> recommend matplotlib / seaborn / Plotly
+- The user wants a "KPI dashboard / data review" -> use `infographics/kpi-dashboard-infographic.md`
+- The user wants a "commercial PPT data page" -> use `slides-and-visual-docs/visual-report-page.md`
+- The user wants a "hand-drawn style infographic" -> use `infographics/hand-drawn-infographic.md`
 
-## 缺失信息优先提问顺序
+## Priority order for asking about missing information
 
-1. 图表类型（bar / line / scatter / box / violin / heatmap / pie）
-2. 主题（"我们方法在 ImageNet 上的 accuracy vs baselines"）
-3. X 轴和 Y 轴名称 + 单位
-4. 数据系列数量（单一系列 / 多系列）
-5. 是否有误差棒、显著性标记 *
-6. 配色基调（学术克制 / 强调对比 / 黑白单色）
-7. 图标题 + caption（论文 figure 一般有 caption）
+1. Chart type (bar / line / scatter / box / violin / heatmap / pie)
+2. Topic ("our method's accuracy on ImageNet vs baselines")
+3. X-axis and Y-axis names + units
+4. Number of data series (single series / multiple series)
+5. Whether there are error bars, significance markers *
+6. Color tone (academic restraint / contrast emphasis / black-and-white single color)
+7. Figure title + caption (paper figures usually have a caption)
 
-## 主模板：Publication-Ready Bar Chart（默认）
+## Main template: Publication-Ready Bar Chart (default)
 
-📖 描述
+📖 Description
 
-整张图是一张标准学术 bar chart：横轴为方法 / 类别，纵轴为指标，多个方法对比，含误差棒、显著性 *、图例。整体白底，sans-serif 字体，限定配色。
+The whole image is a standard academic bar chart: the horizontal axis shows methods / categories, the vertical axis shows the metric, multiple methods compared, with error bars, significance *, and legend. White background overall, sans-serif font, limited palette.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "Publication-Ready Bar Chart（学术出版级条形图）",
-  "goal": "生成视觉呈现一张论文 / 报告中的 bar chart，要求白底、克制、专业、可单色印刷",
+  "type": "Publication-Ready Bar Chart (academic publication-grade bar chart)",
+  "goal": "Generate a visual presentation of a bar chart from a paper / report: white background, restrained, professional, printable in single color",
   "canvas": {
     "aspect_ratio": "{argument name=\"aspect_ratio\" default=\"4:3\"}",
     "background": "white #FFFFFF",
@@ -149,25 +149,25 @@
 }
 ```
 
-### 参数策略
+### Parameter strategy
 
-- **必问**：图表类型（如果不是 bar）、`title`、`x_label` / `y_label` / 单位、`categories`
-- **可默认**：`aspect_ratio`（4:3）、`background`（白）、`error_bars_enabled`（true）、`value_labels_enabled`（true）、`legend_enabled`（false 单系列时）
-- **可随机**：bar 宽度、tick 数量、网格线密度（在合理范围）
+- **Ask-first**: chart type (if not bar), `title`, `x_label` / `y_label` / units, `categories`
+- **Defaultable**: `aspect_ratio` (4:3), `background` (white), `error_bars_enabled` (true), `value_labels_enabled` (true), `legend_enabled` (false for single series)
+- **Randomizable**: bar width, tick count, gridline density (within a reasonable range)
 
-### 自动补全策略
+### Auto-fill strategy
 
-- 用户给"我有 5 个方法的 accuracy 对比" → 自动用 default 5 categories，highlight 最后一个为 Ours
-- 用户没指定 y_range → 推断（基于数值范围 ± 5%）
-- 用户没说 error → 默认开启 error_bars（论文标准做法）
-- 用户没说 significance → 默认关闭（除非是统计学论文）
-- 用户说"不是 bar" → 切换到对应变体
+- If the user gives "I have an accuracy comparison of 5 methods" -> automatically use the default 5 categories, highlighting the last one as Ours
+- If the user does not specify y_range -> infer it (±5% around the value range)
+- If the user does not mention error bars -> enable error bars by default (standard paper practice)
+- If the user does not mention significance -> disable by default (unless it is a statistics paper)
+- If the user says "not a bar" -> switch to the corresponding variant
 
-## 变体 1：Line Chart（训练曲线 / 时间序列）
+## Variant 1: Line Chart (training curves / time series)
 
 ```json
 {
-  "type": "Publication-Ready Line Chart（学术出版级折线图）",
+  "type": "Publication-Ready Line Chart (academic publication-grade line chart)",
   "modify": {
     "x_axis_typical": "epoch / step / time / iteration",
     "y_axis_typical": "loss / accuracy / metric",
@@ -180,13 +180,13 @@
 }
 ```
 
-适用：训练曲线、time series 趋势、ablation 随超参变化、scaling laws。
+Applicable to: training curves, time-series trends, ablation vs hyperparameter, scaling laws.
 
-## 变体 2：Scatter Plot（trade-off 图）
+## Variant 2: Scatter Plot (trade-off chart)
 
 ```json
 {
-  "type": "Publication-Ready Scatter Plot（学术出版级散点图）",
+  "type": "Publication-Ready Scatter Plot (academic publication-grade scatter plot)",
   "modify": {
     "typical_use": "performance vs efficiency trade-off (e.g. accuracy vs FLOPs / latency / params)",
     "x_axis_typical": "compute / params / latency (often log scale)",
@@ -199,54 +199,54 @@
 }
 ```
 
-适用：性能-效率 trade-off、参数 vs 准确率、Pareto frontier。
+Applicable to: performance-efficiency trade-off, params vs accuracy, Pareto frontier.
 
-## 变体 3：Heatmap（confusion matrix / attention map / 相关性）
+## Variant 3: Heatmap (confusion matrix / attention map / correlation)
 
 ```json
 {
-  "type": "Publication-Ready Heatmap（学术出版级热力图）",
+  "type": "Publication-Ready Heatmap (academic publication-grade heatmap)",
   "modify": {
-    "grid": "N × N（默认 5×5 至 10×10）",
-    "color_map": "sequential — viridis / Blues / Reds / 灰阶；diverging（如相关矩阵）— RdBu_r 红蓝双向",
+    "grid": "N × N (default 5×5 to 10×10)",
+    "color_map": "sequential — viridis / Blues / Reds / grayscale; diverging (e.g. correlation matrix) — RdBu_r red-blue bidirectional",
     "cell_annotation": "show numeric value inside each cell in monospace, color flips for readability on dark cells",
-    "axes_label": "row labels = ground truth, column labels = predicted（confusion matrix 场景）",
+    "axes_label": "row labels = ground truth, column labels = predicted (confusion matrix scenario)",
     "colorbar": "right side vertical colorbar with label and ticks",
-    "rule_extra": "always include colorbar; never use rainbow colormap for sequential data (jet 已被学界淘汰)"
+    "rule_extra": "always include colorbar; never use rainbow colormap for sequential data (jet has been deprecated by academia)"
   }
 }
 ```
 
-适用：confusion matrix、attention 权重可视化、相关性矩阵、ablation grid。
+Applicable to: confusion matrix, attention weight visualization, correlation matrix, ablation grid.
 
-## 变体 4：Box Plot / Violin Plot（统计分布）
+## Variant 4: Box Plot / Violin Plot (statistical distribution)
 
 ```json
 {
-  "type": "Publication-Ready Box / Violin Plot（学术出版级分布图）",
+  "type": "Publication-Ready Box / Violin Plot (academic publication-grade distribution plot)",
   "modify": {
     "typical_use": "compare distributions across methods / conditions / groups",
-    "elements": "box (Q1, median, Q3) + whiskers (1.5 IQR) + outlier dots; violin 形状叠加显示密度",
-    "median_line_emphasis": "median 线粗实线，颜色区分 group",
-    "annotation": "可叠加 swarm / strip plot 显示每个数据点",
-    "rule_extra": "如果用 violin，violin 内部仍画 box；不要纯 violin（损失中位数信息）"
+    "elements": "box (Q1, median, Q3) + whiskers (1.5 IQR) + outlier dots; violin shape overlays to show density",
+    "median_line_emphasis": "median line is a thick solid line, color distinguishes groups",
+    "annotation": "a swarm / strip plot can be overlaid to show every data point",
+    "rule_extra": "if a violin is used, still draw a box inside the violin; avoid a pure violin (median information would be lost)"
   }
 }
 ```
 
-适用：实验重复结果分布、跨数据集 / 跨用户 / 跨条件分布对比。
+Applicable to: distributions of repeated experiment results, distribution comparison across datasets / users / conditions.
 
-## 避免事项
+## Things to avoid
 
-- 用 3D 柱 / 3D 饼 → 严重不专业
-- 用彩虹 / jet colormap 表示连续值（学界已抛弃）
-- 漏掉单位 / 漏掉坐标轴标签
-- value 标签过小读不清
-- 没有 caption 或 caption 没解释 error bar
-- 把 4-5 个不相关 chart 拼一张（应该用 multi-panel figure 模板，每个 sub 图独立）
-- 假装精确（暗示这是真数据但其实是 illustrative）
-- 用花哨字体（Comic Sans / 手写体）
-- 加水印 / 装饰背景
-- 漏掉图例（多系列必须有）
-- 多 series 但配色完全相同
-- 漏掉 Ours 高亮（论文图通常要让 reviewer 一眼看出你的）
+- 3D bars / 3D pie -> severely unprofessional
+- Rainbow / jet colormap for continuous values (abandoned by academia)
+- Missing units / missing axis labels
+- Value labels too small to read
+- No caption, or a caption that does not explain the error bar
+- Cramming 4-5 unrelated charts into one image (use the multi-panel figure template instead; each subfigure independent)
+- Faking precision (implying this is real data when it is actually illustrative)
+- Flashy fonts (Comic Sans / handwriting)
+- Watermarks / decorative backgrounds
+- Missing legend (required for multi-series)
+- Multiple series with identical colors
+- Missing Ours highlight (paper figures usually let reviewers spot your method at a glance)

@@ -1,99 +1,99 @@
-# 生活方式产品场景图模板
+# Lifestyle Product Scene Template
 
-本文件用于生成“商品出现在真实生活场景中”的视觉：
+This file is used to generate visuals where "the product appears in a real-life scene":
 
-- 桌面工作场景中的笔记本电脑
-- 海边度假桌上的饮料
-- 咖啡馆桌上的拿铁
-- 早晨梳妆台前的护肤品
-- 宿舍床上的耳机
-- 户外露营场景下的装备
+- Laptop in a desk work scene
+- Drink on a seaside vacation table
+- Latte on a cafe table
+- Skincare products on a morning vanity
+- Headphones on a dorm bed
+- Gear in an outdoor camping scene
 
-强调：
+Emphasis:
 
-- 商品在场景中“被使用 / 准备使用 / 刚被使用”
-- 真实生活气息
-- 自然光或柔和光为主
-- 适度道具，但不喧宾夺主
+- The product is "being used / about to be used / just used" in the scene
+- Real-life atmosphere
+- Natural or soft light as the main source
+- Moderate props, not overpowering the subject
 
-它跟 `premium-studio-product.md` 的区别：
+How it differs from `premium-studio-product.md`:
 
-- 影棚图：纯氛围、纯产品、戏剧光、无场景
-- 生活方式图：真实场景、自然光、可有人物局部（手、背影）
+- Studio shot: pure atmosphere, pure product, dramatic lighting, no scene
+- Lifestyle shot: real scene, natural light, may include partial people (hands, back view)
 
-跟 `product-card-overlay.md` 的区别：
+How it differs from `product-card-overlay.md`:
 
-- product-card-overlay：电商详情页 hero，必须有 UI 卡 / 文案叠加
-- 本模板：纯摄影场景图，不强求 UI
+- product-card-overlay: e-commerce detail-page hero, must have UI card / text overlay
+- This template: pure photographic scene image, no UI required
 
-## 适用范围
+## Applicable Scenarios
 
-- 品牌官网首屏
-- 营销 banner 主视觉
-- Instagram / 小红书 / 朋友圈封面图
-- 内容化电商素材
-- 节日促销场景图
-- 杂志风格生活方式封面
+- Brand website first screen
+- Marketing banner main visual
+- Instagram / Xiaohongshu / Moments cover image
+- Content-driven e-commerce assets
+- Holiday promotion scene image
+- Magazine-style lifestyle cover
 
-## 何时使用
+## When to Use
 
-- 用户提到“场景图 / 生活方式 / lifestyle / 真实场景 / 杂志感”
-- 用户希望商品看起来“有人在用”
-- 用户希望视觉自然不商业化
+- The user mentions "scene image / lifestyle / real scene / magazine feel"
+- The product should look like "someone is using it"
+- The visual should feel natural, not commercialized
 
-不要使用：
+Do not use:
 
-- 用户要电商主图（用 `white-background-product.md`）
-- 用户要爆炸视图（用 `exploded-view-poster.md`）
-- 用户要包装展示（用 `packaging-showcase.md`）
-- 用户要纯氛围广告级单品（用 `premium-studio-product.md`）
+- The user wants an e-commerce main image (use `white-background-product.md`)
+- The user wants an exploded view (use `exploded-view-poster.md`)
+- The user wants a packaging showcase (use `packaging-showcase.md`)
+- The user wants a pure atmosphere ad-grade single product (use `premium-studio-product.md`)
 
-## 缺失信息优先提问顺序
+## Priority Order for Asking for Missing Information
 
-1. 商品具体是什么
-2. 场景：办公桌 / 咖啡馆 / 早晨梳妆台 / 海边 / 户外 / 厨房 / 卧室
-3. 时间：清晨、午后、黄昏、夜晚
-4. 气候 / 光照：自然光、暖光、阴天柔光、室内灯光
-5. 是否包含人物（局部 / 全身 / 背影）
-6. 是否需要轻量文案（slogan / hashtag）
+1. What the product is
+2. Scene: desk / cafe / morning vanity / seaside / outdoors / kitchen / bedroom
+3. Time: early morning, afternoon, dusk, night
+4. Weather / lighting: natural light, warm light, overcast soft light, indoor lighting
+5. Whether a person is included (partial / full body / back view)
+6. Whether light copy is needed (slogan / hashtag)
 
-## 主模板：单品 + 真实场景
+## Main Template: Single Product + Real Scene
 
-📖 描述
+📖 Description
 
-商品摆放在真实生活场景中，自然光为主，可有人物局部（手 / 背影），少量道具增加生活感。
+The product is placed in a real-life scene, natural light as the main source, may include partial people (hand / back view), a few props adding a life-like feel.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "生活方式产品场景图",
-  "goal": "生成一张商品出现在真实生活场景中的视觉，氛围真实、克制、品质感强，可作为品牌主视觉或社媒封面使用",
+  "type": "Lifestyle product scene image",
+  "goal": "Generate a visual of the product in a real-life scene, authentic, restrained, high-quality, usable as a brand main visual or social cover",
   "subject": {
-    "product_name": "{argument name=\"product name\" default=\"白色按压式精华瓶\"}",
-    "visual_description": "{argument name=\"product visual\" default=\"圆肩瓶身，磨砂白瓶，瓶身印 'DERMA CALM'\"}",
-    "position": "{argument name=\"product position\" default=\"画面中心略偏右下\"}"
+    "product_name": "{argument name=\"product name\" default=\"white pump serum bottle\"}",
+    "visual_description": "{argument name=\"product visual\" default=\"rounded-shoulder bottle, frosted white, 'DERMA CALM' printed on the body\"}",
+    "position": "{argument name=\"product position\" default=\"center, slightly lower right\"}"
   },
   "scene": {
-    "location": "{argument name=\"scene location\" default=\"清晨阳光下的木质梳妆台\"}",
-    "time_of_day": "{argument name=\"time of day\" default=\"清晨\"}",
-    "weather_or_mood": "{argument name=\"mood\" default=\"清新、柔和、刚醒来的感觉\"}",
+    "location": "{argument name=\"scene location\" default=\"wooden vanity in morning sunlight\"}",
+    "time_of_day": "{argument name=\"time of day\" default=\"early morning\"}",
+    "weather_or_mood": "{argument name=\"mood\" default=\"fresh, soft, just-woken-up feeling\"}",
     "extra_props": [
-      "{argument name=\"prop 1\" default=\"半透明杯里的清水\"}",
-      "{argument name=\"prop 2\" default=\"散落的几片白色花瓣\"}",
-      "{argument name=\"prop 3\" default=\"折叠的米白色毛巾\"}"
+      "{argument name=\"prop 1\" default=\"clear water in a translucent cup\"}",
+      "{argument name=\"prop 2\" default=\"a few scattered white petals\"}",
+      "{argument name=\"prop 3\" default=\"folded off-white towel\"}"
     ]
   },
   "lighting": {
-    "type": "{argument name=\"light type\" default=\"自然光\"}",
-    "direction": "{argument name=\"light direction\" default=\"侧光，从左侧窗户洒入\"}",
-    "intensity": "{argument name=\"light intensity\" default=\"柔和\"}",
-    "color_temp": "{argument name=\"color temperature\" default=\"略偏暖\"}"
+    "type": "{argument name=\"light type\" default=\"natural light\"}",
+    "direction": "{argument name=\"light direction\" default=\"side light, entering through the left window\"}",
+    "intensity": "{argument name=\"light intensity\" default=\"soft\"}",
+    "color_temp": "{argument name=\"color temperature\" default=\"slightly warm\"}"
   },
   "human_presence": {
     "enabled": "{argument name=\"include human\" default=\"true\"}",
-    "form": "{argument name=\"human form\" default=\"局部，比如手指轻触瓶身\"}",
-    "rule": "若包含人物，必须自然不刻意，不要有完整正脸"
+    "form": "{argument name=\"human form\" default=\"partial, e.g., fingers lightly touching the bottle\"}",
+    "rule": "If a person is included, it must feel natural and unposed; no full front face"
   },
   "text_overlay": {
     "enabled": "{argument name=\"text enabled\" default=\"false\"}",
@@ -101,133 +101,133 @@
     "headline": "{argument name=\"headline\" default=\"\"}"
   },
   "style": {
-    "rendering": "真实摄影感 + 颗粒感 + 低饱和度，不像广告硬照",
-    "depth": "浅景深，主体清晰",
-    "consistency": "色调统一，没有突兀的高饱和元素"
+    "rendering": "real-photo feel + grain + low saturation, not like a polished ad shot",
+    "depth": "shallow depth of field, subject sharp",
+    "consistency": "unified color tone, no jarring high-saturation elements"
   },
   "constraints": {
     "must_keep": [
-      "商品是视觉焦点",
-      "场景真实可信",
-      "光线方向统一",
-      "道具与商品同色系"
+      "Product is the visual focus",
+      "Scene believable and real",
+      "Unified light direction",
+      "Props in the same color family as the product"
     ],
     "avoid": [
-      "场景看起来是 3D 渲染",
-      "人物正脸抢戏",
-      "道具喧宾夺主",
-      "出现明显的电商广告卡片"
+      "Scene looking like a 3D render",
+      "Person's front face stealing the show",
+      "Props overpowering the subject",
+      "Obvious e-commerce ad cards appearing"
     ]
   }
 }
 ```
 
-### 参数策略
+### Parameter Strategy
 
-- 必问：商品、场景、是否含人物
-- 可默认：时间、灯光、道具
-- 可随机：道具具体物件（在色板和场景内合理生成）
+- Must ask: product, scene, whether a person is included
+- Can default: time, lighting, props
+- Can randomize: specific prop items (generated reasonably within the palette and scene)
 
-### 自动补全策略
+### Auto-Completion Strategy
 
-- 护肤品默认：清晨梳妆台 + 自然侧光 + 毛巾、花瓣、玻璃杯
-- 饮料默认：户外或桌面 + 自然光 + 冰块、柠檬片
-- 数码默认：办公桌 + 室内自然光 + 笔记本、咖啡杯
-- 户外装备默认：黄昏自然光 + 山野 / 海边 + 简单背景物
+- Skincare defaults: morning vanity + natural side light + towel, petals, glass cup
+- Drinks defaults: outdoors or table + natural light + ice cubes, lemon slices
+- Digital defaults: desk + indoor natural light + laptop, coffee cup
+- Outdoor gear defaults: dusk natural light + mountains / seaside + simple background objects
 
-## 变体 1：饮品户外场景
+## Variant 1: Drink Outdoor Scene
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "饮品户外生活方式场景图",
+  "type": "Drink outdoor lifestyle scene image",
   "subject": {
-    "product_name": "{argument name=\"product name\" default=\"金色气泡饮料铝罐\"}"
+    "product_name": "{argument name=\"product name\" default=\"golden sparkling beverage aluminum can\"}"
   },
   "scene": {
-    "location": "海边木桌",
-    "time_of_day": "晴朗午后",
+    "location": "seaside wooden table",
+    "time_of_day": "sunny afternoon",
     "extra_props": [
-      "高脚杯 + 柠檬装饰",
-      "近处水珠铝罐",
-      "远处虚化海滩与天空"
+      "stemmed glass + lemon garnish",
+      "aluminum can with water droplets in foreground",
+      "blurred beach and sky in distance"
     ]
   },
   "lighting": {
-    "type": "自然光",
-    "direction": "顶光 + 闪光焦外",
-    "intensity": "明亮"
+    "type": "natural light",
+    "direction": "top light + flash bokeh",
+    "intensity": "bright"
   },
   "human_presence": {
     "enabled": true,
-    "form": "远处一名女性背影望向大海"
+    "form": "back view of a woman looking out at the sea in the distance"
   },
   "text_overlay": {
     "enabled": true,
-    "headline": "{argument name=\"headline\" default=\"夏天，就要这一口\"}"
+    "headline": "{argument name=\"headline\" default=\"Summer deserves this one sip\"}"
   },
   "constraints": {
-    "must_feel": "假期、清凉、自由"
+    "must_feel": "Holiday, refreshing, free"
   }
 }
 ```
 
-## 变体 2：办公桌数码场景
+## Variant 2: Desk Digital Scene
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "桌面数码生活方式场景图",
+  "type": "Desktop digital lifestyle scene image",
   "subject": {
-    "product_name": "{argument name=\"product name\" default=\"无线耳机充电盒\"}"
+    "product_name": "{argument name=\"product name\" default=\"wireless earbuds charging case\"}"
   },
   "scene": {
-    "location": "极简北欧风桌面",
-    "time_of_day": "上午",
+    "location": "minimalist Nordic-style desk",
+    "time_of_day": "morning",
     "extra_props": [
-      "笔记本电脑半开",
-      "咖啡杯",
-      "小植物",
-      "翻开的笔记本"
+      "laptop half open",
+      "coffee cup",
+      "small plant",
+      "open notebook"
     ]
   },
   "lighting": {
-    "type": "室内自然光 + 顶部柔光",
-    "direction": "正面偏左",
-    "intensity": "明亮均匀"
+    "type": "indoor natural light + top soft light",
+    "direction": "front, slightly left",
+    "intensity": "bright and even"
   },
   "human_presence": {
     "enabled": true,
-    "form": "局部手指自然搭在桌上"
+    "form": "partial fingers resting naturally on the desk"
   },
   "constraints": {
-    "must_feel": "专业、专注、利落"
+    "must_feel": "Professional, focused, crisp"
   }
 }
 ```
 
-## 变体 3：自动补全模式
+## Variant 3: Auto-Completion Mode
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "生活方式场景图自动补全模板",
+  "type": "Lifestyle scene image auto-completion template",
   "mode": "auto-fill",
-  "rule": "用户只给商品名，自动决定最合适场景、时间、灯光与人物呈现方式，但必须维持商品视觉焦点",
+  "rule": "The user only gives the product name; the most suitable scene, time, lighting, and human presentation are decided automatically, but the product must remain the visual focus",
   "constraints": {
-    "must_feel": "杂志风、可信、不夸张"
+    "must_feel": "Magazine-style, credible, not exaggerated"
   }
 }
 ```
 
-## 避免事项
+## Pitfalls to Avoid
 
-- 不要让人物正脸成为主角
-- 不要塞超过 4-5 个道具
-- 不要让灯光出现“影棚顶光 + 室内自然光”混搭
-- 不要让画面饱和度过高，会变成广告硬照
-- 不要在生活方式图上叠加电商风的“价格 + 折扣”卡（那是 product-card-overlay 的活）
-- 不要让背景出现明显品牌冲突（比如苹果电脑放在友商发布会场景）
+- Do not let the person's front face become the protagonist
+- Do not pack in more than 4-5 props
+- Do not mix "studio top light + indoor natural light" lighting
+- Do not let the saturation run high; it turns into a polished ad shot
+- Do not overlay e-commerce-style "price + discount" cards on a lifestyle image (that is the job of product-card-overlay)
+- Do not let obvious brand conflicts appear in the background (e.g., an Apple computer in a competitor's launch scene)

@@ -1,83 +1,83 @@
-# 一日游 / 单日行程图模板（左侧 stops + 右侧画面地图）
+# Day Trip / Single-Day Itinerary Map Template (Left Stops + Right Painted Map)
 
-本文件用于生成"竖版 2:3 一日游攻略海报，左半是行程卡片（5 站编号 + 时间 + 描述），右半是奇幻写实风的山水地图（同样 5 个标号匹配）"。
+This file is used to generate "a vertical 2:3 day-trip guide poster: the left half holds itinerary cards (5 numbered stops + time + description), the right half holds a fantasy-realistic landscape map (the same 5 markers matching)".
 
-典型用途：
+Typical uses:
 
-- 景区 / 国家公园 / 古镇 一日游推荐海报
-- 旅游局 / 文旅 campaign 主视觉
-- 公众号 / 小红书 长图文封面
-- 旅游品牌 / 民宿 / OTA 一日 itinerary 物料
-- 节假日打卡路线分享图
-- 游记封面 / 行程纪念海报
+- Scenic area / national park / ancient town one-day tour recommendation posters
+- Tourism bureau / cultural-tourism campaign main visual
+- Official Account / Xiaohongshu long-form cover
+- Travel brand / B&B / OTA one-day itinerary materials
+- Holiday check-in route sharing graphics
+- Travel journal cover / itinerary souvenir poster
 
-特征（与已有 maps 模板的区别）：
+Characteristics (how this differs from existing maps templates):
 
-| 模板 | 性质 |
+| Template | Nature |
 |---|---|
-| `travel-route-map.md`（已有） | **多日行程**（D1-D7）跨城市路线图，强调顺序 + 时间 |
-| `food-map.md`（已有） | **美食地图**（多店铺密度） |
-| `illustrated-city-map.md`（已有） | **城市风貌地图**（地标插画） |
-| `store-distribution-map.md`（已有） | **门店分布图** |
-| **本模板**（新增） | **单日行程 split 海报**：左行程卡 + 右奇幻写实地图，5-7 站点严格对齐 |
+| `travel-route-map.md` (existing) | **Multi-day itinerary** (D1-D7) cross-city route map, emphasizing order + time |
+| `food-map.md` (existing) | **Food map** (multi-store density) |
+| `illustrated-city-map.md` (existing) | **Cityscape map** (landmark illustrations) |
+| `store-distribution-map.md` (existing) | **Store distribution map** |
+| **This template** (new) | **Single-day itinerary split poster**: left itinerary card + right fantasy-realistic map, 5-7 stops strictly aligned |
 
-**核心区别**：本模板是"单日行程 + 复古旅行海报美学 + 双栏严格对齐"的视觉范式，最适合景区一日游、国家公园 itinerary、城市 city walk 单日方案。
+**Core distinction**: this template is a visual paradigm of "single-day itinerary + vintage travel poster aesthetics + strict two-column alignment", best suited for scenic-area day tours, national park itineraries, and single-day city walk plans.
 
-## 适用范围
+## Applicable Scenarios
 
-- 单日 itinerary（5-7 站点）
-- 景区 / 国家公园 / 山岳 / 古镇 一日游
-- 城市 city walk 单日方案
-- 文旅局 / 旅游品牌 campaign
-- 复古插画风 / 国家公园海报美学
+- Single-day itinerary (5-7 stops)
+- Scenic area / national park / mountain / ancient town one-day tour
+- Single-day city walk plan
+- Cultural-tourism bureau / travel brand campaign
+- Vintage illustration / national park poster aesthetics
 
-## 何时使用
+## When to Use
 
-- 用户明确说"一日游 / 一天行程 / 单日 itinerary / 一日打卡"
-- 想要复古插画 + parchment + 双栏 split 设计
-- 站点数量适中（建议 5-7）
-- 需要每站时间 + 描述 + 图标
+- The user explicitly says "one-day tour / one-day plan / single-day itinerary / day check-in"
+- Wants vintage illustration + parchment + two-column split design
+- Moderate number of stops (5-7 recommended)
+- Needs time + description + icon per stop
 
-不要使用：
+Do not use:
 
-- 多日行程（D1-D7） → 用 `travel-route-map.md`
-- 美食地图（密度高、无强顺序） → 用 `food-map.md`
-- 城市地标插画（不强调路线） → 用 `illustrated-city-map.md`
-- 门店分布（商业化） → 用 `store-distribution-map.md`
+- Multi-day itinerary (D1-D7) → use `travel-route-map.md`
+- Food map (high density, no strong order) → use `food-map.md`
+- City landmark illustration (route not emphasized) → use `illustrated-city-map.md`
+- Store distribution (commercial) → use `store-distribution-map.md`
 
-## 缺失信息优先提问顺序
+## Priority Order for Asking for Missing Information
 
-1. 目的地（景区 / 城市 / 国家公园 名称）
-2. 标题文案（中文 / 日文 / 英文 …）
-3. 站点数量（推荐 5；上限 7）
-4. 每站「名称 + 时间 + 一句中文描述 + 小插画主体」
-5. 整体路线主题（自然 / 历史 / 美食 / 朝圣 / 摄影）
-6. 风格调性（复古插画 / 国家公园海报 / 水彩 / Art Nouveau / parchment）
-7. 配色基调（暖 sepia + gold / 翠绿 + 金 / 蓝白雪山）
-8. 底部 stats（总距离 / 步数 / 海拔 / 预计时间）
-9. 是否需要罗盘玫瑰 / 装饰边框 / 复古印章
+1. Destination (scenic area / city / national park name)
+2. Title copy (Chinese / Japanese / English ...)
+3. Number of stops (5 recommended; maximum 7)
+4. Per stop: "name + time + one-sentence description + small illustration subject"
+5. Overall route theme (nature / history / food / pilgrimage / photography)
+6. Style tone (vintage illustration / national park poster / watercolor / Art Nouveau / parchment)
+7. Palette tone (warm sepia + gold / emerald + gold / blue-white snow mountains)
+8. Bottom stats (total distance / steps / altitude / estimated time)
+9. Whether a compass rose / decorative border / vintage stamp is needed
 
-## 主模板：5 站点竖版 split 一日游海报（5-stop vertical split itinerary poster）
+## Main Template: 5-Stop Vertical Split Day-Trip Poster
 
-📖 描述
+📖 Description
 
-竖版 2:3 海报，左半是 parchment 行程卡（标题 + 5 个编号 station，每站带圆形编号徽章 + 小插画 + 名称 + 时间括号 + 中文描述），右半是奇幻写实风山水大画面（金色蜿蜒路径串联 5 个 marker，每 marker 与左侧编号 + 名称严格匹配）。底部右下角带罗盘玫瑰 + stats info box。整体 sepia + gold + jade 复古旅行海报美学。
+A vertical 2:3 poster. The left half is a parchment itinerary card (title + 5 numbered stations, each with a circular number badge + small illustration + name + time in parentheses + description); the right half is a large fantasy-realistic landscape scene (a golden winding path connects the 5 markers, each strictly matching the numbered name on the left). Bottom-right holds a compass rose + stats info box. Overall sepia + gold + jade vintage travel poster aesthetic.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
   "type": "vintage illustrated travel itinerary poster, vertical split layout",
-  "goal": "生成一张左行程卡 / 右奇幻写实地图、5 站编号严格对齐的一日游攻略海报，可作为景区 / 国家公园 / 城市单日游主视觉",
-  "language": "{argument name=\"language\" default=\"Traditional Chinese\"}",
+  "goal": "Generate a day-trip guide poster with left itinerary card / right fantasy-realistic map and 5 numbered stops strictly aligned, usable as a scenic-area / national park / city day-trip main visual",
+  "language": "{argument name=\"language\" default=\"English\"}",
   "destination": {
-    "name": "{argument name=\"destination name\" default=\"阿里山國家風景區\"}",
+    "name": "{argument name=\"destination name\" default=\"Alishan National Scenic Area\"}",
     "duration": "{argument name=\"duration\" default=\"1 day\"}",
     "theme": "{argument name=\"trip theme\" default=\"mountain forest railway and sunset cloud sea\"}"
   },
   "headline": {
-    "main": "{argument name=\"headline text\" default=\"阿里山國家風景區一日遊\"}",
-    "tagline": "{argument name=\"tagline\" default=\"一座高山，五個經典景點。難忘的奇幻旅程。\"}",
+    "main": "{argument name=\"headline text\" default=\"Alishan National Scenic Area Day Tour\"}",
+    "tagline": "{argument name=\"tagline\" default=\"One mountain, five classic sights. An unforgettable journey.\"}",
     "divider": "small decorative mountain divider beneath the tagline"
   },
   "style": {
@@ -98,7 +98,7 @@
         "small vignette illustration",
         "bold location name in headline font",
         "time in parentheses beside name",
-        "1-2 sentence Chinese description"
+        "1-2 sentence description"
       ],
       "border": "ornate gold Art Nouveau frame with corner flourishes"
     },
@@ -117,41 +117,41 @@
     "items": [
       {
         "number": 1,
-        "name": "{argument name=\"stop 1 name\" default=\"阿里山車站\"}",
+        "name": "{argument name=\"stop 1 name\" default=\"Alishan Station\"}",
         "time": "{argument name=\"stop 1 time\" default=\"8:00 AM\"}",
-        "description": "{argument name=\"stop 1 desc\" default=\"開啟探索神木與森林的旅程。\"}",
+        "description": "{argument name=\"stop 1 desc\" default=\"Begin the journey through sacred trees and forest.\"}",
         "left_vignette": "{argument name=\"stop 1 left vignette\" default=\"wooden mountain railway station\"}",
         "right_scene": "{argument name=\"stop 1 right scene\" default=\"a rustic alpine wooden station perched on a cliff among pine forests\"}"
       },
       {
         "number": 2,
-        "name": "{argument name=\"stop 2 name\" default=\"阿里山森林鐵路\"}",
+        "name": "{argument name=\"stop 2 name\" default=\"Alishan Forest Railway\"}",
         "time": "{argument name=\"stop 2 time\" default=\"9:30 AM\"}",
-        "description": "{argument name=\"stop 2 desc\" default=\"穿越森林，體驗百年林鐵風情。\"}",
+        "description": "{argument name=\"stop 2 desc\" default=\"Cross the forest and experience a century-old mountain railway.\"}",
         "left_vignette": "{argument name=\"stop 2 left vignette\" default=\"red-and-black steam train\"}",
         "right_scene": "{argument name=\"stop 2 right scene\" default=\"a small steam locomotive traveling on a curved mountain railway with smoke drifting upward\"}"
       },
       {
         "number": 3,
-        "name": "{argument name=\"stop 3 name\" default=\"神木區棧道\"}",
+        "name": "{argument name=\"stop 3 name\" default=\"Sacred Tree Boardwalk\"}",
         "time": "{argument name=\"stop 3 time\" default=\"11:30 AM\"}",
-        "description": "{argument name=\"stop 3 desc\" default=\"漫步千年巨木下，感受森林靈氣。\"}",
+        "description": "{argument name=\"stop 3 desc\" default=\"Walk beneath thousand-year-old giants and feel the forest's spirit.\"}",
         "left_vignette": "{argument name=\"stop 3 left vignette\" default=\"giant cedar trees and elevated wooden boardwalk\"}",
         "right_scene": "{argument name=\"stop 3 right scene\" default=\"towering ancient red cypress trees with a spiral and zigzag wooden walkway around the trunks\"}"
       },
       {
         "number": 4,
-        "name": "{argument name=\"stop 4 name\" default=\"姊妹潭\"}",
+        "name": "{argument name=\"stop 4 name\" default=\"Sister Lakes\"}",
         "time": "{argument name=\"stop 4 time\" default=\"1:30 PM\"}",
-        "description": "{argument name=\"stop 4 desc\" default=\"欣賞靜謐湖光，聆聽自然樂章。\"}",
+        "description": "{argument name=\"stop 4 desc\" default=\"Take in the tranquil lake light and listen to nature's music.\"}",
         "left_vignette": "{argument name=\"stop 4 left vignette\" default=\"tranquil forest lake and pavilion\"}",
         "right_scene": "{argument name=\"stop 4 right scene\" default=\"an emerald lake surrounded by dense forest with a small pavilion and arched bridge\"}"
       },
       {
         "number": 5,
-        "name": "{argument name=\"stop 5 name\" default=\"小笠原山展望台\"}",
+        "name": "{argument name=\"stop 5 name\" default=\"Ogasawara Mountain Observation Deck\"}",
         "time": "{argument name=\"stop 5 time\" default=\"4:00 PM\"}",
-        "description": "{argument name=\"stop 5 desc\" default=\"觀賞壯闊山景與雲海，欣賞日落。\"}",
+        "description": "{argument name=\"stop 5 desc\" default=\"Take in the sweeping mountain views and cloud sea, and watch the sunset.\"}",
         "left_vignette": "{argument name=\"stop 5 left vignette\" default=\"wooden observation deck above clouds at sunset\"}",
         "right_scene": "{argument name=\"stop 5 right scene\" default=\"a lookout deck on a peak above a sea of clouds, facing a glowing sunset\"}"
       }
@@ -162,52 +162,52 @@
     "stats_box": {
       "design": "dark green and gold information box",
       "stats": [
-        "{argument name=\"stat 1\" default=\"總距離 ~9公里 / 5.6英里\"}",
-        "{argument name=\"stat 2\" default=\"預計時間 全天 - 14,500步\"}"
+        "{argument name=\"stat 1\" default=\"Total distance ~9 km / 5.6 miles\"}",
+        "{argument name=\"stat 2\" default=\"Estimated time full day - 14,500 steps\"}"
       ]
     }
   },
   "constraints": {
     "must_keep": [
-      "5 个 stop 严格对齐：左侧编号 / 名称 / 顺序 = 右侧 marker",
-      "竖版 2:3 split 布局，左右等宽",
-      "左侧 parchment + 金色 Art Nouveau 边框 + 编号徽章",
-      "右侧蜿蜒金色路径连接所有 marker（按编号顺序）",
-      "底部右下角带罗盘 + stats box",
-      "整体复古旅行海报美学（sepia + gold）",
-      "标题语言、字体、配色保持统一",
-      "每站名称在左右两栏完全一致"
+      "5 stops strictly aligned: left number / name / order = right marker",
+      "Vertical 2:3 split layout, equal left-right widths",
+      "Left parchment + gold Art Nouveau border + number badges",
+      "Right winding golden path connecting all markers (in number order)",
+      "Bottom-right with compass + stats box",
+      "Overall vintage travel poster aesthetic (sepia + gold)",
+      "Title language, typeface, and palette consistent throughout",
+      "Each stop name identical in both columns"
     ],
     "avoid": [
-      "左右编号不对齐 / 名称漂移",
-      "右侧路径不串联所有 marker",
-      "marker 数量与左侧 stop 数量不一致",
-      "破坏 2:3 split 布局（左右不等宽 / 错位）",
-      "在 parchment 卡上使用现代极简风（破坏复古调性）",
-      "把行程图做成简单地图（必须有完整的山水写实场景）",
-      "缺少时间 / 描述文字",
-      "把多日行程塞进一张图（应使用 travel-route-map.md）"
+      "Left-right number misalignment / name drift",
+      "Right path not connecting all markers",
+      "Marker count not matching the left stop count",
+      "Breaking the 2:3 split layout (unequal widths / offset)",
+      "Using a modern minimalist style on the parchment card (breaks the vintage tone)",
+      "Reducing the itinerary graphic to a simple map (a full realistic landscape scene is required)",
+      "Missing time / description text",
+      "Packing a multi-day itinerary into one image (use travel-route-map.md)"
     ]
   }
 }
 ```
 
-### 参数策略
+### Parameter Strategy
 
-- **必问**：destination name、headline、5 个 stop（name + time + desc + left vignette + right scene）
-- **可默认**：style overall、left/right look、color palette、stats、tagline、language
-- **可随机**：tagline 文案、stats 数字（除非用户给出实际数据）
+- **Must ask**: destination name, headline, 5 stops (name + time + desc + left vignette + right scene)
+- **Can default**: overall style, left/right look, color palette, stats, tagline, language
+- **Can randomize**: tagline copy, stats figures (unless the user provides actual data)
 
-### 自动补全策略
+### Auto-Completion Strategy
 
-- 用户给"想要 XX 一日游" → 按热门景点推断 5 站点（早 → 晚时间链）
-- 用户没给时间 → 自动按 8:00 / 9:30 / 11:30 / 1:30 PM / 4:00 PM 自然推进
-- 不指定语言 → 默认与 destination 所在地的官方语言一致（台湾 → 繁中，京都 → 日文，巴黎 → 法文，纽约 → 英文）
-- 不指定 stats → 给合理估计（5km-15km / 8000-15000 步）
+- User asks for "a day tour of XX" → infer 5 stops from popular sights (early-to-late time chain)
+- User gives no times → advance naturally by 8:00 / 9:30 / 11:30 / 1:30 PM / 4:00 PM
+- Language unspecified → default to the official language of the destination (Taiwan → Traditional Chinese, Kyoto → Japanese, Paris → French, New York → English)
+- Stats unspecified → give reasonable estimates (5-15 km / 8,000-15,000 steps)
 
-## 变体 1：7 站点 city walk 版（步行 + 美食 / 文化）
+## Variant 1: 7-Stop City Walk Version (Walking + Food / Culture)
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
@@ -216,19 +216,19 @@
   "transport": "walking only",
   "stop_design": ["each stop adds estimated walking minutes between previous and current"],
   "right_scene_override": "vintage illustrated city map with streets, buildings, parks, and golden walking path threading through 7 markers",
-  "use_case": "京都 city walk / 巴黎左岸 / 东京下町 一日散步路线"
+  "use_case": "Kyoto city walk / Paris Left Bank / Tokyo shitamachi one-day walking route"
 }
 ```
 
-### 何时选这个变体
+### When to Choose This Variant
 
-- 城市内步行路线
-- 站点偏多（6-7）
-- 强调街道 / 巷弄 / 美食 / 咖啡 文化
+- Urban walking route
+- More stops (6-7)
+- Emphasis on streets / alleys / food / coffee culture
 
-## 变体 2：横版 16:9 双栏（适合官网 banner / PPT 主图）
+## Variant 2: Horizontal 16:9 Two-Column (Suitable for Website Banner / PPT Main Image)
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
@@ -238,18 +238,18 @@
     "split": "left 40% itinerary card, right 60% map scene",
     "stops_arrangement": "left card lists 5 stops in 1 vertical column"
   },
-  "use_case": "景区官网首图 / PPT 推介 / 视频开场图"
+  "use_case": "Scenic area website hero / PPT pitch / video opening image"
 }
 ```
 
-### 何时选这个变体
+### When to Choose This Variant
 
-- 横版承载（官网 banner / 演讲首页）
-- 不需要竖版社交分享
+- Landscape carrier (website banner / presentation home)
+- No vertical social sharing needed
 
-## 变体 3：水彩日式风（樱花 / 温泉 / 神社）
+## Variant 3: Japanese Watercolor Style (Sakura / Onsen / Shrine)
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
@@ -260,25 +260,25 @@
     "left_panel_look": "washi paper card with cherry blossom decorations and elegant kanji typography",
     "right_panel_look": "hazy mountain shrine and onsen valley painted in watercolor with cherry blossom drifting"
   },
-  "use_case": "京都樱花一日游 / 箱根温泉一日游 / 镰仓寺庙巡礼"
+  "use_case": "Kyoto sakura day tour / Hakone onsen day tour / Kamakura temple pilgrimage"
 }
 ```
 
-### 何时选这个变体
+### When to Choose This Variant
 
-- 日本主题 / 樱花 / 温泉 / 神社
-- 想要更柔美的水彩日式美学
-- 不要复古西方 Art Nouveau 调性
+- Japanese theme / sakura / onsen / shrine
+- Want a softer, more graceful watercolor Japanese aesthetic
+- Do not want a vintage Western Art Nouveau tone
 
-## 避免事项
+## Pitfalls to Avoid
 
-- ❌ 左右编号不对齐 / 名称漂移
-- ❌ 右侧路径不串联所有 marker（必须按顺序串成一条金色路径）
-- ❌ 破坏 2:3 split 布局（左右必须等宽）
-- ❌ 把多日行程塞进一张图（**用 `travel-route-map.md`**）
-- ❌ 把美食地图塞进来（**用 `food-map.md`**）
-- ❌ 缺少时间 / 描述 / stats
-- ❌ 在 parchment 卡上用现代极简风
-- ❌ 把右侧画成简单线条地图（必须是完整的山水写实场景画）
-- ❌ 让模型自由生成 stop（必须显式列出每站 name + time + desc + 左 vignette + 右 scene）
-- ❌ 站点数量超过 7（视觉密度过高）
+- ❌ Left-right number misalignment / name drift
+- ❌ Right path not connecting all markers (must form one golden path in order)
+- ❌ Breaking the 2:3 split layout (left and right must be equal width)
+- ❌ Packing a multi-day itinerary into one image (**use `travel-route-map.md`**)
+- ❌ Fitting a food map in here (**use `food-map.md`**)
+- ❌ Missing time / description / stats
+- ❌ Using a modern minimalist style on the parchment card
+- ❌ Drawing the right side as a simple line map (must be a full realistic landscape scene painting)
+- ❌ Letting the model generate stops freely (each stop's name + time + desc + left vignette + right scene must be listed explicitly)
+- ❌ More than 7 stops (visual density too high)

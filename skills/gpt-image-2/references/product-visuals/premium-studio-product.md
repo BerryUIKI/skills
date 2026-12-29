@@ -1,212 +1,212 @@
-# 高级影棚产品图模板
+# Premium Studio Product Image Template
 
-本文件用于生成“顶级影棚级商业产品图”：
+This file is used to generate "top-tier studio-grade commercial product images":
 
-- 杂志广告级质感
-- 戏剧化灯光
-- 颜色基调统一
-- 道具克制
-- 商品作为唯一叙事主角
+- Magazine-ad quality
+- Dramatic lighting
+- Unified color tone
+- Restrained props
+- The product as the sole narrative protagonist
 
-适合：
+Suitable for:
 
-- 香水 / 高端化妆品
-- 高端腕表 / 珠宝
-- 烈酒 / 葡萄酒
-- 奢侈品配件
-- 高端 3C / 影音设备
-- 米其林餐饮主图
+- Perfume / high-end cosmetics
+- Premium watches / jewelry
+- Spirits / wine
+- Luxury accessories
+- High-end 3C / audiovisual equipment
+- Michelin restaurant main image
 
-它跟 `white-background-product.md` 的区别：
+How it differs from `white-background-product.md`:
 
-- 白底图：电商平台主图，强调干净、还原
-- 影棚图：广告级视觉，强调氛围、戏剧性、品牌格调
+- White-background image: e-commerce platform main image, emphasizing cleanliness and faithful rendering
+- Studio image: ad-grade visual, emphasizing atmosphere, drama, brand tone
 
-跟 `lifestyle-product-scene.md` 的区别：
+How it differs from `lifestyle-product-scene.md`:
 
-- 影棚图：纯商品 + 纯氛围，没有人物、没有生活场景
-- 生活方式图：商品出现在真实使用场景里
+- Studio image: pure product + pure atmosphere, no people, no life scene
+- Lifestyle image: product in a real usage scene
 
-## 适用范围
+## Applicable Scenarios
 
-- 高端品牌官网首屏图
-- 杂志整版广告
-- 平面投放主视觉
-- 单品发布主图
+- High-end brand website first screen
+- Magazine full-page ad
+- Print campaign main visual
+- Single-product launch main image
 
-## 何时使用
+## When to Use
 
-- 用户提到“影棚 / 商业广告 / 杂志 / 高级感 / 大片感 / cinematic / studio”
-- 用户希望商品看起来“贵”
-- 用户希望摆脱白底，但又不要日常场景
+- The user mentions "studio / commercial ad / magazine / premium feel / feature-shoot feel / cinematic / studio"
+- The product should look "expensive"
+- The user wants to get off the white background but still avoid everyday scenes
 
-不要使用：
+Do not use:
 
-- 用户要电商平台主图（用 `white-background-product.md`）
-- 用户希望商品出现在生活里（用 `lifestyle-product-scene.md`）
-- 用户要展示包装结构 / 礼盒（用 `packaging-showcase.md`）
+- The user wants an e-commerce platform main image (use `white-background-product.md`)
+- The product should appear in life (use `lifestyle-product-scene.md`)
+- The user wants to show packaging structure / gift box (use `packaging-showcase.md`)
 
-## 缺失信息优先提问顺序
+## Priority Order for Asking for Missing Information
 
-1. 商品具体是什么 + 类目
-2. 品牌定位（高端 / 极简 / 复古 / 暗黑 / 自然有机 / 未来感）
-3. 颜色基调 + 主色 + 辅助色
-4. 灯光氛围（柔和 / 戏剧 / 冷峻 / 暖光 / 顶光透射）
-5. 是否需要少量道具（同色调）
-6. 是否需要主标语 / 品牌 logo
+1. What the product is + category
+2. Brand positioning (high-end / minimal / vintage / dark / natural organic / futuristic)
+3. Color tone + main color + secondary color
+4. Lighting atmosphere (soft / dramatic / cold / warm light / top-light transmission)
+5. Whether a few props are needed (same color tone)
+6. Whether a main slogan / brand logo is needed
 
-## 主模板：单品高级影棚视觉
+## Main Template: Single Product Premium Studio Visual
 
-📖 描述
+📖 Description
 
-商品居于画面中心或黄金分割位，深色或同色基调背景，戏剧化主光，最少道具，可叠加品牌名 + 一句标语。
+The product sits at the center or golden ratio position, against a dark or same-tone background, dramatic main light, minimal props; brand name + one slogan may be overlaid.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "高级影棚商业产品图",
-  "goal": "生成一张可直接当作广告级单页主图的影棚视觉，商品作为唯一叙事中心，氛围统一，色调克制",
+  "type": "Premium studio commercial product image",
+  "goal": "Generate a studio visual ready as an ad-grade single-page main image, with the product as the sole narrative center, unified atmosphere, restrained tone",
   "subject": {
-    "product_name": "{argument name=\"product name\" default=\"高端香水玻璃瓶\"}",
-    "visual_description": "{argument name=\"product visual\" default=\"琥珀色厚重玻璃瓶，金色金属盖，瓶身印有简约黑色品牌名\"}",
-    "position": "{argument name=\"product position\" default=\"画面中心略偏右\"}",
-    "scale": "{argument name=\"product scale\" default=\"占画面 45%\"}"
+    "product_name": "{argument name=\"product name\" default=\"premium perfume glass bottle\"}",
+    "visual_description": "{argument name=\"product visual\" default=\"amber heavy glass bottle, gold metal cap, simple black brand name printed on the body\"}",
+    "position": "{argument name=\"product position\" default=\"center, slightly right\"}",
+    "scale": "{argument name=\"product scale\" default=\"occupies 45% of the frame\"}"
   },
   "background": {
-    "type": "{argument name=\"background type\" default=\"深棕色丝绒布料 + 同色调环境\"}",
-    "texture": "{argument name=\"background texture\" default=\"丝绒细微纹理\"}",
-    "color_tone": "{argument name=\"color tone\" default=\"暖棕 + 金色\"}"
+    "type": "{argument name=\"background type\" default=\"dark brown velvet fabric + same-tone environment\"}",
+    "texture": "{argument name=\"background texture\" default=\"fine velvet texture\"}",
+    "color_tone": "{argument name=\"color tone\" default=\"warm brown + gold\"}"
   },
   "lighting": {
-    "key_light": "{argument name=\"key light\" default=\"顶部 45° 戏剧主光，造型清晰\"}",
-    "fill_light": "{argument name=\"fill light\" default=\"右侧弱柔光\"}",
-    "rim_light": "{argument name=\"rim light\" default=\"背后金色边缘光，勾勒瓶身轮廓\"}",
-    "mood": "{argument name=\"lighting mood\" default=\"温暖、奢华、近黄昏感\"}"
+    "key_light": "{argument name=\"key light\" default=\"dramatic 45° top main light, crisp modeling\"}",
+    "fill_light": "{argument name=\"fill light\" default=\"weak soft fill from the right\"}",
+    "rim_light": "{argument name=\"rim light\" default=\"gold rim light from behind, outlining the bottle silhouette\"}",
+    "mood": "{argument name=\"lighting mood\" default=\"warm, luxurious, near-dusk feeling\"}"
   },
   "props": {
     "enabled": "{argument name=\"props enabled\" default=\"true\"}",
     "items": [
-      "{argument name=\"prop 1\" default=\"几片散落的干玫瑰花瓣\"}",
-      "{argument name=\"prop 2\" default=\"局部金色金属反射条\"}"
+      "{argument name=\"prop 1\" default=\"a few scattered dried rose petals\"}",
+      "{argument name=\"prop 2\" default=\"localized gold metal reflection strip\"}"
     ],
-    "rule": "道具数量 ≤ 2，颜色必须与主色一致"
+    "rule": "No more than 2 props; colors must match the main color"
   },
   "text_overlay": {
     "enabled": "{argument name=\"text overlay enabled\" default=\"true\"}",
     "brand": "{argument name=\"brand name\" default=\"NUIT D'OR\"}",
-    "headline": "{argument name=\"headline\" default=\"夜，是另一种光\"}",
-    "position": "{argument name=\"text position\" default=\"画面左侧上半，留白足够\"}"
+    "headline": "{argument name=\"headline\" default=\"Night, another kind of light\"}",
+    "position": "{argument name=\"text position\" default=\"upper left of the frame, generous whitespace\"}"
   },
   "style": {
-    "rendering": "顶级商业摄影 + 高动态范围 + 微颗粒，看起来像杂志整版广告",
-    "depth": "浅景深，背景轻微虚化",
-    "consistency": "色板严格统一，不出现额外鲜艳色"
+    "rendering": "top commercial photography + high dynamic range + fine grain, looking like a magazine full-page ad",
+    "depth": "shallow depth of field, background slightly blurred",
+    "consistency": "Strictly unified palette, no extra vivid colors"
   },
   "constraints": {
     "must_keep": [
-      "商品作为绝对主角",
-      "光线方向统一",
-      "色调统一不杂乱",
-      "文案不要遮挡商品本身"
+      "Product as the absolute protagonist",
+      "Unified light direction",
+      "Unified tone, uncluttered",
+      "Copy does not cover the product itself"
     ],
     "avoid": [
-      "道具喧宾夺主",
-      "出现 lifestyle 元素（手、餐具、模特）",
-      "字体过多种类",
-      "背景颜色与商品过于接近以至看不见轮廓"
+      "Props overpowering the subject",
+      "Lifestyle elements appearing (hands, tableware, models)",
+      "Too many typeface families",
+      "Background color too close to the product to read the silhouette"
     ]
   }
 }
 ```
 
-### 参数策略
+### Parameter Strategy
 
-- 必问：商品、品牌定位、主色调
-- 可默认：道具、文案位置、灯光方向
-- 可随机：道具具体物件（在主色范围内合理生成）
+- Must ask: product, brand positioning, main color tone
+- Can default: props, copy position, light direction
+- Can randomize: specific prop items (generated reasonably within the main color range)
 
-### 自动补全策略
+### Auto-Completion Strategy
 
-- 香水 / 烈酒 默认深色调 + 顶光主光
-- 化妆品 默认柔和奶油色调 + 正面柔光
-- 珠宝 默认暗背景 + 边缘强光勾勒
-- 数码 默认深空背景 + 蓝色冷光
-- 文案默认一句 ≤ 8 字，不要长 slogan
+- Perfume / spirits default: dark tone + top main light
+- Cosmetics default: soft cream tone + front soft light
+- Jewelry default: dark background + strong edge light outlining
+- Digital default: deep-space background + blue cool light
+- Copy defaults to one line ≤ 8 characters, no long slogan
 
-## 变体 1：暗调奢侈品（珠宝 / 腕表）
+## Variant 1: Dark-Tone Luxury (Jewelry / Watch)
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "暗调奢侈品影棚视觉",
+  "type": "Dark-tone luxury studio visual",
   "subject": {
-    "product_name": "{argument name=\"product name\" default=\"金色机械腕表\"}",
-    "visual_description": "{argument name=\"product visual\" default=\"圆形金壳、棕色鳄鱼皮表带、清晰表盘\"}"
+    "product_name": "{argument name=\"product name\" default=\"gold mechanical watch\"}",
+    "visual_description": "{argument name=\"product visual\" default=\"round gold case, brown crocodile leather strap, clear dial\"}"
   },
   "background": {
-    "type": "深黑色平面 + 极弱反射",
-    "color_tone": "近黑 + 局部金色"
+    "type": "deep black plane + very weak reflection",
+    "color_tone": "near-black + localized gold"
   },
   "lighting": {
-    "key_light": "顶部射灯",
-    "rim_light": "金属边缘光，强调表壳轮廓"
+    "key_light": "top spot light",
+    "rim_light": "metal edge light emphasizing the case outline"
   },
   "constraints": {
-    "must_feel": "稀有、矜持、仪式感"
+    "must_feel": "Rare, reserved, ceremonial"
   }
 }
 ```
 
-## 变体 2：清冷数码 / 影音
+## Variant 2: Cool Digital / Audiovisual
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "清冷调数码产品影棚视觉",
+  "type": "Cool-tone digital product studio visual",
   "subject": {
-    "product_name": "{argument name=\"product name\" default=\"无线智能音箱\"}",
-    "visual_description": "{argument name=\"product visual\" default=\"圆柱形深空灰金属外壳，顶部触控环带蓝色光\"}"
+    "product_name": "{argument name=\"product name\" default=\"wireless smart speaker\"}",
+    "visual_description": "{argument name=\"product visual\" default=\"cylindrical deep-space gray metal shell, touch ring with blue light on top\"}"
   },
   "background": {
-    "type": "深空灰渐变",
-    "color_tone": "灰 + 冷蓝"
+    "type": "deep-space gray gradient",
+    "color_tone": "gray + cool blue"
   },
   "lighting": {
-    "key_light": "正面柔光",
-    "rim_light": "蓝色背光，营造科技感"
+    "key_light": "front soft light",
+    "rim_light": "blue back light for a tech feel"
   },
   "props": {
     "enabled": false
   },
   "constraints": {
-    "must_feel": "高级、克制、未来感"
+    "must_feel": "Premium, restrained, futuristic"
   }
 }
 ```
 
-## 变体 3：自动补全模式
+## Variant 3: Auto-Completion Mode
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "高级影棚视觉自动补全模板",
+  "type": "Premium studio visual auto-completion template",
   "mode": "auto-fill",
-  "rule": "根据品类自动选择背景调性、灯光方向、文案长度，但保持商品唯一叙事中心",
+  "rule": "Background tone, light direction, and copy length chosen automatically by category, but the product remains the sole narrative center",
   "constraints": {
-    "must_feel": "杂志广告级"
+    "must_feel": "Magazine-ad grade"
   }
 }
 ```
 
-## 避免事项
+## Pitfalls to Avoid
 
-- 不要塞入超过 2 个道具
-- 不要出现人物或人物身体局部（手 / 嘴唇 / 指甲）
-- 不要混合冷暖色调（除非品牌定位明确允许）
-- 不要让商品反光过强以致看不清品牌字
-- 不要把白底图风格搬过来（“无氛围”就不算高级）
-- 不要让文字大于品牌应有的克制感（slogan 要少而短）
+- Do not pack in more than 2 props
+- Do not include people or body parts (hands / lips / nails)
+- Do not mix warm and cool tones (unless brand positioning explicitly allows)
+- Do not let the product reflect so strongly that the brand lettering is unreadable
+- Do not import the white-background style (without atmosphere it is not premium)
+- Do not let text exceed the brand's restrained tone (the slogan should be few and short)

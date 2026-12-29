@@ -1,101 +1,101 @@
-# 背景替换工作流模板
+# Background Replacement Workflow Template
 
-本文件用于“将一张图的背景替换为新背景”的编辑任务，对应脚本 `scripts/edit.js`。
+This file covers editing tasks that "replace the background of an image with a new background", corresponding to the script `scripts/edit.js`.
 
-适合场景：
+Suited scenarios:
 
-- 商品图换背景（白底 → 生活场景 / 影棚 / 户外）
-- 人像换背景（杂乱 → 干净棚景）
-- 老照片背景翻新
-- 跨品类素材统一背景风格
+- Product image background swap (white background -> lifestyle scene / studio / outdoor)
+- Portrait background swap (cluttered -> clean studio backdrop)
+- Old photo background refresh
+- Unifying background style across cross-category assets
 
-## 适用范围
+## Applicable scope
 
-- 单主体图换背景
-- 主体不变 / 仅背景变
-- 主体边缘清晰 / 可识别
+- Single-subject image background swap
+- Subject unchanged / only the background changes
+- Subject edges clear / identifiable
 
-## 何时使用
+## When to use
 
-- 用户提供原图（REFERENCE_0）+ 一句“换成 XX 背景”
-- 用户希望主体不动只换背景
-- 用户希望多张图统一背景
+- The user provides the original image (REFERENCE_0) + one line like "switch to an XX background"
+- The user wants the subject kept in place and only the background changed
+- The user wants a unified background across multiple images
 
-不要使用：
+Do not use:
 
-- 主体本身需要修改（用 `local-object-replacement.md`）
-- 仅去除某物（用 `object-removal.md`）
-- 产品本身需要精修（用 `product-retouching.md`）
+- The subject itself needs modification (use `local-object-replacement.md`)
+- Only removing something (use `object-removal.md`)
+- The product itself needs retouching (use `product-retouching.md`)
 
-## 缺失信息优先提问顺序
+## Priority order for asking about missing information
 
-1. 原图描述 / 主体是什么
-2. 新背景：场景 / 色调 / 灯光
-3. 是否保留原图灯光方向
-4. 是否需要重新阴影 / 反光
-5. 输出比例（保持原图 / 调整）
+1. Original image description / what the subject is
+2. New background: scene / tone / lighting
+3. Whether to keep the original lighting direction
+4. Whether shadows / reflections need to be regenerated
+5. Output aspect ratio (keep original / adjust)
 
-## 主模板：商品图换背景
+## Main template: product image background swap
 
-📖 描述
+📖 Description
 
-输入一张主体图，输出主体保留、背景换成指定场景的图。
+Input one subject image; output an image where the subject is retained and the background is swapped to the specified scene.
 
-📝 提示词
-
-```text
-以 REFERENCE_0 为基础，保留 {argument name="subject" default="画面中央的白色按压瓶"} 的形态、比例、标签和材质，仅将背景替换为 {argument name="new background" default="清晨阳光下的木质梳妆台，柔光从左侧窗户洒入，远景轻微虚化，背景元素包含一杯水、几片白色花瓣、折叠的米色毛巾"}。
-重新生成与新背景一致的阴影与反光，让主体看起来真实地存在于新场景中。
-不要修改主体本身的颜色、文字、形状或材质。
-渲染风格：{argument name="render style" default="高分辨率商业摄影，颗粒感真实，浅景深，主体清晰，背景自然虚化"}。
-输出比例：{argument name="aspect ratio" default="保持原图比例"}。
-```
-
-### 参数策略
-
-- 必问：原图主体、新背景描述
-- 可默认：渲染风格、比例
-- 可随机：背景细节小道具
-
-### 自动补全策略
-
-- 行业自动选背景：化妆品 → 梳妆台；食品 → 餐桌；电子 → 极简办公桌
-- 默认保持原图比例
-- 默认重新生成阴影
-
-## 变体 1：人像换棚景
-
-📝 提示词
+📝 Prompt
 
 ```text
-以 REFERENCE_0 为基础，保留 {argument name="subject" default="画面中的人物"} 的姿势、表情、穿着与五官，仅将背景替换为 {argument name="studio backdrop" default="中性灰背景纸"}。
-重新生成与新背景一致的柔光阴影；不要改变人物形象、肤色、服装颜色。
-渲染风格：{argument name="render style" default="棚拍人像摄影，柔光，自然肤质"}。
+Based on REFERENCE_0, preserve the form, proportions, label, and material of {argument name="subject" default="the white pump bottle in the center of the frame"}, and replace only the background with {argument name="new background" default="a wooden dressing table in morning sunlight, soft light coming in through the left window, the background slightly blurred, background elements include a glass of water, a few white petals, and a folded beige towel"}.
+Regenerate shadows and reflections consistent with the new background so the subject looks truly present in the new scene.
+Do not modify the subject's own colors, text, shape, or material.
+Render style: {argument name="render style" default="high-resolution commercial photography, realistic grain, shallow depth of field, sharp subject, naturally blurred background"}.
+Output aspect ratio: {argument name="aspect ratio" default="keep the original image proportions"}.
 ```
 
-## 变体 2：商品图换户外场景
+### Parameter strategy
 
-📝 提示词
+- Ask-first: original subject, new background description
+- Defaultable: render style, ratio
+- Randomizable: small background prop details
+
+### Auto-fill strategy
+
+- Industry-based automatic background choice: cosmetics -> dressing table; food -> dining table; electronics -> minimalist desk
+- Default keep the original aspect ratio
+- Default regenerate shadows
+
+## Variant 1: portrait studio backdrop swap
+
+📝 Prompt
 
 ```text
-以 REFERENCE_0 为基础，保留 {argument name="subject" default="画面中央的产品"}，将背景替换为 {argument name="outdoor scene" default="海边木栈道，黄昏暖光，远处海浪虚化"}。
-保留产品所有标签与材质细节；为产品重新生成与户外光线方向一致的阴影。
-不要让产品颜色因光线偏移过强（保持品牌色）。
+Based on REFERENCE_0, preserve the pose, expression, clothing, and facial features of {argument name="subject" default="the person in the frame"}, and replace only the background with {argument name="studio backdrop" default="neutral gray backdrop paper"}.
+Regenerate soft-light shadows consistent with the new background; do not change the person's appearance, skin tone, or clothing color.
+Render style: {argument name="render style" default="studio portrait photography, soft light, natural skin texture"}.
 ```
 
-## 变体 3：自动补全模式
+## Variant 2: product image outdoor scene swap
 
-📝 提示词
+📝 Prompt
 
 ```text
-以 REFERENCE_0 为基础，保留主体；自动选择最适合该主体的“干净影棚 / 自然场景 / 极简室内”三种背景之一并替换。
-保持原图比例；为主体重新生成自然阴影。
+Based on REFERENCE_0, preserve {argument name="subject" default="the product in the center of the frame"}, and replace the background with {argument name="outdoor scene" default="a seaside wooden boardwalk, warm dusk light, blurred distant waves"}.
+Keep all product labels and material details; regenerate shadows for the product consistent with the outdoor light direction.
+Do not let the product color shift too strongly under the light (keep the brand color).
 ```
 
-## 避免事项
+## Variant 3: auto-fill mode
 
-- 不要修改主体本身（除非用户允许）
-- 不要让光线方向与主体原本受光不一致
-- 不要让背景元素太多分散注意力
-- 不要让主体边缘出现明显抠图痕迹
-- 不要修改主体上的文字 / 标签
+📝 Prompt
+
+```text
+Based on REFERENCE_0, keep the subject; automatically choose the most fitting of three backgrounds - clean studio / natural scene / minimalist indoor - and replace the background with it.
+Keep the original aspect ratio; regenerate natural shadows for the subject.
+```
+
+## Things to avoid
+
+- Modifying the subject itself (unless the user allows)
+- Lighting direction inconsistent with the subject's original illumination
+- Too many background elements distracting attention
+- Visible cutout artifacts along the subject edges
+- Modifying text / labels on the subject

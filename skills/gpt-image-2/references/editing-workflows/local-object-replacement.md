@@ -1,106 +1,106 @@
-# 局部对象替换工作流模板
+# Local Object Replacement Workflow Template
 
-本文件用于“将原图中某一对象替换为另一对象”的编辑任务：
+This file covers editing tasks that "replace one object in the original image with another":
 
-- 把图中咖啡杯换成保温杯
-- 把图中人物 T 恤换成卫衣
-- 把车 logo 换为另一品牌
-- 把宠物从猫换成狗
-- 把背景里某物换为另一物
+- Replace the coffee cup in the image with a thermos
+- Replace the person's T-shirt with a hoodie
+- Replace the car logo with another brand
+- Swap the pet from a cat to a dog
+- Replace something in the background with another object
 
-特征：
+Characteristics:
 
-- 主体大部分保留
-- 仅局部精确替换
-- 周围光线 / 阴影需要适配
-- 必要时配合 mask（蒙版）
+- Most of the subject is retained
+- Only a precise local replacement
+- Surrounding lighting / shadows need to adapt
+- Coordinate with a mask when necessary
 
-## 适用范围
+## Applicable scope
 
-- 单一对象替换
-- 多对象替换
-- 配合蒙版的精确替换
+- Single-object replacement
+- Multi-object replacement
+- Precise replacement with a mask
 
-## 何时使用
+## When to use
 
-- 用户提供原图（REFERENCE_0）+ 想换某物
-- 用户希望除被替换对象外其他都不动
+- The user provides the original image (REFERENCE_0) + something to swap
+- The user wants everything else untouched except the replaced object
 
-不要使用：
+Do not use:
 
-- 整张换背景（用 `background-replacement.md`）
-- 仅删除某物（用 `object-removal.md`）
-- 产品 / 人像精修（用 `product-retouching.md` / `portrait-local-edit.md`）
+- Swapping the whole background (use `background-replacement.md`)
+- Only deleting something (use `object-removal.md`)
+- Product / portrait retouching (use `product-retouching.md` / `portrait-local-edit.md`)
 
-## 缺失信息优先提问顺序
+## Priority order for asking about missing information
 
-1. 原图中要替换的对象
-2. 要替换为什么
-3. 是否提供蒙版
-4. 替换后是否需要重新阴影 / 反光
-5. 是否保留替换对象的尺寸 / 位置
+1. The object to replace in the original image
+2. What to replace it with
+3. Whether a mask is provided
+4. Whether shadows / reflections need regenerating after replacement
+5. Whether to preserve the replaced object's size / position
 
-## 主模板：单对象替换
+## Main template: single-object replacement
 
-📖 描述
+📖 Description
 
-精确替换一个对象，其余画面尽量保留。
+Precisely replace one object; keep the rest of the frame as much as possible.
 
-📝 提示词
-
-```text
-以 REFERENCE_0 为基础，将 {argument name="original object" default="桌上的白色陶瓷咖啡杯"} 替换为 {argument name="replacement object" default="同尺寸的不锈钢保温杯，哑光银色，瓶身有简洁品牌字 'AURORA'"}。
-保留原图中其他所有元素的位置、光线、阴影与构图；只对被替换对象本身做修改。
-为新对象重新生成与原图光线方向一致的阴影、反光与材质。
-不要改变其它人物、桌面、背景。
-```
-
-### 参数策略
-
-- 必问：原对象、替换对象
-- 可默认：是否需要重新阴影
-- 可随机：替换对象的次要细节
-
-### 自动补全策略
-
-- 默认保留原对象尺寸与位置
-- 默认重新生成阴影
-- 用户没指定材质时，按合理类比选
-
-## 变体 1：配合蒙版的精确替换
-
-📝 提示词
+📝 Prompt
 
 ```text
-以 REFERENCE_0 为基础，使用 REFERENCE_1（蒙版）所标记的区域，精确替换 {argument name="object to replace" default="人物的白色 T 恤"} 为 {argument name="new object" default="深蓝色长袖卫衣，胸前印有 'AURORA' 字样"}。
-仅对蒙版区域做修改，其余区域必须像素级保留；
-为新衣服生成与原图灯光一致的褶皱与阴影；
-保持人物身材与姿势完全不变。
+Based on REFERENCE_0, replace {argument name="original object" default="the white ceramic coffee cup on the table"} with {argument name="replacement object" default="a same-sized stainless steel thermos, matte silver, with the simple brand word 'AURORA' on the body"}.
+Preserve the position, lighting, shadows, and composition of every other element in the original image; modify only the replaced object itself.
+Regenerate shadows, reflections, and material for the new object consistent with the original lighting direction.
+Do not change the other people, table, or background.
 ```
 
-## 变体 2：批量对象替换
+### Parameter strategy
 
-📝 提示词
+- Ask-first: original object, replacement object
+- Defaultable: whether shadows need regenerating
+- Randomizable: secondary details of the replacement object
+
+### Auto-fill strategy
+
+- Default preserve the original object's size and position
+- Default regenerate shadows
+- When the material is unspecified by the user, choose by reasonable analogy
+
+## Variant 1: precise replacement with a mask
+
+📝 Prompt
 
 ```text
-以 REFERENCE_0 为基础，将画面中所有 {argument name="original objects" default="木质椅子"} 替换为 {argument name="replacement objects" default="米色塑胶椅"}。
-保持每把椅子的位置、角度与摆放不变；
-为新椅子生成与原图光线方向一致的阴影；
-不要修改桌子、墙面、灯具、人物。
+Based on REFERENCE_0, using the region marked in REFERENCE_1 (mask), precisely replace {argument name="object to replace" default="the person's white T-shirt"} with {argument name="new object" default="a dark blue long-sleeve hoodie printed with 'AURORA' on the chest"}.
+Modify only the masked region; every other region must be preserved pixel-perfectly;
+generate folds and shadows for the new clothing consistent with the original lighting;
+keep the person's body shape and pose completely unchanged.
 ```
 
-## 变体 3：自动补全模式
+## Variant 2: batch object replacement
 
-📝 提示词
+📝 Prompt
 
 ```text
-以 REFERENCE_0 为基础，将原图中 {argument name="object" default="主要前景物体"} 替换为视觉风格更现代的同功能版本，自动决定材质与配色，但保持位置与尺寸一致。
+Based on REFERENCE_0, replace all {argument name="original objects" default="wooden chairs"} in the frame with {argument name="replacement objects" default="beige plastic chairs"}.
+Keep each chair's position, angle, and placement unchanged;
+generate shadows for the new chairs consistent with the original lighting direction;
+do not modify the tables, walls, lamps, or people.
 ```
 
-## 避免事项
+## Variant 3: auto-fill mode
 
-- 不要替换后改变原对象的位置 / 比例（除非用户允许）
-- 不要让替换对象的灯光方向与原图不一致
-- 不要顺便修改其它无关元素
-- 不要让替换对象的材质显得"贴上去"
-- 没有蒙版时，不要假装精确（说明边缘可能略微变化）
+📝 Prompt
+
+```text
+Based on REFERENCE_0, replace {argument name="object" default="the main foreground object"} with a same-function version in a more modern visual style; decide the material and palette automatically, but keep the position and size consistent.
+```
+
+## Things to avoid
+
+- Changing the original object's position / proportions after replacement (unless the user allows)
+- Replacement object lighting direction inconsistent with the original image
+- Casually modifying other unrelated elements
+- Replacement object material looking "pasted on"
+- Without a mask, pretending the replacement is precise (note that edges may shift slightly)

@@ -1,167 +1,167 @@
-# 品牌主海报模板
+# Brand Main Poster Template
 
-本文件用于生成“一张能代表品牌某一阶段表达的主海报”：
+This file is used to generate "a main poster that represents a brand's expression at a given stage":
 
-- 新品发布主海报
-- 季度 campaign 主图
-- 品牌升级主图
-- 节日活动主海报
-- 公司一周年主图
+- New product launch main poster
+- Quarterly campaign main image
+- Brand upgrade main image
+- Holiday event main poster
+- Company anniversary main image
 
-特征：
+Characteristics:
 
-- 一句强 slogan
-- 视觉中心明确
-- 品牌色严格统一
-- 适合横屏 / 竖屏 / 方屏多版本
+- One strong slogan
+- Clear visual center
+- Strictly unified brand colors
+- Adaptable to landscape / portrait / square versions
 
-## 适用范围
+## Applicable Scenarios
 
-- 单张品牌主海报
-- 大型 campaign 主视觉
-- 节日 / 周年 / 重要节点主图
+- Single brand main poster
+- Large campaign main visual
+- Holiday / anniversary / milestone main image
 
-## 何时使用
+## When to Use
 
-- 用户提到“品牌海报 / 主视觉 / KV / 活动主图 / slogan 海报”
-- 用户希望一张图能代表品牌
+- The user mentions "brand poster / main visual / KV / event main image / slogan poster"
+- One image should represent the brand
 
-不要使用：
+Do not use:
 
-- 系列主视觉（用 `campaign-kv.md`）
-- Web banner（用 `banner-hero.md`）
-- 杂志封面（用 `editorial-cover.md`）
+- KV series (use `campaign-kv.md`)
+- Web banner (use `banner-hero.md`)
+- Magazine cover (use `editorial-cover.md`)
 
-## 缺失信息优先提问顺序
+## Priority Order for Asking for Missing Information
 
-1. 品牌名 + 行业
-2. 主题 / slogan
-3. 视觉调性：未来感 / 复古 / 极简 / 国潮 / 街头
-4. 是否有人物 / 产品 / 场景
-5. 比例：竖屏 / 横屏 / 方形
-6. 色板
+1. Brand name + industry
+2. Theme / slogan
+3. Visual tone: futuristic / vintage / minimalist / guochao / streetwear
+4. Whether there is a person / product / scene
+5. Ratio: portrait / landscape / square
+6. Palette
 
-## 主模板：单张品牌主海报
+## Main Template: Single Brand Main Poster
 
-📖 描述
+📖 Description
 
-整体一张海报，主视觉居中或大占比，slogan 清晰，品牌 logo 在角落，适合作为单图传播主图。
+One poster overall; main visual centered or occupying a large share, slogan clear, brand logo in a corner, suitable as a single-image communications main visual.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "品牌主海报",
-  "goal": "生成一张能直接作为发布会主图、活动主视觉、社交首图的品牌主海报",
+  "type": "Brand main poster",
+  "goal": "Generate a brand main poster ready for launch event main image, event main visual, or social cover",
   "brand": {
     "name": "{argument name=\"brand name\" default=\"AURORA\"}",
-    "industry": "{argument name=\"industry\" default=\"消费电子\"}"
+    "industry": "{argument name=\"industry\" default=\"consumer electronics\"}"
   },
   "visual_tone": {
-    "aesthetic": "{argument name=\"aesthetic\" default=\"极简未来感\"}",
-    "color_palette": "{argument name=\"color palette\" default=\"深蓝 + 银白 + 紫罗兰高光\"}",
-    "lighting": "{argument name=\"lighting\" default=\"边缘冷光 + 中央柔光\"}"
+    "aesthetic": "{argument name=\"aesthetic\" default=\"minimal futuristic\"}",
+    "color_palette": "{argument name=\"color palette\" default=\"deep blue + silver white + violet highlights\"}",
+    "lighting": "{argument name=\"lighting\" default=\"cool rim light + soft central light\"}"
   },
   "centerpiece": {
-    "type": "{argument name=\"centerpiece type\" default=\"产品\"}",
-    "description": "{argument name=\"centerpiece description\" default=\"全新一代旗舰耳机，悬浮在画面中央，1/3 处有微微辉光\"}",
-    "scale": "{argument name=\"scale\" default=\"占画面 50%\"}"
+    "type": "{argument name=\"centerpiece type\" default=\"product\"}",
+    "description": "{argument name=\"centerpiece description\" default=\"new-generation flagship headphones floating in the center of the frame, with a subtle glow at one third\"}",
+    "scale": "{argument name=\"scale\" default=\"occupies 50% of the frame\"}"
   },
   "slogan": {
-    "main": "{argument name=\"main slogan\" default=\"听见，未被听见的一切\"}",
-    "sub": "{argument name=\"sub slogan\" default=\"AURORA Pro · 全新一代主动降噪\"}"
+    "main": "{argument name=\"main slogan\" default=\"Hear what has never been heard\"}",
+    "sub": "{argument name=\"sub slogan\" default=\"AURORA Pro · new-generation active noise cancellation\"}"
   },
   "logo_placement": {
-    "position": "{argument name=\"logo position\" default=\"右下角\"}",
-    "size": "适中，不抢主视觉"
+    "position": "{argument name=\"logo position\" default=\"bottom-right\"}",
+    "size": "Moderate, not overpowering the main visual"
   },
-  "aspect_ratio": "{argument name=\"aspect ratio\" default=\"3:4 竖版\"}",
+  "aspect_ratio": "{argument name=\"aspect ratio\" default=\"3:4 portrait\"}",
   "constraints": {
     "must_keep": [
-      "主视觉作为视觉锚点",
-      "slogan 不超过 12 字",
-      "品牌 logo 必须出现且可读",
-      "色板严格一致"
+      "Main visual as the visual anchor",
+      "Slogan no more than 12 characters",
+      "Brand logo must appear and be legible",
+      "Strictly consistent palette"
     ],
     "avoid": [
-      "信息密度过高",
-      "出现额外品牌元素",
-      "字体多于 2 种",
-      "背景颜色与主视觉融为一体"
+      "Information density too high",
+      "Extra brand elements appearing",
+      "More than 2 typefaces",
+      "Background color blending into the main visual"
     ]
   }
 }
 ```
 
-### 参数策略
+### Parameter Strategy
 
-- 必问：品牌、slogan、主视觉类型、比例
-- 可默认：色板、灯光、logo 位置
-- 可随机：背景纹理细节
+- Must ask: brand, slogan, main visual type, ratio
+- Can default: palette, lighting, logo position
+- Can randomize: background texture details
 
-### 自动补全策略
+### Auto-Completion Strategy
 
-- 用户给品牌 + 行业，自动选调性（消费电子 = 未来感，国潮 = 暖色，零售 = 暖灰）
-- slogan 默认 8-12 字
-- logo 默认右下角
+- User gives brand + industry; tone chosen automatically (consumer electronics = futuristic, guochao = warm colors, retail = warm gray)
+- Slogan defaults to 8-12 characters
+- Logo defaults to bottom-right
 
-## 变体 1：人物 + 产品双主体
+## Variant 1: Person + Product Dual Subject
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "人物 + 产品双主体海报",
+  "type": "Person + product dual-subject poster",
   "centerpiece": {
     "type": "human + product",
-    "human": "{argument name=\"human\" default=\"东亚年轻女性，自然微笑\"}",
-    "product": "{argument name=\"product\" default=\"白色精华瓶\"}",
-    "composition": "人物在右、产品在左 1/3 处"
+    "human": "{argument name=\"human\" default=\"young East Asian woman, natural smile\"}",
+    "product": "{argument name=\"product\" default=\"white serum bottle\"}",
+    "composition": "person on the right, product at the left one third"
   },
   "constraints": {
-    "must_feel": "信任、品质、品牌人设清晰"
+    "must_feel": "Trust, quality, clear brand persona"
   }
 }
 ```
 
-## 变体 2：纯文字主海报
+## Variant 2: Typography-Only Main Poster
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "纯文字品牌主海报",
+  "type": "Typography-only brand main poster",
   "slogan": {
-    "main": "{argument name=\"slogan\" default=\"我们要赢，但更要把伙伴一起带上\"}"
+    "main": "{argument name=\"slogan\" default=\"We want to win, but we want to bring our partners along\"}"
   },
   "visual_tone": {
-    "aesthetic": "极简、留白大、字体即视觉"
+    "aesthetic": "minimalist, generous whitespace, type as the visual"
   },
   "constraints": {
-    "must_feel": "态度、价值观、信仰感"
+    "must_feel": "Attitude, values, conviction"
   }
 }
 ```
 
-## 变体 3：自动补全模式
+## Variant 3: Auto-Completion Mode
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "品牌主海报自动补全模板",
+  "type": "Brand main poster auto-completion template",
   "mode": "auto-fill",
-  "rule": "用户给品牌与节点，自动选调性、色板、slogan、主视觉",
+  "rule": "The user gives brand and milestone; tone, palette, slogan, and main visual are chosen automatically",
   "constraints": {
-    "must_feel": "可上线传播"
+    "must_feel": "Ready to go live"
   }
 }
 ```
 
-## 避免事项
+## Pitfalls to Avoid
 
-- 不要让 slogan 超过 12 字
-- 不要让 logo 抢主视觉
-- 不要在一张海报里放多个产品
-- 不要使用 3 种以上字体
-- 不要让背景出现可识别第三方品牌
+- Do not let the slogan exceed 12 characters
+- Do not let the logo overpower the main visual
+- Do not put multiple products on one poster
+- Do not use more than 3 typefaces
+- Do not let recognizable third-party brands appear in the background

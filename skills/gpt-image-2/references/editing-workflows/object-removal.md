@@ -1,103 +1,103 @@
-# 杂物去除工作流模板
+# Clutter Removal Workflow Template
 
-本文件用于“去除图中某物，保留其余画面”的编辑任务：
+This file covers editing tasks that "remove something from the image while keeping the rest of the frame":
 
-- 去除路人 / 围观者
-- 去除水印 / logo（仅限非版权场景）
-- 去除多余道具
-- 去除杂线 / 电线
-- 去除画面中的瑕疵
+- Remove passersby / onlookers
+- Remove watermarks / logos (non-copyright scenarios only)
+- Remove redundant props
+- Remove stray lines / cables
+- Remove blemishes from the frame
 
-特征：
+Characteristics:
 
-- 不需要替换为新对象
-- 移除区域需自然填充
-- 必要时配合蒙版
-- 不能影响主体
+- No replacement with a new object is needed
+- The removed region must be filled in naturally
+- Coordinate with a mask when necessary
+- Must not affect the subject
 
-## 适用范围
+## Applicable scope
 
-- 单杂物去除
-- 多杂物去除
-- 大面积去除（电线 / 线缆）
-- 局部瑕疵去除
+- Single clutter removal
+- Multi clutter removal
+- Large-area removal (cables / wires)
+- Local blemish removal
 
-## 何时使用
+## When to use
 
-- 用户提供原图（REFERENCE_0）+ 想去掉某物
-- 用户希望画面更干净
+- The user provides the original image (REFERENCE_0) + something to remove
+- The user wants a cleaner frame
 
-不要使用：
+Do not use:
 
-- 替换为新对象（用 `local-object-replacement.md`）
-- 整张换背景（用 `background-replacement.md`）
+- Replacing with a new object (use `local-object-replacement.md`)
+- Swapping the whole background (use `background-replacement.md`)
 
-## 缺失信息优先提问顺序
+## Priority order for asking about missing information
 
-1. 要去除的对象
-2. 是否提供蒙版
-3. 去除后该区域应填充为什么（背景延续 / 干净底色）
-4. 是否影响阴影 / 反光
+1. Object to remove
+2. Whether a mask is provided
+3. What the removed region should be filled with after removal (background continuation / clean solid base)
+4. Whether shadows / reflections are affected
 
-## 主模板：单杂物去除
+## Main template: single clutter removal
 
-📖 描述
+📖 Description
 
-精确去除一个对象，原区域用周围环境自然填充。
+Precisely remove one object; fill the original region naturally with the surrounding environment.
 
-📝 提示词
-
-```text
-以 REFERENCE_0 为基础，去除画面中的 {argument name="object to remove" default="背景里的路人"}。
-被去除区域使用周围环境（{argument name="fill description" default="街道地面、墙面与远景建筑"}）做自然延续，使其看起来从未存在；
-保留主体、光线方向、阴影与画面构图；
-不要修改其它人物、物体或文字。
-```
-
-### 参数策略
-
-- 必问：要去除的对象、填充类型
-- 可默认：保留主体
-- 可随机：补全细节
-
-### 自动补全策略
-
-- 默认根据周围环境推断填充
-- 默认保留所有阴影方向
-
-## 变体 1：配合蒙版去除
-
-📝 提示词
+📝 Prompt
 
 ```text
-以 REFERENCE_0 为基础，使用 REFERENCE_1（蒙版）所标记的区域作为待去除区域，将该区域内容自然替换为周围环境的延续；
-仅对蒙版区域做修改，蒙版外像素级保留；
-不要让填充区域出现可识别的接缝或纹理跳变。
+Based on REFERENCE_0, remove {argument name="object to remove" default="the passerby in the background"} from the frame.
+The removed region should continue naturally with the surrounding environment ({argument name="fill description" default="the street ground, wall, and distant buildings"}) so it looks as if it never existed;
+preserve the subject, lighting direction, shadows, and composition;
+do not modify other people, objects, or text.
 ```
 
-## 变体 2：批量去除（如电线 / 围观者）
+### Parameter strategy
 
-📝 提示词
+- Ask-first: object to remove, fill type
+- Defaultable: keep the subject
+- Randomizable: inpainting details
+
+### Auto-fill strategy
+
+- Default infer the fill from the surrounding environment
+- Default preserve all shadow directions
+
+## Variant 1: masked removal
+
+📝 Prompt
 
 ```text
-以 REFERENCE_0 为基础，去除画面中所有 {argument name="objects to remove" default="天空中的电线 / 街道上的路人"}。
-被去除区域用对应背景（天空 / 地面 / 建筑）自然延续；
-保留主体、灯光、阴影、构图。
+Based on REFERENCE_0, use the region marked in REFERENCE_1 (mask) as the removal region; replace that region's content naturally with a continuation of the surrounding environment;
+modify only the masked region; preserve everything outside the mask pixel-perfectly;
+do not leave recognizable seams or texture jumps in the filled region.
 ```
 
-## 变体 3：自动补全模式
+## Variant 2: batch removal (e.g. cables / onlookers)
 
-📝 提示词
+📝 Prompt
 
 ```text
-以 REFERENCE_0 为基础，自动识别画面中干扰主体阅读的杂物并去除（如：路人、电线、瓶罐、水渍）；
-保留主体与构图；自然填充背景。
+Based on REFERENCE_0, remove all {argument name="objects to remove" default="power lines in the sky / passersby on the street"} from the frame.
+The removed regions should continue naturally with the corresponding background (sky / ground / buildings);
+preserve the subject, lighting, shadows, and composition.
 ```
 
-## 避免事项
+## Variant 3: auto-fill mode
 
-- 不要把主体一并去掉
-- 不要修改光线方向（去除后阴影也要保留）
-- 不要让填充区域出现“糊感 / 重复纹理”
-- 没有蒙版时，告诉用户仅能尽力（结果可能有轻微差异）
-- 不要去除带版权 logo / 水印（除非用户为合法所有人）
+📝 Prompt
+
+```text
+Based on REFERENCE_0, automatically identify and remove clutter that distracts from the subject (e.g. passersby, cables, bottles and jars, water stains);
+preserve the subject and composition; fill the background naturally.
+```
+
+## Things to avoid
+
+- Removing the subject along with it
+- Changing the lighting direction (shadows must be preserved after removal)
+- Leaving the filled region with a "smear / repeated texture" feel
+- Without a mask, tell the user only best-effort results are possible (the result may differ slightly)
+- Do not remove copyright-protected logos / watermarks (unless the user is the lawful owner)

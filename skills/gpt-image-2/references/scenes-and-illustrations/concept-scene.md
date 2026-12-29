@@ -1,169 +1,169 @@
-# 概念 / 大场景插画模板
+# Concept / Grand-Scene Illustration Template
 
-本文件用于生成“电影感大场景 / 概念美术 / 史诗插画”：
+This file is used to generate cinematic grand scenes / concept art / epic illustrations:
 
-- 游戏概念图
-- 电影 key art
-- 小说 / IP 主视觉
-- 预告海报场景
-- 世界观介绍场景
+- Game concept art
+- Film key art
+- Novel / IP key visual
+- Teaser poster scene
+- Worldbuilding intro scene
 
-特征：
+Characteristics:
 
-- 大场景 / 大透视
-- 强烈氛围
-- 视觉信息量大
-- 戏剧性灯光
-- 适合作为大画幅展示
+- Grand scene / strong perspective
+- Strong atmosphere
+- High visual information density
+- Dramatic lighting
+- Suitable for large-format display
 
-## 适用范围
+## Applicable Scope
 
-- 游戏 / 动画 / 电影概念图
-- 小说 / IP 主视觉
-- 预告海报
-- 世界观主图
+- Game / animation / film concept art
+- Novel / IP key visual
+- Teaser poster
+- Worldbuilding key art
 
-## 何时使用
+## When to Use
 
-- 用户提到“概念图 / key art / 大场景 / 电影感 / 史诗”
-- 用户希望一张图就能讲清楚一个世界
+- The user mentions "concept art / key art / grand scene / cinematic / epic"
+- The user wants a single image that conveys an entire world
 
-不要使用：
+Do not use:
 
-- 治愈日常（用 `healing-scene.md`）
-- 童书风（用 `picture-book-scene.md`）
-- 极简氛围（用 `minimalist-mood-scene.md`）
+- Cozy everyday scenes (use `healing-scene.md`)
+- Children's book style (use `picture-book-scene.md`)
+- Minimalist mood (use `minimalist-mood-scene.md`)
 
-## 缺失信息优先提问顺序
+## Priority Order for Missing Information
 
-1. 世界观主题（赛博朋克 / 东方奇幻 / 末世 / 太空 / 武侠）
-2. 主体（人物 + 远景 / 巨型生物 / 城市）
-3. 时间 / 天气 / 氛围
-4. 配色 + 灯光基调
-5. 比例（横版 21:9 / 16:9 / 竖版 9:16）
-6. 是否有 title text 区
+1. World theme (cyberpunk / Eastern fantasy / post-apocalyptic / space / wuxia)
+2. Subject (character + distant view / giant creature / city)
+3. Time / weather / atmosphere
+4. Color palette + lighting tone
+5. Aspect ratio (landscape 21:9 / 16:9 / portrait 9:16)
+6. Whether there is a title text area
 
-## 主模板：电影感概念大场景
+## Main Template: Cinematic Concept Grand Scene
 
-📖 描述
+📖 Description
 
-整体宽幅画面，前景人物 + 中景叙事 + 远景大透视，戏剧性灯光，预留 title 区。
+Wide overall composition: foreground character + midground narrative + distant background with strong perspective, dramatic lighting, with a title area reserved.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "电影感概念大场景",
-  "goal": "生成一张可作为游戏 key art / 电影 key art / IP 世界观主视觉的概念大场景",
+  "type": "Cinematic concept grand scene",
+  "goal": "Generate a concept grand scene usable as game key art / film key art / IP worldbuilding key visual",
   "world": {
-    "theme": "{argument name=\"world theme\" default=\"赛博朋克东方都市\"}",
-    "tone": "{argument name=\"world tone\" default=\"霓虹 + 雨夜 + 高密度建筑\"}"
+    "theme": "{argument name=\"world theme\" default=\"cyberpunk Eastern metropolis\"}",
+    "tone": "{argument name=\"world tone\" default=\"neon + rainy night + dense buildings\"}"
   },
   "composition": {
-    "foreground": "{argument name=\"foreground\" default=\"撑伞的女主角背影\"}",
-    "midground": "{argument name=\"midground\" default=\"湿漉漉的街道 + 霓虹招牌 + 反光\"}",
-    "background": "{argument name=\"background\" default=\"高耸摩天楼 + 全息广告\"}",
-    "perspective": "{argument name=\"perspective\" default=\"低机位仰视\"}"
+    "foreground": "{argument name=\"foreground\" default=\"back view of the heroine holding an umbrella\"}",
+    "midground": "{argument name=\"midground\" default=\"wet street + neon signs + reflections\"}",
+    "background": "{argument name=\"background\" default=\"towering skyscrapers + holographic ads\"}",
+    "perspective": "{argument name=\"perspective\" default=\"low-angle upward view\"}"
   },
   "lighting": {
-    "key_light": "{argument name=\"key light\" default=\"霓虹粉 + 霓虹蓝交错\"}",
-    "fill_light": "{argument name=\"fill light\" default=\"湿地反光\"}",
-    "atmosphere": "{argument name=\"atmosphere\" default=\"湿润空气 + 烟雨 + 微光颗粒\"}"
+    "key_light": "{argument name=\"key light\" default=\"interweaving neon pink and neon blue\"}",
+    "fill_light": "{argument name=\"fill light\" default=\"wet-ground reflections\"}",
+    "atmosphere": "{argument name=\"atmosphere\" default=\"humid air + misty rain + faint light particles\"}"
   },
-  "color_palette": "{argument name=\"color palette\" default=\"霓虹粉 + 电光蓝 + 深黑\"}",
-  "title_safe_area": "{argument name=\"title area\" default=\"画面顶部 1/4 留出 title 位\"}",
+  "color_palette": "{argument name=\"color palette\" default=\"neon pink + electric blue + deep black\"}",
+  "title_safe_area": "{argument name=\"title area\" default=\"reserve the top quarter of the frame for the title\"}",
   "aspect_ratio": "{argument name=\"aspect ratio\" default=\"21:9\"}",
   "style": {
-    "rendering": "电影级 concept art + 数字绘画 + 高细节"
+    "rendering": "cinematic concept art + digital painting + high detail"
   },
   "constraints": {
     "must_keep": [
-      "前中后景层次清晰",
-      "灯光方向统一",
-      "色板严格统一",
-      "前景人物剪影清晰"
+      "clear layering of foreground, midground, and background",
+      "consistent lighting direction",
+      "strictly consistent color palette",
+      "clear silhouette of the foreground character"
     ],
     "avoid": [
-      "前景与背景混在一起",
-      "过度细节让画面塞满",
-      "出现真实品牌 logo 招牌",
-      "色调突然变化"
+      "foreground and background blending together",
+      "excessive details crowding the frame",
+      "real brand logos or signs appearing",
+      "sudden color shifts"
     ]
   }
 }
 ```
 
-### 参数策略
+### Parameter Strategy
 
-- 必问：世界观、构图层次、比例
-- 可默认：灯光、配色、风格
-- 可随机：远景细节
+- Must ask: world theme, compositional layering, aspect ratio
+- Can default: lighting, color palette, style
+- Can randomize: background details
 
-### 自动补全策略
+### Auto-fill Strategy
 
-- 主题自动选配色（赛博 = 霓虹 / 武侠 = 水墨 / 末世 = 焦土棕 / 太空 = 深紫）
-- 默认 21:9 横屏
-- 自动留 title 区
+- Theme auto-selects palette (cyber = neon / wuxia = ink wash / post-apocalyptic = scorched-earth brown / space = deep purple)
+- Default 21:9 landscape
+- Automatically reserve the title area
 
-## 变体 1：竖版 IP 主视觉
+## Variant 1: Portrait IP Key Visual
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "竖版 IP 主视觉",
+  "type": "Portrait IP key visual",
   "aspect_ratio": "{argument name=\"aspect ratio\" default=\"9:16\"}",
   "composition": {
-    "foreground": "主角全身居中",
-    "midground": "光晕 + 队友剪影",
-    "background": "代表世界观的核心建筑"
+    "foreground": "full-body main character centered",
+    "midground": "halo glow + teammates' silhouettes",
+    "background": "core architecture representing the world"
   },
   "constraints": {
-    "must_feel": "海报感、英雄感、首发主图"
+    "must_feel": "poster feel, heroic presence, launch key art"
   }
 }
 ```
 
-## 变体 2：自然奇观大场景
+## Variant 2: Natural Wonder Grand Scene
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "自然奇观大场景",
+  "type": "Natural wonder grand scene",
   "world": {
-    "theme": "{argument name=\"natural theme\" default=\"极地浮冰 + 巨鲸\"}",
-    "tone": "孤独、宏大、肃穆"
+    "theme": "{argument name=\"natural theme\" default=\"polar ice floes + giant whales\"}",
+    "tone": "lonely, grand, solemn"
   },
   "composition": {
-    "foreground": "渺小人影",
-    "background": "巨型自然主体"
+    "foreground": "tiny human figure",
+    "background": "giant natural subject"
   },
   "constraints": {
-    "must_feel": "渺小 vs 宏大"
+    "must_feel": "smallness vs grandeur"
   }
 }
 ```
 
-## 变体 3：自动补全模式
+## Variant 3: Auto-fill Mode
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "概念大场景自动补全模板",
+  "type": "Concept grand scene auto-fill template",
   "mode": "auto-fill",
-  "rule": "用户给世界观一句话，自动决定构图、灯光、配色、比例",
+  "rule": "Given a one-line world premise, automatically decide composition, lighting, palette, and aspect ratio",
   "constraints": {
-    "must_feel": "可作为大屏 / 首发 KV"
+    "must_feel": "usable as large-screen / launch KV"
   }
 }
 ```
 
-## 避免事项
+## Pitfalls to Avoid
 
-- 不要让前景与背景同色融合
-- 不要让灯光来源不统一
-- 不要塞太多次要细节
-- 不要让人物比建筑还大（破坏世界观尺度）
-- 不要使用 > 4 种主色
+- Do not let foreground and background merge into the same color
+- Do not use inconsistent light sources
+- Do not cram in too many secondary details
+- Do not make characters larger than buildings (breaks worldbuilding scale)
+- Do not use more than 4 primary colors

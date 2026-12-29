@@ -1,68 +1,68 @@
-# 复古档案 / 编辑式信息图海报模板
+# Vintage Archive / Editorial Infographic Poster Template
 
-本文件用于生成"以历史人物 / 科学概念 / 经典理论为主题，用 1940s Bell Labs 档案 / 老报纸 / 蓝图 / 博物馆出版物风格呈现"的复古信息图海报。
+This file is used to generate vintage-style infographic posters themed around historical figures / scientific concepts / classic theories, presented in a 1940s Bell Labs archive / old newspaper / blueprint / museum publication style.
 
-典型用途：
+Typical uses:
 
-- 科学家 / 思想家致敬海报（Shannon / Turing / Curie / 鲁迅…）
-- 经典理论可视化（信息论 / 量子力学 / 进化论）
-- 课程 / 出版物 / 博物馆教育海报
-- 知识科普向 SNS / 朋友圈分享图
-- 复古风文创品 / 周边周边
+- Tribute posters to scientists / thinkers (Shannon / Turing / Curie / Lu Xun...)
+- Classic theory visualizations (information theory / quantum mechanics / evolution)
+- Course / publication / museum educational posters
+- Knowledge explainer SNS / Moments sharing graphics
+- Vintage-style cultural merchandise / souvenirs
 
-特征（与现有 poster / infographics 模板的区别）：
+Characteristics (how this differs from existing poster / infographics templates):
 
-| 模板 | 风格 |
+| Template | Style |
 |---|---|
-| `editorial-cover.md`（已有） | 现代杂志封面 |
-| `infographics/legend-heavy-infographic.md`（已有） | 高密度科普图（现代或自然） |
-| `infographics/bento-grid-infographic.md`（已有） | 便当格模块化（现代） |
-| **本模板**（新增） | **复古档案 / 蓝图 / 老报纸 / 博物馆教育海报** |
+| `editorial-cover.md` (existing) | Modern magazine cover |
+| `infographics/legend-heavy-infographic.md` (existing) | High-density explainer (modern or natural) |
+| `infographics/bento-grid-infographic.md` (existing) | Bento grid modular (modern) |
+| **This template** (new) | **Vintage archive / blueprint / old newspaper / museum educational poster** |
 
-**关键词**：1940s 风格、aged paper、ink linework、engraved portrait、navy + charcoal、measurement ticks、formula、archival stamp。
+**Keywords**: 1940s style, aged paper, ink linework, engraved portrait, navy + charcoal, measurement ticks, formula, archival stamp.
 
-## 适用范围
+## Applicable Scenarios
 
-- 历史人物 + 思想 / 理论 致敬海报
-- 复古蓝图 / 老报纸 / 博物馆出版物风教育图
-- 科学概念可视化（带公式 / chart / 时间轴）
-- 文创品 / 教育出版 / 学术致敬
+- Historical figure + thought / theory tribute posters
+- Vintage blueprint / old newspaper / museum publication educational graphics
+- Scientific concept visualization (with formula / chart / timeline)
+- Cultural merchandise / educational publishing / academic tribute
 
-## 何时使用
+## When to Use
 
-- 用户提到"复古信息图 / 致敬海报 / 老报纸风 / 蓝图风 / 博物馆海报"
-- 海报主题是历史人物 / 经典理论
-- 想要"高文字密度 + 复古质感"
+- The user mentions "vintage infographic / tribute poster / old newspaper style / blueprint style / museum poster"
+- The poster theme is a historical figure / classic theory
+- Want "high text density + vintage texture"
 
-不要使用：
+Do not use:
 
-- 现代扁平信息图 → 用 `infographics/legend-heavy-infographic.md`
-- 现代便当格 → 用 `infographics/bento-grid-infographic.md`
-- 单纯杂志封面 → 用 `editorial-cover.md`
-- 道教 / 神秘主义图 → 走中式古典工笔（建议直接用自然语言，不强用本模板）
+- Modern flat infographic → use `infographics/legend-heavy-infographic.md`
+- Modern bento grid → use `infographics/bento-grid-infographic.md`
+- Simple magazine cover → use `editorial-cover.md`
+- Daoist / mysticism graphic → go with classical Chinese gongbi (use natural language directly; this template is not forced)
 
-## 缺失信息优先提问顺序
+## Priority Order for Asking for Missing Information
 
-1. 主题人物 / 概念（Claude Shannon / Turing / 鲁迅…）
-2. 核心理论 / 公式 / 模型（决定中央图示）
-3. 历史时期与档案风格（**1940s Bell Labs / 1900 老报纸 / 复古蓝图 / 博物馆出版物 / 学院手稿**）
-4. 是否需要时间轴（影响理论的历史脉络）
-5. 是否需要人物肖像（如不允许真人脸 → 用脸部遮挡块 / 雕版剪影）
-6. 比例（**16:9 横版展板 / 3:4 竖版海报**）
-7. 主语言（英 / 中 / 双语）
+1. Subject figure / concept (Claude Shannon / Turing / Lu Xun...)
+2. Core theory / formula / model (determines the central diagram)
+3. Historical period and archive style (**1940s Bell Labs / 1900 old newspaper / vintage blueprint / museum publication / academy manuscript**)
+4. Whether a timeline is needed (affects the theory's historical lineage)
+5. Whether a portrait is needed (if real faces are not allowed → use a face-blocking censor / engraved silhouette)
+6. Ratio (**16:9 landscape board / 3:4 portrait poster**)
+7. Main language (English / Chinese / bilingual)
 
-## 主模板：复古档案信息图海报（人物 + 模型 + 公式 + 时间轴）
+## Main Template: Vintage Archive Infographic Poster (Figure + Model + Formula + Timeline)
 
-📖 描述
+📖 Description
 
-宽幅海报，左侧档案 sidebar + 中央 hero 模型 + 右侧公式 box + 中下理论分区 + 底部时间轴，包含人物肖像 + 多种 chart + 复古纸张质感。
+Wide poster: left archive sidebar + central hero model + right formula box + middle-lower theory sections + bottom timeline, including portrait + multiple charts + vintage paper texture.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
   "type": "vintage editorial infographic poster",
-  "goal": "生成一张复古档案 / 1940s 出版物风格的科普海报，把人物 / 理论 / 公式 / 应用时间轴密集组合在一张图里",
+  "goal": "Generate a vintage archive / 1940s publication-style explainer poster, densely combining figure / theory / formula / application timeline in one image",
   "subject": "{argument name=\"subject\" default=\"Claude Shannon and information theory\"}",
   "style": {
     "era": "{argument name=\"era\" default=\"1940s Bell Labs archival poster\"}",
@@ -176,61 +176,61 @@
   "aspectRatio": "{argument name=\"aspect ratio\" default=\"16:9 landscape\"}",
   "constraints": {
     "must_keep": [
-      "复古 1940s 印刷质感（aged paper / 网格 / 钢笔线 / 墨色）",
-      "公式 / 模型 / 时间轴 / 肖像 4 大元素全部出现且清晰可读",
-      "全图配色严格控制在 ivory + 1 主墨色 + 1 副墨色 + 1 accent",
-      "若使用真实人物，脸部用 censor block / 雕版剪影 / 模糊处理"
+      "Vintage 1940s print texture (aged paper / grid / pen line / ink color)",
+      "All 4 core elements — formula / model / timeline / portrait — appear and are legible",
+      "Palette strictly limited to ivory + 1 primary ink + 1 secondary ink + 1 accent",
+      "If a real person is used, the face gets censor block / engraved silhouette / blur treatment"
     ],
     "avoid": [
-      "用现代扁平 icon / 渐变 → 立刻破坏复古质感",
-      "公式写错或丢失 (LaTeX 字符须由 prompt 描述清楚)",
-      "时间轴超过 8 节点导致每节点不可读",
-      "肖像区域过大压垮信息密度（应 ≤ 25% 总面积）",
-      "使用霓虹 / 荧光色"
+      "Modern flat icons / gradients → immediately break the vintage texture",
+      "Formula errors or omissions (LaTeX characters must be described clearly in the prompt)",
+      "Timeline over 8 nodes making each node illegible",
+      "Portrait area too large crushing the information density (should be ≤ 25% of total area)",
+      "Neon / fluorescent colors"
     ]
   }
 }
 ```
 
-### 参数策略
+### Parameter Strategy
 
-- **必问**：subject、headline、formula / 模型 / 时间轴的具体内容
-- **可默认**：era、paper look、portrait style、centerpiece description
-- **可随机**：sidebar 5 行小文案、bottom decor
+- **Must ask**: subject, headline, concrete formula / model / timeline content
+- **Can default**: era, paper look, portrait style, centerpiece description
+- **Can randomize**: sidebar 5 short lines, bottom decor
 
-### 自动补全策略
+### Auto-Completion Strategy
 
-- 用户给了主题人物 → 自动反推核心模型 / 公式 / 时间轴
-- 不指定肖像处理 → 默认 censor block 遮脸（避免真人脸生成失败）
-- 不指定 paper / ink 色 → 用模板默认 ivory + navy + charcoal + steel blue
+- User gives the subject figure → core model / formula / timeline inferred automatically
+- Portrait treatment unspecified → default to censor block covering the face (avoid real-face generation failure)
+- Paper / ink colors unspecified → use template default ivory + navy + charcoal + steel blue
 
-## 变体 1：中文学者 / 文人致敬版（鲁迅 / 钱学森 / 沈括…）
+## Variant 1: Chinese Scholar / Writer Tribute Edition (Lu Xun / Qian Xuesen / Shen Kuo...)
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
   "type": "vintage editorial infographic poster, Chinese scholar tribute edition",
-  "subject": "{argument name=\"chinese subject\" default=\"鲁迅与现代白话文运动\"}",
+  "subject": "{argument name=\"chinese subject\" default=\"Lu Xun and the Modern Vernacular Chinese Movement\"}",
   "style_override": {
-    "era": "1920s 中国新文化运动时期出版物",
-    "look": "aged 米黄宣纸 with 雕版印刷 effect, 红印泥 seal stamps, 竖排繁体或简化中文 mixed with 英译注释",
-    "ink": "墨黑 + 朱红 + 灰青"
+    "era": "publication from the 1920s New Culture Movement era",
+    "look": "aged beige xuan paper with woodblock-print effect, vermilion seal stamps, vertical traditional or simplified Chinese mixed with English translation notes",
+    "ink": "ink black + vermilion red + gray-blue"
   },
-  "language_override": "中文为主 + 英文小注释",
-  "extra_elements": ["传统印章", "竖排标题", "毛笔签名", "线装书边框装饰"]
+  "language_override": "Primarily Chinese + small English notes",
+  "extra_elements": ["traditional seal", "vertical title", "brush signature", "thread-bound book border decoration"]
 }
 ```
 
-### 何时选这个变体
+### When to Choose This Variant
 
-- 中国学者 / 文人 / 历史人物
-- 教育 / 出版 / 文化致敬
-- 想要「东方文人风」而非"西方档案风"
+- Chinese scholars / writers / historical figures
+- Education / publishing / cultural tribute
+- Want an "Oriental literati style" rather than a "Western archive style"
 
-## 变体 2：3:4 竖版精装海报（适合印刷 / 文创售卖）
+## Variant 2: 3:4 Portrait Hardcover Poster (Suited to Print / Merchandise Sales)
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
@@ -240,42 +240,42 @@
     "structure": "top hero portrait + middle theory section + bottom timeline; sidebar moved to bottom strip",
     "headline_position": "very top, large serif"
   },
-  "use_case": "可作为限量印刷海报 / 文创周边产品"
+  "use_case": "Limited-edition print poster / cultural merchandise"
 }
 ```
 
-### 何时选这个变体
+### When to Choose This Variant
 
-- 文创售卖品（A2 / A3 印刷海报）
-- 教育机构教室张贴
-- 想做"可挂墙"成品
+- Merchandise sold (A2 / A3 printed poster)
+- Educational institution classroom display
+- Want a "wall-ready" finished product
 
-## 变体 3：博物馆展板版（双语，更教育）
+## Variant 3: Museum Exhibition Panel Edition (Bilingual, More Educational)
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
   "type": "museum exhibition panel infographic",
-  "language": "bilingual (English + 主体语言)",
-  "extra_sections": ["Acknowledgments / 致谢", "Further Reading / 延伸阅读", "QR code square (museum app)"],
-  "must_keep": ["所有标注双语对照", "底部 acknowledgments / 资料来源 必须出现"]
+  "language": "bilingual (English + primary language)",
+  "extra_sections": ["Acknowledgments", "Further Reading", "QR code square (museum app)"],
+  "must_keep": ["All annotations bilingual", "Acknowledgments / sources must appear at the bottom"]
 }
 ```
 
-### 何时选这个变体
+### When to Choose This Variant
 
-- 真实博物馆 / 展览出版物
-- 教育机构课程展板
-- 学术致敬场景
+- Real museum / exhibition publication
+- Educational institution course panel
+- Academic tribute scenario
 
-## 避免事项
+## Pitfalls to Avoid
 
-- ❌ 用渐变 / 霓虹 / 现代扁平 icon → 立即破坏复古感
-- ❌ 把人物画得过大、占据 50%+ 面积 → 应该是模型 / 公式 / 时间轴占主，肖像辅助
-- ❌ 公式写错或丢公式（核心理论必须可读）
-- ❌ 时间轴节点 > 10 → 不可读，应控制在 6-8
-- ❌ 让 GPT 生成真人脸 → 优先用 censor block / 雕版 / 模糊
-- ❌ 只用一种字号 → 复古海报必须有 4-5 级 hierarchy
-- ❌ 使用现代 web font（应描述为 serif / hand-set / engraved type）
-- ❌ 把主题人物名字拼错（多次出现的名字必须在 prompt 中显式 spell-out）
+- ❌ Gradients / neon / modern flat icons → immediately break the vintage feel
+- ❌ Figure drawn too large, occupying 50%+ of the area → model / formula / timeline should dominate, portrait auxiliary
+- ❌ Formula errors or missing formula (core theory must be legible)
+- ❌ Timeline nodes > 10 → illegible; keep to 6-8
+- ❌ Letting the model generate a real human face → prefer censor block / engraving / blur
+- ❌ Using only one font size → vintage posters need 4-5 hierarchy levels
+- ❌ Using modern web fonts (describe as serif / hand-set / engraved type)
+- ❌ Misspelling the subject's name (names appearing repeatedly must be spelled out explicitly in the prompt)

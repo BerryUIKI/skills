@@ -1,185 +1,185 @@
-# 童书 / 绘本场景插画模板
+# Children's Book / Picture Book Scene Illustration Template
 
-本文件用于生成“童书 / 绘本 / 儿童内容” 风格插画：
+This file is used to generate children's book / picture book / kids' content style illustrations:
 
-- 童书内页 / 封面
-- 儿童内容公众号头图
-- 绘本风周边
-- 教育内容插图
-- 节日卡片
+- Children's book interior pages / covers
+- Kids' content official account header images
+- Picture-book-style merchandise
+- Educational content illustrations
+- Festival cards
 
-特征：
+Characteristics:
 
-- 柔和水彩 / 蜡笔 / 拼贴风
-- 角色 Q 萌
-- 颜色温暖
-- 信息清晰、易理解
-- 留有故事感
+- Soft watercolor / crayon / collage style
+- Cute, chibi characters
+- Warm colors
+- Clear, easy-to-understand information
+- Storytelling feel
 
-## 适用范围
+## Applicable Scope
 
-- 童书内页 / 封面
-- 教育内容插图
-- 儿童节日卡片
-- 童趣品牌插图
+- Children's book interior pages / covers
+- Educational content illustrations
+- Kids' festival cards
+- Playful brand illustrations
 
-## 何时使用
+## When to Use
 
-- 用户提到“绘本 / 童书 / 儿童 / 蜡笔风 / 水彩童书风”
-- 用户希望温暖、童趣、故事感
+- The user mentions "picture book / children's book / kids / crayon style / watercolor kids' book style"
+- The user wants warmth, playfulness, and storytelling feel
 
-不要使用：
+Do not use:
 
-- 治愈日常（用 `healing-scene.md`）
-- 概念大片（用 `concept-scene.md`）
-- 极简氛围（用 `minimalist-mood-scene.md`）
+- Cozy everyday scenes (use `healing-scene.md`)
+- Concept blockbuster scenes (use `concept-scene.md`)
+- Minimalist mood (use `minimalist-mood-scene.md`)
 
-## 缺失信息优先提问顺序
+## Priority Order for Missing Information
 
-1. 故事 / 主题
-2. 主角（孩子 / 动物）
-3. 场景
-4. 风格：水彩 / 蜡笔 / 拼贴 / Anime 童趣
-5. 是否包含文字
-6. 比例
+1. Story / theme
+2. Main character (child / animal)
+3. Scene
+4. Style: watercolor / crayon / collage / playful anime
+5. Whether text is included
+6. Aspect ratio
 
-## 主模板：童书内页插画
+## Main Template: Children's Book Interior Illustration
 
-📖 描述
+📖 Description
 
-整体一页童书插画，主角 Q 萌可爱，场景柔光，可包含 1 句故事文本。
+A single-page children's book illustration; the main character is cute and endearing, the scene is softly lit, and it may include one sentence of story text.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "童书内页插画",
-  "goal": "生成一张可直接作为童书内页的温暖插画",
+  "type": "Children's book interior illustration",
+  "goal": "Generate a warm illustration ready to use as a children's book interior page",
   "story": {
-    "theme": "{argument name=\"story theme\" default=\"小熊第一次去森林冒险\"}",
-    "scene": "{argument name=\"scene\" default=\"晨雾中的森林小径\"}",
-    "moment": "{argument name=\"story moment\" default=\"小熊抬头看到第一缕阳光透过树叶\"}"
+    "theme": "{argument name=\"story theme\" default=\"a bear's first adventure in the forest\"}",
+    "scene": "{argument name=\"scene\" default=\"forest path in morning mist\"}",
+    "moment": "{argument name=\"story moment\" default=\"the bear looks up and sees the first ray of sunlight through the leaves\"}"
   },
   "main_character": {
-    "description": "{argument name=\"main character\" default=\"圆乎乎的小熊，背着小布包\"}",
-    "expression": "{argument name=\"expression\" default=\"好奇 + 微笑\"}",
-    "pose": "{argument name=\"pose\" default=\"抬头仰望\"}"
+    "description": "{argument name=\"main character\" default=\"round, chubby little bear carrying a small cloth bag\"}",
+    "expression": "{argument name=\"expression\" default=\"curious + smiling\"}",
+    "pose": "{argument name=\"pose\" default=\"looking up\"}"
   },
   "secondary_characters": {
     "items": [
-      "{argument name=\"secondary 1\" default=\"飞过的小鸟\"}",
-      "{argument name=\"secondary 2\" default=\"探出头的兔子\"}"
+      "{argument name=\"secondary 1\" default=\"small bird flying by\"}",
+      "{argument name=\"secondary 2\" default=\"rabbit peeking out\"}"
     ]
   },
   "style": {
-    "art_style": "{argument name=\"art style\" default=\"水彩绘本风 + 柔和勾线\"}",
-    "color_palette": "{argument name=\"color palette\" default=\"暖橙 + 柔绿 + 米白\"}",
-    "rendering": "颗粒感纸纹 + 柔和水彩 + 简单线条"
+    "art_style": "{argument name=\"art style\" default=\"watercolor picture-book style + soft outlines\"}",
+    "color_palette": "{argument name=\"color palette\" default=\"warm orange + soft green + off-white\"}",
+    "rendering": "grainy paper texture + soft watercolor + simple lines"
   },
   "text_overlay": {
     "enabled": "{argument name=\"text enabled\" default=\"true\"}",
-    "text": "{argument name=\"text\" default=\"小熊抬起头，世界忽然变得很大。\"}",
-    "position": "{argument name=\"text position\" default=\"画面下方居中\"}",
-    "font_style": "圆润手写体"
+    "text": "{argument name=\"text\" default=\"The bear looks up, and the world suddenly feels huge.\"}",
+    "position": "{argument name=\"text position\" default=\"centered at the bottom of the frame\"}",
+    "font_style": "rounded handwritten font"
   },
   "aspect_ratio": "{argument name=\"aspect ratio\" default=\"4:3\"}",
   "constraints": {
     "must_keep": [
-      "主角作为视觉中心",
-      "整体配色温暖治愈",
-      "文字与画面留白合理",
-      "次要角色不抢主角"
+      "main character as the visual center",
+      "overall warm, healing palette",
+      "reasonable balance between text and frame negative space",
+      "secondary characters do not steal focus from the main character"
     ],
     "avoid": [
-      "出现成年人复杂表情",
-      "色调过冷",
-      "场景过于写实",
-      "出现品牌 logo"
+      "complex adult expressions appearing",
+      "overly cold tone",
+      "overly realistic scene",
+      "brand logos appearing"
     ]
   }
 }
 ```
 
-### 参数策略
+### Parameter Strategy
 
-- 必问：主角、场景、文字
-- 可默认：风格、配色、字体
-- 可随机：次要角色
+- Must ask: main character, scene, text
+- Can default: style, palette, font
+- Can randomize: secondary characters
 
-### 自动补全策略
+### Auto-fill Strategy
 
-- 主角 Q 萌优先（动物 > 孩子）
-- 风格默认水彩绘本
-- 文字 ≤ 25 字
-- 比例默认 4:3 或 3:4
+- Prioritize cute chibi main characters (animal > child)
+- Style defaults to watercolor picture book
+- Text ≤ 25 characters
+- Aspect ratio defaults to 4:3 or 3:4
 
-## 变体 1：节日卡片
+## Variant 1: Festival Card
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "节日童趣卡片",
+  "type": "Playful festival card",
   "story": {
-    "theme": "{argument name=\"festival\" default=\"圣诞节\"}",
-    "scene": "雪夜小屋"
+    "theme": "{argument name=\"festival\" default=\"Christmas\"}",
+    "scene": "cabin on a snowy night"
   },
   "main_character": {
-    "description": "戴红帽的小狐狸"
+    "description": "little fox wearing a red hat"
   },
   "text_overlay": {
     "text": "Merry Christmas",
-    "position": "顶部"
+    "position": "top"
   },
   "constraints": {
-    "must_feel": "节日氛围、温暖、可分享"
+    "must_feel": "festive mood, warm, shareable"
   }
 }
 ```
 
-## 变体 2：教育插图
+## Variant 2: Educational Illustration
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "儿童教育插图",
+  "type": "Children's educational illustration",
   "story": {
-    "theme": "{argument name=\"concept\" default=\"刷牙的正确顺序\"}",
-    "scene": "浴室"
+    "theme": "{argument name=\"concept\" default=\"the correct order for brushing teeth\"}",
+    "scene": "bathroom"
   },
   "main_character": {
-    "description": "拿牙刷的小孩"
+    "description": "child holding a toothbrush"
   },
   "text_overlay": {
     "enabled": true,
-    "text": "1. 漱口 → 2. 上牙 → 3. 下牙 → 4. 漱口"
+    "text": "1. Rinse mouth → 2. Upper teeth → 3. Lower teeth → 4. Rinse mouth"
   },
   "constraints": {
-    "must_feel": "易懂、可教学、亲切"
+    "must_feel": "easy to understand, teachable, friendly"
   }
 }
 ```
 
-## 变体 3：自动补全模式
+## Variant 3: Auto-fill Mode
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "童书插画自动补全模板",
+  "type": "Children's book illustration auto-fill template",
   "mode": "auto-fill",
-  "rule": "用户给主题，自动决定主角、场景、风格、文字",
+  "rule": "Given a theme, automatically decide main character, scene, style, and text",
   "constraints": {
-    "must_feel": "可印成绘本"
+    "must_feel": "ready to be printed as a picture book"
   }
 }
 ```
 
-## 避免事项
+## Pitfalls to Avoid
 
-- 不要让人物五官写实
-- 不要让场景过暗
-- 不要让文字超过 25 字
-- 不要使用 > 3 种字体
-- 不要出现成年人才理解的概念
+- Do not make facial features realistic
+- Do not make the scene too dark
+- Do not let text exceed 25 characters
+- Do not use more than 3 fonts
+- Do not introduce concepts only adults understand

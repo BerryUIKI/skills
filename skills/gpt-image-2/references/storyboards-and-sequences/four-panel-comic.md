@@ -1,166 +1,166 @@
-# 4 格漫画模板
+# Four-Panel Comic Template
 
-本文件用于"4 格漫画 / 讽刺漫画 / 段子漫画"视觉：
+This file is used for four-panel comic / satirical comic / gag comic visuals:
 
-- 反转 4 格段子
-- 讽刺产品广告漫画
-- 短故事 4 格
-- 自媒体 4 格漫画
-- 食物 / 心情 4 格
+- Twist four-panel gags
+- Satirical product ad comics
+- Short-story four-panel comics
+- Self-media four-panel comics
+- Food / mood four-panel comics
 
-特征：
+Characteristics:
 
-- 4 个等大格子（2×2 或 1×4）
-- 每格独立场景但故事连贯
-- 起 / 承 / 转 / 合 节奏
-- 通常带对话气泡 / 心声
-- 风格统一
+- Four equal panels (2×2 or 1×4)
+- Each panel an independent scene, but the story flows
+- Setup / development / twist / punchline rhythm
+- Usually with speech bubbles / inner monologue
+- Unified style
 
-## 适用范围
+## Applicable Scope
 
-- 自媒体 4 格漫画
-- 讽刺广告 4 格
-- 反转段子
-- 心情日记漫画
+- Self-media four-panel comics
+- Satirical ad four-panels
+- Twist gags
+- Mood diary comics
 
-## 何时使用
+## When to Use
 
-- 用户提到"4 格 / 四格漫画 / 段子漫画 / 讽刺漫画"
-- 用户希望讲一个有节奏的小故事
-- 用户希望有反转 / 笑点
+- The user mentions "four-panel / four-panel comic / gag comic / satirical comic"
+- The user wants to tell a short story with rhythm
+- The user wants a twist / punchline
 
-不要使用：
+Do not use:
 
-- 多分镜跨页漫画（用 `manga-spread-page.md`）
-- 无叙事的图标拼贴（用 `grids-and-collages/banner-grid-2x2.md`）
-- 单图 KV（用 `anime-key-visual.md`）
+- Multi-panel spread comic (use `manga-spread-page.md`)
+- Narrative-free icon collage (use `grids-and-collages/banner-grid-2x2.md`)
+- Single-image KV (use `anime-key-visual.md`)
 
-## 缺失信息优先提问顺序
+## Priority Order for Missing Information
 
-1. 主题 / 故事核心
-2. 主角描述
-3. 4 格分别讲什么（起承转合）
-4. 风格（手绘日漫 / 极简线稿 / 美式卡通 / 国漫）
-5. 是否有对话气泡
-6. 比例（1:1 / 4:3 / 9:16）
+1. Theme / story core
+2. Main character description
+3. What each of the 4 panels shows (setup / development / twist / punchline)
+4. Style (hand-drawn Japanese manga / minimalist line art / American cartoon / Chinese manhua)
+5. Whether speech bubbles are present
+6. Aspect ratio (1:1 / 4:3 / 9:16)
 
-## 主模板：2×2 反转 4 格漫画
+## Main Template: 2×2 Twist Four-Panel Comic
 
-📖 描述
+📖 Description
 
-整体一张图，分为 2×2 四格，按起 / 承 / 转 / 合讲一个有反转的小故事。
+One image overall, split into 2×2 four panels, telling a small twisty story in setup / development / twist / punchline order.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "2x2 反转 4 格漫画",
-  "goal": "生成一张 2×2 四格漫画，讲一个有节奏与反转的小故事",
+  "type": "2×2 twist four-panel comic",
+  "goal": "Generate a 2×2 four-panel comic telling a short story with rhythm and a twist",
   "story": {
-    "theme": "{argument name=\"theme\" default=\"减肥的人和半夜的炸鸡\"}",
-    "structure": "起 / 承 / 转 / 合",
-    "main_character": "{argument name=\"main character\" default=\"短发女孩，穿睡衣\"}"
+    "theme": "{argument name=\"theme\" default=\"The dieter and the midnight fried chicken\"}",
+    "structure": "setup / development / twist / punchline",
+    "main_character": "{argument name=\"main character\" default=\"short-haired girl in pajamas\"}"
   },
   "style": {
-    "art_style": "{argument name=\"art style\" default=\"日漫线稿 + 平涂淡色\"}",
-    "consistency": "4 格中主角必须是同一人，画风统一",
-    "color_palette": "{argument name=\"color palette\" default=\"米白 + 暖橙 + 灰\"}"
+    "art_style": "{argument name=\"art style\" default=\"Japanese manga line art + flat light coloring\"}",
+    "consistency": "the protagonist must be the same person across all 4 panels, unified art style",
+    "color_palette": "{argument name=\"color palette\" default=\"off-white + warm orange + gray\"}"
   },
   "panels": {
     "format": "2x2 grid",
     "items": [
       {
         "position": "top-left",
-        "label": "起",
-        "scene": "{argument name=\"panel 1\" default=\"主角站在体重秤上，皱着眉\"}",
-        "dialogue": "{argument name=\"dialogue 1\" default=\"今晚开始减肥！\"}"
+        "label": "Setup",
+        "scene": "{argument name=\"panel 1\" default=\"protagonist standing on a scale, frowning\"}",
+        "dialogue": "{argument name=\"dialogue 1\" default=\"Starting my diet tonight!\"}"
       },
       {
         "position": "top-right",
-        "label": "承",
-        "scene": "{argument name=\"panel 2\" default=\"主角坚定地喝了一杯水\"}",
-        "dialogue": "{argument name=\"dialogue 2\" default=\"水也很饱嘛\"}"
+        "label": "Development",
+        "scene": "{argument name=\"panel 2\" default=\"protagonist resolutely drinking a glass of water\"}",
+        "dialogue": "{argument name=\"dialogue 2\" default=\"Water keeps you full too, right?\"}"
       },
       {
         "position": "bottom-left",
-        "label": "转",
-        "scene": "{argument name=\"panel 3\" default=\"半夜里主角偷偷点开了外卖 app\"}",
-        "dialogue": "{argument name=\"dialogue 3\" default=\"...就一份炸鸡\"}"
+        "label": "Twist",
+        "scene": "{argument name=\"panel 3\" default=\"late at night, the protagonist secretly opens the food delivery app\"}",
+        "dialogue": "{argument name=\"dialogue 3\" default=\"...just one order of fried chicken\"}"
       },
       {
         "position": "bottom-right",
-        "label": "合",
-        "scene": "{argument name=\"panel 4\" default=\"主角抱着炸鸡桶，眼泪汪汪\"}",
-        "dialogue": "{argument name=\"dialogue 4\" default=\"明天开始减\"}"
+        "label": "Punchline",
+        "scene": "{argument name=\"panel 4\" default=\"protagonist hugging a bucket of fried chicken, teary-eyed\"}",
+        "dialogue": "{argument name=\"dialogue 4\" default=\"Starting the diet tomorrow\"}"
       }
     ]
   },
   "dialogue_design": {
-    "balloon_style": "{argument name=\"balloon style\" default=\"白色圆角气泡，黑色描边\"}",
-    "font_style": "{argument name=\"font style\" default=\"圆润手写体\"}"
+    "balloon_style": "{argument name=\"balloon style\" default=\"white rounded bubble, black outline\"}",
+    "font_style": "{argument name=\"font style\" default=\"rounded handwritten font\"}"
   },
   "aspect_ratio": "{argument name=\"aspect ratio\" default=\"1:1\"}",
   "constraints": {
     "must_keep": [
-      "4 格主角是同一人",
-      "故事节奏明显（起 / 承 / 转 / 合）",
-      "对话气泡不挡脸",
-      "画风统一不漂移"
+      "same protagonist across all 4 panels",
+      "clear story rhythm (setup / development / twist / punchline)",
+      "bubbles do not cover faces",
+      "unified art style, no drift"
     ],
     "avoid": [
-      "故事走向平淡无反转",
-      "对话超过 12 字",
-      "分格大小不一致",
-      "字体多种"
+      "flat story with no twist",
+      "dialogue over 12 characters",
+      "inconsistent panel sizes",
+      "multiple fonts"
     ]
   }
 }
 ```
 
-### 参数策略
+### Parameter Strategy
 
-- 必问：主题、主角、4 格剧情
-- 可默认：风格、配色、气泡样式
-- 可随机：对话具体措辞
+- Must ask: theme, protagonist, four-panel plot
+- Can default: style, palette, balloon style
+- Can randomize: exact dialogue wording
 
-### 自动补全策略
+### Auto-fill Strategy
 
-- 用户只给主题时：自动展开起承转合 4 格剧情 + 4 句对话
-- 主角默认按主题选适合的形象
-- 默认 2×2
+- Given only a theme, auto-expand a setup/development/twist/punchline four-panel plot + 4 lines of dialogue
+- Protagonist appearance chosen to fit the theme by default
+- Default 2×2
 
-## 变体 1：讽刺产品广告 4 格
+## Variant 1: Satirical Product Ad Four-Panel
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "讽刺产品广告 4 格",
+  "type": "Satirical product ad four-panel",
   "story": {
-    "theme": "{argument name=\"product satire theme\" default=\"科技公司 PPT vs 实际产品\"}"
+    "theme": "{argument name=\"product satire theme\" default=\"Tech company PPT vs the actual product\"}"
   },
   "panels": {
     "format": "2x2 grid",
     "items": [
-      {"label": "PPT 上的样子", "scene": "未来感产品 + 用户陶醉"},
-      {"label": "发布会演示", "scene": "工程师手在抖"},
-      {"label": "实际到货", "scene": "产品箱里只有一个充电器"},
-      {"label": "客服回复", "scene": "'下个版本会有'"}
+      {"label": "How it looks in the PPT", "scene": "futuristic product + delighted user"},
+      {"label": "Launch demo", "scene": "engineer's hands trembling"},
+      {"label": "What actually arrived", "scene": "the product box contains only a charger"},
+      {"label": "Support reply", "scene": "'It will be in the next version'"}
     ]
   },
   "constraints": {
-    "must_feel": "讽刺 + 段子 + 一眼看懂"
+    "must_feel": "satire + gag + instantly readable"
   }
 }
 ```
 
-## 变体 2：1×4 横向 strip（适合 Twitter / X 长帖）
+## Variant 2: 1×4 Horizontal Strip (for Twitter / X long posts)
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "1x4 横向 strip 漫画",
+  "type": "1×4 horizontal strip comic",
   "panels": {
     "format": "1x4 horizontal strip",
     "items": [
@@ -172,49 +172,49 @@
   },
   "aspect_ratio": "16:9",
   "constraints": {
-    "must_feel": "横向阅读，4 格连成一段动作"
+    "must_feel": "horizontal reading, four panels forming one continuous action"
   }
 }
 ```
 
-## 变体 3：美食 / 心情日记 4 格
+## Variant 3: Food / Mood Diary Four-Panel
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "心情 4 格日记漫画",
+  "type": "Mood four-panel diary comic",
   "story": {
-    "theme": "{argument name=\"daily theme\" default=\"周一早上的我\"}"
+    "theme": "{argument name=\"daily theme\" default=\"Me on Monday morning\"}"
   },
   "style": {
-    "art_style": "极简线稿 + 极少色块"
+    "art_style": "minimalist line art + very few color blocks"
   },
   "constraints": {
-    "must_feel": "亲切、生活、有共鸣"
+    "must_feel": "friendly, everyday, relatable"
   }
 }
 ```
 
-## 变体 4：自动补全模式
+## Variant 4: Auto-fill Mode
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "4 格漫画自动补全",
+  "type": "Four-panel comic auto-fill",
   "mode": "auto-fill",
-  "rule": "用户给主题，自动展开起承转合 4 格 + 主角形象 + 对话",
+  "rule": "Given a theme, auto-expand the four panels + protagonist + dialogue",
   "constraints": {
-    "must_feel": "可直接发社媒"
+    "must_feel": "ready to post to social media"
   }
 }
 ```
 
-## 避免事项
+## Pitfalls to Avoid
 
-- 不要让 4 格里没有反转 / 没有节奏
-- 不要让对话超过 12 字 / 格
-- 不要让画风每格漂移
-- 不要让 4 格大小不等（除非刻意设计）
-- 不要让气泡盖脸
+- Do not leave the four panels without a twist / rhythm
+- Do not let dialogue exceed 12 characters per panel
+- Do not let the art style drift between panels
+- Do not make the four panels unequal size (unless intentionally designed)
+- Do not let bubbles cover faces

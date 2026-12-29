@@ -1,63 +1,63 @@
-# 神经网络架构图模板
+# Neural Network Architecture Diagram Template
 
-本文件用于生成"论文中那种神经网络架构图"：
+This file generates "the kind of neural network architecture diagram seen in papers":
 
-- Transformer / Encoder-Decoder 架构图
-- U-Net / FPN / 多尺度网络架构
-- GAN / Diffusion / VAE 架构
-- Attention 机制示意
-- 自定义模型架构图
+- Transformer / Encoder-Decoder architecture diagram
+- U-Net / FPN / multi-scale network architecture
+- GAN / Diffusion / VAE architecture
+- Attention mechanism schematic
+- Custom model architecture diagram
 
-特征：
+Characteristics:
 
-- 多个 layer 块按数据流方向排布（横向或竖向）
-- 每个 layer 块有：层名 + tensor shape 标注（H × W × C）
-- 跳连 / residual / attention 连线清晰
-- 颜色编码不同 layer 类型（Conv / Attention / FC / Norm）
-- 出版物级，白底克制
+- Multiple layer blocks arranged along the data flow (horizontal or vertical)
+- Each layer block has: layer name + tensor shape annotation (H × W × C)
+- Skip / residual / attention connections are clear
+- Colors encode different layer types (Conv / Attention / FC / Norm)
+- Publication-grade, restrained white background
 
-## 适用范围
+## Applicable scope
 
-- 论文中的 model architecture figure
-- 综述论文 framework
-- 答辩 PPT 模型介绍页
-- 教学 slide 中的网络示意
+- Model architecture figure in a paper
+- Survey paper framework
+- Model introduction page for defense slides
+- Network schematic in teaching slides
 
-## 何时使用
+## When to use
 
-- 用户提到 "网络架构 / network architecture / model architecture / Transformer / U-Net / GAN / Diffusion / VAE"
-- 用户希望「层级清晰、tensor shape 标准、跳连一目了然」
-- 用户希望视觉「论文风、白底、彩色编码 layer 类型」
+- The user mentions "network architecture / model architecture / Transformer / U-Net / GAN / Diffusion / VAE"
+- The user wants "clear hierarchy, standard tensor shapes, skip connections at a glance"
+- The user wants a "paper style, white background, color-coded layer types"
 
-不要使用：
+Do not use:
 
-- 用户要的是「方法 pipeline 总览」（多 stage 业务流）→ 用 `academic-figures/method-pipeline-overview.md`
-- 用户要的是「系统架构图」（前端 + 后端 + DB）→ 用 `technical-diagrams/system-architecture.md`
-- 用户要的是「数据流向 / ER 图」 → 用 `technical-diagrams/er-diagram.md`
-- 用户要的是「概念示意 / 注意力可视化」（自由度高）→ 用 `academic-figures/scientific-schematic.md`
+- The user wants a "method pipeline overview" (multi-stage business flow) -> use `academic-figures/method-pipeline-overview.md`
+- The user wants a "system architecture diagram" (frontend + backend + DB) -> use `technical-diagrams/system-architecture.md`
+- The user wants a "data flow / ER diagram" -> use `technical-diagrams/er-diagram.md`
+- The user wants a "concept schematic / attention visualization" (high freedom) -> use `academic-figures/scientific-schematic.md`
 
-## 缺失信息优先提问顺序
+## Priority order for asking about missing information
 
-1. 模型类型（Encoder-Decoder / U-Net / Transformer / GAN / Diffusion / 自定义）
-2. 主干网络层数 / 每层类型（如「6 层 Transformer encoder + 6 层 decoder + 8 头 attention」）
-3. Tensor shape（输入分辨率 / 通道数 / 序列长度）
-4. 是否有跳连 / residual / cross-attention
-5. 是否有 multi-task / multi-head 输出
-6. 是否要中文标签（论文图通常英文）
-7. 比例（横向 16:9 / 2:1，符合论文双栏）
+1. Model type (Encoder-Decoder / U-Net / Transformer / GAN / Diffusion / custom)
+2. Backbone network layers / type per layer (e.g. "6-layer Transformer encoder + 6-layer decoder + 8-head attention")
+3. Tensor shape (input resolution / channel count / sequence length)
+4. Whether there are skip connections / residual / cross-attention
+5. Whether there are multi-task / multi-head outputs
+6. Whether Chinese labels are needed (paper figures are usually English)
+7. Aspect ratio (horizontal 16:9 / 2:1, fitting a two-column paper)
 
-## 主模板：Transformer / Encoder-Decoder 架构图
+## Main template: Transformer / Encoder-Decoder architecture diagram
 
-📖 描述
+📖 Description
 
-整张图横向流动：左输入 embedding → 多层 encoder 块 → cross-attention → 多层 decoder 块 → 右输出 head。每个 layer 块标注层类型与 tensor shape，跳连用弧形虚线。
+The whole image flows horizontally: left input embedding -> multiple encoder blocks -> cross-attention -> multiple decoder blocks -> right output head. Each layer block is annotated with its layer type and tensor shape; skip connections use curved dashed lines.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "神经网络架构图（neural network architecture diagram）",
-  "goal": "生成论文级别的网络架构图：层级清晰、tensor shape 标注、跳连分明、可单色印刷可读",
+  "type": "Neural network architecture diagram (neural network architecture diagram)",
+  "goal": "Generate a paper-grade network architecture diagram: clear hierarchy, tensor shape annotations, distinct skip connections, readable in single-color print",
   "canvas": {
     "aspect_ratio": "{argument name=\"aspect_ratio\" default=\"16:9\"}",
     "background": "white #FFFFFF",
@@ -101,7 +101,7 @@
   },
   "connections": {
     "main_flow": {
-      "style": "thin black solid arrows (1.2px), horizontal left → right",
+      "style": "thin black solid arrows (1.2px), horizontal left -> right",
       "arrowhead": "small filled triangle"
     },
     "residual": {
@@ -149,71 +149,71 @@
 }
 ```
 
-### 参数策略
+### Parameter strategy
 
-- **必问**：`layer_count`、每层的 `type` 和 `shape`
-- **可默认**：`aspect_ratio`（16:9）、`background`（白）、`color_legend`（默认 5 类配色）、`block_style`
-- **可随机**：blocks 内每行的精确字号 / padding，annotation 摆放位置
+- **Ask-first**: `layer_count`, each layer's `type` and `shape`
+- **Defaultable**: `aspect_ratio` (16:9), `background` (white), `color_legend` (default 5-category palette), `block_style`
+- **Randomizable**: exact font size / padding per line inside blocks, annotation placement
 
-### 自动补全策略
+### Auto-fill strategy
 
-- 用户给「我用 Transformer」但没给细节 → 反问关键参数（层数、头数、隐藏维度、序列长度）；不要瞎编模型规模
-- 用户给「U-Net」 → 自动用 contracting + expansive 双臂布局变体（见变体 2）
-- 用户没说有没有 residual → 默认 `residual_enabled: true`（绝大多数现代网络都有）
-- 用户没说有没有 novelty → 默认 `highlight_novelty: true`（论文图一般要标自己的贡献）
-- 用户没说参数量 → 默认 `show_params: false`（除非用户提到模型规模对比）
+- If the user says "I use a Transformer" but gives no details -> ask back for key parameters (layer count, head count, hidden dimension, sequence length); do not invent model scale
+- If the user says "U-Net" -> automatically use the contracting + expansive two-arm layout variant (see Variant 1)
+- If the user does not say whether there are residuals -> default to `residual_enabled: true` (most modern networks have them)
+- If the user does not say whether there is novelty -> default to `highlight_novelty: true` (paper figures usually mark their own contribution)
+- If the user does not mention parameter count -> default to `show_params: false` (unless the user references a model-scale comparison)
 
-## 变体 1：U-Net / FPN 双臂架构
+## Variant 1: U-Net / FPN two-arm architecture
 
 ```json
 {
-  "type": "U-Net / FPN 双臂架构图",
+  "type": "U-Net / FPN two-arm architecture diagram",
   "modify": {
-    "layout": "U 形：左臂下采样（contracting path）+ 中央 bottleneck + 右臂上采样（expansive path），每层之间有水平 skip connection",
-    "annotation": "skip 用横向虚线箭头标注，特征图用渐窄 / 渐宽的矩形示意 spatial 维度变化"
+    "layout": "U-shape: left arm downsampling (contracting path) + central bottleneck + right arm upsampling (expansive path), with horizontal skip connections between matching layers",
+    "annotation": "Mark skips with horizontal dashed arrows; depict feature-map spatial dimension changes with narrowing / widening rectangles"
   }
 }
 ```
 
-适用：U-Net、FPN、HRNet、所有 encoder-decoder 分割网络。
+Applicable to: U-Net, FPN, HRNet, all encoder-decoder segmentation networks.
 
-## 变体 2：GAN / Diffusion 双网络对抗 / 多步推理
+## Variant 2: GAN / Diffusion dual-network adversarial / multi-step inference
 
 ```json
 {
-  "type": "GAN / Diffusion 架构图",
+  "type": "GAN / Diffusion architecture diagram",
   "modify": {
-    "layout_gan": "上方 Generator（noise → image）+ 下方 Discriminator（image → real/fake），中间共享生成图像作为 D 的输入",
-    "layout_diffusion": "横向 timestep 序列 t=T → t=0，每个 timestep 是同一个 U-Net 实例，标 't' 嵌入条件"
+    "layout_gan": "Generator on top (noise -> image) + Discriminator below (image -> real/fake), with the generated image shared as input to D",
+    "layout_diffusion": "Horizontal timestep sequence t=T -> t=0; each timestep is the same U-Net instance, marked with the 't' embedding condition"
   }
 }
 ```
 
-适用：GAN 系列、扩散模型、Score-based 模型。
+Applicable to: GAN family, diffusion models, score-based models.
 
-## 变体 3：Multi-task / Multi-head 输出
+## Variant 3: Multi-task / Multi-head output
 
 ```json
 {
-  "type": "多任务 / 多头输出架构图",
+  "type": "Multi-task / multi-head output architecture diagram",
   "modify": {
-    "layout": "共享 backbone 在中央 → 右侧分叉成 2-4 个 task head（如 classification head / regression head / segmentation head）",
-    "annotation": "每个 head 旁边标对应 loss 函数和权重 λ"
+    "layout": "Shared backbone at center -> branching to 2-4 task heads on the right (e.g. classification head / regression head / segmentation head)",
+    "annotation": "Mark the corresponding loss function and weight λ next to each head"
   }
 }
 ```
 
-适用：多任务学习、检测 + 分割、辅助监督。
+Applicable to: multi-task learning, detection + segmentation, auxiliary supervision.
 
-## 避免事项
+## Things to avoid
 
-- tensor shape 缺失或随便写 → 论文图核心信息没了
-- 用渐变 / 3D 立方体堆叠 → 像 PPT 不像论文
-- 颜色 ≥ 6 种 → 失去 layer 类型语义
-- 没有 residual / cross-attention 标注（如果架构里有）→ 误导读者
-- 用 Comic Sans / 手写字体
-- 跳连箭头穿过 layer 块
-- 同一类 layer 块大小不一致
-- 中英文标签混用
-- 把"训练 loss"画进结构图（应该单独一张 training figure 或 caption 里说明）
-- 在结构图里塞具体超参数表（应该走 table，不进 figure）
+- Missing or carelessly written tensor shapes -> the figure's core information is lost
+- Gradients / stacked 3D cubes -> looks like a PPT, not a paper
+- ≥6 colors -> layer-type semantics are lost
+- Missing residual / cross-attention annotations (if present in the architecture) -> misleads readers
+- Using Comic Sans / handwriting fonts
+- Skip-connection arrows crossing through layer blocks
+- Inconsistent block sizes for the same layer type
+- Mixing Chinese and English labels
+- Drawing "training loss" into the architecture diagram (it belongs in a separate training figure or a caption)
+- Cramming a specific hyperparameter table into the architecture diagram (it belongs in a table, not the figure)

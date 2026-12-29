@@ -1,62 +1,62 @@
-# 机理示意图模板
+# Mechanism Diagram Template
 
-本文件用于生成「学术机理示意图 / 因果链路 / 转化路径 / 演化机制图」：
+This file generates an "academic mechanism diagram / causal chain / transformation pathway / evolution mechanism figure":
 
-- 论文正文里的机制 / 机理分析图
-- 反应 / 转化 / 退化路径图
-- 因果链路 / 多阶段演化图
-- 答辩 PPT 的机制说明页
+- Mechanism / mechanism analysis figure in a paper body
+- Reaction / transformation / degradation pathway diagram
+- Causal chain / multi-stage evolution diagram
+- Mechanism explanation page for defense slides
 
-特征：
+Characteristics:
 
-- 中心对象 + 多阶段转化路径 + 结果区域
-- 阶段化标注（干燥 → 热解 → 燃烧 → 氧化 → 排放，或类似的因果序列）
-- 白底 + 工程化低饱和配色（深蓝 / 灰蓝 / 黑灰为主，可加 ≤1 种低饱和暖色作为高温/风险强调）
-- 学术克制风格，**绝对不是营销插画或科普海报**
+- Central object + multi-stage transformation pathway + result region
+- Stage-based annotation (drying -> pyrolysis -> combustion -> oxidation -> emission, or a similar causal sequence)
+- White background + engineering low-saturation palette (mainly deep blue / slate blue / charcoal; at most one low-saturation warm color as a high-temperature / risk highlight)
+- Restrained academic style; **absolutely not a marketing illustration or popular-science poster**
 
-## 适用范围
+## Applicable scope
 
-- 燃烧 / 化学反应 / 催化 / 退化 / 老化 / 腐蚀 / 衰减 等机制示意
-- 生物 / 医药 / 药物作用 / 分子互作 等通路图（学术风，非科普插画）
-- 材料相变 / 损伤演化 / 失效路径
-- 因果链分析图 / 演化路径图
+- Mechanism schematics for combustion / chemical reaction / catalysis / degradation / aging / corrosion / attenuation, etc.
+- Pathway diagrams for biology / medicine / drug action / molecular interaction, etc. (academic style, not popular-science illustration)
+- Material phase transition / damage evolution / failure pathway
+- Causal chain analysis diagram / evolution pathway diagram
 
-## 何时使用
+## When to use
 
-- 用户提到「机理 / 机制 / 反应路径 / 转化 / 演化 / 因果 / 通路 / 失效路径」
-- 用户希望视觉「论文里的机制图，不是科普插画也不是营销图」
-- 用户已能给出阶段顺序或转化关系
+- The user mentions "mechanism / reaction pathway / transformation / evolution / causality / pathway / failure pathway"
+- The user wants a "mechanism figure from a paper, not a popular-science illustration or a marketing image"
+- The user can already give the stage order or transformation relationships
 
-不要使用：
+Do not use:
 
-- 用户要的是「方法 pipeline / 系统总览」 → 用 `academic-figures/method-pipeline-overview.md`
-- 用户要的是「实验装置 / 测试系统」 → 用 `academic-figures/scientific-schematic.md`
-- 用户要的是「业务流程 / 决策图」 → 用 `technical-diagrams/flowchart-decision.md`
-- 用户要的是「教学步骤、温暖插画感」 → 用 `infographics/step-by-step-infographic.md`
+- The user wants a "method pipeline / system overview" -> use `academic-figures/method-pipeline-overview.md`
+- The user wants an "experimental setup / test system" -> use `academic-figures/scientific-schematic.md`
+- The user wants a "business process / decision diagram" -> use `technical-diagrams/flowchart-decision.md`
+- The user wants "teaching steps, warm illustration feel" -> use `infographics/step-by-step-infographic.md`
 
-## 缺失信息优先提问顺序
+## Priority order for asking about missing information
 
-1. 机制 / 现象总名称（写在标题或图注里）
-2. 中心研究对象是什么（颗粒 / 分子 / 器件 / 组织 / 反应体系）
-3. 阶段顺序（建议 3-6 个阶段；超过 6 个考虑分组）
-4. 每个阶段：阶段名 + 主导过程的极简描述（短语化）
-5. 是否有分支 / 平行路径 / 反馈环
-6. 是否需要标注高温区 / 风险区 / 关键反应区等局部强调
-7. 标签语言（中文 / 英文 / 双语；论文图通常英文）
-8. 比例（默认横向 16:9；机制图也常见 4:3）
+1. Overall name of the mechanism / phenomenon (written in the title or caption)
+2. What the central research object is (particle / molecule / device / tissue / reaction system)
+3. Stage order (3-6 stages recommended; consider grouping if more than 6)
+4. Per stage: stage name + minimal description of the dominant process (phrased)
+5. Whether there are branches / parallel paths / feedback loops
+6. Whether local emphasis such as high-temperature zone / risk zone / key reaction zone needs to be marked
+7. Label language (Chinese / English / bilingual; paper figures are usually English)
+8. Aspect ratio (default horizontal 16:9; 4:3 is also common for mechanism diagrams)
 
-## 主模板：中心对象 + 多阶段转化 + 结果区
+## Main template: central object + multi-stage transformation + result region
 
-📖 描述
+📖 Description
 
-中心是研究对象的简化示意（颗粒 / 分子结构 / 器件 / 反应体系），周围以"阶段化转化路径"展开：从初始态经过若干中间机制阶段到达最终结果区。所有连接以学术克制风格的箭头表达，禁止戏剧化效果（无火焰、无浓烟、无炫光）。
+The center is a simplified schematic of the research object (particle / molecular structure / device / reaction system), surrounded by a "staged transformation pathway": from the initial state through several intermediate mechanism stages to the final result region. All connections are expressed in restrained academic-style arrows; dramatic effects are prohibited (no flames, no thick smoke, no glare).
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "学术机理示意图（mechanism / pathway figure）",
-  "goal": "生成一张可直接放进工程类或自然科学论文正文的机制示意图，强调因果路径清晰、学术克制、可单色印刷可读",
+  "type": "Academic mechanism diagram (mechanism / pathway figure)",
+  "goal": "Generate a mechanism schematic ready to place in an engineering or natural-science paper body: clear causal pathway, restrained academic style, readable in single-color print",
   "canvas": {
     "aspect_ratio": "{argument name=\"aspect_ratio\" default=\"16:9\"}",
     "background": "pure white #FFFFFF",
@@ -159,70 +159,70 @@
 }
 ```
 
-### 参数策略
+### Parameter strategy
 
-- **必问**：`object_label` / `object_depiction`、阶段名、阶段顺序
-- **可默认**：`aspect_ratio`（16:9）、`background`（白色）、`figure_label` / `caption`、配色 tint
-- **可随机**：每个 stage 的 `summary` 措辞（用户给了大意可学术化润色）、`highlight` 是否启用（无明确说明时默认 none）
+- **Ask-first**: `object_label` / `object_depiction`, stage names, stage order
+- **Defaultable**: `aspect_ratio` (16:9), `background` (white), `figure_label` / `caption`, palette tints
+- **Randomizable**: the wording of each stage's `summary` (academic polish when the user gives the gist), whether `highlight` is enabled (defaults to none when unspecified)
 
-### 自动补全策略
+### Auto-fill strategy
 
-- 用户给出现象名 + 阶段数但没说每阶段细节 → 反问，**禁止编造不存在的物理 / 化学过程**
-- 用户给出阶段名但没给摘要 → 用学术化短语补全（保持 ≤6 词）
-- 用户没说有没有反馈环 → 默认 `feedback_loop: false`
-- 用户说"中文论文 / 答辩" → 切换标签为中文 + 字体 PingFang / 思源黑
+- If the user gives a phenomenon name + stage count but no per-stage details -> ask back; **fabricating non-existent physical / chemical processes is prohibited**
+- If the user gives stage names but no summaries -> complete with academic phrases (keep ≤6 words)
+- If the user does not say whether there is a feedback loop -> default to `feedback_loop: false`
+- If the user says "Chinese paper / defense" -> switch labels to Chinese + PingFang / Source Han Sans fonts
 
-## 变体 1：左 → 中 → 右 三段式因果链
+## Variant 1: left -> center -> right three-segment causal chain
 
 ```json
 {
-  "type": "三段式因果链机制图",
+  "type": "Three-segment causal chain mechanism diagram",
   "modify": {
-    "layout": "左侧 = 初始条件 / 触发因素；中间 = 多阶段转化机制；右侧 = 最终结果 / 表征",
-    "rule": "三段之间用粗一些的分隔留白（视觉分组），但保持统一描边和字体；左右两侧文字精炼到 ≤4 项",
-    "use_case": "需要清晰区分'起因 → 过程 → 结果'的机制图，例如'生物质燃烧 → 多阶段反应 → 排放与残炭'"
+    "layout": "Left = initial conditions / trigger factors; center = multi-stage transformation mechanism; right = final result / characterization",
+    "rule": "Separate the three segments with wider whitespace gaps (visual grouping), but keep unified stroke and fonts; the left and right sides are refined to ≤4 items each",
+    "use_case": "Mechanism diagrams that need a clear distinction between 'cause -> process -> result', e.g. 'biomass combustion -> multi-stage reaction -> emissions and residual char'"
   }
 }
 ```
 
-适用：燃烧 / 反应工程、退化老化、损伤演化、临床因果通路（学术风）。
+Applicable to: combustion / reaction engineering, degradation and aging, damage evolution, clinical causal pathways (academic style).
 
-## 变体 2：循环 / 自激发机制
+## Variant 2: circular / self-propagating mechanism
 
 ```json
 {
-  "type": "循环自激发机制图",
+  "type": "Circular self-propagating mechanism diagram",
   "modify": {
-    "layout": "阶段排成环形，箭头沿环顺时针方向；中央写出循环驱动力或关键中间产物",
-    "annotation": "环上选 1-2 个箭头加 dashed 样式标注 'positive feedback' / 'self-propagating'",
-    "use_case": "正反馈机制、自催化反应、慢性退化循环"
+    "layout": "Arrange stages in a ring; arrows follow the ring clockwise; write the loop's driving force or key intermediate product at the center",
+    "annotation": "Pick 1-2 arrows on the ring and mark them with a dashed style, labeled 'positive feedback' / 'self-propagating'",
+    "use_case": "Positive feedback mechanisms, autocatalytic reactions, chronic degradation cycles"
   }
 }
 ```
 
-适用：自催化、链式反应、热失控、慢性炎症通路。
+Applicable to: autocatalysis, chain reactions, thermal runaway, chronic inflammation pathways.
 
-## 变体 3：多分支竞争路径
+## Variant 3: multi-branch competing pathways
 
 ```json
 {
-  "type": "多分支竞争机制图",
+  "type": "Multi-branch competing mechanism diagram",
   "modify": {
-    "layout": "中心对象向外分出 2-3 条平行路径，每条代表一种竞争性机制；末端各自连到不同的结果区",
-    "annotation": "每条路径起点处标注控制条件（temperature / O2 partial pressure / pH 等）",
-    "use_case": "需要表达'相同前体在不同条件下走不同机制'的对比型机理图"
+    "layout": "The central object splits outward into 2-3 parallel paths, each representing a competing mechanism; their ends connect to different result regions",
+    "annotation": "Mark the controlling condition at the start of each path (temperature / O2 partial pressure / pH, etc.)",
+    "use_case": "Comparison-type mechanism diagrams that express 'the same precursor follows different mechanisms under different conditions'"
   }
 }
 ```
 
-适用：路径选择性反应、相分离、不同温度区间下的反应主导机制。
+Applicable to: pathway-selective reactions, phase separation, reaction-dominant mechanisms across different temperature ranges.
 
-## 避免事项
+## Things to avoid
 
-- 用渲染感火焰 / 浓烟 / 爆炸 / 炫光来"装专业" → 立刻沦为营销插画
-- 阶段块大小不一、字号混乱、字体混用衬线 + 无衬线
-- 用 emoji 或卡通图标当阶段图示
-- 用饱和 / 霓虹 / 渐变背景代替克制工程色
-- 把不存在的化学方程、物理常数、温度数值塞进图里（**严格禁止虚构数据**）
-- 把"机制示意图"画成完整设备剖视图（应该用 `scientific-schematic.md`）
-- 把对比 / 多工况结果（应该用 `multi-condition-comparison.md`）混进机制图
+- Using rendered flames / thick smoke / explosions / glare to "look professional" -> instantly degrades into a marketing illustration
+- Uneven stage block sizes, inconsistent font sizes, mixing serif and sans-serif fonts
+- Using emoji or cartoon icons as stage depictions
+- Replacing the restrained engineering palette with saturated / neon / gradient backgrounds
+- Cramming non-existent chemical equations, physical constants, or temperature values into the figure (**fabricated data is strictly prohibited**)
+- Drawing the "mechanism schematic" as a full equipment cross-section (use `scientific-schematic.md` instead)
+- Mixing comparison / multi-condition results (use `multi-condition-comparison.md` instead) into the mechanism diagram

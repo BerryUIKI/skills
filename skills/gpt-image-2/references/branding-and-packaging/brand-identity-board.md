@@ -1,195 +1,195 @@
-# 品牌识别系统板模板
+# Brand Identity System Board Template
 
-本文件用于"一张图展示品牌完整识别系统"的视觉：
+This file generates visuals that "show a brand's complete identity system in one image":
 
-- 品牌 logo + 字体 + 配色 + 应用场景
-- VI 摘要单页
-- 品牌提案 board
-- 品牌指南 cover
-- 设计师 case study 单页
+- Brand logo + fonts + color palette + application scenarios
+- VI summary single page
+- Brand proposal board
+- Brand guideline cover
+- Designer case study single page
 
-特征：
+Characteristics:
 
-- 一张大图分多区块
-- logo 应用 + 配色板 + 字体规范 + 实物 mockup
-- 强调"系统感 + 专业感"
-- 通常带 grid + label
-- 偏冷静、不过度装饰
+- One large image split into multiple blocks
+- Logo applications + color swatches + type spec + physical mockups
+- Emphasizes "system feel + professionalism"
+- Usually includes grid + labels
+- Restrained, not over-decorated
 
-## 适用范围
+## Applicable scope
 
-- 品牌识别系统板（VI summary）
-- 品牌提案 board
-- 设计师作品集 single page
+- Brand identity system board (VI summary)
+- Brand proposal board
+- Designer portfolio single page
 
-## 何时使用
+## When to use
 
-- 用户提到"VI / 品牌识别 / 品牌系统 / brand board / brand guideline cover"
-- 用户希望一张图展示品牌全套
+- The user mentions "VI / brand identity / brand system / brand board / brand guideline cover"
+- The user wants one image to show the full brand set
 
-不要使用：
+Do not use:
 
-- 吉祥物品牌套装（用 `mascot-brand-kit.md`）
-- 单个海报（用 `poster-and-campaigns/brand-poster.md`）
-- 包装 mockup 单图（用 `cosmetic-packaging.md`）
+- Mascot brand kit (use `mascot-brand-kit.md`)
+- Single poster (use `poster-and-campaigns/brand-poster.md`)
+- Packaging mockup single image (use `cosmetic-packaging.md`)
 
-## 缺失信息优先提问顺序
+## Priority order for asking about missing information
 
-1. 品牌名 + 一句定位
-2. 行业 / 受众
-3. logo 主形态（文字 / 图形 / 组合）
-4. 主色 1-2 个
-5. 字体偏好（衬线 / 无衬线 / 手写）
-6. 是否需要包装 / 名片 / 海报 mockup
+1. Brand name + one-line positioning
+2. Industry / audience
+3. Primary logo form (wordmark / graphic / combination)
+4. 1-2 primary colors
+5. Font preference (serif / sans-serif / handwriting)
+6. Whether packaging / business card / poster mockups are needed
 
-## 主模板：品牌识别系统板
+## Main template: brand identity system board
 
-📖 描述
+📖 Description
 
-整体一张大图，分 logo 区 + 配色区 + 字体区 + 应用 mockup 区。
+One large image overall, split into logo region + color region + typography region + application mockup region.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "品牌识别系统板",
-  "goal": "生成一张可作为 VI summary / brand board 的品牌识别系统单页",
+  "type": "Brand identity system board",
+  "goal": "Generate a brand identity system single page usable as a VI summary / brand board",
   "brand": {
     "name": "{argument name=\"brand name\" default=\"AURORA\"}",
-    "tagline": "{argument name=\"tagline\" default=\"光，让生活柔软\"}",
-    "industry": "{argument name=\"industry\" default=\"家居灯光\"}",
-    "personality": "{argument name=\"personality\" default=\"温柔、现代、克制\"}"
+    "tagline": "{argument name=\"tagline\" default=\"Light makes life soft\"}",
+    "industry": "{argument name=\"industry\" default=\"home lighting\"}",
+    "personality": "{argument name=\"personality\" default=\"gentle, modern, restrained\"}"
   },
   "regions": {
     "logo": {
-      "position": "{argument name=\"logo position\" default=\"左上大区\"}",
-      "primary_logo": "{argument name=\"primary logo\" default=\"AURORA 字标 + 圆形光晕图形\"}",
-      "secondary_logos": ["黑白单色版", "图形版（无文字）", "竖排版"],
-      "background_test": "深底 / 浅底各展示一次"
+      "position": "{argument name=\"logo position\" default=\"large top-left area\"}",
+      "primary_logo": "{argument name=\"primary logo\" default=\"AURORA wordmark + circular halo graphic\"}",
+      "secondary_logos": ["black-and-white monochrome version", "graphic version (no text)", "vertical layout"],
+      "background_test": "shown once on dark background and once on light background"
     },
     "color_palette": {
-      "position": "{argument name=\"color position\" default=\"右上\"}",
+      "position": "{argument name=\"color position\" default=\"top-right\"}",
       "primary": [
-        "{argument name=\"primary color 1\" default=\"#0F4C81 海军蓝\"}",
-        "{argument name=\"primary color 2\" default=\"#FFD166 暖金\"}"
+        "{argument name=\"primary color 1\" default=\"#0F4C81 navy blue\"}",
+        "{argument name=\"primary color 2\" default=\"#FFD166 warm gold\"}"
       ],
       "secondary": [
-        "{argument name=\"secondary color 1\" default=\"#F4F1EA 米白\"}",
-        "{argument name=\"secondary color 2\" default=\"#222 深灰\"}"
+        "{argument name=\"secondary color 1\" default=\"#F4F1EA off-white\"}",
+        "{argument name=\"secondary color 2\" default=\"#222 dark gray\"}"
       ],
-      "swatch_design": "色块 + HEX + 中文名"
+      "swatch_design": "color block + HEX + color name"
     },
     "typography": {
-      "position": "{argument name=\"type position\" default=\"左下\"}",
-      "headline_font": "{argument name=\"headline font\" default=\"现代 serif（如 Playfair Display）\"}",
-      "body_font": "{argument name=\"body font\" default=\"中文圆体 + 英文 sans\"}",
-      "demo_block": "Aa Bb Cc 1234 + 一句中文 + 一句英文"
+      "position": "{argument name=\"type position\" default=\"bottom-left\"}",
+      "headline_font": "{argument name=\"headline font\" default=\"modern serif (e.g. Playfair Display)\"}",
+      "body_font": "{argument name=\"body font\" default=\"Chinese rounded sans + English sans\"}",
+      "demo_block": "Aa Bb Cc 1234 + one Chinese sentence + one English sentence"
     },
     "applications": {
-      "position": "{argument name=\"app position\" default=\"右下\"}",
+      "position": "{argument name=\"app position\" default=\"bottom-right\"}",
       "mockups": [
-        "{argument name=\"mockup 1\" default=\"名片正反面\"}",
-        "{argument name=\"mockup 2\" default=\"产品包装盒\"}",
-        "{argument name=\"mockup 3\" default=\"app icon + 闪屏\"}"
+        "{argument name=\"mockup 1\" default=\"business card front and back\"}",
+        "{argument name=\"mockup 2\" default=\"product packaging box\"}",
+        "{argument name=\"mockup 3\" default=\"app icon + splash screen\"}"
       ]
     }
   },
   "style": {
-    "art_style": "{argument name=\"art style\" default=\"现代极简 brand board，米色背景 + 微纸纹\"}",
-    "grid": "细灰色辅助线"
+    "art_style": "{argument name=\"art style\" default=\"modern minimalist brand board, beige background + subtle paper texture\"}",
+    "grid": "thin gray auxiliary lines"
   },
   "aspect_ratio": "{argument name=\"aspect ratio\" default=\"3:4\"}",
   "constraints": {
     "must_keep": [
-      "4 个区块边界清晰",
-      "logo 区始终居首位",
-      "配色板 ≤ 6 色 + HEX 可读",
-      "应用 mockup 风格统一"
+      "clear boundaries between the 4 regions",
+      "logo region always first",
+      "palette ≤ 6 colors + readable HEX",
+      "unified mockup style"
     ],
     "avoid": [
-      "塞太多元素导致每区无呼吸感",
-      "字体超过 2 种家族",
-      "颜色超过 6 种",
-      "缺少 HEX 编号"
+      "too many elements leaving each region with no breathing room",
+      "more than 2 font families",
+      "more than 6 colors",
+      "missing HEX codes"
     ]
   }
 }
 ```
 
-### 参数策略
+### Parameter strategy
 
-- 必问：品牌名、行业、主色、定位
-- 可默认：layout、字体推荐、应用 mockup
-- 可随机：mockup 实物细节
+- Ask-first: brand name, industry, primary colors, positioning
+- Defaultable: layout, font recommendation, application mockups
+- Randomizable: mockup physical details
 
-### 自动补全策略
+### Auto-fill strategy
 
-- 用户给品牌名 + 行业 + 一种性格关键词时：自动展开 logo + 配色 + 字体 + 3 个 mockup
-- 默认"现代极简"风
-- 默认竖版 3:4
+- When the user gives brand name + industry + one personality keyword: automatically expand logo + palette + fonts + 3 mockups
+- Default "modern minimalist" style
+- Default portrait 3:4
 
-## 变体 1：极致极简 brand board（仅 logo + 颜色）
+## Variant 1: ultra-minimal brand board (logo + colors only)
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "极简 brand board",
+  "type": "Minimal brand board",
   "regions": {
-    "logo": {"primary_logo": "字标 + 极简图形", "background_test": "白底 + 纯黑底"},
+    "logo": {"primary_logo": "wordmark + minimal graphic", "background_test": "white background + pure black background"},
     "color_palette": {"primary": ["#000", "#FFF", "#FFD166"]},
     "typography": {"demo_block": "Aa Bb"},
     "applications": null
   },
   "constraints": {
-    "must_feel": "瑞士平面 / Japanese minimal"
+    "must_feel": "Swiss graphic design / Japanese minimal"
   }
 }
 ```
 
-## 变体 2：高密度 brand board（含语气、icon 系统）
+## Variant 2: high-density brand board (with tone of voice, icon system)
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "高密度 brand board",
+  "type": "High-density brand board",
   "regions": {
     "logo": {"primary_logo": "..."},
     "color_palette": {"primary": ["..."], "secondary": ["..."]},
     "typography": {"demo_block": "..."},
-    "applications": {"mockups": ["名片", "包装", "海报", "app icon", "网站 hero"]}
+    "applications": {"mockups": ["business card", "packaging", "poster", "app icon", "website hero"]}
   },
   "extras": {
-    "icon_system": "12 个统一风格图标网格",
-    "tone_of_voice": "3 句品牌语气示例"
+    "icon_system": "12 unified-style icon grid",
+    "tone_of_voice": "3 brand tone-of-voice examples"
   },
   "constraints": {
-    "must_feel": "完整可印刷 brand book cover"
+    "must_feel": "complete printable brand book cover"
   }
 }
 ```
 
-## 变体 3：自动补全模式
+## Variant 3: auto-fill mode
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "Brand board 自动补全",
+  "type": "Brand board auto-fill",
   "mode": "auto-fill",
-  "rule": "用户给品牌名 + 行业 + 一句性格描述，自动决定 logo / 配色 / 字体 / 应用 mockup",
+  "rule": "Given brand name + industry + one personality description, decide logo / palette / fonts / application mockups automatically",
   "constraints": {
-    "must_feel": "可作为客户提案首页"
+    "must_feel": "usable as a client proposal opening page"
   }
 }
 ```
 
-## 避免事项
+## Things to avoid
 
-- 不要让 logo 区被压缩到不显眼
-- 不要让配色 > 6 种
-- 不要让字体 > 2 个家族
-- 不要让 mockup 过于花哨破坏专业感
-- 不要漏掉 HEX 标注
-- 不要让背景出现强烈纹理
+- Compressing the logo region into something inconspicuous
+- Palette > 6 colors
+- More than 2 font families
+- Mockups too flashy, undermining professionalism
+- Missing HEX annotations
+- Strong textures in the background

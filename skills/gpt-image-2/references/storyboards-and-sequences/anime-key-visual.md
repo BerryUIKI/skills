@@ -1,176 +1,176 @@
-# 动漫 Key Visual 单图模板
+# Anime Key Visual Single-Image Template
 
-本文件用于"一张图代表整部作品"的动漫主视觉：
+This file is used for anime key visuals where "one image represents the whole work":
 
-- 动漫 KV / 主视觉
-- 轻小说封面
-- 同人志封面
-- 动漫海报
-- 游戏卡牌主图（不含 UI）
+- Anime KV / key visual
+- Light novel covers
+- Doujinshi covers
+- Anime posters
+- Game card art (excluding UI)
 
-特征：
+Characteristics:
 
-- 一张图聚集多个角色或一个角色 + 强氛围
-- 戏剧性构图与灯光
-- anime / 半写实风格
-- 通常竖版 3:4 / 4:5
-- 留 title 位
+- Multiple characters or one character gathered in one image + strong atmosphere
+- Dramatic composition and lighting
+- Anime / semi-realistic style
+- Usually portrait 3:4 / 4:5
+- Title area reserved
 
-## 适用范围
+## Applicable Scope
 
-- 动漫主视觉
-- 轻小说 / 同人志封面
-- IP 海报
-- 游戏卡面
+- Anime key visuals
+- Light novel / doujinshi covers
+- IP posters
+- Game card art
 
-## 何时使用
+## When to Use
 
-- 用户提到"动漫 KV / anime 主视觉 / 轻小说封面 / IP 海报"
-- 用户希望一张图就能讲完世界观
-- 用户希望 anime 风格的高完成度大图
+- The user mentions "anime KV / anime key visual / light novel cover / IP poster"
+- The user wants one image to convey the whole worldbuilding
+- The user wants a high-finished large anime-style image
 
-不要使用：
+Do not use:
 
-- 多分镜叙事（用 `manga-spread-page.md`）
-- 4 格段子（用 `four-panel-comic.md`）
-- 真实人物大片（用 `portraits-and-characters/founder-portrait.md`）
-- 电影级概念大场景（用 `scenes-and-illustrations/concept-scene.md`）
+- Multi-panel narrative (use `manga-spread-page.md`)
+- Four-panel gag comic (use `four-panel-comic.md`)
+- Real-person portrait (use `portraits-and-characters/founder-portrait.md`)
+- Cinematic concept grand scene (use `scenes-and-illustrations/concept-scene.md`)
 
-## 缺失信息优先提问顺序
+## Priority Order for Missing Information
 
-1. 作品 / 主题
-2. 主角形象（数量 + 关系）
-3. 世界观 / 时代 / 氛围
-4. 风格：现代 anime / 90s anime / 半写实
-5. 是否需要 title 位
-6. 比例
+1. Work / theme
+2. Main characters (count + relationships)
+3. World / era / atmosphere
+4. Style: modern anime / 90s anime / semi-realistic
+5. Whether a title area is needed
+6. Aspect ratio
 
-## 主模板：动漫 Key Visual 单图
+## Main Template: Anime Key Visual Single Image
 
-📖 描述
+📖 Description
 
-整体一张大图，包含主角 + 场景氛围 + 标题位，强叙事感。
+One large image overall: main character + scene atmosphere + title area, with strong narrative feel.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "动漫 Key Visual",
-  "goal": "生成一张可作为动漫 / 轻小说 / IP 主视觉的单图",
+  "type": "Anime Key Visual",
+  "goal": "Generate a single image usable as an anime / light novel / IP key visual",
   "ip": {
-    "title": "{argument name=\"ip title\" default=\"霜白幻想曲\"}",
-    "tagline": "{argument name=\"tagline\" default=\"这场雪，下了一千年\"}"
+    "title": "{argument name=\"ip title\" default=\"Frostwhite Fantasia\"}",
+    "tagline": "{argument name=\"tagline\" default=\"This snow has fallen for a thousand years\"}"
   },
   "characters": {
     "count": "{argument name=\"character count\" default=\"3\"}",
     "items": [
-      "{argument name=\"character 1\" default=\"少女主角，银白长发，蓝瞳，雪白连衣裙\"}",
-      "{argument name=\"character 2\" default=\"剑士同伴，黑发，战甲\"}",
-      "{argument name=\"character 3\" default=\"小动物伙伴，雪白狐狸\"}"
+      "{argument name=\"character 1\" default=\"girl protagonist, long silver-white hair, blue eyes, snow-white dress\"}",
+      "{argument name=\"character 2\" default=\"swordsman companion, black hair, battle armor\"}",
+      "{argument name=\"character 3\" default=\"small animal companion, snow-white fox\"}"
     ],
-    "composition_relationship": "{argument name=\"composition\" default=\"主角居中，同伴左右护卫，动物在脚边\"}"
+    "composition_relationship": "{argument name=\"composition\" default=\"protagonist centered, companions guarding on left and right, animal at feet\"}"
   },
   "world": {
-    "scene": "{argument name=\"scene\" default=\"冰封城市，远景城堡，飘落雪花\"}",
-    "lighting": "{argument name=\"lighting\" default=\"冷蓝主光 + 暖金边缘光\"}",
-    "atmosphere": "{argument name=\"atmosphere\" default=\"史诗、孤独、坚定\"}"
+    "scene": "{argument name=\"scene\" default=\"frozen city, distant castle, falling snowflakes\"}",
+    "lighting": "{argument name=\"lighting\" default=\"cool blue key light + warm gold rim light\"}",
+    "atmosphere": "{argument name=\"atmosphere\" default=\"epic, lonely, resolute\"}"
   },
   "style": {
-    "art_style": "{argument name=\"art style\" default=\"现代 anime + 半写实 + 厚涂背景\"}",
-    "color_palette": "{argument name=\"color palette\" default=\"冰蓝 + 月白 + 暖金\"}"
+    "art_style": "{argument name=\"art style\" default=\"modern anime + semi-realistic + impasto background\"}",
+    "color_palette": "{argument name=\"color palette\" default=\"ice blue + moon white + warm gold\"}"
   },
   "title_block": {
     "enabled": "{argument name=\"title block enabled\" default=\"true\"}",
-    "main_title": "{argument name=\"main title\" default=\"霜白幻想曲\"}",
+    "main_title": "{argument name=\"main title\" default=\"Frostwhite Fantasia\"}",
     "sub_title": "{argument name=\"sub title\" default=\"FROZEN FANTASIA\"}",
-    "position": "{argument name=\"title position\" default=\"画面顶部居中\"}"
+    "position": "{argument name=\"title position\" default=\"centered at the top of the frame\"}"
   },
   "aspect_ratio": "{argument name=\"aspect ratio\" default=\"3:4\"}",
   "constraints": {
     "must_keep": [
-      "主角作为绝对视觉中心",
-      "灯光方向统一",
-      "色板严格统一",
-      "标题与主角不重叠"
+      "protagonist as the absolute visual center",
+      "consistent lighting direction",
+      "strictly consistent palette",
+      "title does not overlap the protagonist"
     ],
     "avoid": [
-      "角色塞太多导致脸部小到不可识别",
-      "背景过亮淹没角色",
-      "色板出现额外鲜艳色",
-      "标题字体过多种类"
+      "too many characters, faces too small to recognize",
+      "background too bright, drowning out the characters",
+      "extra vivid colors appearing in the palette",
+      "too many title font families"
     ]
   }
 }
 ```
 
-### 参数策略
+### Parameter Strategy
 
-- 必问：作品名、主角、世界观
-- 可默认：风格、配色、标题位
-- 可随机：背景细节
+- Must ask: work title, main characters, worldbuilding
+- Can default: style, palette, title area
+- Can randomize: background details
 
-### 自动补全策略
+### Auto-fill Strategy
 
-- 主角数默认 1-3
-- 世界观 → 自动决定配色（冷世界 = 蓝白 / 末世 = 焦土棕 / 校园 = 暖橙）
-- 默认竖版 3:4
+- Main character count defaults to 1-3
+- World → auto-decide palette (cold world = blue-white / post-apocalyptic = scorched-earth brown / school = warm orange)
+- Default portrait 3:4
 
-## 变体 1：单角色 + 极强氛围 KV
+## Variant 1: Single Character + Strong Atmosphere KV
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "单角色 + 强氛围 KV",
+  "type": "Single character + strong atmosphere KV",
   "characters": {
     "count": 1,
-    "items": ["{argument name=\"character\" default=\"长发少女，逆光\"}"]
+    "items": ["{argument name=\"character\" default=\"long-haired girl, backlit\"}"]
   },
   "world": {
-    "atmosphere": "孤独 + 神秘"
+    "atmosphere": "lonely + mysterious"
   },
   "constraints": {
-    "must_feel": "电影海报感"
+    "must_feel": "movie poster feel"
   }
 }
 ```
 
-## 变体 2：群像 KV（5+ 角色）
+## Variant 2: Ensemble KV (5+ Characters)
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "群像 KV",
+  "type": "Ensemble KV",
   "characters": {
     "count": 6,
-    "composition_relationship": "金字塔构图：主角顶 + 配角围绕"
+    "composition_relationship": "pyramid composition: protagonist at top + supporting characters around"
   },
   "constraints": {
-    "must_feel": "团队感、史诗、可作为动画首播主图"
+    "must_feel": "team feel, epic, usable as the anime premiere key visual"
   }
 }
 ```
 
-## 变体 3：自动补全模式
+## Variant 3: Auto-fill Mode
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "动漫 KV 自动补全",
+  "type": "Anime KV auto-fill",
   "mode": "auto-fill",
-  "rule": "用户给一句作品概念，自动决定主角、构图、世界观、标题",
+  "rule": "Given a one-line work concept, automatically decide main characters, composition, world, and title",
   "constraints": {
-    "must_feel": "可直接首发"
+    "must_feel": "ready for premiere release"
   }
 }
 ```
 
-## 避免事项
+## Pitfalls to Avoid
 
-- 不要让角色数量超过 7（脸部识别会崩）
-- 不要让灯光方向不统一
-- 不要让标题盖在主角脸上
-- 不要使用 > 4 种主色
-- 不要让背景细节超过角色细节量
+- Do not exceed 7 characters (face recognition will break)
+- Do not use inconsistent lighting directions
+- Do not let the title cover the protagonist's face
+- Do not use more than 4 primary colors
+- Do not let background details exceed character detail volume

@@ -1,52 +1,52 @@
-# JSON 提示词模板总规范
+# JSON Prompt Template Specification
 
-本文件是 `gpt-image-2` skill 的模板方法论总文档。后续所有具体模板文件都应尽量遵守这里的规则。
+This document is the overall methodology document for the `gpt-image-2` skill. All later concrete template files should follow the rules here as closely as possible.
 
-它不提供某个具体视觉场景的完整模板，而是定义：
+It does not provide a complete template for one specific visual scenario; instead it defines:
 
-- 模板应该如何组织
-- 字段应该如何设计
-- 参数如何区分为“必问 / 默认 / 随机”
-- 缺失信息应该如何提问
-- 如何从案例提炼出可复用的结构化 JSON 模板
-
----
-
-# 一、何时使用 JSON 模板
-
-当任务满足以下任一条件时，优先使用 JSON 模板，而不是直接写一整段自然语言提示词：
-
-1. 画面元素很多
-2. 画面包含多个功能区域
-3. 需要 UI / 商品卡 / 评论区 / 图例 / 标注 / 页眉页脚等结构
-4. 需要支持多个变体
-5. 需要支持“用户指定 / 默认值 / 随机生成”三种模式
-6. 后续很可能复用、扩写或调试
-
-典型适用场景：
-
-- 电商直播 UI 样机
-- 产品爆炸视图海报
-- 手绘城市地图
-- 讲解型 Slides
-- 高信息密度说明图
-
-不必强行使用 JSON 模板的场景：
-
-- 很简单的单主体图
-- 没有复杂布局和多区域结构
-- 用户只想快速试一个很轻量的视觉方向
+- How templates should be organized
+- How fields should be designed
+- How parameters are classified as "ask-first / default / random"
+- How to ask when information is missing
+- How to distill reusable structured JSON templates from cases
 
 ---
 
-# 二、references 的目录规则
+# 1. When to use a JSON template
 
-`references/` 必须采用：
+Use a JSON template rather than writing a full natural-language prompt directly whenever the task meets any of the following conditions:
 
-- 一级：分类目录
-- 二级：单模板 Markdown 文件
+1. The image has many elements
+2. The image contains multiple functional areas
+3. Structures such as UI / product cards / comment section / legend / annotations / headers and footers are needed
+4. Multiple variants need to be supported
+5. The "user-specified / default value / random generation" three modes need to be supported
+6. The result is likely to be reused, expanded, or debugged later
 
-例如：
+Typical use cases:
+
+- E-commerce live-stream UI mockup
+- Product exploded-view poster
+- Hand-drawn city map
+- Explainer slides
+- High-information-density explanatory figure
+
+Scenarios where a JSON template should not be forced:
+
+- Very simple single-subject image
+- No complex layout or multi-area structure
+- The user just wants to quickly try a lightweight visual direction
+
+---
+
+# 2. Directory rules for references
+
+`references/` must use:
+
+- Level 1: category directories
+- Level 2: per-template Markdown files
+
+For example:
 
 ```text
 references/
@@ -57,72 +57,72 @@ references/
     exploded-view-poster.md
 ```
 
-不要继续采用：
+Do not keep using:
 
-- 一个大类一个大文件
-- 一个来源一个文件
-- 一个案例一个没有分类的平铺文件
+- One big file per major category
+- One file per source
+- One flat, uncategorized file per case
 
-目录树的好处：
+Benefits of the directory tree:
 
-- 精准读取
-- 易于扩展
-- 模板互不污染
-- 每个模板文件可以写得很完整
+- Precise lookup
+- Easy to extend
+- Templates do not pollute each other
+- Each template file can be written completely
 
 ---
 
-# 三、单模板文件的标准结构
+# 3. Standard structure of a single template file
 
-每个具体模板文件建议遵循以下结构：
+Each concrete template file should follow this structure:
 
 ```markdown
-# 模板名称
+# Template name
 
-## 适用范围
+## Applicable scope
 
-## 何时使用
+## When to use
 
-## 缺失信息优先提问顺序
+## Priority order for asking about missing information
 
-## 主模板
+## Main template
 
-📖 描述
+📖 Description
 
-📝 提示词
+📝 Prompt
 ```json
 { ... }
 ```
 
-### 参数策略
+### Parameter strategy
 
-### 自动补全策略
+### Auto-fill strategy
 
-### 变体方式
+### Variation approach
 
-## 变体 1
+## Variant 1
 
-## 变体 2
+## Variant 2
 
-## 避免事项
+## Things to avoid
 ```
 
-说明：
+Notes:
 
-- `主模板` 必须先有
-- 变体模板建立在主模板之上
-- 参数策略、自动补全策略、避免事项不能省略
+- The `main template` must come first
+- Variant templates build on top of the main template
+- Parameter strategy, auto-fill strategy, and things to avoid must not be omitted
 
 ---
 
-# 四、JSON 模板的推荐骨架
+# 4. Recommended skeleton for JSON templates
 
-大多数模板建议优先从以下骨架开始：
+Most templates are recommended to start from this skeleton:
 
 ```json
 {
-  "type": "模板类型",
-  "goal": "图像用途",
+  "type": "template type",
+  "goal": "image purpose",
   "subject": {},
   "scene": {},
   "layout": {},
@@ -132,80 +132,80 @@ references/
 }
 ```
 
-## 字段职责
+## Field responsibilities
 
 ### `type`
 
-模板类型名称，例如：
+The template type name, for example:
 
-- 直播 UI 样机
-- 产品爆炸视图海报
-- 手绘地图信息图
+- Live-stream UI mockup
+- Product exploded-view poster
+- Hand-drawn map infographic
 
 ### `goal`
 
-说明这张图最终要干什么，例如：
+What the image will ultimately be used for, for example:
 
-- 电商直播截图样机
-- 品牌主视觉海报
-- 旅游攻略地图
-- 高信息密度讲解图
+- E-commerce live-stream screenshot mockup
+- Brand key visual poster
+- Travel guide map
+- High-information-density explainer figure
 
 ### `subject`
 
-主体内容，例如：
+The main subject content, for example:
 
-- 人物
-- 商品
-- 城市
-- 角色
-- 插画主角
+- Person
+- Product
+- City
+- Character
+- Illustration protagonist
 
 ### `scene`
 
-场景、背景、环境、氛围。
+Scene, background, environment, atmosphere.
 
 ### `layout`
 
-画面区域组织方式，适用于：
+How the image areas are organized; applies to:
 
-- 海报
+- Posters
 - UI
-- 地图
-- slides
-- 多区域结构图
+- Maps
+- Slides
+- Multi-area structure diagrams
 
 ### `style`
 
-风格、渲染、材质、色彩倾向、光线。
+Style, rendering, materials, color tendency, lighting.
 
 ### `details`
 
-用于装载局部细节，例如：
+Used to hold local details, for example:
 
-- 商品卖点
-- callout labels
-- 评论内容
-- 图例元素
-- 页脚文案
+- Product selling points
+- Callout labels
+- Comment content
+- Legend elements
+- Footer copy
 
 ### `constraints`
 
-用于明确：
+Used to make explicit:
 
-- 必须出现什么
-- 必须避免什么
-- 最终结果更像什么、不像什么
+- What must appear
+- What must be avoided
+- What the final result should resemble, and what it should not resemble
 
 ---
 
-# 五、场景特有字段建议
+# 5. Suggested scenario-specific fields
 
-不同分类下可扩展不同结构。
+Different categories can extend different structures.
 
 ## 5.1 UI Mockups
 
-建议额外使用：
+It is recommended to additionally use:
 
 ```json
 {
@@ -221,7 +221,7 @@ references/
 
 ## 5.2 Product Visuals
 
-建议额外使用：
+It is recommended to additionally use:
 
 ```json
 {
@@ -235,7 +235,7 @@ references/
 
 ## 5.3 Maps & Infographics
 
-建议额外使用：
+It is recommended to additionally use:
 
 ```json
 {
@@ -249,7 +249,7 @@ references/
 
 ## 5.4 Slides & Visual Docs
 
-建议额外使用：
+It is recommended to additionally use:
 
 ```json
 {
@@ -261,11 +261,11 @@ references/
 }
 ```
 
-## 5.5 Storyboards & Sequences（电影分镜 / TVC / 流程板 / 漫画）
+## 5.5 Storyboards & Sequences (cinematic storyboards / TVC / process boards / comics)
 
-适用于「同一条叙事 / 同一个流程 / 同一组动作」按 N×M 网格输出多个 panel 的视觉。子类彼此之间字段差异大，按子类分别给字段建议：
+Applies to visuals that output multiple panels in an N×M grid for "one narrative / one process / one set of actions". The subcategories differ greatly in fields; field suggestions are given per subcategory:
 
-### 5.5.1 电影 / 短片 cinematic 分镜（如 `cinematic-storyboard-grid.md`）
+### 5.5.1 Film / short-film cinematic storyboard (e.g. `cinematic-storyboard-grid.md`)
 
 ```json
 {
@@ -276,21 +276,21 @@ references/
     "sheet_aspect_ratio": "",
     "panel_borders": "",
     "sections": [{ "position": "row x col y", "description": "" }],
-    "continuity": "(必填) 显式声明 N 个 panel 是连续叙事 / 同一 hero / 同一 mood"
+    "continuity": "(required) explicitly declare that the N panels form a continuous narrative / the same hero / the same mood"
   },
   "lighting": { "primary": "", "secondary": "", "accents": "" },
   "environment": { "location": "", "weather": "", "threat": "" }
 }
 ```
 
-字段经验：
+Field experience:
 
-- `sections` 必须是数组，**严格按 row-major 顺序列出每镜**（不要让模型自由排列）
-- `continuity` 是该子类的关键字段，**必填**
-- 每镜描述要包含「景别 + 主体动作 + 光线 / 情绪」三要素
-- 远 / 中 / 近 / POV 镜头要混搭，不要全特写或全远景
+- `sections` must be an array, listing every shot **strictly in row-major order** (do not let the model arrange freely)
+- `continuity` is the key field for this subcategory; **required**
+- Each shot description must include the three elements "shot size + subject action + lighting / mood"
+- Mix long / medium / close / POV shots; do not use all close-ups or all long shots
 
-### 5.5.2 商业广告 TVC 分镜（如 `product-tvc-storyboard.md`）
+### 5.5.2 Commercial TVC storyboard (e.g. `product-tvc-storyboard.md`)
 
 ```json
 {
@@ -303,13 +303,13 @@ references/
 }
 ```
 
-字段经验：
+Field experience:
 
-- 与电影分镜相比，必须有 `header.product_name_subtitle` + 每镜 `timestamp`（广告强约束）
-- 每镜 `title_zh` 是面向客户的中文小标题（如「环境建立」「特写出镜」「人货同框」）
-- `description` 必须**显式包含产品**，且产品在所有镜中外观一致
+- Compared with film storyboards, a `header.product_name_subtitle` + per-shot `timestamp` are mandatory (strong advertising constraints)
+- Each shot's `title_zh` is a client-facing short Chinese subtitle (e.g. "setting the scene", "hero close-up", "person and product together")
+- `description` must **explicitly include the product**, and the product must look identical across all shots
 
-### 5.5.3 真人 / 角色 cinematic 流程板（如 `process-photo-board.md`）
+### 5.5.3 Live-action / character cinematic process board (e.g. `process-photo-board.md`)
 
 ```json
 {
@@ -327,22 +327,22 @@ references/
 }
 ```
 
-字段经验：
+Field experience:
 
-- **角色一致性**靠把所有 fixed attributes（gender / hair / undersuit）独立成 `subject.character` 字段
-- **状态递进**靠每 step 的 `image` 字段显式描述「此时已穿什么 / 正在做什么」
-- 必须有 `number_badges` 字段（步骤号在视觉上一眼可识别）
-- 标题语言（中 / 日 / 英）通过 `text_rendering.language` 显式声明
+- **Character consistency** relies on isolating all fixed attributes (gender / hair / undersuit) into the independent `subject.character` field
+- **State progression** relies on each step's `image` field explicitly describing "what is already worn / what is being done at this point"
+- A `number_badges` field is required (step numbers must be instantly recognizable visually)
+- Title language (Chinese / Japanese / English) is declared explicitly through `text_rendering.language`
 
-## 5.6 Catalog / Lineup / Character-Variant Poster（多卡片信息图海报）
+## 5.6 Catalog / Lineup / Character-Variant Poster (multi-card infographic poster)
 
-适用于「同一基底（角色 / 产品 / 概念）多个变体在一张海报里并列展示」的视觉。子类：
+Applies to visuals where "multiple variants of the same base (character / product / concept) are shown side by side in one poster". Subcategories:
 
-### 5.6.1 同角色多版本海报（如 `character-catalog-poster.md`）
+### 5.6.1 Same-character multi-version poster (e.g. `character-catalog-poster.md`)
 
 ```json
 {
-  "subject_overview": "(必填) 全图主题，如 '十二星座女子图鉴'",
+  "subject_overview": "(required) overall theme of the image, e.g. 'Twelve Zodiac Women' catalog",
   "language": "",
   "format": "vertical poster",
   "style": { "overall": "", "rendering": "", "mood": "" },
@@ -351,7 +351,7 @@ references/
     "sections": [{
       "title": "",
       "position": "",
-      "theme_color": "(必填) 该 panel 的主题色，必须 panel 间各不相同",
+      "theme_color": "(required) theme color of this panel; must differ from panel to panel",
       "symbol": "",
       "constellation": "",
       "labels": [],
@@ -361,37 +361,37 @@ references/
 }
 ```
 
-字段经验：
+Field experience:
 
-- 每 section 必须有自己的 `theme_color` + `symbol` + `motif`，否则会被模型画成同一张
-- `character` 子字段保留同一基底（脸型 / 体型 / 发色），仅变化 outfit / pose / background
-- `subject_overview` 是模型理解 "为什么这些 panel 要放在一起" 的关键提示
+- Each section must have its own `theme_color` + `symbol` + `motif`, otherwise the model will render them as the same image
+- The `character` subfields keep the same base (face shape / body type / hair color), changing only outfit / pose / background
+- `subject_overview` is the key prompt for the model to understand "why these panels belong together"
 
-### 5.6.2 系列产品 lineup 对比海报（如 `lineup-comparison-poster.md`）
+### 5.6.2 Product lineup comparison poster (e.g. `lineup-comparison-poster.md`)
 
 ```json
 {
-  "subject": "(必填) 描述一句包含 'lineup chart / catalog board / comparison poster'",
+  "subject": "(required) one-sentence description containing 'lineup chart / catalog board / comparison poster'",
   "branding": { "headline": "", "signature": "", "seals": [] },
   "palette": { "background": "", "highlights": [] },
   "layout": {
     "header": { "elements": [{ "type": "legend", "title": "", "labels": [] }] },
     "sections": [{ "title": "row N tier name", "labels": [] }]
   },
-  "content_grid": "显式说明每行多少 SKU、每 SKU 是什么样的卡片",
-  "visual_details": "材质 / 反光 / 印花 / 配件等让 SKU 之间彼此不同的细节"
+  "content_grid": "explicitly state how many SKUs per row and what each SKU card looks like",
+  "visual_details": "details that make SKUs differ from one another, such as materials / reflections / prints / accessories"
 }
 ```
 
-字段经验：
+Field experience:
 
-- 必须有 `legend` 类元素（等级 key / 图标 key / 风格 key），否则海报"对比"意味就消失
-- `content_grid` 字段必须显式给「每行 N 个 SKU + 行内排序逻辑（按价 / 按色 / 按年代）」
-- SKU 数量通常 12 - 36，过少不像 lineup，过多每个会被画糊
+- A `legend`-type element is required (tier key / icon key / style key), otherwise the poster loses its "comparison" meaning
+- The `content_grid` field must explicitly give "N SKUs per row + in-row ordering logic (by price / color / era)"
+- SKU count is usually 12-36; too few does not look like a lineup, too many and each one gets blurred
 
-## 5.7 Day-trip Itinerary Map（左行程卡 + 右画面地图 split 海报）
+## 5.7 Day-trip Itinerary Map (left itinerary card + right painted map, split poster)
 
-适用于"一日游 split 海报"（如 `itinerary-day-trip-map.md`）：
+Applies to "day trip split posters" (e.g. `itinerary-day-trip-map.md`):
 
 ```json
 {
@@ -402,7 +402,7 @@ references/
     "format": "vertical 2:3 poster, split into two equal vertical columns",
     "left_panel": { "type": "itinerary card", "header": [], "stop_count": 5, "stop_design": [], "border": "" },
     "right_panel": { "type": "painted map scene", "background": "", "path": "", "marker_design": "", "compass_rose": "", "stats_box": "" },
-    "alignment_rule": "(必填) 左右编号 / 名称 / 顺序必须严格对齐"
+    "alignment_rule": "(required) left and right numbering / names / order must be strictly aligned"
   },
   "stops": {
     "count": 5,
@@ -412,16 +412,16 @@ references/
 }
 ```
 
-字段经验：
+Field experience:
 
-- `alignment_rule` **必填**，否则左右两栏极易错位
-- 每 stop 同时给 `left_vignette`（卡片小插画）+ `right_scene`（地图大场景）双视觉
-- `stops.count` 建议 5-7，过少不像行程，过多卡片塞不下
-- `language` 默认与目的地官方语言一致（台湾 → 繁中，京都 → 日文）
+- `alignment_rule` **required**, otherwise the two columns easily fall out of alignment
+- Each stop carries dual visuals: `left_vignette` (small card illustration) + `right_scene` (large map scene)
+- `stops.count` is recommended at 5-7; too few does not look like an itinerary, too many and the cards cannot fit
+- `language` defaults to the official language of the destination (Taiwan -> Traditional Chinese, Kyoto -> Japanese)
 
-## 5.8 Multi-Grid Ad Banner Set（多行业混合广告 banner 网格）
+## 5.8 Multi-Grid Ad Banner Set (multi-industry mixed ad banner grid)
 
-适用于"一图同时展示 N 个独立行业 / 主题 banner"（如 `ad-banner-multi-grid.md`）：
+Applies to "one image showing N independent industry / theme banners at once" (e.g. `ad-banner-multi-grid.md`):
 
 ```json
 {
@@ -433,28 +433,28 @@ references/
     "panel_aspect_ratio": "",
     "quadrants": [{
       "position": "top-left",
-      "theme": "(必填) 该格的行业 / 主题，如 'Travel' / 'Skincare'",
+      "theme": "(required) industry / theme of this cell, e.g. 'Travel' / 'Skincare'",
       "subject": "",
       "elements": [],
       "text_labels": [],
-      "style": "(必填) 该格的视觉风格，与其它格不同"
+      "style": "(required) visual style of this cell, different from the other cells"
     }]
   },
-  "global_style": "把所有格统一的元素（如统一字体 / 统一边框）",
-  "constraints": { "must_keep": ["每格内容彼此独立、无叙事关联"] }
+  "global_style": "elements unified across all cells (e.g. unified font / unified border)",
+  "constraints": { "must_keep": ["each cell's content is independent and has no narrative connection to the others"] }
 }
 ```
 
-字段经验：
+Field experience:
 
-- `quadrants` 数组**必填**，每格必须独立指定 `theme` + `style`
-- `global_style` 用于"统一感"（如统一字体），但**不要**让所有格共享主体
-- 与 `cinematic-storyboard-grid` 区别：本模板**强调 panel 间无叙事关联**，每格都是独立成品
-- 与 `banner-grid-2x2`（已有）区别：本模板**多行业 / 多主题**，已有那个是同品牌多创意
+- The `quadrants` array is **required**; each cell must specify its own `theme` + `style`
+- `global_style` is for the "unified feel" (e.g. unified font), but **do not** let all cells share a subject
+- Difference from `cinematic-storyboard-grid`: this template **emphasizes no narrative connection between panels**; each cell is an independent finished piece
+- Difference from `banner-grid-2x2` (existing): this template is **multi-industry / multi-theme**, while the existing one is multiple creatives for the same brand
 
-## 5.9 Full Brand / Mascot Doc（18+ 模块大型品牌识别全流程文档）
+## 5.9 Full Brand / Mascot Doc (18+ module large-scale brand identity end-to-end document)
 
-适用于"一图概览整个品牌 / 吉祥物从 DNA 到落地的全流程"（如 `full-mascot-brand-doc.md`）：
+Applies to "one image overviewing the entire end-to-end process of a brand / mascot, from DNA to deployment" (e.g. `full-mascot-brand-doc.md`):
 
 ```json
 {
@@ -471,256 +471,256 @@ references/
 }
 ```
 
-字段经验：
+Field experience:
 
-- `sections` 数组**显式列出 18 个模块**，每模块有自己的 `id` + `title` + `elements`
-- 模块 `id` 双数字编号（01-18），方便视觉上形成「目录感」
-- 每模块 `elements` 必须显式列出「这一格画什么」（草图 / 3D / 配色板 / 应用场景）
-- 与 `mascot-brand-kit`（已有）区别：本模板是**全流程文档**（18-24 格），已有那个是**简化套装**（6-9 格）
-
----
-
-# 六、参数设计规则
-
-每个模板字段都尽量判断属于以下哪一类。
-
-## 6.1 核心参数（优先提问）
-
-缺失会显著影响结果，优先问用户。
-
-常见例子：
-
-- 主体是谁
-- 商品名称是什么
-- 城市名是什么
-- 主题是什么
-- 是真人照片还是文字描述
-- 平台风格是什么
-
-## 6.2 可默认参数
-
-缺失后可以先用默认值，不影响模板正常工作。
-
-常见例子：
-
-- 背景色
-- 次级按钮文案
-- 普通装饰元素
-- 一般性灯光词
-- 常规色彩倾向
-
-## 6.3 可随机参数
-
-允许自动补全，但必须在风格范围内合理生成。
-
-常见例子：
-
-- 路人昵称
-- 次级聊天消息
-- 礼物提示
-- 小装饰元素
-- 次级背景内容
+- The `sections` array **explicitly lists 18 modules**, each with its own `id` + `title` + `elements`
+- Module `id` uses two-digit numbering (01-18) so the visual reads as a "table of contents"
+- Each module's `elements` must explicitly list "what is drawn in this cell" (sketch / 3D / color palette / application scene)
+- Difference from `mascot-brand-kit` (existing): this template is the **end-to-end document** (18-24 panels), while the existing one is the **simplified kit** (6-9 panels)
 
 ---
 
-# 七、参数写法规范
+# 6. Parameter design rules
 
-变量统一使用如下格式：
+For every template field, judge which of the following categories it belongs to.
+
+## 6.1 Core parameters (ask first)
+
+Their absence significantly affects the result; ask the user first.
+
+Common examples:
+
+- Who the subject is
+- What the product name is
+- What the city name is
+- What the theme is
+- Whether it is a real photo or a text description
+- What the platform style is
+
+## 6.2 Defaultable parameters
+
+After they are missing, a default can be used first without breaking the template.
+
+Common examples:
+
+- Background color
+- Secondary button copy
+- Ordinary decorative elements
+- Generic lighting words
+- Conventional color tendency
+
+## 6.3 Randomizable parameters
+
+Auto-fill is allowed, but generated reasonably within the style range.
+
+Common examples:
+
+- Passerby nicknames
+- Secondary chat messages
+- Gift messages
+- Small decorative elements
+- Secondary background content
+
+---
+
+# 7. Parameter writing conventions
+
+Variables use the following format uniformly:
 
 ```text
 {argument name="host name" default="Elon Musk"}
 ```
 
-建议规则：
+Recommended rules:
 
-- `name`：简洁明确
-- `default`：给出一个可直接工作的默认值
-- 如果一个字段后续经常需要随机化，也应先给出合理默认值
+- `name`: concise and clear
+- `default`: give a working default value
+- If a field will often be randomized later, still give a reasonable default value first
 
-不要使用：
+Do not use:
 
-- 含糊不清的参数名
-- 没有默认值但又不是必问字段
-
----
-
-# 八、缺失信息提问策略
-
-## 8.1 总原则
-
-提问必须：
-
-- 精准
-- 少量
-- 只围绕模板关键字段
-- 不要泛泛而问
-
-## 8.2 通用优先级
-
-建议按下面顺序判断是否需要提问：
-
-1. 主体来源是什么
-2. 图像用途是什么
-3. 核心对象/商品/主题是什么
-4. 是否允许自动补全缺失信息
-5. 是否有必须保留或必须避免的元素
-
-## 8.3 直播 UI 类示例
-
-不要问：
-
-- “你想做成什么感觉？”
-
-优先问：
-
-- 主播是谁？
-- 用真人照片、名人名字、人物描述，还是随机生成？
-- 商品名称是什么？
-- 商品价格是否指定？
-- 是否允许我自动补全评论和礼物内容？
-
-## 8.4 电影 / TVC 分镜类示例
-
-不要问：
-
-- "你想要什么故事？"
-
-优先问：
-
-- 一句话故事：谁 + 在哪 + 发生什么 + 结局是什么？
-- 题材是什么？（sci-fi / 灾难 / 战斗 / 浪漫 / 悬疑 / 黑色电影）
-- 镜头数量？（9 / 12 / 16）+ 网格（3×3 / 3×4 / 4×4）
-- 情绪曲线：起 → 升 → 高潮 → 落 / 一直紧张 / 平静爆发？
-- 风格：photoreal / 油画 / 动漫 cinematic / 黑白 / 复古胶片？
-- (TVC 专用)产品是什么？品牌名 / 卖点 / 时长 / 比例？
-
-## 8.5 流程板 / 装备穿戴 / 教程板示例
-
-不要问：
-
-- "你想做几张图？"
-
-优先问：
-
-- 流程主题是什么？（装备 / 化妆 / 操作 / 训练 / 维修）
-- 主角是谁？（性别 / 年龄 / 关键识别特征 / 是否需要面部隐私保护）
-- 步骤数量？（4 / 6 / 8 / 9）+ 网格
-- 每一步「标题 + 简述 + 此时装备状态 / 操作动作」
-- 风格：cinematic 实拍 / 时尚大片 / tokusatsu 特摄 / 工坊纪实？
-- 文字语言（标题 / 说明字段使用语言）？
-
-## 8.6 角色多版本目录海报示例（catalog character poster）
-
-不要问：
-
-- "你想画什么角色？"
-
-优先问：
-
-- 全图主题是什么？（十二星座 / 五行 / 朝代 / 人格类型 / 节气）
-- 一共几个版本？（3 / 5 / 6 / 12）
-- 每个版本的「名称 + 主题色 + 装束 / 道具 / 背景」
-- 同一角色基底（脸型 / 体型 / 发色）保持哪些不变？
-- 风格：anime / 国风 gongbi / Q 版 / 写实？
-
-## 8.7 系列产品 lineup 对比海报示例
-
-不要问：
-
-- "你想做什么海报？"
-
-优先问：
-
-- 品牌 / 产品线 名称是什么？
-- 一共几个 SKU？（建议 12-36）
-- 按什么维度排序？（等级 tier / 系列 series / 年代 / 价格）
-- 是否需要 legend（等级 key / 图标 key / 风格 key）？
-- 背景调性：奢华深色 / 复古牛皮纸 / 工业极简？
-
-## 8.8 一日游 split 海报示例
-
-不要问：
-
-- "你想去哪？"
-
-优先问：
-
-- 目的地（景区 / 城市 / 国家公园 名称）？
-- 标题文案 + 文字语言（中 / 日 / 英）？
-- 站点数量（5-7）+ 每站「名称 + 时间 + 一句描述 + 小插画 + 大场景」？
-- 整体路线主题（自然 / 历史 / 美食 / 摄影 / 朝圣）？
-- 风格：复古插画 / 国家公园海报 / 水彩日式 / Art Nouveau？
-- 底部 stats（总距离 / 步数 / 预计时间）？
+- Ambiguous parameter names
+- Fields with no default value that are not ask-first either
 
 ---
 
-# 九、自动补全策略
+# 8. Asking strategy for missing information
 
-当用户明确表示：
+## 8.1 General principles
 
-- “你来补全”
-- “你随机生成”
-- “先给我一个 demo”
+Questions must be:
 
-则允许：
+- Precise
+- Few in number
+- Centered only on the template's key fields
+- Not vague
 
-1. 只问最关键的 1-2 个问题
-2. 其余字段使用默认值
-3. 或在可随机字段中合理生成
+## 8.2 General priority
 
-自动补全时必须满足：
+Judge whether to ask in the following order:
 
-- 不破坏主体一致性
-- 不与用户已指定信息冲突
-- 不制造过于离谱的次要元素
+1. What is the subject source
+2. What is the image purpose
+3. What is the core object / product / theme
+4. Is auto-filling missing information allowed
+5. Are there elements that must be kept or must be avoided
+
+## 8.3 Live-stream UI example
+
+Do not ask:
+
+- "What feel do you want?"
+
+Prefer to ask:
+
+- Who is the streamer?
+- A real photo, a celebrity name, a character description, or random generation?
+- What is the product name?
+- Is the product price specified?
+- Am I allowed to auto-fill comments and gift messages?
+
+## 8.4 Film / TVC storyboard example
+
+Do not ask:
+
+- "What story do you want?"
+
+Prefer to ask:
+
+- One-sentence story: who + where + what happens + what is the ending?
+- What genre? (sci-fi / disaster / combat / romance / mystery / film noir)
+- Number of shots? (9 / 12 / 16) + grid (3×3 / 3×4 / 4×4)
+- Emotional curve: setup -> rise -> climax -> fall / constant tension / calm eruption?
+- Style: photoreal / oil painting / anime cinematic / black-and-white / vintage film?
+- (TVC only) What is the product? Brand name / selling point / duration / aspect ratio?
+
+## 8.5 Process board / gear donning / tutorial board example
+
+Do not ask:
+
+- "How many images do you want?"
+
+Prefer to ask:
+
+- What is the process theme? (gear / makeup / operation / training / repair)
+- Who is the protagonist? (gender / age / key identifying features / whether facial privacy protection is needed)
+- Number of steps? (4 / 6 / 8 / 9) + grid
+- Per step: "title + brief description + gear state / operation action at that point"
+- Style: cinematic live-action / fashion editorial / tokusatsu special-effects / workshop documentary?
+- Text language (language used for titles / captions)?
+
+## 8.6 Character multi-version catalog poster example
+
+Do not ask:
+
+- "What character do you want to draw?"
+
+Prefer to ask:
+
+- What is the overall theme? (zodiac / five elements / dynasty / personality type / solar term)
+- How many versions in total? (3 / 5 / 6 / 12)
+- Per version: "name + theme color + outfit / prop / background"
+- Which aspects of the same character base (face shape / body type / hair color) stay unchanged?
+- Style: anime / Chinese gongbi / chibi / realistic?
+
+## 8.7 Product lineup comparison poster example
+
+Do not ask:
+
+- "What kind of poster do you want to make?"
+
+Prefer to ask:
+
+- What is the brand / product line name?
+- How many SKUs in total? (recommended 12-36)
+- What dimension to sort by? (tier / series / era / price)
+- Is a legend needed (tier key / icon key / style key)?
+- Background tone: luxury dark / vintage kraft paper / industrial minimal?
+
+## 8.8 Day-trip split poster example
+
+Do not ask:
+
+- "Where do you want to go?"
+
+Prefer to ask:
+
+- Destination (scenic area / city / national park name)?
+- Headline copy + text language (Chinese / Japanese / English)?
+- Number of stops (5-7) + per stop "name + time + one-sentence description + small illustration + large scene"?
+- Overall route theme (nature / history / food / photography / pilgrimage)?
+- Style: vintage illustration / national park poster / Japanese watercolor / Art Nouveau?
+- Footer stats (total distance / steps / estimated time)?
 
 ---
 
-# 十、主模板与变体模板的关系
+# 9. Auto-fill strategy
 
-每个模板文件至少要有：
+When the user explicitly indicates:
 
-1. 一套主模板
-2. 若干变体模板（可选但推荐）
+- "You fill it in"
+- "Randomly generate for me"
+- "Give me a demo first"
 
-## 主模板
+then the following are allowed:
 
-应满足：
+1. Ask only the 1-2 most critical questions
+2. Use default values for the remaining fields
+3. Or generate reasonably in randomizable fields
 
-- 最通用
-- 最容易复用
-- 可覆盖大多数使用场景
+Auto-fill must satisfy:
 
-## 变体模板
-
-常见变体：
-
-- 用户给参考照片版
-- 用户给名人名字版
-- 用户给文本描述版
-- 自动补全版
-- 平台风格版
-- 商业化加强版
-
-变体不应完全脱离主模板，而应在主模板结构上调整少量字段。
+- Does not break subject consistency
+- Does not conflict with information the user has already specified
+- Does not invent overly absurd secondary elements
 
 ---
 
-# 十一、从参考案例提炼模板的步骤
+# 10. Relationship between main template and variant templates
 
-参考案例来源目前主要是：
+Each template file must contain at least:
 
-- `skills/gpt-image-2/100+GPT-Image2提示词.md`
+1. One main template
+2. Several variant templates (optional but recommended)
 
-后续提炼模板时，严格按以下步骤：
+## Main template
 
-## Step 1：先判断分类
+Should be:
 
-把案例归入正确的一级目录（与 `SKILL.md` 模板索引一致）：
+- The most general
+- The easiest to reuse
+- Able to cover most use cases
+
+## Variant templates
+
+Common variants:
+
+- Version where the user provides a reference photo
+- Version where the user provides a celebrity name
+- Version where the user provides a text description
+- Auto-fill version
+- Platform-style version
+- Strengthened commercial version
+
+Variants should not fully depart from the main template; they should adjust a few fields on top of the main template structure.
+
+---
+
+# 11. Steps to distill templates from reference cases
+
+Reference cases currently come mainly from:
+
+- `skills/gpt-image-2/100+GPT-Image2-prompts.md`
+
+When distilling templates later, strictly follow these steps:
+
+## Step 1: Determine the category first
+
+Classify the case into the correct level-1 directory (consistent with the `SKILL.md` template index):
 
 - ui-mockups
 - product-visuals
-- maps（不再叫 maps-and-infographics）
+- maps (no longer called maps-and-infographics)
 - slides-and-visual-docs
 - poster-and-campaigns
 - portraits-and-characters
@@ -736,72 +736,72 @@ references/
 - infographics
 - technical-diagrams
 
-## Step 2：判断是新原型还是旧原型变体
+## Step 2: Judge whether it is a new prototype or a variant of an existing prototype
 
-例如：
+For example:
 
-- VR 头显爆炸图 -> 新原型
-- 手机爆炸图 -> 旧原型变体
+- VR headset exploded view -> new prototype
+- Phone exploded view -> existing prototype variant
 
-## Step 3：拆字段
+## Step 3: Break down fields
 
-把案例拆成：
+Split the case into:
 
-- 主体
-- 场景
-- 布局
-- 风格
-- 文案
-- 约束
+- Subject
+- Scene
+- Layout
+- Style
+- Copy
+- Constraints
 
-## Step 4：标记参数类型
+## Step 4: Mark parameter types
 
-为每个字段标记：
+Mark each field as:
 
-- 必问
-- 可默认
-- 可随机
+- Ask-first
+- Defaultable
+- Randomizable
 
-## Step 5：先写主模板
+## Step 5: Write the main template first
 
-不要一开始就写 4 个版本。先把最通用的一套主模板写出来。
+Do not write four versions at the start. First write the single most general main template.
 
-## Step 6：再补变体
+## Step 6: Add variants afterward
 
-例如：
+For example:
 
-- 参考照片版
-- 人名版
-- 描述版
-- 自动补全版
+- Reference photo version
+- Person-name version
+- Description version
+- Auto-fill version
 
-## Step 7：补提问顺序
+## Step 7: Add the asking order
 
-说明在真实对话里优先要问哪些字段。
+Explain which fields should be asked about first in a real conversation.
 
-## Step 8：补避免事项
+## Step 8: Add things to avoid
 
-总结这个模板最容易失败的地方。
+Summarize where this template most often fails.
 
 ---
 
-# 十二、模板文件命名规则
+# 12. Template file naming rules
 
-模板文件名应满足：
+Template file names should satisfy:
 
-- 小写字母
-- 数字或连字符
-- 尽量精确表达主题
-- 不要用来源命名
-- 不要用序号命名
+- Lowercase letters
+- Digits or hyphens
+- Express the theme as precisely as possible
+- Do not name after the source
+- Do not name by sequence number
 
-正确示例：
+Correct examples:
 
 - `live-commerce-ui.md`
 - `exploded-view-poster.md`
 - `food-map.md`
 
-错误示例：
+Incorrect examples:
 
 - `template-01.md`
 - `youmind-case-1.md`
@@ -809,36 +809,36 @@ references/
 
 ---
 
-# 十三、单文件实施清单（后续每次新增模板都要遵守）
+# 13. Per-file implementation checklist (to follow whenever a template is added later)
 
-以后每新增一个模板文件，都按这份清单执行：
+Whenever a new template file is added hereafter, follow this checklist:
 
-1. 确定一级分类目录
-2. 确定文件名是否足够精确
-3. 判断它是新原型还是已有原型变体
-4. 写 `适用范围`
-5. 写 `何时使用`
-6. 写 `缺失信息优先提问顺序`
-7. 写主模板 JSON
-8. 写参数策略
-9. 写自动补全策略
-10. 写变体方式
-11. 写避免事项
-12. 若属于新增模板主题，则同步更新 `SKILL.md` 索引
+1. Determine the level-1 category directory
+2. Determine whether the file name is precise enough
+3. Judge whether it is a new prototype or an existing prototype variant
+4. Write `applicable scope`
+5. Write `when to use`
+6. Write `priority order for asking about missing information`
+7. Write the main template JSON
+8. Write the parameter strategy
+9. Write the auto-fill strategy
+10. Write the variation approach
+11. Write things to avoid
+12. If it belongs to a new template topic, update the `SKILL.md` index accordingly
 
 ---
 
-# 十四、Phase 1：references 目录树重构
+# 14. Phase 1: references directory tree restructuring
 
-## 目标
+## Goal
 
-把 `references/` 从平铺结构升级为目录树。
+Upgrade `references/` from a flat structure to a directory tree.
 
-## 任务拆解
+## Task breakdown
 
-### 1. 建立一级分类目录
+### 1. Create level-1 category directories
 
-创建空目录：
+Create empty directories:
 
 - `references/ui-mockups/`
 - `references/product-visuals/`
@@ -853,123 +853,123 @@ references/
 - `references/storyboards-and-sequences/`
 - `references/assets-and-props/`
 
-### 2. 迁移现有直播模板
+### 2. Migrate the existing live-stream template
 
-把现有直播模板迁移到：
+Migrate the existing live-stream template to:
 
 - `references/ui-mockups/live-commerce-ui.md`
 
-### 3. 更新 `SKILL.md`
+### 3. Update `SKILL.md`
 
-把原来的平铺索引改成：
+Change the original flat index into:
 
-- 一级分类
-- 二级具体模板文件
+- Level-1 categories
+- Level-2 specific template files
 
-### 4. 清理旧路径引用
+### 4. Clean up old path references
 
-删除旧的平铺 references 文件路径引用。
+Delete old flat references file path references.
 
-## 阶段完成标准
+## Phase completion criteria
 
-- references 目录树创建完成
-- 现有直播模板已迁移到 `ui-mockups/`
-- `SKILL.md` 索引已同步
-
----
-
-# 十五、Phase 2：模板方法论升级
-
-## 目标
-
-把 `prompt-writing.md` 升级成后续所有模板的总规范。
-
-## 任务拆解
-
-### 1. 补全目录规则
-
-明确 references 必须是目录树。
-
-### 2. 补全单模板文件规范
-
-明确一个模板文件内部必须有哪些章节。
-
-### 3. 补全 JSON 字段设计标准
-
-包括：
-
-- 通用字段
-- 分类特有字段
-- 字段职责
-
-### 4. 补全参数分类规则
-
-包括：
-
-- 核心参数
-- 可默认参数
-- 可随机参数
-
-### 5. 补全提问与自动补全策略
-
-包括：
-
-- 问题优先级
-- 自动补全何时允许
-- 如何避免无谓提问
-
-### 6. 补全案例提炼流程
-
-从参考案例到 JSON 模板的完整步骤。
-
-## 阶段完成标准
-
-- `prompt-writing.md` 可以单独作为“模板设计总规范”使用
+- The references directory tree is created
+- The existing live-stream template has been migrated to `ui-mockups/`
+- The `SKILL.md` index is in sync
 
 ---
 
-# 十六、后续阶段预告（只列主任务）
+# 15. Phase 2: Template methodology upgrade
 
-## Phase 3：建设 `ui-mockups/`
+## Goal
 
-优先文件：
+Upgrade `prompt-writing.md` into the master specification for all later templates.
+
+## Task breakdown
+
+### 1. Complete the directory rules
+
+Make explicit that references must be a directory tree.
+
+### 2. Complete the single-template-file specification
+
+Make explicit which sections a template file must contain internally.
+
+### 3. Complete the JSON field design standard
+
+Including:
+
+- General fields
+- Category-specific fields
+- Field responsibilities
+
+### 4. Complete the parameter classification rules
+
+Including:
+
+- Core parameters
+- Defaultable parameters
+- Randomizable parameters
+
+### 5. Complete the asking and auto-fill strategy
+
+Including:
+
+- Question priority
+- When auto-fill is allowed
+- How to avoid unnecessary questions
+
+### 6. Complete the case distillation process
+
+The full steps from reference case to JSON template.
+
+## Phase completion criteria
+
+- `prompt-writing.md` can be used standalone as the "master template design specification"
+
+---
+
+# 16. Upcoming phases preview (main tasks only)
+
+## Phase 3: Build out `ui-mockups/`
+
+Priority files:
 
 - `live-commerce-ui.md`
 - `social-interface-mockup.md`
 - `product-card-overlay.md`
 
-## Phase 4：建设 `product-visuals/`
+## Phase 4: Build out `product-visuals/`
 
-优先文件：
+Priority files:
 
 - `exploded-view-poster.md`
 - `white-background-product.md`
 - `premium-studio-product.md`
 
-## Phase 5：建设 `maps-and-infographics/`
+## Phase 5: Build out `maps-and-infographics/`
 
-优先文件：
+Priority files:
 
 - `food-map.md`
 - `travel-route-map.md`
 - `illustrated-city-map.md`
 
-## Phase 6：建设 `slides-and-visual-docs/`
+## Phase 6: Build out `slides-and-visual-docs/`
 
-优先文件：
+Priority files:
 
 - `dense-explainer-slides.md`
 - `policy-style-slide.md`
 - `visual-report-page.md`
 
-## Phase 7：扩展常用视觉分类
+## Phase 7: Expand common visual categories
 
 - poster-and-campaigns
 - portraits-and-characters
 - scenes-and-illustrations
 - editing-workflows
 
-## Phase 8：扩展高级分类
+## Phase 8: Expand advanced categories
 
 - branding-and-packaging
 - typography-and-text-layout
@@ -978,28 +978,28 @@ references/
 
 ---
 
-# 十七、近期执行顺序建议
+# 17. Recommended near-term execution order
 
-按当前情况，建议后续严格按下面顺序推进：
+Given the current situation, proceed strictly in the following order:
 
-1. 完成 Phase 1：重构 references 为目录树
-2. 完成 Phase 2：升级 `prompt-writing.md`
-3. 完成 Phase 3：建设 `ui-mockups/`
-4. 完成 Phase 4：建设 `product-visuals/`
-5. 完成 Phase 5：建设 `maps-and-infographics/`
-6. 完成 Phase 6：建设 `slides-and-visual-docs/`
-7. 再进入其他分类扩展
+1. Complete Phase 1: restructure references into a directory tree
+2. Complete Phase 2: upgrade `prompt-writing.md`
+3. Complete Phase 3: build out `ui-mockups/`
+4. Complete Phase 4: build out `product-visuals/`
+5. Complete Phase 5: build out `maps-and-infographics/`
+6. Complete Phase 6: build out `slides-and-visual-docs/`
+7. Then move on to expanding other categories
 
 ---
 
-# 十八、结论
+# 18. Conclusion
 
-后续这个 skill 不能按“不断加案例”的方式增长，而要按：
+This skill must not grow later by "continuously adding cases", but rather by:
 
-- 先定目录树
-- 再定模板规范
-- 再做单模板文件
-- 再补参数与提问策略
-- 最后再持续扩展案例
+- First setting the directory tree
+- Then setting the template specification
+- Then making individual template files
+- Then adding parameter and asking strategies
+- Finally continuously expanding cases
 
-这样你后面才能真正依据一份稳定的路线图持续指导我完善这个 skill，而不会每次都重新决定结构。
+Only this way can you later guide me to improve this skill against a stable roadmap, instead of deciding the structure over and over each time.

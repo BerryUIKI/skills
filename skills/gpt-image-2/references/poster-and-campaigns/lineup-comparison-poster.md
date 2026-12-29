@@ -1,69 +1,69 @@
-# 系列产品 / 型号 Lineup 对比信息图海报模板
+# Product Lineup / Model Comparison Infographic Poster Template
 
-本文件用于生成"以单一品牌的全产品线 / 全型号 / 全 SKU 为主体，按等级 / 系列 / 类目分行排列，配 legend / icon key / 卖点 chart"的奢华 catalog 风信息图海报。
+This file is used to generate a luxury-catalog style infographic poster where "one brand's full product line / all models / all SKUs are arranged in rows by tier / series / category, paired with legend / icon key / selling-point chart".
 
-典型用途：
+Typical uses:
 
-- 乐器品牌全 lineup 海报（PRS / Fender / Gibson / Boss…）
-- 汽车品牌车型谱系海报（Porsche / Audi / Ford…）
-- 钟表 / 镜头 / 笔 / 高端硬件品类系列对比
-- 收藏家级海报 / 博物馆级品牌致敬图
-- 年度 catalog 或 anniversary 海报
-- 经销商门店墙面挂图
+- Instrument brand full-lineup posters (PRS / Fender / Gibson / Boss...)
+- Car brand model lineage posters (Porsche / Audi / Ford...)
+- Watch / lens / pen / premium hardware series comparisons
+- Collector-grade posters / museum-grade brand tribute graphics
+- Annual catalog or anniversary posters
+- Dealer store wall charts
 
-特征（与现有 poster / infographics 模板的区别）：
+Characteristics (how this differs from existing poster / infographics templates):
 
-| 模板 | 用途 |
+| Template | Use |
 |---|---|
-| `infographics/comparison-infographic.md`（已有） | A vs B / 套餐档位 / 误区对比（≤ 6 项） |
-| `infographics/legend-heavy-infographic.md`（已有） | 高密度科普 / 因果链 / 演化（不强调产品 lineup） |
-| **本模板**（新增） | **30+ 个 SKU 同时展示，按 tier × series 矩阵排列，含图例** |
+| `infographics/comparison-infographic.md` (existing) | A vs B / plan tiers / misconception comparison (≤ 6 items) |
+| `infographics/legend-heavy-infographic.md` (existing) | High-density explainer / causal chain / evolution (not emphasizing product lineup) |
+| **This template** (new) | **30+ SKUs shown at once, arranged in a tier × series matrix, with legend** |
 
-**核心特征**：30-50 张产品 thumbnail 同时出现，靠 tier key + icon legend + tonal chart 让读者一眼看懂"我应该买哪一型"。
+**Core feature**: 30-50 product thumbnails appear simultaneously; a tier key + icon legend + tonal chart let the reader understand at a glance "which model should I buy".
 
-## 适用范围
+## Applicable Scenarios
 
-- 单品牌 30+ SKU 的 lineup 致敬海报
-- 经销商门店挂图 / 收藏家海报
-- 年度 catalog 一图概览
-- 周年 / anniversary 纪念海报
-- B2B 招商「我们有多少 SKU」展示
+- Single-brand lineup tribute poster with 30+ SKUs
+- Dealer wall chart / collector poster
+- Annual catalog one-image overview
+- Anniversary commemorative poster
+- B2B recruitment "how many SKUs we have" showcase
 
-## 何时使用
+## When to Use
 
-- 用户提到"全 lineup / 全产品谱系 / 全型号 / 收藏家海报 / catalog 一图"
-- 单品牌产品数量 ≥ 20
-- 用户想强调「品牌历史 / 产品线广 / 选择丰富」
+- The user mentions "full lineup / full product lineage / all models / collector poster / catalog in one image"
+- Single-brand product count ≥ 20
+- The user wants to emphasize "brand history / broad product line / rich selection"
 
-不要使用：
+Do not use:
 
-- ≤ 6 个产品的对比 → 用 `infographics/comparison-infographic.md`
-- 单产品多角度 → 用 `product-visuals/exploded-view-poster.md`
-- 单产品高级影棚图 → 用 `product-visuals/premium-studio-product.md`
-- 多品牌混合对比 → 不适用（本模板强调单品牌）
+- Comparison of ≤ 6 products → use `infographics/comparison-infographic.md`
+- Single product, multiple angles → use `product-visuals/exploded-view-poster.md`
+- Single product premium studio shot → use `product-visuals/premium-studio-product.md`
+- Mixed multi-brand comparison → not applicable (this template emphasizes a single brand)
 
-## 缺失信息优先提问顺序
+## Priority Order for Asking for Missing Information
 
-1. 品牌名 + 类目（PRS 吉他 / 保时捷汽车 / 万宝龙钢笔…）
-2. 总 SKU 数（20-50 较合适，超过 60 单格塌陷）
-3. 分行依据（tier 等级 / series 系列 / 年代 / 价位…）
-4. 是否需要 icon key / tonal key / spec key（影响顶部图例数）
-5. 配色基调（**dark luxury / 白底 minimal / 复古沙金**）
-6. 比例（默认 3:4 竖版）
-7. 是否包含品牌签名 / 印章 / seal 装饰
+1. Brand name + category (PRS guitars / Porsche cars / Montblanc pens...)
+2. Total SKU count (20-50 suitable; over 60 collapses per cell)
+3. Row basis (tier / series / era / price point...)
+4. Whether an icon key / tonal key / spec key is needed (affects the number of top legends)
+5. Palette tone (**dark luxury / white-background minimal / vintage sand gold**)
+6. Ratio (3:4 portrait by default)
+7. Whether to include brand signature / seal / stamp decoration
 
-## 主模板：奢华 lineup 对比信息图海报
+## Main Template: Luxury Lineup Comparison Infographic Poster
 
-📖 描述
+📖 Description
 
-竖版海报，header（主标 + 副标 + 签名 + 双印章）+ 顶部 3 个 legend key + 中部 6-8 行产品矩阵（按 tier 分行），每行左侧标 tier 名、右侧排 6-7 个产品卡。
+Portrait poster: header (main title + subtitle + signature + dual seals) + 3 legend keys at top + middle product matrix of 6-8 rows (arranged by tier), each row with the tier name on the left and 6-7 product cards on the right.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
   "type": "luxury vintage lineup comparison infographic poster",
-  "goal": "生成一张奢华 catalog 风的品牌全产品线对比海报，30+ SKU 同时呈现，配等级 / 图标 / 风格图例",
+  "goal": "Generate a luxury-catalog style brand full-product-line comparison poster, 30+ SKUs presented together with tier / icon / style legends",
   "subject": "{argument name=\"subject description\" default=\"a highly detailed, vertically oriented PRS electric guitar lineup chart designed like a premium museum poster or collector's reference board\"}",
   "style": {
     "overall": "{argument name=\"overall style\" default=\"ornate, dark, glossy, high-contrast, gold-foil typography, elegant wood-and-metal textures, symmetrical grid layout, premium catalog aesthetic, subtle vintage patina, ultra sharp graphic design\"}"
@@ -171,38 +171,38 @@
   "quality": "ultra detailed, print-ready, high-resolution editorial infographic, luxury brand poster",
   "constraints": {
     "must_keep": [
-      "30+ 个产品 thumbnail 必须可读且方向统一（同一视角）",
-      "tier 行左侧 label 清晰",
-      "顶部 3 key（tier / pickup / tonal）必须可对应到产品卡上的小 icon",
-      "签名 / 印章 / 主标 / 副标都必须出现",
-      "整体一致深色 + 金 / 沙白配色"
+      "30+ product thumbnails legible and in a unified orientation (same viewpoint)",
+      "Tier row left labels clear",
+      "The 3 top keys (tier / pickup / tonal) must map to small icons on the product cards",
+      "Signature / seal / main title / subtitle all appear",
+      "Overall consistent dark + gold / sand-white palette"
     ],
     "avoid": [
-      "产品方向不统一（一个正面一个 45° 一个仰拍）",
-      "label 不对齐导致行不像 catalog",
-      "30+ 产品挤在 1:1 方图里 → 必须竖版 3:4 或更长",
-      "色彩超过 4 主色 + 6 accent",
-      "产品名拼写错误（lineup 海报核心是产品名，必须正确）"
+      "Inconsistent product orientation (one front, one 45°, one low-angle)",
+      "Misaligned labels making rows not look like a catalog",
+      "30+ products crammed into a 1:1 square → must be portrait 3:4 or longer",
+      "More than 4 main colors + 6 accents",
+      "Misspelled product names (the lineup poster's core is product names; they must be correct)"
     ]
   }
 }
 ```
 
-### 参数策略
+### Parameter Strategy
 
-- **必问**：brand name、product category、6 个 tier 名 + 每行的产品名清单
-- **可默认**：style overall（按品类自动）、palette、aspect ratio
-- **可随机**：description blurb（按产品自动）、card 上的 spec 文字
+- **Must ask**: brand name, product category, 6 tier names + product name list per row
+- **Can default**: overall style (automatic by category), palette, aspect ratio
+- **Can randomize**: description blurb (automatic by product), spec text on cards
 
-### 自动补全策略
+### Auto-Completion Strategy
 
-- 用户给"PRS 吉他全 lineup" → 用模板默认 6 行 × 6-7 SKU 结构
-- 用户给"汽车品牌"+ 几个车型 → 自动按"轿车 / SUV / 跑车 / EV"分行
-- 不指定 legend 数 → 默认 3 个（tier / 核心 spec / 性格）
+- User gives "PRS guitar full lineup" → use the template default 6 rows × 6-7 SKU structure
+- User gives "car brand" + a few models → automatically split by "sedan / SUV / sports car / EV"
+- Legend count unspecified → default to 3 (tier / core spec / character)
 
-## 变体 1：浅色极简 minimal（适合科技 / 设计品牌）
+## Variant 1: Light Minimal Edition (Suited to Tech / Design Brands)
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
@@ -211,63 +211,63 @@
     "overall": "clean white / light gray background, thin sans-serif typography, no gold foil, no ornate borders, only thin hairlines",
     "palette": "off-white background, soft gray dividers, single accent color from brand (e.g. orange / blue / green)"
   },
-  "use_case": "Apple / Tesla / Bose / 设计驱动品牌"
+  "use_case": "Apple / Tesla / Bose / design-driven brands"
 }
 ```
 
-### 何时选这个变体
+### When to Choose This Variant
 
-- 科技 / 设计品牌（不适合奢华金箔）
-- 想要极简 / 现代感
-- 单一 accent 强对比
+- Tech / design brands (luxury gold foil not suitable)
+- Want a minimalist / modern feel
+- Single strong accent contrast
 
-## 变体 2：横版 timeline 谱系版（按年代分行）
+## Variant 2: Landscape Timeline Lineage Edition (Rows by Era)
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
   "type": "horizontal lineup chronology poster",
   "format_override": "horizontal poster, 16:9 or 21:9",
   "row_grouping_by": "decade (1950s / 60s / 70s / 80s / 90s / 2000s / 2010s / 2020s)",
-  "use_case": "品牌 anniversary 海报 / 演变史"
+  "use_case": "Brand anniversary poster / evolution history"
 }
 ```
 
-### 何时选这个变体
+### When to Choose This Variant
 
-- 品牌周年 / 历史海报
-- 想强调「时间轴 + 演变」而非「等级 + 选择」
-- 横屏展示（展览 / 门店墙）
+- Brand anniversary / history poster
+- Emphasizing "timeline + evolution" rather than "tiers + selection"
+- Landscape display (exhibition / store wall)
 
-## 变体 3：3 系列对比表（适合 SKU 较少 / 入门-旗舰对比）
+## Variant 3: 3-Series Comparison Table (Suited to Fewer SKUs / Entry-to-Flagship Comparison)
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
   "type": "3-tier lineup comparison table poster",
   "row_count": 3,
-  "rows": ["BASIC / 入门", "PRO / 进阶", "ULTRA / 旗舰"],
+  "rows": ["BASIC / Entry", "PRO / Advanced", "ULTRA / Flagship"],
   "columns_per_row": 4,
   "extra_columns": ["spec table per tier with checkmarks / dashes"],
-  "use_case": "新品发布 / 价位段对比 / B2C 选购指南"
+  "use_case": "New product launch / price-tier comparison / B2C buying guide"
 }
 ```
 
-### 何时选这个变体
+### When to Choose This Variant
 
-- SKU 数 ≤ 12
-- 用户更需要「性能对比」而非「lineup 全景」
-- 适合官网 / 落地页 / 销售物料
+- SKU count ≤ 12
+- The user needs "performance comparison" more than "lineup panorama"
+- Suited to website / landing page / sales materials
 
-## 避免事项
+## Pitfalls to Avoid
 
-- ❌ 30+ SKU 挤在 1:1 方图 → 必须竖版长图或横版宽图
-- ❌ 产品方向 / 视角不统一 → catalog 感立即崩塌
-- ❌ tier label 用与正文相同字号 → 行无法快速识别
-- ❌ legend key 与产品 thumb 上的 icon 对不上（图例失效）
-- ❌ 产品 thumb 之间间距不均匀 → 视觉杂乱
-- ❌ 产品名拼写错误（catalog 类海报核心信息）
-- ❌ 配色 ≥ 6 主色（应控制在 1 主背景 + 1 主字色 + 1 accent + 至多 6 行 accent）
-- ❌ 把模板里的"PRS Guitars"原样保留而你的品牌不是 PRS → 必须替换 brand name 与所有产品名
+- ❌ 30+ SKUs crammed into a 1:1 square → must be a tall portrait or wide landscape image
+- ❌ Inconsistent product orientation / viewpoint → the catalog feel collapses immediately
+- ❌ Tier label in the same font size as body text → rows cannot be recognized quickly
+- ❌ Legend keys not matching icons on product thumbnails (legend breaks)
+- ❌ Uneven spacing between product thumbnails → visually cluttered
+- ❌ Misspelled product names (core information of catalog posters)
+- ❌ 6+ main colors (keep to 1 main background + 1 main text color + 1 accent + at most 6 row accents)
+- ❌ Keeping the template's "PRS Guitars" as-is when your brand is not PRS → the brand name and all product names must be replaced

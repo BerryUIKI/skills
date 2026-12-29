@@ -1,175 +1,175 @@
-# Campaign Key Visual 模板
+# Campaign Key Visual Template
 
-本文件用于生成“一组 campaign 主视觉”，强调“可延展、可复用、可成系列”：
+This file is used to generate "a campaign main visual set", emphasizing "extendable, reusable, serializable":
 
-- 季度 campaign 主视觉
-- 节日 campaign 主图
-- 跨平台投放统一视觉
-- 联名 campaign 主图
+- Quarterly campaign main visual
+- Holiday campaign main image
+- Unified visual across cross-platform ads
+- Co-branding campaign main image
 
-特征：
+Characteristics:
 
-- 主视觉强调“可拓展”到 banner / story / 短视频封面
-- 由 1 个 anchor visual + 1 套 layout system 组成
-- 强调 campaign claim
-- 色板严格统一
+- Main visual emphasized as "extendable" to banner / story / short-video cover
+- Consists of 1 anchor visual + 1 layout system
+- Campaign claim emphasized
+- Strictly unified palette
 
-## 适用范围
+## Applicable Scenarios
 
-- 全新 campaign 主视觉系统
-- 节日 / 双 11 / 大促 campaign
-- 联名 campaign
+- Brand-new campaign main visual system
+- Holiday / Double 11 / big-promo campaign
+- Co-branding campaign
 
-## 何时使用
+## When to Use
 
-- 用户提到“campaign / 大促 / 季度活动 / KV / 系列主视觉”
-- 用户希望视觉能延展为 banner / story / 海报
+- The user mentions "campaign / big promotion / quarterly event / KV / series main visual"
+- The visual should extend into banner / story / poster
 
-不要使用：
+Do not use:
 
-- 单张品牌海报（用 `brand-poster.md`）
-- Web hero（用 `banner-hero.md`）
+- Single brand poster (use `brand-poster.md`)
+- Web hero (use `banner-hero.md`)
 
-## 缺失信息优先提问顺序
+## Priority Order for Asking for Missing Information
 
-1. Campaign 主题
-2. Campaign 时间窗口
-3. Campaign claim（slogan / 主张句）
-4. 品牌色 + campaign 专属色
-5. 主视觉中心（人物 / 产品 / 概念图形）
-6. 是否需要展示衍生 layout
+1. Campaign theme
+2. Campaign time window
+3. Campaign claim (slogan / statement)
+4. Brand color + campaign-exclusive color
+5. Main visual center (person / product / concept graphic)
+6. Whether derivative layouts need to be shown
 
-## 主模板：Campaign Key Visual + 衍生
+## Main Template: Campaign Key Visual + Derivatives
 
-📖 描述
+📖 Description
 
-主图为 anchor visual，画面中央有 campaign claim，下方展示衍生 layout（1:1、9:16、16:9）小预览。
+The main image is the anchor visual, with the campaign claim in the center, and derivative layouts (1:1, 9:16, 16:9) shown as small previews below.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "Campaign Key Visual 主视觉系统",
-  "goal": "生成一张能作为 campaign 主图，并展示其衍生版本的视觉系统图",
+  "type": "Campaign Key Visual main visual system",
+  "goal": "Generate a visual system graphic that serves as the campaign main image and showcases its derivative versions",
   "campaign": {
     "name": "{argument name=\"campaign name\" default=\"AURORA Spring Drop 2026\"}",
-    "claim": "{argument name=\"campaign claim\" default=\"春日新声，听见每一刻心动\"}",
+    "claim": "{argument name=\"campaign claim\" default=\"New spring voices, hear every heartbeat\"}",
     "duration": "{argument name=\"duration\" default=\"2026.4.20 - 2026.5.15\"}"
   },
   "visual_system": {
-    "color_palette": "{argument name=\"color palette\" default=\"樱粉 + 雾蓝 + 米白\"}",
+    "color_palette": "{argument name=\"color palette\" default=\"sakura pink + misty blue + off-white\"}",
     "anchor_visual": {
-      "description": "{argument name=\"anchor visual\" default=\"少女戴着新款无线耳机，背景为樱花花瓣飘落\"}",
-      "composition": "人物在画面 1/3 偏左，留白足够给 claim"
+      "description": "{argument name=\"anchor visual\" default=\"young woman wearing the new wireless headphones, background of falling sakura petals\"}",
+      "composition": "Person at the left one third of the frame, enough whitespace for the claim"
     },
-    "graphic_motif": "{argument name=\"motif\" default=\"重复出现的小樱花标志 + 圆点节奏点\"}"
+    "graphic_motif": "{argument name=\"motif\" default=\"recurring small sakura mark + dot rhythm beats\"}"
   },
   "claim_typography": {
-    "font_style": "{argument name=\"font style\" default=\"现代衬线 + 圆滑细节\"}",
-    "color": "深灰 + 樱粉点缀"
+    "font_style": "{argument name=\"font style\" default=\"modern serif + rounded details\"}",
+    "color": "dark gray + sakura pink accents"
   },
   "derivative_layouts": {
     "enabled": "{argument name=\"derivatives enabled\" default=\"true\"}",
     "items": [
-      "1:1 社交首图",
-      "9:16 短视频封面",
+      "1:1 social cover",
+      "9:16 short-video cover",
       "16:9 banner"
     ],
-    "rule": "三个衍生 layout 在主图下方排成一行展示"
+    "rule": "The three derivative layouts displayed in a row below the main image"
   },
   "logo_placement": {
-    "position": "右下角"
+    "position": "bottom-right"
   },
   "constraints": {
     "must_keep": [
-      "anchor visual 与衍生 layout 保持视觉一致",
-      "claim 文字在所有比例下都可读",
-      "色板严格统一",
-      "品牌 logo 在所有版本都出现"
+      "Anchor visual and derivative layouts visually consistent",
+      "Claim text legible at every ratio",
+      "Strictly unified palette",
+      "Brand logo appears in every version"
     ],
     "avoid": [
-      "衍生 layout 风格漂移",
-      "claim 在小尺寸下不可读",
-      "色板出现额外色",
-      "anchor visual 主体超出画面"
+      "Derivative layouts drifting in style",
+      "Claim illegible at small size",
+      "Extra colors appearing in the palette",
+      "Anchor visual subject extending beyond the frame"
     ]
   }
 }
 ```
 
-### 参数策略
+### Parameter Strategy
 
-- 必问：campaign 名、claim、色板、anchor visual
-- 可默认：衍生 layout 列表、logo 位置、字体
-- 可随机：motif 装饰具体形式
+- Must ask: campaign name, claim, palette, anchor visual
+- Can default: derivative layout list, logo position, typeface
+- Can randomize: concrete form of the motif decoration
 
-### 自动补全策略
+### Auto-Completion Strategy
 
-- 用户给主题 + 节点（春 / 夏 / 双 11 / 圣诞），自动选色板与 motif
-- claim 默认 12-18 字
-- 衍生 layout 默认 3 种比例
+- User gives theme + milestone (spring / summer / Double 11 / Christmas); palette and motif chosen automatically
+- Claim defaults to 12-18 characters
+- Derivative layouts default to 3 ratios
 
-## 变体 1：联名 campaign
+## Variant 1: Co-Branding Campaign
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "联名 campaign 主视觉",
+  "type": "Co-branding campaign main visual",
   "campaign": {
     "name": "{argument name=\"co-brand campaign\" default=\"AURORA × MUJI Limited\"}",
-    "claim": "{argument name=\"claim\" default=\"日常之声，安静的力量\"}"
+    "claim": "{argument name=\"claim\" default=\"The voice of everyday life, quiet power\"}"
   },
   "visual_system": {
-    "color_palette": "灰白 + 暖米 + 一丝品牌色",
+    "color_palette": "gray-white + warm beige + a touch of brand color",
     "anchor_visual": {
-      "description": "两品牌产品并置 + 日常场景"
+      "description": "The two brands' products placed side by side + everyday scene"
     }
   },
   "constraints": {
-    "must_feel": "克制、有共同语境、不互相压倒"
+    "must_feel": "Restrained, shared context, neither side overpowering the other"
   }
 }
 ```
 
-## 变体 2：纯图形 campaign
+## Variant 2: Pure Graphic Campaign
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "纯图形 campaign 主视觉",
+  "type": "Pure graphic campaign main visual",
   "visual_system": {
     "anchor_visual": {
-      "description": "{argument name=\"motif\" default=\"由品牌字标演化的几何图形\"}"
+      "description": "{argument name=\"motif\" default=\"geometric form evolved from the brand wordmark\"}"
     },
-    "graphic_motif": "{argument name=\"pattern\" default=\"重复 grid + 节奏点\"}"
+    "graphic_motif": "{argument name=\"pattern\" default=\"repeating grid + rhythm dots\"}"
   },
   "constraints": {
-    "must_feel": "概念感强、抽象、属于品牌资产"
+    "must_feel": "Strong concept, abstract, belongs to brand assets"
   }
 }
 ```
 
-## 变体 3：自动补全模式
+## Variant 3: Auto-Completion Mode
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "Campaign KV 自动补全模板",
+  "type": "Campaign KV auto-completion template",
   "mode": "auto-fill",
-  "rule": "用户给 campaign 主题 + 时间，自动决定 claim、色板、anchor、衍生",
+  "rule": "The user gives campaign theme + time; claim, palette, anchor, and derivatives are decided automatically",
   "constraints": {
-    "must_feel": "可直接进入投放系统"
+    "must_feel": "Ready to enter the ad delivery system"
   }
 }
 ```
 
-## 避免事项
+## Pitfalls to Avoid
 
-- 不要让衍生 layout 与主图风格分裂
-- 不要让 claim 跨越主体（必须留白）
-- 不要在一张 KV 系统里出现 > 2 套字体
-- 不要把所有比例都画成同一构图（必须真实重新构图）
-- 不要让 motif 喧宾夺主
+- Do not let derivative layouts split from the main image in style
+- Do not let the claim cross the subject (whitespace required)
+- Do not use more than 2 typeface families in one KV system
+- Do not draw every ratio with the same composition (real recomposition required)
+- Do not let the motif overpower the subject

@@ -1,66 +1,66 @@
-# 论文方法 Pipeline 总览图模板
+# Paper Method Pipeline Overview Figure Template
 
-本文件用于生成"论文 method 章节首页那张总览图"：
+This file generates "the overview figure at the front of a paper's method section":
 
-- 顶会论文 method 章节首图（CVPR / NeurIPS / ICLR / ACL / SIGGRAPH 等）
-- 系统总览 / pipeline figure
-- 综述论文 framework 概念图
-- 实验装置 / 数据流总览
-- 答辩 PPT 方法概览
+- First figure of the method section in a top-conference paper (CVPR / NeurIPS / ICLR / ACL / SIGGRAPH, etc.)
+- System overview / pipeline figure
+- Framework concept figure for a survey paper
+- Experimental setup / data flow overview
+- Method overview for defense slides
 
-特征：
+Characteristics:
 
-- 横向 3-6 个 stage 块
-- 每个 stage 之间有清晰的有向数据流
-- 每个 stage 有：阶段名称 + 简化插图 + 输入 / 输出小标
-- 整体白底 / 浅灰底，黑色或深灰主线条
-- 出版物字体（Helvetica / Inter / Arial），克制的辅助色
-- **极简、几何精确、可单色印刷可读**
+- 3-6 horizontal stage blocks
+- Clear directed data flow between stages
+- Each stage has: stage name + simplified illustration + input / output sub-label
+- White or light-gray background overall, black or dark-gray primary lines
+- Publication fonts (Helvetica / Inter / Arial), restrained auxiliary colors
+- **Minimal, geometrically precise, readable in single-color print**
 
-## 适用范围
+## Applicable scope
 
-- 论文 method overview / framework figure
-- 综述论文 pipeline 总览
-- 系统总览图（"我们的方法分 4 步：..."）
-- 数据流 / 信号流总览
-- 实验流程总览
+- Paper method overview / framework figure
+- Survey paper pipeline overview
+- System overview figure ("our method has 4 steps: ...")
+- Data flow / signal flow overview
+- Experimental process overview
 
-## 何时使用
+## When to use
 
-- 用户提到 "论文 / paper / method / pipeline / framework / overview / 综述 / 顶会 / arXiv"
-- 用户希望视觉「极简、白底、黑线、几何精确、像 CVPR 论文那种总览图」
-- 用户已有具体的 stage 描述
+- The user mentions "paper / method / pipeline / framework / overview / survey / top conference / arXiv"
+- The user wants a "minimal, white-background, black-line, geometrically precise overview figure like a CVPR paper"
+- The user already has concrete stage descriptions
 
-不要使用：
+Do not use:
 
-- 用户要的是「神经网络架构图」（layer 块 + tensor shape）→ 用 `academic-figures/neural-network-architecture.md`
-- 用户要的是「概念 / 原理示意图」（自由度高的科学示意）→ 用 `academic-figures/scientific-schematic.md`
-- 用户要的是「步骤教程」（插画感、温暖）→ 用 `infographics/step-by-step-infographic.md`
-- 用户要的是「工程系统架构图」（暗色 + 半透明色块）→ 用 `technical-diagrams/system-architecture.md`
-- 用户要的是「业务流程图」 → 用 `technical-diagrams/flowchart-decision.md`
+- The user wants a "neural network architecture diagram" (layer blocks + tensor shape) -> use `academic-figures/neural-network-architecture.md`
+- The user wants a "concept / principle schematic" (high-freedom scientific illustration) -> use `academic-figures/scientific-schematic.md`
+- The user wants a "step tutorial" (illustrative, warm) -> use `infographics/step-by-step-infographic.md`
+- The user wants an "engineering system architecture diagram" (dark + semi-transparent color blocks) -> use `technical-diagrams/system-architecture.md`
+- The user wants a "business process diagram" -> use `technical-diagrams/flowchart-decision.md`
 
-## 缺失信息优先提问顺序
+## Priority order for asking about missing information
 
-1. 方法 / 系统的总名称（写在图标题或图注里）
-2. 阶段数（建议 3-6 个，超过 6 个考虑分层）
-3. 每个阶段的：名称 + 主操作 + 输入 + 输出
-4. 数据形态（图像 / 文本 / 点云 / 音频 / 多模态）—— 决定 stage 内的简化插图
-5. 是否有跳连 / 反馈环 / 多分支
-6. 比例（横向 16:9 或 2:1，符合论文双栏格式）
-7. 是否需要英文标签（论文图通常英文）
+1. Overall name of the method / system (written in the figure title or caption)
+2. Number of stages (3-6 recommended; consider layering if more than 6)
+3. Per stage: name + main operation + input + output
+4. Data form (image / text / point cloud / audio / multimodal) — determines the simplified illustration inside the stage
+5. Whether there are skip connections / feedback loops / branches
+6. Aspect ratio (horizontal 16:9 or 2:1, fitting a two-column paper format)
+7. Whether English labels are needed (paper figures are usually English)
 
-## 主模板：横向 N 阶段方法 pipeline 图
+## Main template: horizontal N-stage method pipeline figure
 
-📖 描述
+📖 Description
 
-整张图横向流动：从最左边的输入开始，依次经过 3-6 个矩形 / 圆角矩形阶段块，每个块内有简化插图 + 阶段名 + 输入输出小标，箭头串联，最右边输出结果。整体克制、对齐严格、几何精确。
+The whole image flows horizontally: starting from the leftmost input, proceeding through 3-6 rectangle / rounded-rectangle stage blocks, each containing a simplified illustration + stage name + input/output sub-label, connected by arrows, with the result output at the far right. Overall restrained, strictly aligned, geometrically precise.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "学术论文方法 Pipeline 总览图（method overview figure）",
-  "goal": "生成一张可直接放进顶会论文 method 章节首页的 pipeline 总览图，要求极简、白底、几何精确、出版物级可读",
+  "type": "Academic paper method pipeline overview figure (method overview figure)",
+  "goal": "Generate a pipeline overview figure ready for the front page of a top-conference paper's method section: minimal, white background, geometrically precise, publication-grade readability",
   "canvas": {
     "aspect_ratio": "{argument name=\"aspect_ratio\" default=\"16:9\"}",
     "background": "pure white #FFFFFF or very light gray #FAFAFA",
@@ -122,7 +122,7 @@
   },
   "connectors": {
     "style": "thin black arrows (1.2px) with simple triangle arrowheads",
-    "rule": "horizontal flow left → right; small label above arrow only when carrying intermediate data type (e.g. 'feature map H/4 × W/4 × 256')",
+    "rule": "horizontal flow left -> right; small label above arrow only when carrying intermediate data type (e.g. 'feature map H/4 × W/4 × 256')",
     "skip_connections": {
       "enabled": "{argument name=\"skip_connections\" default=\"false\"}",
       "rule": "if true, draw curved arrows that arc above the main flow with dashed style, label them 'skip' / 'residual'"
@@ -164,74 +164,74 @@
 }
 ```
 
-### 参数策略
+### Parameter strategy
 
-- **必问**：`stage_count`、每个 stage 的名称
-- **可默认**：`aspect_ratio`（16:9）、`background`（白色）、`figure_label` / `caption`、stage 块尺寸 / 颜色
-- **可随机**：每个 stage 内的 `icon_or_glyph` 具体造型（用户没指定时可推断）
+- **Ask-first**: `stage_count`, each stage's name
+- **Defaultable**: `aspect_ratio` (16:9), `background` (white), `figure_label` / `caption`, stage block size / color
+- **Randomizable**: the specific depiction of each stage's `icon_or_glyph` (inferable when the user does not specify)
 
-### 自动补全策略
+### Auto-fill strategy
 
-- 用户给出方法名和"我有 4 个 stage"但没说每 stage 是什么 → 反问（不能瞎编算法细节）
-- 用户给出 stage 名但没给 sub_label → 留空或自动推断（可推断时填上 "ResNet-50" 这种典型选项）
-- 用户没说有没有跳连 → 默认 `skip_connections: false`
-- 用户没说有没有 loss → 默认 `loss_branch: false`（只在用户明确要 training pipeline 时才加）
-- 用户说"中文论文" / "答辩" → 切换标签为中文 + 字体 PingFang / 思源黑
+- If the user gives the method name and "I have 4 stages" but not what each stage is -> ask back (algorithm details must not be invented)
+- If the user gives stage names but no sub_label -> leave blank or infer automatically (fill in a typical option such as "ResNet-50" when inferable)
+- If the user does not say whether there are skip connections -> default to `skip_connections: false`
+- If the user does not say whether there is a loss -> default to `loss_branch: false` (add only when the user explicitly wants a training pipeline)
+- If the user says "Chinese paper" / "defense" -> switch labels to Chinese + PingFang / Source Han Sans fonts
 
-## 变体 1：双行多分支 pipeline
+## Variant 1: two-row multi-branch pipeline
 
 ```json
 {
-  "type": "双行多分支 pipeline 图",
+  "type": "Two-row multi-branch pipeline figure",
   "modify": {
-    "layout": "上下两行 stages 平行流动；中间用 fusion block 汇合",
-    "use_case": "多模态融合方法（如 visual + text，或 RGB + depth）",
-    "rule": "上行处理一种模态、下行处理另一种，最后中央汇合到 fusion block 再到输出"
+    "layout": "Stages flow in parallel on two rows; they converge in the middle through a fusion block",
+    "use_case": "Multimodal fusion methods (e.g. visual + text, or RGB + depth)",
+    "rule": "The top row processes one modality, the bottom row another; they finally converge at a central fusion block before the output"
   }
 }
 ```
 
-适用：多模态、双流网络、teacher-student 方法。
+Applicable to: multimodal, two-stream networks, teacher-student methods.
 
-## 变体 2：训练 + 推理两套 pipeline 对照
+## Variant 2: training + inference two-pipeline comparison
 
 ```json
 {
-  "type": "Training vs Inference 对照 pipeline 图",
+  "type": "Training vs Inference comparison pipeline figure",
   "modify": {
-    "layout": "上下两行：上行 'Training Phase'（含 loss、ground truth 输入、梯度回流），下行 'Inference Phase'（仅前向、轻量化）",
-    "annotation": "左侧用大括号标 'Training' / 'Inference'",
-    "use_case": "需要明确区分训练和推理流程的方法"
+    "layout": "Two rows: top row 'Training Phase' (with loss, ground-truth input, gradient backflow); bottom row 'Inference Phase' (forward only, lightweight)",
+    "annotation": "Mark 'Training' / 'Inference' on the left with a brace",
+    "use_case": "Methods that need to clearly distinguish training and inference pipelines"
   }
 }
 ```
 
-适用：知识蒸馏、自监督预训练、半监督方法。
+Applicable to: knowledge distillation, self-supervised pretraining, semi-supervised methods.
 
-## 变体 3：迭代 / Recurrent pipeline
+## Variant 3: iterative / recurrent pipeline
 
 ```json
 {
-  "type": "迭代式 / 循环 pipeline 图",
+  "type": "Iterative / recurrent pipeline figure",
   "modify": {
-    "layout": "stages 横向，但最后一个 stage 有一条曲线箭头回到第二个 stage，形成循环",
-    "annotation": "在循环箭头上标 'iterate × N' 或 'until convergence'",
-    "use_case": "迭代优化、扩散去噪、Diffusion model timestep 流"
+    "layout": "Stages are horizontal, but the last stage has a curved arrow back to the second stage, forming a loop",
+    "annotation": "Mark 'iterate × N' or 'until convergence' on the loop arrow",
+    "use_case": "Iterative optimization, diffusion denoising, diffusion model timestep flow"
   }
 }
 ```
 
-适用：扩散模型、迭代细化方法、能量模型。
+Applicable to: diffusion models, iterative refinement methods, energy-based models.
 
-## 变体 4：工程类技术路线图（左 / 中 / 右 三段式）
+## Variant 4: engineering research roadmap (left / center / right three-segment)
 
 ```json
 {
-  "type": "工程类技术路线图（engineering research roadmap）",
+  "type": "Engineering research roadmap (engineering research roadmap)",
   "modify": {
-    "layout": "左 / 中 / 右 三段式：左侧 = 研究对象与背景（简化线稿示意），中间 = 多步骤分析路径（4-7 个学术化模块），右侧 = 输出与结果导向（3-4 个短语化结论方向）",
-    "rule": "三段宽度比约 2:5:2；左右两侧用学术化短语 + 简化线稿，禁止商业图标 / 写实渲染 / 火焰浓烟特效；中间分析路径模块大小统一、对齐严格、连接关系简洁",
-    "tone": "更接近高质量 Graphical Abstract 与方法路线图融合的工程论文图，不是 office 流程框图，也不是商业海报",
+    "layout": "Left / center / right three segments: left = research object and background (simplified line sketch), center = multi-step analysis pathway (4-7 academic modules), right = output and result orientation (3-4 phrasal conclusion directions)",
+    "rule": "The three segments have a width ratio of about 2:5:2; the left and right sides use academic phrases + simplified line sketches; commercial icons / photorealistic renders / flame-and-smoke effects are prohibited; the center analysis-pathway modules are uniform in size, strictly aligned, with concise connections",
+    "tone": "Closer to an engineering paper figure that blends a high-quality Graphical Abstract with a method roadmap; not an office flowchart box, nor a commercial poster",
     "stage_naming_examples_for_engineering": [
       "fuel / material characterization",
       "kinetics / thermodynamics analysis",
@@ -243,22 +243,22 @@
     ],
     "color_palette": "deep blue / slate blue / charcoal as main; one low-saturation amber accent for high-temperature or risk modules ONLY when user signaled it; ≤ 3 main colors total",
     "data_authenticity": "if no real data is provided, do NOT invent equations, kinetic constants, temperature values, emission factors, or chart numbers; render module summaries as qualitative phrases only",
-    "use_case": "能源动力 / 燃烧 / 热能工程 / 环境工程 / 材料 / 化工 等工程方向的开题答辩、综述论文、Methods 章节首图；区别于 CS/CV pipeline 的横向 stage 块结构"
+    "use_case": "Proposal defenses, survey papers, and Methods section first figures for engineering directions such as energy and power / combustion / thermal engineering / environmental engineering / materials / chemical engineering; differs from the horizontal stage-block structure of CS/CV pipelines"
   }
 }
 ```
 
-适用：能源动力、燃烧、热能工程、环境工程、化工、材料等工程方向的研究路线图与高质量 Graphical Abstract 融合需求；CS/CV/ML 类首选主模板。
+Applicable to: research roadmap and high-quality Graphical Abstract blending needs in engineering directions such as energy and power, combustion, thermal engineering, environmental engineering, chemical engineering, and materials; CS/CV/ML types should prefer the main template.
 
-## 避免事项
+## Things to avoid
 
-- 用渐变 / drop shadow / 玻璃质感 → 立刻 "PPT 风" 而不是论文风
-- stage 块大小不一 / 高度不齐
-- 用 emoji / 卡通图标当 stage glyph
-- 用 Comic Sans / 手写体当标题字体
-- 颜色超过 4 种或饱和度过高
-- 输入输出缩略图分辨率明显不同
-- 箭头穿过 stage 块或标签碰撞
-- 中英文标签混用（除非显式双语）
-- 把"对比方法"也画在同一 pipeline 上（应该用 `qualitative-comparison-grid.md`）
-- 把网络层细节（卷积核大小、激活函数）塞进 pipeline 图（这属于 `neural-network-architecture.md` 的范畴）
+- Gradients / drop shadows / glass texture -> instantly "PPT style" rather than paper style
+- Stage blocks of unequal size / uneven heights
+- Using emoji / cartoon icons as stage glyphs
+- Using Comic Sans / handwriting as title fonts
+- More than 4 colors or overly high saturation
+- Noticeably different resolutions for input and output thumbnails
+- Arrows crossing stage blocks or colliding with labels
+- Mixing Chinese and English labels (unless explicitly bilingual)
+- Drawing "comparison methods" on the same pipeline (use `qualitative-comparison-grid.md` instead)
+- Cramming network-layer details (kernel sizes, activation functions) into the pipeline figure (that belongs to `neural-network-architecture.md`)

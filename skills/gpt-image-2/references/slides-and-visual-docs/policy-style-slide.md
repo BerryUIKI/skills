@@ -1,196 +1,196 @@
-# 政策 / 政府风说明 Slide 模板
+# Policy / Government-Style Slide Template
 
-本文件用于生成“政府公告 / 政策解读 / 公共宣传”风格的视觉页：
+This file is used to generate visual pages in the style of government announcements / policy explainers / public outreach:
 
-- 政府政策解读
-- 行业白皮书一页摘要
-- 公共服务说明
-- 法规变更说明
-- 通知 / 公告主视觉
+- Government policy explainers
+- One-page industry whitepaper summaries
+- Public service explanations
+- Regulation change explanations
+- Notice / announcement key visuals
 
-特征：
+Characteristics:
 
-- 严谨克制
-- 主标题大、官方感
-- 信息分块清晰
-- 配色稳重（深蓝 / 深红 / 深绿 + 米色）
-- 适当装饰但不喧闹
+- Rigorous and restrained
+- Large official-looking main title
+- Clear information blocks
+- Steady palette (deep blue / deep red / deep green + beige)
+- Restrained decoration, not noisy
 
-## 适用范围
+## Applicable Scope
 
-- 政策解读图
-- 政府公告主图
-- 行业白皮书摘要图
-- 法规变更说明图
-- 公共宣传海报式 Slide
+- Policy explainer graphics
+- Government announcement key visuals
+- Industry whitepaper summary graphics
+- Regulation change explainer graphics
+- Poster-style public outreach slides
 
-## 何时使用
+## When to Use
 
-- 用户提到“政策解读 / 政府公告 / 白皮书 / 公共宣传 / 严谨说明”
-- 用户希望视觉看起来“权威、严肃、不娱乐化”
+- The user mentions "policy explainer / government announcement / whitepaper / public outreach / rigorous explanation"
+- The user wants visuals that look "authoritative, serious, non-entertaining"
 
-不要使用：
+Do not use:
 
-- 用户要的是讲解课件（用 `dense-explainer-slides.md`）
-- 用户要的是商业报告（用 `visual-report-page.md`）
-- 用户要的是科普教学（用 `educational-diagram-slide.md`）
+- The user wants explainer courseware (use `dense-explainer-slides.md`)
+- The user wants a business report (use `visual-report-page.md`)
+- The user wants an educational diagram (use `educational-diagram-slide.md`)
 
-## 缺失信息优先提问顺序
+## Priority Order for Missing Information
 
-1. 主题（政策名 / 公告名 / 法规名）
-2. 颁布单位 / 发布机构
-3. 核心内容章节（3-5 节）
-4. 关键数字或日期
-5. 配色：政红 / 政蓝 / 政绿 / 中性灰
-6. 是否需要二维码 / 联系方式
+1. Topic (policy name / announcement name / regulation name)
+2. Issuing body / publishing organization
+3. Core content sections (3-5)
+4. Key figures or dates
+5. Palette: government red / government blue / government green / neutral gray
+6. Whether a QR code / contact info is needed
 
-## 主模板：政策解读单页 Slide
+## Main Template: Policy Explainer One-Pager Slide
 
-📖 描述
+📖 Description
 
-整体页面：顶部官方 logo / 机构名 + 主标题 + 副标题；中间多个分块说明 + 数据高亮；底部出处 / 二维码 / 发布时间。
+Overall page: official logo / agency name + main title + subtitle at top; multiple explanatory blocks + highlighted figures in the middle; source / QR code / release date at the bottom.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "政策解读单页 Slide",
-  "goal": "生成一张严谨、权威、可作为政府公告 / 政策解读用途的视觉页",
+  "type": "Policy explainer one-pager slide",
+  "goal": "Generate a rigorous, authoritative visual page usable for government announcements / policy explainers",
   "style": {
-    "color_palette": "{argument name=\"color palette\" default=\"政红 + 米白 + 深灰\"}",
-    "tone": "{argument name=\"visual tone\" default=\"严谨、克制、官方\"}",
-    "typography": "{argument name=\"typography\" default=\"思源宋体大标题 + 思源黑体正文\"}"
+    "color_palette": "{argument name=\"color palette\" default=\"government red + off-white + dark gray\"}",
+    "tone": "{argument name=\"visual tone\" default=\"rigorous, restrained, official\"}",
+    "typography": "{argument name=\"typography\" default=\"large Source Han Serif title + Source Han Sans body\"}"
   },
   "header": {
-    "agency_name": "{argument name=\"agency name\" default=\"国家某某局\"}",
-    "agency_logo": "{argument name=\"agency logo\" default=\"国徽 / 机构徽\"}",
-    "main_title": "{argument name=\"main title\" default=\"关于推进某行业高质量发展的指导意见\"}",
-    "subtitle": "{argument name=\"subtitle\" default=\"政策核心要点解读\"}",
-    "release_date": "{argument name=\"release date\" default=\"2026 年 4 月 24 日\"}"
+    "agency_name": "{argument name=\"agency name\" default=\"The State Bureau of X\"}",
+    "agency_logo": "{argument name=\"agency logo\" default=\"national emblem / agency emblem\"}",
+    "main_title": "{argument name=\"main title\" default=\"Guiding Opinions on Promoting High-Quality Development of the X Industry\"}",
+    "subtitle": "{argument name=\"subtitle\" default=\"Key policy points explained\"}",
+    "release_date": "{argument name=\"release date\" default=\"April 24, 2026\"}"
   },
   "sections": {
     "count": "{argument name=\"section count\" default=\"5\"}",
     "items": [
-      "{argument name=\"section 1\" default=\"政策背景\"}",
-      "{argument name=\"section 2\" default=\"主要目标\"}",
-      "{argument name=\"section 3\" default=\"重点任务\"}",
-      "{argument name=\"section 4\" default=\"保障措施\"}",
-      "{argument name=\"section 5\" default=\"实施时间表\"}"
+      "{argument name=\"section 1\" default=\"Policy background\"}",
+      "{argument name=\"section 2\" default=\"Main objectives\"}",
+      "{argument name=\"section 3\" default=\"Key tasks\"}",
+      "{argument name=\"section 4\" default=\"Safeguard measures\"}",
+      "{argument name=\"section 5\" default=\"Implementation timeline\"}"
     ],
-    "section_block_style": "编号 + 标题 + 2-3 行说明，可附小图标"
+    "section_block_style": "number + title + 2-3 lines of explanation, optionally with a small icon"
   },
   "highlight_numbers": {
     "enabled": "{argument name=\"highlight numbers enabled\" default=\"true\"}",
     "items": [
-      "{argument name=\"key number 1\" default=\"5 大重点任务\"}",
-      "{argument name=\"key number 2\" default=\"3 年实施周期\"}",
-      "{argument name=\"key number 3\" default=\"覆盖 28 个领域\"}"
+      "{argument name=\"key number 1\" default=\"5 key tasks\"}",
+      "{argument name=\"key number 2\" default=\"3-year implementation cycle\"}",
+      "{argument name=\"key number 3\" default=\"covers 28 fields\"}"
     ]
   },
   "footer": {
-    "source": "{argument name=\"source\" default=\"来源：官方文件全文链接\"}",
-    "qr_code": "{argument name=\"qr code\" default=\"右下角二维码：查看政策原文\"}"
+    "source": "{argument name=\"source\" default=\"Source: link to the full official document\"}",
+    "qr_code": "{argument name=\"qr code\" default=\"QR code in the bottom right: view the original policy text\"}"
   },
   "constraints": {
     "must_keep": [
-      "主标题字号最大",
-      "机构 logo 与名称必须出现且可读",
-      "色板克制 ≤ 3 色",
-      "数据高亮区视觉突出但不浮夸"
+      "main title has the largest font size",
+      "agency logo and name must appear and be legible",
+      "restrained palette ≤ 3 colors",
+      "highlighted figures visually prominent but not flashy"
     ],
     "avoid": [
-      "出现娱乐化字体",
-      "插图过度卡通化",
-      "出现品牌广告元素",
-      "颜色过度饱和"
+      "entertaining fonts appearing",
+      "overly cartoonish illustrations",
+      "brand advertising elements appearing",
+      "oversaturated colors"
     ]
   }
 }
 ```
 
-### 参数策略
+### Parameter Strategy
 
-- 必问：政策名、机构、章节
-- 可默认：色板、字体方案、底部信息
-- 可随机：装饰小图标
+- Must ask: policy name, agency, sections
+- Can default: palette, font scheme, footer info
+- Can randomize: decorative small icons
 
-### 自动补全策略
+### Auto-fill Strategy
 
-- 默认章节按“背景 / 目标 / 任务 / 保障 / 时间表”五段
-- 默认色板政红 + 米白 + 深灰
-- 默认机构样式留白通用化，避免冒充真实机构
+- Default sections follow the five-part structure: background / objectives / tasks / safeguards / timeline
+- Default palette: government red + off-white + dark gray
+- Default agency styling kept generic to avoid impersonating a real institution
 
-## 变体 1：公共宣传海报式 Slide
+## Variant 1: Public Outreach Poster Slide
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "公共宣传海报式 Slide",
+  "type": "Public outreach poster slide",
   "header": {
-    "main_title": "{argument name=\"main title\" default=\"全民垃圾分类·从我做起\"}",
-    "subtitle": "权威指引 + 行动指南"
+    "main_title": "{argument name=\"main title\" default=\"Waste Sorting for All: Start with Me\"}",
+    "subtitle": "Authoritative guide + action handbook"
   },
   "centerpiece": {
-    "description": "{argument name=\"centerpiece\" default=\"四种垃圾桶 + 简洁分类图标\"}"
+    "description": "{argument name=\"centerpiece\" default=\"four waste bins + simple sorting icons\"}"
   },
   "sections": {
     "items": [
-      "可回收物",
-      "厨余垃圾",
-      "有害垃圾",
-      "其他垃圾"
+      "Recyclables",
+      "Kitchen waste",
+      "Hazardous waste",
+      "Other waste"
     ]
   },
   "constraints": {
-    "must_feel": "公益、清晰、易懂"
+    "must_feel": "public-service, clear, easy to understand"
   }
 }
 ```
 
-## 变体 2：白皮书摘要 Slide
+## Variant 2: Whitepaper Summary Slide
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "行业白皮书摘要 Slide",
+  "type": "Industry whitepaper summary slide",
   "header": {
-    "main_title": "{argument name=\"report name\" default=\"2026 年某行业发展白皮书\"}"
+    "main_title": "{argument name=\"report name\" default=\"2026 X Industry Development Whitepaper\"}"
   },
   "sections": {
-    "items": ["市场概况", "趋势洞察", "关键数据", "未来展望"]
+    "items": ["Market overview", "Trend insights", "Key data", "Future outlook"]
   },
   "highlight_numbers": {
     "enabled": true,
-    "items": ["市场规模 1.2 万亿", "复合增长 18%", "活跃企业 4500+"]
+    "items": ["market size ¥1.2 trillion", "18% CAGR", "4500+ active companies"]
   },
   "constraints": {
-    "must_feel": "专业、可作为公开发布材料"
+    "must_feel": "professional, ready for public release"
   }
 }
 ```
 
-## 变体 3：自动补全模式
+## Variant 3: Auto-fill Mode
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "政策风 Slide 自动补全模板",
+  "type": "Policy-style slide auto-fill template",
   "mode": "auto-fill",
-  "rule": "用户给主题，自动选机构样式、章节切分、色板",
+  "rule": "Given a topic, automatically select agency styling, section splits, and palette",
   "constraints": {
-    "must_feel": "权威、克制、可分发"
+    "must_feel": "authoritative, restrained, distributable"
   }
 }
 ```
 
-## 避免事项
+## Pitfalls to Avoid
 
-- 不要冒充任何真实机构 logo
-- 不要使用娱乐化字体（毛笔体、卡通体除特殊场合）
-- 不要让插图分散注意力
-- 不要让颜色超过 3 种主色
-- 不要让正文行距过密以至无法阅读
-- 不要在政策风 Slide 上加过多营销卡片
+- Do not impersonate any real institution's logo
+- Do not use entertaining fonts (brush script, cartoon type except for special occasions)
+- Do not let illustrations distract
+- Do not use more than 3 primary colors
+- Do not make body line spacing so tight it cannot be read
+- Do not add too many marketing cards to a policy-style slide

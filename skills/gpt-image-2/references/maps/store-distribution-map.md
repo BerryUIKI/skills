@@ -1,187 +1,187 @@
-# 门店分布图模板
+# Store Distribution Map Template
 
-本文件用于生成“品牌 / 餐饮 / 零售门店在某区域内分布”的可视化地图：
+This file is used to generate a visual map of "brand / restaurant / retail stores distributed within an area":
 
-- 连锁品牌门店分布
-- 加盟商招商地图
-- 城市 / 商圈门店覆盖
-- 节日活动可达门店标记
-- 银行 / 充电桩 / 共享设施分布
+- Chain brand store distribution
+- Franchise recruitment map
+- City / commercial district store coverage
+- Holiday campaign reachable-store markers
+- Bank / charging pile / shared facility distribution
 
-## 适用范围
+## Applicable Scenarios
 
-- 全国 / 全省 / 全市级别的门店分布
-- 单一商圈门店分布
-- 加盟招商展示图
-- 区域服务覆盖图
+- National / provincial / city-level store distribution
+- Single commercial district store distribution
+- Franchise recruitment showcase graphics
+- Regional service coverage maps
 
-## 何时使用
+## When to Use
 
-- 用户提到“门店分布 / 网点分布 / 覆盖图 / 门店地图 / 加盟招商”
-- 用户希望一张图能讲清楚“在哪有门店”
-- 用户希望突出门店密度与品牌覆盖
+- The user mentions "store distribution / outlet distribution / coverage map / store map / franchise recruitment"
+- The user wants one image to clearly convey "where the stores are"
+- The user wants to emphasize store density and brand coverage
 
-不要使用：
+Do not use:
 
-- 美食探店地图（用 `food-map.md`）
-- 路线图（用 `travel-route-map.md`）
-- 城市风貌图（用 `illustrated-city-map.md`）
+- Food store-hopping map (use `food-map.md`)
+- Route map (use `travel-route-map.md`)
+- Cityscape map (use `illustrated-city-map.md`)
 
-## 缺失信息优先提问顺序
+## Priority Order for Asking for Missing Information
 
-1. 区域：全国 / 全省 / 全市 / 商圈
-2. 品牌名 + logo 描述
-3. 门店类型：旗舰店 / 标准店 / 快闪店 / 加盟店
-4. 门店数量与具体名称（或允许我列）
-5. 是否需要图例区分门店类型
-6. 风格：品牌色现代扁平 / 拟真地图 / 信息图风
+1. Region: national / provincial / city / commercial district
+2. Brand name + logo description
+3. Store type: flagship / standard / pop-up / franchise
+4. Number of stores and specific names (or permission to list one)
+5. Whether a legend is needed to distinguish store types
+6. Style: brand-color modern flat / realistic map / infographic style
 
-## 主模板：现代扁平品牌门店分布图
+## Main Template: Modern Flat Brand Store Distribution Map
 
-📖 描述
+📖 Description
 
-底图为简化的区域轮廓，门店以品牌色图钉 / 图标点位标注，配品牌信息卡 + 图例。
+The base map is a simplified regional outline; stores are marked with brand-color pins / icon points, paired with a brand info card + legend.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "品牌门店分布图",
-  "goal": "生成一张能直接用于品牌官网 / 招商手册 / 节日活动的门店分布可视化地图",
+  "type": "Brand store distribution map",
+  "goal": "Generate a store distribution visualization map ready for brand website / recruitment brochure / holiday campaign use",
   "brand": {
     "name": "{argument name=\"brand name\" default=\"AURA Coffee\"}",
-    "logo_description": "{argument name=\"brand logo\" default=\"金色咖啡豆 + 品牌字\"}",
-    "brand_color": "{argument name=\"brand color\" default=\"暖棕 + 奶油白\"}"
+    "logo_description": "{argument name=\"brand logo\" default=\"golden coffee bean + brand wordmark\"}",
+    "brand_color": "{argument name=\"brand color\" default=\"warm brown + cream white\"}"
   },
   "scope": {
-    "region": "{argument name=\"region scope\" default=\"全国\"}",
-    "base_map_style": "{argument name=\"base map style\" default=\"简化省份轮廓 + 浅色填色\"}"
+    "region": "{argument name=\"region scope\" default=\"nationwide\"}",
+    "base_map_style": "{argument name=\"base map style\" default=\"simplified province outlines + light fill\"}"
   },
   "stores": {
     "total_count": "{argument name=\"total stores\" default=\"168\"}",
     "by_type": [
-      "{argument name=\"flagship\" default=\"旗舰店 8 家\"}",
-      "{argument name=\"standard\" default=\"标准店 120 家\"}",
-      "{argument name=\"pop_up\" default=\"快闪店 12 家\"}",
-      "{argument name=\"franchise\" default=\"加盟店 28 家\"}"
+      "{argument name=\"flagship\" default=\"8 flagship stores\"}",
+      "{argument name=\"standard\" default=\"120 standard stores\"}",
+      "{argument name=\"pop_up\" default=\"12 pop-up stores\"}",
+      "{argument name=\"franchise\" default=\"28 franchise stores\"}"
     ],
-    "highlight_cities": "{argument name=\"highlight cities\" default=\"北京、上海、广州、深圳、成都、杭州\"}"
+    "highlight_cities": "{argument name=\"highlight cities\" default=\"Beijing, Shanghai, Guangzhou, Shenzhen, Chengdu, Hangzhou\"}"
   },
   "marker_design": {
-    "shapes": "圆形品牌色图钉 + 不同尺寸代表不同类型",
-    "rule": "尺寸排序：旗舰 > 标准 > 快闪 > 加盟"
+    "shapes": "circular brand-color pins, different sizes representing different types",
+    "rule": "Size ranking: flagship > standard > pop-up > franchise"
   },
   "info_panel": {
     "enabled": "{argument name=\"info panel enabled\" default=\"true\"}",
-    "position": "{argument name=\"info panel position\" default=\"右侧\"}",
+    "position": "{argument name=\"info panel position\" default=\"right\"}",
     "content": [
-      "总门店数",
-      "覆盖城市数",
-      "近一年新开",
-      "重点城市 Top 5"
+      "Total store count",
+      "Number of covered cities",
+      "Opened in the past year",
+      "Top 5 key cities"
     ]
   },
   "legend": {
     "items": [
-      "大圆点：旗舰店",
-      "中圆点：标准店",
-      "三角：快闪店",
-      "方块：加盟店"
+      "Large dot: flagship store",
+      "Medium dot: standard store",
+      "Triangle: pop-up store",
+      "Square: franchise store"
     ]
   },
-  "extras": ["品牌 logo 角标", "招商联系方式区"],
+  "extras": ["brand logo corner badge", "recruitment contact section"],
   "constraints": {
     "must_keep": [
-      "门店密度真实合理（不要全国都是密点）",
-      "品牌色严格统一",
-      "图例与门店类型对应",
-      "重点城市清晰可读"
+      "Store density realistic and reasonable (do not blanket the whole country in dense dots)",
+      "Brand colors strictly consistent",
+      "Legend matches store types",
+      "Key cities clearly legible"
     ],
     "avoid": [
-      "底图细节过多盖过门店",
-      "出现非品牌色",
-      "标记过密导致看不清",
-      "图例缺失"
+      "Base-map details overpowering the stores",
+      "Non-brand colors appearing",
+      "Markers too dense to read",
+      "Missing legend"
     ]
   }
 }
 ```
 
-### 参数策略
+### Parameter Strategy
 
-- 必问：品牌、区域、门店数量、品牌色
-- 可默认：图例样式、信息卡内容
-- 可随机：城市排序、次要装饰
+- Must ask: brand, region, store count, brand color
+- Can default: legend style, info card content
+- Can randomize: city ordering, secondary decorations
 
-### 自动补全策略
+### Auto-Completion Strategy
 
-- 用户只给品牌名时：自动设定 100-200 家门店级别，重点城市选 Top 5-10
-- 品牌色未指定时根据行业常用色（咖啡棕、奶茶粉、零售蓝、医疗绿）
-- 图例最少 2 项最多 5 项
+- When the user only gives a brand name: automatically set a 100-200 store scale, Top 5-10 key cities
+- Brand color unspecified: use the industry's common color (coffee brown, milk-tea pink, retail blue, medical green)
+- Legend minimum 2 items, maximum 5
 
-## 变体 1：单商圈密度图
+## Variant 1: Single Commercial District Density Map
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "商圈门店密度图",
+  "type": "Commercial district store density map",
   "scope": {
-    "region": "{argument name=\"district\" default=\"上海·静安寺商圈\"}"
+    "region": "{argument name=\"district\" default=\"Shanghai Jing'an Temple district\"}"
   },
   "stores": {
     "total_count": "{argument name=\"store count\" default=\"24\"}",
-    "highlight_cities": "门店具体名称 + 编号"
+    "highlight_cities": "specific store names + numbers"
   },
   "constraints": {
-    "must_feel": "本地化、密度感、街区级"
+    "must_feel": "Localized, density-driven, neighborhood-level"
   }
 }
 ```
 
-## 变体 2：服务覆盖图（充电桩 / 网点 / 服务点）
+## Variant 2: Service Coverage Map (Charging Piles / Outlets / Service Points)
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "服务覆盖分布图",
+  "type": "Service coverage distribution map",
   "service": {
-    "name": "{argument name=\"service name\" default=\"NEX 充电网络\"}",
-    "color": "{argument name=\"service color\" default=\"科技蓝 + 高亮黄\"}"
+    "name": "{argument name=\"service name\" default=\"NEX Charging Network\"}",
+    "color": "{argument name=\"service color\" default=\"tech blue + highlight yellow\"}"
   },
   "stations_count": "{argument name=\"station count\" default=\"800+\"}",
   "marker_design": {
-    "shapes": "闪电图标 + 不同颜色代表充电速度等级"
+    "shapes": "lightning icon, different colors representing charging speed tiers"
   },
   "legend": {
-    "items": ["黄色：超充", "蓝色：快充", "灰色：慢充"]
+    "items": ["Yellow: supercharging", "Blue: fast charging", "Gray: slow charging"]
   },
   "constraints": {
-    "must_feel": "科技、专业、可靠"
+    "must_feel": "Tech-oriented, professional, reliable"
   }
 }
 ```
 
-## 变体 3：自动补全模式
+## Variant 3: Auto-Completion Mode
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "门店分布图自动补全模板",
+  "type": "Store distribution map auto-completion template",
   "mode": "auto-fill",
-  "rule": "用户给品牌 + 行业，自动估计门店规模、品牌色、图例",
+  "rule": "The user gives brand + industry; store scale, brand color, and legend are estimated automatically",
   "constraints": {
-    "must_feel": "招商手册级"
+    "must_feel": "Recruitment brochure grade"
   }
 }
 ```
 
-## 避免事项
+## Pitfalls to Avoid
 
-- 不要让点位密度脱离真实（小品牌不要画成全国满屏点）
-- 不要让品牌 logo 淹没在地图细节里
-- 不要把多个不同行业品牌混在一张图
-- 不要让信息卡占据超过 1/3 画面
-- 不要使用真实地图截图风（这是品牌图，不是 GIS 截图）
+- Do not let point density detach from reality (a small brand should not be drawn as dots filling the whole country)
+- Do not let the brand logo drown in map details
+- Do not mix brands from different industries in one image
+- Do not let the info card take up more than one third of the canvas
+- Do not use a real map screenshot style (this is a brand graphic, not a GIS screenshot)

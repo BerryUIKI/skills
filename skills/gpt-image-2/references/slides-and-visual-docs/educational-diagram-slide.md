@@ -1,187 +1,187 @@
-# 教学示意 Slide 模板
+# Educational Diagram Slide Template
 
-本文件用于生成“一页讲清楚一个概念 / 一种机制 / 一个流程”的教学型视觉页：
+This file is used to generate teaching visual pages that explain one concept / mechanism / process on a single page:
 
-- 课程内页
-- 教科书示意图
-- 在线课程截图
-- 工程师教学图
-- 培训手册插图
+- Course interior pages
+- Textbook diagrams
+- Online course screenshots
+- Engineering teaching diagrams
+- Training manual illustrations
 
-特征：
+Characteristics:
 
-- 中央主图 + 步骤分解
-- 文字克制
-- 颜色温和
-- 强调可读性
-- 适合反复阅读
+- Central main illustration + step breakdown
+- Restrained text
+- Gentle colors
+- Readability emphasized
+- Suitable for repeated reading
 
-## 适用范围
+## Applicable Scope
 
-- 概念示意图
-- 机制 / 流程图
-- 工程原理图
-- 教科书内页插图
+- Concept diagrams
+- Mechanism / flow diagrams
+- Engineering schematic diagrams
+- Textbook interior illustrations
 
-## 何时使用
+## When to Use
 
-- 用户提到“教学 / 课程 / 教科书 / 概念图 / 机制图 / 原理图”
-- 用户希望讲清楚“X 是怎么工作的”
-- 用户面向学生 / 学习者，而非投资人 / 政府
+- The user mentions "teaching / course / textbook / concept diagram / mechanism diagram / schematic"
+- The user wants to explain "how X works"
+- The audience is students / learners, not investors / government
 
-不要使用：
+Do not use:
 
-- 用户要的是讲解课件（用 `dense-explainer-slides.md`）
-- 用户要的是政策风（用 `policy-style-slide.md`）
-- 用户要的是商业报告（用 `visual-report-page.md`）
+- The user wants explainer courseware (use `dense-explainer-slides.md`)
+- The user wants a policy style (use `policy-style-slide.md`)
+- The user wants a business report (use `visual-report-page.md`)
 
-## 缺失信息优先提问顺序
+## Priority Order for Missing Information
 
-1. 概念 / 机制名称
-2. 教学层级（小学 / 中学 / 大学 / 行业培训）
-3. 步骤数（3-7 步）
-4. 是否需要中央主图
-5. 风格：手绘风 / 卡通风 / 学院派 / 工程图风
-6. 配色
+1. Concept / mechanism name
+2. Teaching level (primary / secondary / university / professional training)
+3. Number of steps (3-7)
+4. Whether a central main illustration is needed
+5. Style: hand-drawn / cartoon / academic / engineering drawing
+6. Color palette
 
-## 主模板：步骤分解教学示意图
+## Main Template: Step-Breakdown Educational Diagram
 
-📖 描述
+📖 Description
 
-整体一页教学图，顶部主标题 + 中央主图 + 周围按编号步骤分解 + 底部小结句。
+A single teaching page: main title at top + central main illustration + numbered steps arranged around it + a summary sentence at the bottom.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "教学示意 Slide",
-  "goal": "生成一张能让学习者一眼看懂某个概念 / 机制 / 流程的教学示意图",
+  "type": "Educational diagram slide",
+  "goal": "Generate an educational diagram that lets learners grasp a concept / mechanism / process at a glance",
   "style": {
-    "color_palette": "{argument name=\"color palette\" default=\"温和米色 + 学院蓝 + 浅灰\"}",
-    "rendering": "{argument name=\"rendering\" default=\"清晰矢量插图 + 简洁字体\"}"
+    "color_palette": "{argument name=\"color palette\" default=\"soft beige + academic blue + light gray\"}",
+    "rendering": "{argument name=\"rendering\" default=\"clear vector illustration + simple fonts\"}"
   },
   "header": {
-    "main_title": "{argument name=\"main title\" default=\"光合作用是怎么工作的\"}",
-    "subtitle": "{argument name=\"subtitle\" default=\"从光到糖，七步看懂\"}",
-    "audience": "{argument name=\"audience\" default=\"中学生\"}"
+    "main_title": "{argument name=\"main title\" default=\"How Photosynthesis Works\"}",
+    "subtitle": "{argument name=\"subtitle\" default=\"From light to sugar, in seven steps\"}",
+    "audience": "{argument name=\"audience\" default=\"secondary school students\"}"
   },
   "centerpiece": {
     "enabled": "{argument name=\"centerpiece enabled\" default=\"true\"}",
-    "description": "{argument name=\"centerpiece description\" default=\"一片完整的叶子横剖面，标出叶绿体与气孔\"}"
+    "description": "{argument name=\"centerpiece description\" default=\"cross-section of a complete leaf, with chloroplasts and stomata labeled\"}"
   },
   "steps": {
     "count": "{argument name=\"step count\" default=\"6\"}",
     "items": [
-      "{argument name=\"step 1\" default=\"01 光线进入叶绿体\"}",
-      "{argument name=\"step 2\" default=\"02 水从根部输送上来\"}",
-      "{argument name=\"step 3\" default=\"03 二氧化碳从气孔进入\"}",
-      "{argument name=\"step 4\" default=\"04 光反应：水分解为氢与氧\"}",
-      "{argument name=\"step 5\" default=\"05 暗反应：CO₂ 转为糖分\"}",
-      "{argument name=\"step 6\" default=\"06 释放氧气、生成葡萄糖\"}"
+      "{argument name=\"step 1\" default=\"01 Light enters the chloroplast\"}",
+      "{argument name=\"step 2\" default=\"02 Water is transported up from the roots\"}",
+      "{argument name=\"step 3\" default=\"03 Carbon dioxide enters through the stomata\"}",
+      "{argument name=\"step 4\" default=\"04 Light reaction: water splits into hydrogen and oxygen\"}",
+      "{argument name=\"step 5\" default=\"05 Dark reaction: CO₂ converted into sugar\"}",
+      "{argument name=\"step 6\" default=\"06 Oxygen released, glucose produced\"}"
     ],
-    "step_block_style": "编号 + 一句话 + 小图标"
+    "step_block_style": "number + one sentence + small icon"
   },
   "annotations": {
-    "style": "细线引线 + 编号小标签",
-    "rule": "标注线不能交叉"
+    "style": "thin leader lines + numbered small labels",
+    "rule": "leader lines must not cross"
   },
-  "summary_line": "{argument name=\"summary\" default=\"光合作用 = 光 + 水 + CO₂ → 葡萄糖 + O₂\"}",
+  "summary_line": "{argument name=\"summary\" default=\"Photosynthesis = light + water + CO₂ → glucose + O₂\"}",
   "constraints": {
     "must_keep": [
-      "中央主图作为视觉锚点",
-      "步骤编号连续清晰",
-      "字体一致",
-      "颜色 ≤ 3 种主色"
+      "central main illustration as the visual anchor",
+      "continuous, clear step numbering",
+      "consistent fonts",
+      "≤ 3 primary colors"
     ],
     "avoid": [
-      "步骤过多导致一页放不下",
-      "插画风格夹杂多种风格",
-      "标注线穿过主图",
-      "正文使用过多专业术语未做解释"
+      "too many steps to fit on one page",
+      "mixed illustration styles",
+      "leader lines crossing through the main illustration",
+      "too many unexplained technical terms in the body"
     ]
   }
 }
 ```
 
-### 参数策略
+### Parameter Strategy
 
-- 必问：概念、教学层级、步骤数
-- 可默认：风格、配色、底部公式句
-- 可随机：图标具体造型
+- Must ask: concept, teaching level, number of steps
+- Can default: style, palette, bottom formula sentence
+- Can randomize: specific icon shapes
 
-### 自动补全策略
+### Auto-fill Strategy
 
-- 教学层级越低，插画越卡通，文字越短
-- 教学层级越高，插画越科学示意，文字越精确
-- 步骤建议 4-7 步，超过 7 步要拆为多页
+- Lower teaching level → more cartoonish illustrations, shorter text
+- Higher teaching level → more scientific diagrams, more precise text
+- Recommend 4-7 steps; split into multiple pages beyond 7
 
-## 变体 1：工程原理示意图
+## Variant 1: Engineering Schematic Diagram
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "工程原理示意 Slide",
+  "type": "Engineering schematic slide",
   "header": {
-    "main_title": "{argument name=\"concept\" default=\"内燃机四冲程是怎么工作的\"}"
+    "main_title": "{argument name=\"concept\" default=\"How a Four-Stroke Internal Combustion Engine Works\"}"
   },
   "centerpiece": {
-    "description": "气缸剖面图 + 活塞动作"
+    "description": "cylinder cross-section + piston motion"
   },
   "steps": {
     "count": 4,
-    "items": ["进气", "压缩", "做功", "排气"]
+    "items": ["Intake", "Compression", "Power", "Exhaust"]
   },
   "constraints": {
-    "must_feel": "工程图感、专业、可信"
+    "must_feel": "engineering-drawing feel, professional, credible"
   }
 }
 ```
 
-## 变体 2：低龄儿童教学图
+## Variant 2: Early-Children Teaching Diagram
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "低龄儿童科普教学 Slide",
+  "type": "Early-children science teaching slide",
   "header": {
-    "main_title": "{argument name=\"concept\" default=\"为什么会下雨？\"}"
+    "main_title": "{argument name=\"concept\" default=\"Why Does It Rain?\"}"
   },
   "style": {
-    "color_palette": "粉橙 + 天蓝 + 米白",
-    "rendering": "Q 萌卡通插画"
+    "color_palette": "pink-orange + sky blue + off-white",
+    "rendering": "cute cartoon illustration"
   },
   "steps": {
     "count": 4,
-    "items": ["太阳晒水", "水变云", "云变重", "下雨"]
+    "items": ["sun heats the water", "water becomes cloud", "clouds get heavy", "rain falls"]
   },
   "constraints": {
-    "must_feel": "可爱、易懂、温馨"
+    "must_feel": "cute, easy to understand, warm"
   }
 }
 ```
 
-## 变体 3：自动补全模式
+## Variant 3: Auto-fill Mode
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "教学示意自动补全模板",
+  "type": "Educational diagram auto-fill template",
   "mode": "auto-fill",
-  "rule": "用户给概念，自动决定步骤、风格、配色、主图",
+  "rule": "Given a concept, automatically decide steps, style, palette, and main illustration",
   "constraints": {
-    "must_feel": "可直接放进教科书 / 课件"
+    "must_feel": "ready to drop into a textbook / courseware"
   }
 }
 ```
 
-## 避免事项
+## Pitfalls to Avoid
 
-- 不要让概念过于学术化以至小学生看不懂
-- 不要让步骤超过 7 步
-- 不要让插画与解释文字风格冲突
-- 不要在科学示意图里出现品牌广告
-- 不要让标注线交叉
-- 不要使用过度饱和颜色破坏阅读舒适度
+- Do not make the concept so academic that primary students cannot follow
+- Do not have more than 7 steps
+- Do not let illustration and explanatory text clash in style
+- Do not show brand advertising in a scientific diagram
+- Do not let leader lines cross
+- Do not use oversaturated colors that hurt reading comfort

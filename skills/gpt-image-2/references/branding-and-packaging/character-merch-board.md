@@ -1,81 +1,81 @@
-# 角色 IP × 周边商品板模板
+# Character IP × Merchandise Board Template
 
-本文件用于生成"以单一动漫 / VTuber / 二次元角色为核心，叠加品牌 logo + 包装 + 周边 + SNS profile + 推广 banner"的复合视觉板。
+This file generates composite visual boards centered on a single anime / VTuber / 2D character, overlaid with brand logo + packaging + merchandise + SNS profile + promotional banner.
 
-典型用途：
+Typical uses:
 
-- VTuber 出道 / 周年 / 新企划介绍图
-- 同人 / 个人 IP 上线宣传图
-- 二次元品牌（candy / bakery / cafe / 杂货店）店铺联动图
-- 角色周边一图集合
-- IP 房间生活方式商品 catalog
-- 社交媒体宣传图（一图涵盖角色介绍 + 商品预告 + SNS handle）
+- VTuber debut / anniversary / new project introduction image
+- Doujin / personal IP launch promotion image
+- 2D brand (candy / bakery / cafe / general store) collaboration image
+- One-image collection of character merchandise
+- IP room lifestyle goods catalog
+- Social media promotion image (one image covering character intro + product teaser + SNS handle)
 
-特征（与其它 mascot / brand 模板的区别）：
+Characteristics (how it differs from other mascot / brand templates):
 
-| 模板 | 主体 | 重点 |
+| Template | Subject | Focus |
 |---|---|---|
-| `mascot-brand-kit.md`（已有） | 卡通吉祥物 | 三视图 + 表情 + 应用 |
-| `full-mascot-brand-doc.md`（新增） | 卡通吉祥物 | 18 模块全流程设计文档 |
-| `brand-identity-board.md`（已有） | 抽象品牌 | logo + 色 + 字 + 应用 mockup |
-| **本模板**（新增） | **二次元角色 / VTuber / 个人 IP** | **角色形象 + 包装 + 周边 + SNS + lifestyle goods** |
+| `mascot-brand-kit.md` (existing) | Cartoon mascot | Three views + expressions + applications |
+| `full-mascot-brand-doc.md` (new) | Cartoon mascot | 18-module end-to-end design document |
+| `brand-identity-board.md` (existing) | Abstract brand | Logo + colors + type + application mockups |
+| **This template** (new) | **2D character / VTuber / personal IP** | **Character image + packaging + merchandise + SNS + lifestyle goods** |
 
-## 适用范围
+## Applicable scope
 
-- VTuber 周边介绍板
-- 个人 IP / VUP 出道宣传图
-- 二次元品牌 × 实体商品联动图
-- 角色生活方式 / 房间杂货商品集合
-- 同人圈展会出本宣传图
+- VTuber merchandise introduction board
+- Personal IP / VUP debut promotion image
+- 2D brand × physical product collaboration image
+- Character lifestyle / room goods collection
+- Doujin circle event publication promotion image
 
-## 何时使用
+## When to use
 
-- 用户提到"角色周边 / VTuber 出道 / IP merch board / 个人企划图"
-- 角色是动漫 / 二次元 / 萌系风格，而不是企业级吉祥物
-- 需要"一张图秀完整 IP 商业生态"（角色 + 商品 + SNS + 包装）
+- The user mentions "character merchandise / VTuber debut / IP merch board / personal project image"
+- The character is anime / 2D / cute style, not an enterprise-grade mascot
+- Need "one image showing the complete IP commercial ecosystem" (character + products + SNS + packaging)
 
-不要使用：
+Do not use:
 
-- 企业 / 餐饮品牌吉祥物完整设计文档 → 用 `full-mascot-brand-doc.md`
-- 仅角色三视图 / 表情 → 用 `portraits-and-characters/character-sheet.md`
-- 单角色单海报 → 用 `portraits-and-characters/virtual-host.md`
-- 单纯包装设计 → 用 `branding-and-packaging/cosmetic-packaging.md`
+- Enterprise / F&B brand mascot complete design document -> use `full-mascot-brand-doc.md`
+- Character three views / expressions only -> use `portraits-and-characters/character-sheet.md`
+- Single-character single poster -> use `portraits-and-characters/virtual-host.md`
+- Pure packaging design -> use `branding-and-packaging/cosmetic-packaging.md`
 
-## 缺失信息优先提问顺序
+## Priority order for asking about missing information
 
-1. 角色名 + 一句性格描述（必问，画面灵魂）
-2. 主题色 + motif（樱花 / 海洋 / 星空 / 糖果 / 兔子…）
-3. 风格基调（**柔粉萌系 / 哥特暗黑 / 赛博 / 和风 / 童话**）
-4. 必须出现的商品类目（包装食品 / 文具 / 服饰 / 家居 / 数码周边）
-5. SNS handle（可选，加上更像真实企划）
-6. 是否包含店铺 / 活动信息（"4.26 NEW OPEN" 之类）
+1. Character name + one personality description (ask-first; the soul of the image)
+2. Theme color + motif (cherry blossoms / ocean / starry sky / candy / rabbit ...)
+3. Style tone (**soft cute / gothic dark / cyber / Japanese / fairy tale**)
+4. Product categories that must appear (packaged food / stationery / apparel / home goods / digital merch)
+5. SNS handle (optional; makes it look more like a real project)
+6. Whether to include store / event info (e.g. "4.26 NEW OPEN")
 
-## 主模板 1：动漫角色品牌识别 + 周边商品板（Case 112 风格）
+## Main template 1: anime character brand identity + merchandise board (Case 112 style)
 
-📖 描述
+📖 Description
 
-一张大图，包含 header banner + 包装 mockup + 推广海报 + web banner + SNS profile + 周边商品集合，全部围绕同一个角色展开。
+One large image containing a header banner + packaging mockup + promotional poster + web banner + SNS profile + merchandise collection, all revolving around the same character.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
   "type": "brand identity and merchandise design board",
-  "goal": "生成一张以单一动漫角色为核心的完整品牌发布板，可作为角色出道、周年企划、IP 上线宣传图",
+  "goal": "Generate a complete brand launch board centered on a single anime character, usable as a character debut, anniversary project, or IP launch promotion image",
   "theme": {
     "color_palette": "{argument name=\"theme color\" default=\"pastel pink\"} and white",
     "motif": "{argument name=\"motif\" default=\"cherry blossoms\"} and pink hearts",
     "vibe": "{argument name=\"vibe\" default=\"sweet, soft, dreamy, idol-debut energy\"}"
   },
   "character": {
-    "name": "{argument name=\"character name\" default=\"癒音ちー\"}",
-    "subname": "{argument name=\"character subtext\" default=\"ゆおんちー\"}",
+    "name": "{argument name=\"character name\" default=\"Yuon Chii\"}",
+    "subname": "{argument name=\"character subtext\" default=\"yuonchii\"}",
     "description": "{argument name=\"character description\" default=\"anime girl with short brown bob hair, pink eyes, wearing a white hoodie, gentle smile\"}",
-    "personality": "{argument name=\"personality\" default=\"治愈系，温柔，喜欢甜食\"}"
+    "personality": "{argument name=\"personality\" default=\"healing type, gentle, loves sweets\"}"
   },
   "branding": {
-    "main_logo": "{argument name=\"main logo text\" default=\"癒音ちー\"}",
-    "sub_logo": "{argument name=\"sub logo text\" default=\"ゆおんちー\"}",
+    "main_logo": "{argument name=\"main logo text\" default=\"Yuon Chii\"}",
+    "sub_logo": "{argument name=\"sub logo text\" default=\"yuonchii\"}",
     "social_handle": "{argument name=\"social handle\" default=\"@yuonchii\"}"
   },
   "layout": {
@@ -147,50 +147,50 @@
   },
   "constraints": {
     "must_keep": [
-      "角色形象在所有 section 中完全一致（发型 / 配色 / 表情 base）",
-      "logo / SNS handle 拼写统一",
-      "每个 section 有清晰边界，不要互相溢出",
-      "包装 / 周边看起来像真实物体而非贴图拼贴"
+      "the character image is fully consistent across all sections (hair style / colors / expression base)",
+      "logo / SNS handle spelling unified",
+      "each section has a clear boundary and does not overflow into another",
+      "packaging / merchandise look like real objects rather than pasted collages"
     ],
     "avoid": [
-      "在不同 section 中改变角色发色 / 服装 base color",
-      "周边商品看起来是同一物件复制（应有材质差异：陶瓷 / 棉布 / 亚克力 / 纸）",
-      "把 SNS profile 区做得不像真实社交平台 UI",
-      "header logo 字号被周围装饰挤压到难读"
+      "changing the character's hair color / outfit base color across sections",
+      "merchandise looking like copies of the same item (there should be material differences: ceramic / cotton / acrylic / paper)",
+      "the SNS profile region not looking like a real social platform UI",
+      "the header logo font size squeezed by surrounding decorations until hard to read"
     ]
   }
 }
 ```
 
-### 参数策略
+### Parameter strategy
 
-- **必问**：character name、character description、theme color、motif
-- **可默认**：merch 1-5（按 vibe 自动推荐周边类目）、aspect ratio
-- **可随机**：scattered item / poster prop（按 motif 自动）、bio 文案
+- **Ask-first**: character name, character description, theme color, motif
+- **Defaultable**: merch 1-5 (recommended categories automatically by vibe), aspect ratio
+- **Randomizable**: scattered item / poster prop (automatic by motif), bio copy
 
-### 自动补全策略
+### Auto-fill strategy
 
-- 用户只说"VTuber 出道宣传图"+ 角色形象 → 自动配套粉色樱花 / 蓝色海洋 / 紫色星空 motif
-- 用户没指定周边 → 默认 9 件套（T 恤 / 马克杯 / 4 徽章 / 钥匙扣 / 2 包装）
-- 用户没说店铺信息 → SNS profile 区不强调"NEW OPEN"，改为"PROFILE"
+- When the user only says "VTuber debut promotion image" + character image: automatically pair with pink cherry-blossom / blue ocean / purple starry-sky motif
+- If the user does not specify merchandise: default 9-piece set (T-shirt / mug / 4 badges / keychain / 2 packets)
+- If the user does not mention store info: the SNS profile region does not emphasize "NEW OPEN", instead "PROFILE"
 
-## 主模板 2：角色房间杂货 lifestyle 商品集合（Case 167 风格）
+## Main template 2: character room-goods lifestyle product collection (Case 167 style)
 
-📖 描述
+📖 Description
 
-不强调出道 / 品牌发布，而是"这个角色喜欢什么样的房间生活"，把 6 件家居生活物品 + 角色 + 概念说明拼在一张图。
+Not emphasizing debut / brand launch, but "what kind of room life this character likes": 6 home goods items + character + concept explanation arranged on one image.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
   "type": "pastel lifestyle poster / character room-goods feature sheet",
-  "goal": "生成一张以角色为代言人、展示其喜爱房间生活物品的杂志风 catalog 图，适合 SNS 分享 / 商品预告 / 个人企划",
+  "goal": "Generate a magazine-style catalog image featuring the character as spokesperson and showing the room-goods they love, suited to SNS sharing / product teaser / personal project",
   "theme": "{argument name=\"theme\" default=\"soft dreamy lavender jellyfish aesthetic\"}",
   "style": "{argument name=\"style\" default=\"Japanese cute editorial graphic, airy white background, pastel lilac palette, delicate handwritten notes, sparkles and tiny doodles, soft product photography mixed with magazine layout\"}",
   "subject": {
     "character": {
-      "name": "{argument name=\"character name\" default=\"くらげちゃん\"}",
+      "name": "{argument name=\"character name\" default=\"Kurage-chan\"}",
       "appearance": "{argument name=\"character appearance\" default=\"young woman with a short platinum-blonde bob haircut, wearing a fluffy pale-lavender zip hoodie over a white inner top, shown from chest up on the lower right, face intentionally obscured with a plain beige rectangle\"}"
     }
   },
@@ -199,64 +199,64 @@
     "background": "clean white with faint pastel doodles of stars, bubbles, tiny jellyfish, and musical notes",
     "sections": [
       { "title": "header", "position": "top", "elements": ["speech bubble intro", "main title", "small subtitle GOODS", "horizontal lavender ribbon tagline", "round badge on the top right"] },
-      { "title": "featured goods grid", "position": "upper and middle left", "count": 6, "labels": ["{argument name=\"goods 1\" default=\"ゆらゆらくらげランプ\"}", "{argument name=\"goods 2\" default=\"くらげと夢見るベッドリネン\"}", "{argument name=\"goods 3\" default=\"くらげシェルミラー\"}", "{argument name=\"goods 4\" default=\"くらげグラデマグ\"}", "{argument name=\"goods 5\" default=\"くらげのときめき収納ボックス\"}", "{argument name=\"goods 6\" default=\"くらげふわもこマット\"}"] },
-      { "title": "side handwritten note", "position": "upper right", "labels": ["{argument name=\"side note\" default=\"みんなも くらげちゃんRoomで いっしょに まったりしよー♡♡\"}"] },
-      { "title": "room concept box", "position": "lower left", "labels": ["{argument name=\"concept title\" default=\"くらげちゃんの お部屋作りのこだわり\"}"] },
+      { "title": "featured goods grid", "position": "upper and middle left", "count": 6, "labels": ["{argument name=\"goods 1\" default=\"swaying jellyfish lamp\"}", "{argument name=\"goods 2\" default=\"jellyfish dream-bed linen\"}", "{argument name=\"goods 3\" default=\"jellyfish shell mirror\"}", "{argument name=\"goods 4\" default=\"jellyfish gradient mug\"}", "{argument name=\"goods 5\" default=\"jellyfish heart-flutter storage box\"}", "{argument name=\"goods 6\" default=\"jellyfish fluffy mat\"}"] },
+      { "title": "side handwritten note", "position": "upper right", "labels": ["{argument name=\"side note\" default=\"Come relax together in Kurage-chan's room too, everyone ♡♡\"}"] },
+      { "title": "room concept box", "position": "lower left", "labels": ["{argument name=\"concept title\" default=\"Kurage-chan's room design essentials\"}"] },
       { "title": "pick up circle", "position": "lower center-left", "labels": ["Pick up!"] }
     ]
   },
   "product_images": {
     "count": 6,
     "items": [
-      { "name": "{argument name=\"goods 1\" default=\"ゆらゆらくらげランプ\"}", "description": "small translucent jellyfish-shaped lamp on a white base, glowing softly in pale blue-lavender" },
-      { "name": "{argument name=\"goods 2\" default=\"くらげと夢見るベッドリネン\"}", "description": "plush pastel-lavender bed with fluffy comforter and pillows, dreamy cozy bedroom styling" },
-      { "name": "{argument name=\"goods 3\" default=\"くらげシェルミラー\"}", "description": "small tabletop mirror with a puffy shell-like pastel-lilac frame and rounded base" },
-      { "name": "{argument name=\"goods 4\" default=\"くらげグラデマグ\"}", "description": "ceramic mug with lavender-to-pink gradient and a simple jellyfish illustration" },
-      { "name": "{argument name=\"goods 5\" default=\"くらげのときめき収納ボックス\"}", "description": "pastel storage box holding cosmetics and small bottles, decorated with a jellyfish emblem" },
-      { "name": "{argument name=\"goods 6\" default=\"くらげふわもこマット\"}", "description": "small fluffy cloud-like or jellyfish-like mat in pale lavender and white" }
+      { "name": "{argument name=\"goods 1\" default=\"swaying jellyfish lamp\"}", "description": "small translucent jellyfish-shaped lamp on a white base, glowing softly in pale blue-lavender" },
+      { "name": "{argument name=\"goods 2\" default=\"jellyfish dream-bed linen\"}", "description": "plush pastel-lavender bed with fluffy comforter and pillows, dreamy cozy bedroom styling" },
+      { "name": "{argument name=\"goods 3\" default=\"jellyfish shell mirror\"}", "description": "small tabletop mirror with a puffy shell-like pastel-lilac frame and rounded base" },
+      { "name": "{argument name=\"goods 4\" default=\"jellyfish gradient mug\"}", "description": "ceramic mug with lavender-to-pink gradient and a simple jellyfish illustration" },
+      { "name": "{argument name=\"goods 5\" default=\"jellyfish heart-flutter storage box\"}", "description": "pastel storage box holding cosmetics and small bottles, decorated with a jellyfish emblem" },
+      { "name": "{argument name=\"goods 6\" default=\"jellyfish fluffy mat\"}", "description": "small fluffy cloud-like or jellyfish-like mat in pale lavender and white" }
     ]
   },
   "text_elements": {
-    "main_title": "{argument name=\"headline text\" default=\"くらげちゃんの お部屋アイテム\"}",
-    "tagline": "{argument name=\"tagline\" default=\"ふわふわで甘くて、ちょっぴり夢みたいな私のお部屋へようこそ♡\"}",
+    "main_title": "{argument name=\"headline text\" default=\"Kurage-chan's Room Items\"}",
+    "tagline": "{argument name=\"tagline\" default=\"Welcome to my fluffy, sweet, slightly dreamlike room ♡\"}",
     "concept_points": {
       "count": 3,
       "items": [
-        "{argument name=\"concept 1\" default=\"色は白とラベンダーで統一!\"}",
-        "{argument name=\"concept 2\" default=\"光が集まるふわっとした空間に\"}",
-        "{argument name=\"concept 3\" default=\"お友達入りのアイテムに囲まれて 自分らしくいられる空間を大切にしてるよ♪\"}"
+        "{argument name=\"concept 1\" default=\"Colors unified in white and lavender!\"}",
+        "{argument name=\"concept 2\" default=\"into a soft space that gathers light\"}",
+        "{argument name=\"concept 3\" default=\"I treasure a space where I can be myself, surrounded by friendly things ♡\"}"
       ]
     },
-    "product_blurbs": "each product has a short handwritten Japanese description in a cute casual font beside or below the image"
+    "product_blurbs": "each product has a short handwritten description in a cute casual font beside or below the image"
   },
   "composition": "the poster is left-heavy with product cards and text, while the character portrait occupies the lower right third, slightly overlapping the layout",
   "color_palette": ["white", "pastel lavender", "soft lilac", "pale gray-violet", "touches of pastel blue-pink gradient"],
   "constraints": {
     "must_keep": [
-      "6 件商品风格统一（同色系 + 同质感倾向）",
-      "角色出现在固定位置不抢主体",
-      "整体像 SNS 可分享的精致 catalog"
+      "6 products in a unified style (same color family + similar texture tendency)",
+      "the character appears in a fixed position without overpowering the subject",
+      "overall like a refined catalog shareable on SNS"
     ],
     "avoid": [
-      "商品堆叠杂乱无 grid",
-      "字体太多种类（建议日文手写 + 一种主标题字体即可）",
-      "把角色画太大反客为主"
+      "products stacked in a disorderly way with no grid",
+      "too many font kinds (Japanese handwriting + one title font is enough)",
+      "drawing the character too large so it takes over"
     ]
   }
 }
 ```
 
-### 何时选这个变体
+### When to choose this variant
 
-- 用户做的是「我房间里有什么」「IP 同款杂货」类企划
-- 强调氛围 / 生活方式 > 商业 / 出道
-- 适合 SNS 分享、不需要 logo 系统 / 包装 mockup
+- The project is a "what's in my room" / "IP matching goods" type of project
+- Emphasis on atmosphere / lifestyle over commerce / debut
+- Suited to SNS sharing; no logo system / packaging mockup needed
 
-## 主模板 3：极简版（角色 + 4-6 件周边 + logo）
+## Main template 3: minimal version (character + 4-6 pieces of merch + logo)
 
-适合资源有限、只想做单一 IP 上新公告的场景。
+For scenarios with limited resources that only need a single IP launch announcement.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
@@ -268,22 +268,22 @@
   ],
   "vibe": "{argument name=\"vibe\" default=\"clean, premium, focus on products\"}",
   "merch_count": 6,
-  "must_keep": ["商品摄影质感统一", "logo 与 SNS handle 拼写一致"]
+  "must_keep": ["unified product photography texture", "logo and SNS handle spelling consistent"]
 }
 ```
 
-### 何时选这个变体
+### When to choose this variant
 
-- 没有时间做 6-8 个 section
-- 只想强调"角色 + 周边 + 上新时间"
-- 想做"洁净简约"风而非"信息量爆炸"风
+- No time for 6-8 sections
+- Only want to emphasize "character + merchandise + launch time"
+- Want a "clean minimal" style rather than an "information explosion" style
 
-## 避免事项
+## Things to avoid
 
-- ❌ 在不同 section 中改变角色的发型 / 配色 / 服装 base → 视觉立刻不像「同一 IP」
-- ❌ 把 6 件商品画成同一样东西复制 → 必须有材质 / 形状 / 用途差异
-- ❌ logo 在 header 与 web banner 中字体不一致
-- ❌ SNS profile 区的 follow 按钮和角色 IP 主色冲突
-- ❌ 周边商品 mockup 出现透视错误（如 mug 椭圆变扁、T 恤褶皱不自然）
-- ❌ 包装 mockup 的"透明窗"画成纯贴图而非真实折射
-- ❌ 全图配色 ≥ 5 个主色调 → 失去 IP 一致性，应控制在 2-3 主色 + 1-2 accent
+- ❌ Changing the character's hair style / colors / outfit base across sections -> the image immediately no longer looks like "the same IP"
+- ❌ Drawing the 6 products as copies of the same item -> there must be differences in material / shape / use
+- ❌ Inconsistent logo fonts between the header and web banner
+- ❌ The SNS profile follow button clashing with the character IP primary color
+- ❌ Perspective errors in merchandise mockups (e.g. mug ellipse flattened, T-shirt folds unnatural)
+- ❌ The packaging mockup "transparent window" drawn as a plain paste-on rather than real refraction
+- ❌ ≥5 primary tones in the whole image -> IP consistency is lost; keep to 2-3 primary colors + 1-2 accents

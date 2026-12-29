@@ -1,175 +1,175 @@
-# 虚拟主播 / VTuber 形象模板
+# Virtual Host / VTuber Character Template
 
-本文件用于生成“虚拟主播 / 数字人 / VTuber” 类型的人物视觉：
+This file is used to generate character visuals of the "virtual host / digital human / VTuber" type:
 
-- VTuber 个人资料卡
-- 数字主播形象主图
-- 直播间人物模型
-- 跨次元品牌代言形象
+- VTuber profile card
+- Digital host hero image
+- Livestream character model
+- Cross-dimensional brand endorsement character
 
-特征：
+Characteristics:
 
-- 二次元 / 三次元 + 半二次元
-- 强烈的角色识别度
-- 通常包含名称 / debut 信息 / 标签
-- 常配合背景特效与品牌色
+- 2D / 3D + semi-2D
+- Strong character recognizability
+- Usually includes name / debut info / tags
+- Often paired with background effects and brand colors
 
-## 适用范围
+## Applicable Scenarios
 
-- VTuber 头像
-- 数字人主形象
-- 虚拟主播 debut 卡
-- 跨次元代言主图
+- VTuber avatar
+- Digital human main image
+- Virtual host debut card
+- Cross-dimensional endorsement hero image
 
-## 何时使用
+## When to Use
 
-- 用户提到“VTuber / 虚拟主播 / 数字人 / 虚拟形象”
-- 用户希望视觉是“非真实人物”但拟人感强
+- The user mentions "VTuber / virtual host / digital human / virtual avatar"
+- The visual should be "non-real person" but strongly anthropomorphic
 
-不要使用：
+Do not use:
 
-- 真人职业头像（用 `professional-portrait.md`）
-- 真人创始人大片（用 `founder-portrait.md`）
-- 角色三视图（用 `character-sheet.md`）
+- Real-person professional headshot (use `professional-portrait.md`)
+- Real-person founder feature shoot (use `founder-portrait.md`)
+- Character three-view turnaround (use `character-sheet.md`)
 
-## 缺失信息优先提问顺序
+## Priority Order for Asking for Missing Information
 
-1. 角色名 / 主题
-2. 风格：日系 anime / 韩系 / 半写实 / 卡通 3D
-3. 性别 / 年龄设定
-4. 颜色主题
-5. debut 信息（首播日期 / 标签）
-6. 是否需要背景特效
+1. Character name / theme
+2. Style: Japanese anime / Korean style / semi-realistic / cartoon 3D
+3. Gender / age setting
+4. Color theme
+5. Debut info (premiere date / tags)
+6. Whether background effects are needed
 
-## 主模板：VTuber Debut 个人资料卡
+## Main Template: VTuber Debut Profile Card
 
-📖 描述
+📖 Description
 
-整体一张 9:16 或 3:4 卡片，主体为虚拟主播形象，旁边有名称 / debut 时间 / 标签 / 平台标识。
+One 9:16 or 3:4 card overall; subject is the virtual host avatar, with name / debut time / tags / platform logo beside it.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "VTuber Debut 个人资料卡",
-  "goal": "生成一张可作为 VTuber 出道日的官方个人资料卡视觉",
+  "type": "VTuber debut profile card",
+  "goal": "Generate an official profile card visual for a VTuber's debut day",
   "character": {
-    "name": "{argument name=\"vtuber name\" default=\"霜白·诺娜\"}",
-    "style": "{argument name=\"art style\" default=\"日系 anime + 半写实\"}",
-    "gender": "{argument name=\"gender\" default=\"少女\"}",
-    "age_setting": "{argument name=\"age setting\" default=\"18 岁\"}",
-    "appearance": "{argument name=\"appearance\" default=\"银白长发，蓝色双瞳，雪绒帽 + 哥特连衣裙\"}",
-    "pose": "{argument name=\"pose\" default=\"半身正面，微微侧头微笑\"}"
+    "name": "{argument name=\"vtuber name\" default=\"Frostwhite Nona\"}",
+    "style": "{argument name=\"art style\" default=\"Japanese anime + semi-realistic\"}",
+    "gender": "{argument name=\"gender\" default=\"young girl\"}",
+    "age_setting": "{argument name=\"age setting\" default=\"18 years old\"}",
+    "appearance": "{argument name=\"appearance\" default=\"silver-white long hair, blue double pupils, snow-velvet hat + gothic dress\"}",
+    "pose": "{argument name=\"pose\" default=\"half-body front view, head tilted slightly, smiling\"}"
   },
   "color_theme": {
-    "main_color": "{argument name=\"main color\" default=\"冰蓝 + 月白\"}",
-    "accent_color": "{argument name=\"accent\" default=\"淡粉\"}"
+    "main_color": "{argument name=\"main color\" default=\"ice blue + moon white\"}",
+    "accent_color": "{argument name=\"accent\" default=\"pale pink\"}"
   },
   "debut_info": {
     "debut_date": "{argument name=\"debut date\" default=\"2026.05.20\"}",
     "platform": "{argument name=\"platform\" default=\"YouTube · Bilibili\"}",
-    "tags": "{argument name=\"tags\" default=\"#初配信 #雪絨組 #VTuber\"}",
+    "tags": "{argument name=\"tags\" default=\"#FirstStream #SnowVelvet #VTuber\"}",
     "agency": "{argument name=\"agency\" default=\"NEX Live\"}"
   },
   "background": {
-    "type": "{argument name=\"background\" default=\"冬日雪原 + 极光\"}",
-    "fx": "{argument name=\"fx\" default=\"雪花飘落 + 冷光粒子\"}"
+    "type": "{argument name=\"background\" default=\"winter snowfield + aurora\"}",
+    "fx": "{argument name=\"fx\" default=\"falling snowflakes + cool light particles\"}"
   },
   "layout": {
-    "character_position": "画面 1/2 偏右",
-    "info_block_position": "画面左侧竖排",
-    "logo_position": "右下角 agency logo"
+    "character_position": "right half of the frame",
+    "info_block_position": "vertical column on the left of the frame",
+    "logo_position": "agency logo in the bottom-right corner"
   },
   "aspect_ratio": "{argument name=\"aspect ratio\" default=\"3:4\"}",
   "constraints": {
     "must_keep": [
-      "角色作为视觉主体",
-      "名字与 debut 信息清晰可读",
-      "主色与角色配色一致",
-      "agency logo 不超过 5%"
+      "The character as the visual subject",
+      "Name and debut info clear and legible",
+      "Main color matches the character's palette",
+      "Agency logo no larger than 5%"
     ],
     "avoid": [
-      "角色脸部被信息块遮挡",
-      "背景特效喧宾夺主",
-      "字体多种类",
-      "出现真实平台真实 logo（除非用户提供）"
+      "Character's face covered by the info block",
+      "Background effects overpowering the character",
+      "Multiple typeface families",
+      "Real platform real logos appearing (unless provided by the user)"
     ]
   }
 }
 ```
 
-### 参数策略
+### Parameter Strategy
 
-- 必问：角色名、风格、配色、debut 信息
-- 可默认：背景、特效、layout
-- 可随机：背景细节
+- Must ask: character name, style, palette, debut info
+- Can default: background, effects, layout
+- Can randomize: background details
 
-### 自动补全策略
+### Auto-Completion Strategy
 
-- 风格按主题自动选（雪 → 冰蓝；火 → 红橙；夜 → 深紫；春 → 樱粉）
-- 服装按风格匹配
-- debut 信息按今日 + 30 天默认
+- Style chosen automatically by theme (snow → ice blue; fire → red-orange; night → deep purple; spring → sakura pink)
+- Costume matched to the style
+- Debut info defaults to today + 30 days
 
-## 变体 1：直播预览缩略图（横屏）
+## Variant 1: Livestream Preview Thumbnail (Landscape)
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "VTuber 直播预览缩略图",
+  "type": "VTuber livestream preview thumbnail",
   "aspect_ratio": "{argument name=\"aspect ratio\" default=\"16:9\"}",
   "character": {
-    "pose": "{argument name=\"pose\" default=\"上半身 + 大表情\"}"
+    "pose": "{argument name=\"pose\" default=\"upper body + big expression\"}"
   },
   "title_overlay": {
-    "main": "{argument name=\"stream title\" default=\"今晚！第一次直播！\"}",
-    "sub": "{argument name=\"stream sub\" default=\"21:00 见 / 雪绒組\"}"
+    "main": "{argument name=\"stream title\" default=\"Tonight! My First Stream!\"}",
+    "sub": "{argument name=\"stream sub\" default=\"See you at 21:00 / SnowVelvet\"}"
   },
   "constraints": {
-    "must_feel": "直播感、邀请感、出片"
+    "must_feel": "Live-stream feel, inviting, photogenic"
   }
 }
 ```
 
-## 变体 2：跨次元代言形象主图
+## Variant 2: Cross-Dimensional Endorsement Hero Image
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "跨次元代言主图",
+  "type": "Cross-dimensional endorsement hero image",
   "character": {
-    "pose": "拿着代言产品，看向镜头"
+    "pose": "holding the endorsed product, looking at the camera"
   },
   "brand": {
     "name": "{argument name=\"brand\" default=\"AURORA Coffee\"}",
-    "co_brand_visual": "品牌 logo + 产品在角色手中"
+    "co_brand_visual": "brand logo + product in the character's hands"
   },
   "constraints": {
-    "must_feel": "代言感、品牌一致、可作为正式 KV"
+    "must_feel": "Endorsement feel, brand-consistent, usable as an official KV"
   }
 }
 ```
 
-## 变体 3：自动补全模式
+## Variant 3: Auto-Completion Mode
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "VTuber 形象自动补全模板",
+  "type": "VTuber avatar auto-completion template",
   "mode": "auto-fill",
-  "rule": "用户给主题（雪、夜、海、樱），自动生成名字、配色、服装、背景、debut 信息",
+  "rule": "The user gives a theme (snow, night, sea, sakura); name, palette, costume, background, and debut info are generated automatically",
   "constraints": {
-    "must_feel": "可上线发布"
+    "must_feel": "Ready to go live"
   }
 }
 ```
 
-## 避免事项
+## Pitfalls to Avoid
 
-- 不要让角色脸被文字遮挡
-- 不要使用真实存在的版权角色形象
-- 不要在一张卡上塞 > 5 行信息
-- 不要让背景特效压过角色
-- 不要使用 > 3 种字体
+- Do not cover the character's face with text
+- Do not use existing copyrighted character designs
+- Do not pack more than 5 lines of info onto one card
+- Do not let background effects outweigh the character
+- Do not use more than 3 typefaces

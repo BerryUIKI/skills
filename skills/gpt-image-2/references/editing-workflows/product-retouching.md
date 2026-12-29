@@ -1,113 +1,113 @@
-# 产品精修工作流模板
+# Product Retouching Workflow Template
 
-本文件用于“在原图基础上对产品做精修”的编辑任务：
+This file covers editing tasks that "retouch the product on top of the original image":
 
-- 提升商品图质感
-- 修补瑕疵 / 划痕
-- 调整光泽 / 反光
-- 美化标签 / 锐化文字
-- 重新整理阴影 / 倒影
+- Improve product image texture
+- Repair blemishes / scratches
+- Adjust gloss / reflections
+- Enhance label / sharpen text
+- Reorganize shadows / reflections
 
-特征：
+Characteristics:
 
-- 主体（产品）保留
-- 重点是“质感升级”而不是“替换”
-- 不强行换背景
-- 不修改产品形态与文字
+- The subject (product) is retained
+- The focus is "texture upgrade", not "replacement"
+- No forced background swap
+- Product form and text are not modified
 
-## 适用范围
+## Applicable scope
 
-- 商品图质感升级
-- 瑕疵修复
-- 灯光重做
-- 标签 / 文字锐化
+- Product image texture upgrade
+- Blemish repair
+- Lighting redo
+- Label / text sharpening
 
-## 何时使用
+## When to use
 
-- 用户提供原图（REFERENCE_0）+ 希望产品更高级
-- 用户希望保留场景，仅升级质感
+- The user provides the original image (REFERENCE_0) + wants the product to look more premium
+- The user wants to keep the scene and only upgrade the texture
 
-不要使用：
+Do not use:
 
-- 整张换背景（用 `background-replacement.md`）
-- 替换产品为另一产品（用 `local-object-replacement.md`）
-- 把白底主图重新生成（用 `product-visuals/white-background-product.md` 重画）
+- Swapping the whole background (use `background-replacement.md`)
+- Replacing the product with another product (use `local-object-replacement.md`)
+- Regenerating a white-background main image (redraw with `product-visuals/white-background-product.md`)
 
-## 缺失信息优先提问顺序
+## Priority order for asking about missing information
 
-1. 原产品描述
-2. 想强化的方面（质感 / 光泽 / 标签 / 阴影）
-3. 是否要去掉瑕疵
-4. 是否保留背景
-5. 是否双图对比输出
+1. Original product description
+2. Aspect to strengthen (texture / gloss / label / shadows)
+3. Whether to remove blemishes
+4. Whether to keep the background
+5. Whether to output a before/after comparison
 
-## 主模板：产品质感升级
+## Main template: product texture upgrade
 
-📖 描述
+📖 Description
 
-保留原图的产品与场景，只对产品本身做质感升级（更通透 / 更有光泽 / 标签更清晰 / 更高级）。
+Keep the original product and scene; upgrade only the product itself's texture (more translucent / glossier / clearer label / more premium).
 
-📝 提示词
-
-```text
-以 REFERENCE_0 为基础，保留画面中 {argument name="product" default="白色按压瓶"} 的形状、比例、标签内容与场景背景，对产品本身做质感升级：
-- 提升 {argument name="enhancement focus" default="瓶身光泽与微反光"} 的质感；
-- 修复 {argument name="defect to fix" default="瓶身上轻微的划痕与脏点"}；
-- 让 {argument name="label sharpening" default="正面标签的字与 logo"} 更锐利清晰；
-- 阴影与反光与原图保持方向一致，但更细腻；
-- 不要修改产品颜色、文字、材质类型；
-- 不要替换背景。
-渲染风格：{argument name="render style" default="高端商业产品摄影 + 杂志级后期"}。
-```
-
-### 参数策略
-
-- 必问：要强化的方面
-- 可默认：保留背景、保留文字、保留色彩
-- 可随机：阴影柔和度
-
-### 自动补全策略
-
-- 默认提升光泽 + 修复瑕疵 + 锐化标签
-- 不指定强度时按“克制升级”处理
-- 不动品牌色
-
-## 变体 1：标签 / 文字锐化
-
-📝 提示词
+📝 Prompt
 
 ```text
-以 REFERENCE_0 为基础，仅对画面中产品标签上的文字做锐化与清晰化处理：
-- 保留所有文字内容、字距、字体；
-- 不修改瓶身其他部分；
-- 不修改背景。
+Based on REFERENCE_0, preserve the shape, proportions, label content, and scene background of {argument name="product" default="the white pump bottle"} in the frame, and upgrade the product itself's texture:
+- improve the texture of {argument name="enhancement focus" default="the bottle's gloss and subtle reflections"};
+- repair {argument name="defect to fix" default="the light scratches and dirty spots on the bottle"};
+- make {argument name="label sharpening" default="the text and logo on the front label"} sharper and clearer;
+- keep shadows and reflections consistent in direction with the original, but more refined;
+- do not modify the product's color, text, or material type;
+- do not replace the background.
+Render style: {argument name="render style" default="high-end commercial product photography + magazine-grade retouching"}.
 ```
 
-## 变体 2：阴影 / 倒影重做
+### Parameter strategy
 
-📝 提示词
+- Ask-first: aspect to strengthen
+- Defaultable: keep background, keep text, keep colors
+- Randomizable: shadow softness
+
+### Auto-fill strategy
+
+- Default improve gloss + repair blemishes + sharpen label
+- When intensity is unspecified, treat it as a "restrained upgrade"
+- Do not touch the brand color
+
+## Variant 1: label / text sharpening
+
+📝 Prompt
 
 ```text
-以 REFERENCE_0 为基础，保留产品本身，重新生成更精致的 {argument name="shadow type" default="底部柔光阴影 + 微反光"}：
-- 阴影方向与原图灯光一致；
-- 反光强度克制不抢镜；
-- 不修改产品本身；
-- 不修改背景。
+Based on REFERENCE_0, sharpen and clarify only the text on the product label in the frame:
+- preserve all text content, letter spacing, and font;
+- do not modify other parts of the bottle;
+- do not modify the background.
 ```
 
-## 变体 3：自动补全模式
+## Variant 2: shadow / reflection redo
 
-📝 提示词
+📝 Prompt
 
 ```text
-以 REFERENCE_0 为基础，对产品做整体质感升级，自动决定升级重点（光泽 / 标签 / 阴影 / 边缘）；
-保持产品原本身份，整体提升 1 个档次。
+Based on REFERENCE_0, keep the product itself, and regenerate a more refined {argument name="shadow type" default="soft bottom shadow + subtle reflection"}:
+- shadow direction consistent with the original lighting;
+- reflection strength restrained, not stealing attention;
+- do not modify the product itself;
+- do not modify the background.
 ```
 
-## 避免事项
+## Variant 3: auto-fill mode
 
-- 不要修改产品的文字（特别是品牌名）
-- 不要让光泽提升变成“塑料感”
-- 不要重新生成背景（除非用户允许）
-- 不要让阴影方向漂移
-- 不要对产品做夸张色彩调整
+📝 Prompt
+
+```text
+Based on REFERENCE_0, give the product an overall texture upgrade; decide the upgrade focus automatically (gloss / label / shadows / edges);
+keep the product's original identity, raising it by one grade overall.
+```
+
+## Things to avoid
+
+- Modifying product text (especially the brand name)
+- Gloss upgrade turning into a "plastic feel"
+- Regenerating the background (unless the user allows)
+- Shadow direction drifting
+- Exaggerated color adjustments to the product

@@ -1,188 +1,188 @@
-# 饮料 / 食品标签设计模板
+# Beverage / Food Label Design Template
 
-本文件用于"饮料瓶 / 食品罐 / 调料瓶等的标签 + 包装设计"视觉：
+This file generates "label + packaging design" visuals for beverage bottles / food jars / condiment bottles:
 
-- 饮料瓶标签设计
-- 食品罐头标签
-- 调味品瓶标签
-- 中式 / 日式 / 西式 各种风格
-- 单品摄影 + 标签设计混合
+- Beverage bottle label design
+- Food can label
+- Condiment bottle label
+- Chinese / Japanese / Western styles of all kinds
+- Mixed single-product photography + label design
 
-特征：
+Characteristics:
 
-- 强调标签信息（品牌名 + 品名 + 容量 + 营养标）
-- 标签字体 / 排版讲究
-- 通常含插画 / 图形元素
-- 包装结合环境拍摄
-- 强调产品调性（健康 / 高奢 / 复古 / 国潮）
+- Emphasizes label information (brand name + product name + volume + nutrition label)
+- Refined label typography / layout
+- Usually includes illustration / graphic elements
+- Packaging shot combined with environment
+- Emphasizes product tone (healthy / premium / vintage / guochao Chinese trend)
 
-## 适用范围
+## Applicable scope
 
-- 饮料 / 食品标签设计
-- 调味品包装
-- 国潮 / 复古风饮料
+- Beverage / food label design
+- Condiment packaging
+- Guochao / vintage-style beverages
 
-## 何时使用
+## When to use
 
-- 用户提到"饮料 / 食品 / 标签设计 / 罐装 / 瓶装"
-- 用户希望出"包装 + 标签"完整设计
+- The user mentions "beverage / food / label design / canned / bottled"
+- The user wants a complete "packaging + label" design
 
-不要使用：
+Do not use:
 
-- 化妆品包装（用 `cosmetic-packaging.md`）
-- 礼盒摄影（用 `product-visuals/packaging-showcase.md`）
-- 通用 brand board（用 `brand-identity-board.md`）
+- Cosmetic packaging (use `cosmetic-packaging.md`)
+- Gift box photography (use `product-visuals/packaging-showcase.md`)
+- General brand board (use `brand-identity-board.md`)
 
-## 缺失信息优先提问顺序
+## Priority order for asking about missing information
 
-1. 品牌名 + 品类（茶 / 咖啡 / 果汁 / 调味）
-2. 风格调性（国潮 / 日式 / 西式现代 / 复古）
-3. 瓶 / 罐形态
-4. 主色 1-2 个
-5. 是否需要插画 / 图形
-6. 是否需要营养标 / 警示
+1. Brand name + category (tea / coffee / juice / condiment)
+2. Style tone (guochao / Japanese / Western modern / vintage)
+3. Bottle / can form
+4. 1-2 primary colors
+5. Whether illustration / graphics are needed
+6. Whether nutrition labels / warnings are needed
 
-## 主模板：国潮风饮料标签设计
+## Main template: guochao-style beverage label design
 
-📖 描述
+📖 Description
 
-整体一张图，主体为一瓶饮料 + 标签设计，背景为东方风场景。
+One whole image: the subject is a beverage bottle + label design, on an Eastern-style scene background.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "国潮风饮料瓶标签设计",
-  "goal": "生成一张可作为产品发布 / 电商主图的饮料瓶 + 标签视觉",
+  "type": "Guochao-style beverage bottle label design",
+  "goal": "Generate a beverage bottle + label visual usable as a product launch / e-commerce main image",
   "brand": {
-    "name": "{argument name=\"brand name\" default=\"东风茶事\"}",
-    "positioning": "{argument name=\"positioning\" default=\"国潮 + 现代\"}",
-    "product_name": "{argument name=\"product name\" default=\"清晨乌龙\"}",
+    "name": "{argument name=\"brand name\" default=\"Dongfeng Tea House\"}",
+    "positioning": "{argument name=\"positioning\" default=\"guochao + modern\"}",
+    "product_name": "{argument name=\"product name\" default=\"Morning Oolong\"}",
     "product_subtitle": "{argument name=\"product subtitle\" default=\"OOLONG MORNING\"}",
     "volume": "{argument name=\"volume\" default=\"330ml\"}"
   },
   "bottle": {
-    "form": "{argument name=\"bottle form\" default=\"短粗玻璃瓶 + 金属盖\"}",
-    "material": "{argument name=\"material\" default=\"透明玻璃 + 茶汤可见\"}"
+    "form": "{argument name=\"bottle form\" default=\"short stout glass bottle + metal cap\"}",
+    "material": "{argument name=\"material\" default=\"transparent glass, tea liquor visible\"}"
   },
   "label_design": {
-    "style": "{argument name=\"label style\" default=\"水墨 + 工笔 + 留白\"}",
-    "primary_color": "{argument name=\"primary color\" default=\"墨绿 + 金\"}",
-    "background_color": "{argument name=\"label bg\" default=\"米白\"}",
-    "illustration": "{argument name=\"illustration\" default=\"工笔 茶山 + 远山\"}",
-    "typography": "{argument name=\"typography\" default=\"标题宋体 + 英文 sans\"}",
-    "info_strip_bottom": "营养成分 + 容量 + 配料表（小字）"
+    "style": "{argument name=\"label style\" default=\"ink-wash + gongbi + negative space\"}",
+    "primary_color": "{argument name=\"primary color\" default=\"ink green + gold\"}",
+    "background_color": "{argument name=\"label bg\" default=\"off-white\"}",
+    "illustration": "{argument name=\"illustration\" default=\"gongbi tea hills + distant mountains\"}",
+    "typography": "{argument name=\"typography\" default=\"Song-style serif title + English sans\"}",
+    "info_strip_bottom": "nutrition facts + volume + ingredients list (small text)"
   },
   "scene": {
-    "background": "{argument name=\"background\" default=\"竹席 + 茶碗 + 一片绿叶\"}",
-    "lighting": "{argument name=\"lighting\" default=\"自然柔光\"}"
+    "background": "{argument name=\"background\" default=\"bamboo mat + tea bowl + one green leaf\"}",
+    "lighting": "{argument name=\"lighting\" default=\"natural soft light\"}"
   },
   "format": {
     "aspect_ratio": "{argument name=\"aspect ratio\" default=\"4:5\"}",
-    "composition": "瓶身居中 + 微微倾斜 + 标签清晰朝镜头"
+    "composition": "bottle centered + slightly tilted + label clearly facing the camera"
   },
   "constraints": {
     "must_keep": [
-      "标签风格统一（不混搭水墨 + 美漫）",
-      "标签字体 ≤ 2 种",
-      "营养标 / 配料表小字可读但不喧宾夺主",
-      "瓶身材质真实"
+      "unified label style (do not mix ink-wash with American comics)",
+      "≤ 2 label fonts",
+      "nutrition label / ingredients list readable but not overpowering",
+      "realistic bottle material"
     ],
     "avoid": [
-      "标签设计过满",
-      "插画风格与文字风格冲突",
-      "底色过亮压过插画",
-      "出现错别字"
+      "overcrowded label design",
+      "illustration style clashing with text style",
+      "background color bright enough to overpower the illustration",
+      "typos"
     ]
   }
 }
 ```
 
-### 参数策略
+### Parameter strategy
 
-- 必问：品牌名、品类、风格
-- 可默认：瓶身、标签、场景
-- 可随机：道具细节
+- Ask-first: brand name, category, style
+- Defaultable: bottle, label, scene
+- Randomizable: prop details
 
-### 自动补全策略
+### Auto-fill strategy
 
-- 用户给"国潮 / 日式 / 西式现代 / 复古"风格时：自动决定标签插画 + 配色 + 字体
-- 默认 4:5 竖版
-- 默认含小字营养标
+- When the user gives a "guochao / Japanese / Western modern / vintage" style: decide label illustration + palette + fonts automatically
+- Default 4:5 portrait
+- Default small-text nutrition label included
 
-## 变体 1：日式工艺风调味料瓶
+## Variant 1: Japanese craft-style condiment bottle
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "日式工艺风调味料瓶",
+  "type": "Japanese craft-style condiment bottle",
   "brand": {
-    "product_name": "{argument name=\"product\" default=\"丸大豆酱油\"}"
+    "product_name": "{argument name=\"product\" default=\"Whole Soy Soy Sauce\"}"
   },
   "bottle": {
-    "form": "复古短瓶 + 木塞"
+    "form": "vintage short bottle + wooden stopper"
   },
   "label_design": {
-    "style": "日式工艺 + 手工书法 + 米色和纸",
-    "primary_color": "深棕 + 朱红印章"
+    "style": "Japanese craft + handwritten calligraphy + beige washi paper",
+    "primary_color": "dark brown + vermilion seal"
   },
   "scene": {
-    "background": "原木桌面 + 竹笸箩"
+    "background": "raw wood table + bamboo basket"
   },
   "constraints": {
-    "must_feel": "传统工艺感"
+    "must_feel": "traditional craftsmanship feel"
   }
 }
 ```
 
-## 变体 2：西式现代果汁
+## Variant 2: Western modern juice
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "西式现代果汁瓶",
+  "type": "Western modern juice bottle",
   "brand": {
     "product_name": "COLD-PRESS ORANGE",
     "volume": "350ml"
   },
   "bottle": {
-    "form": "高瘦透明 PET 瓶"
+    "form": "tall slim transparent PET bottle"
   },
   "label_design": {
-    "style": "现代 minimal + 大字色块 + 清晰营养标",
-    "primary_color": "亮橙 + 白"
+    "style": "modern minimal + large color block + clear nutrition label",
+    "primary_color": "bright orange + white"
   },
   "scene": {
-    "background": "白色亚克力台 + 切半橙子"
+    "background": "white acrylic table + halved orange"
   },
   "constraints": {
-    "must_feel": "健康 + 现代 + 商超友好"
+    "must_feel": "healthy + modern + retail-friendly"
   }
 }
 ```
 
-## 变体 3：自动补全模式
+## Variant 3: auto-fill mode
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "饮料 / 食品标签自动补全",
+  "type": "Beverage / food label auto-fill",
   "mode": "auto-fill",
-  "rule": "用户给品牌 + 品类 + 风格，自动决定瓶身 / 标签 / 插画 / 场景",
+  "rule": "Given brand + category + style, decide bottle / label / illustration / scene automatically",
   "constraints": {
-    "must_feel": "可直接送印刷厂"
+    "must_feel": "ready to send to the printer"
   }
 }
 ```
 
-## 避免事项
+## Things to avoid
 
-- 不要混搭风格（国潮 + 美漫 同框）
-- 不要让标签字体 > 2 种
-- 不要漏掉营养标 / 配料表（除非是 mockup）
-- 不要让瓶身比例失真
-- 不要让插画喧宾夺主到品牌名认不出
-- 不要让背景颜色高饱和压过产品
+- Mixing styles (guochao and American comics in the same frame)
+- More than 2 label fonts
+- Missing nutrition labels / ingredients list (unless it is a mockup)
+- Distorted bottle proportions
+- Illustration overpowering the brand name to the point it is unrecognizable
+- Background color so saturated it overpowers the product

@@ -1,204 +1,204 @@
-# 漫画跨页 / 多分镜页模板
+# Manga Spread / Multi-Panel Page Template
 
-本文件用于"一页内多个不规则分镜叙事"的漫画视觉：
+This file is used for comics that narrate through multiple irregular panels on a single page:
 
-- 单页 5-7 个分镜的漫画
-- 跨页 spread（左右两页连贯）
-- 心理 / 悬疑 / 战斗 / 日常多分镜
-- 同人漫画 / 商业漫画
-- 故事板 storyboard
+- Comics with 5-7 panels per page
+- Spread (two facing pages connected)
+- Psychological / mystery / battle / everyday multi-panel
+- Doujin / commercial comics
+- Storyboards
 
-特征：
+Characteristics:
 
-- 不规则格子
-- 大格 + 小格组合
-- 有阅读顺序（通常右上 → 左下）
-- 含对话框 + 心声 + 旁白
-- 风格更"漫画书"而不是 4 格段子
+- Irregular panels
+- Mix of large and small panels
+- Clear reading order (usually top-right → bottom-left)
+- Speech bubbles + inner monologue + narration
+- More "comic book" feel than a four-panel gag
 
-## 适用范围
+## Applicable Scope
 
-- 单页多分镜漫画
-- 跨页 spread
-- 故事板 / 分镜稿
-- 同人 / 商业漫画
+- Single-page multi-panel comics
+- Spreads
+- Storyboards / panel drafts
+- Doujin / commercial comics
 
-## 何时使用
+## When to Use
 
-- 用户提到"漫画分镜 / spread / 多格漫画 / 故事板"
-- 用户希望叙事更复杂、节奏更动感
-- 用户希望"漫画书"质感
+- The user mentions "comic panels / spread / multi-panel comic / storyboard"
+- The user wants more complex narrative, more dynamic pacing
+- The user wants a "comic book" texture
 
-不要使用：
+Do not use:
 
-- 4 格段子（用 `four-panel-comic.md`）
-- 单图 KV（用 `anime-key-visual.md`）
-- 角色设定稿（用 `portraits-and-characters/character-sheet.md`）
+- Four-panel gag (use `four-panel-comic.md`)
+- Single-image KV (use `anime-key-visual.md`)
+- Character design sheet (use `portraits-and-characters/character-sheet.md`)
 
-## 缺失信息优先提问顺序
+## Priority Order for Missing Information
 
-1. 故事概要 / 这一页要讲什么
-2. 分镜数量（5-9 格）
-3. 主角描述
-4. 风格：日漫 / 韩漫 / 美漫 / 同人
-5. 阅读方向（日式右往左 / 美式左往右）
-6. 是否含色彩或纯黑白
+1. Story summary / what this page conveys
+2. Panel count (5-9)
+3. Main character description
+4. Style: Japanese manga / Korean manhwa / American comic / doujin
+5. Reading direction (Japanese right-to-left / American left-to-right)
+6. Whether colored or pure black-and-white
 
-## 主模板：单页多分镜漫画
+## Main Template: Single-Page Multi-Panel Comic
 
-📖 描述
+📖 Description
 
-整体一页漫画，包含 5-7 个不规则分镜，按阅读顺序展开一段叙事。
+One comic page overall with 5-7 irregular panels, narrating a sequence in reading order.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "单页多分镜漫画",
-  "goal": "生成一张完整的单页漫画，含多个分镜，叙事节奏紧凑",
+  "type": "Single-page multi-panel comic",
+  "goal": "Generate a complete single-page comic with multiple panels and tight narrative pacing",
   "story": {
-    "summary": "{argument name=\"story summary\" default=\"主角接到神秘电话，决定独自前往\"}",
-    "main_character": "{argument name=\"main character\" default=\"年轻女性侦探，短发，黑色风衣\"}",
-    "supporting": "{argument name=\"supporting\" default=\"无\"}"
+    "summary": "{argument name=\"story summary\" default=\"the protagonist receives a mysterious call and decides to go alone\"}",
+    "main_character": "{argument name=\"main character\" default=\"young female detective, short hair, black trench coat\"}",
+    "supporting": "{argument name=\"supporting\" default=\"none\"}"
   },
   "style": {
-    "art_style": "{argument name=\"art style\" default=\"日式黑白漫画 + 网点 + 强阴影\"}",
-    "tone": "{argument name=\"tone\" default=\"悬疑 + 紧张\"}",
-    "color": "{argument name=\"color\" default=\"黑白 + 灰阶\"}"
+    "art_style": "{argument name=\"art style\" default=\"Japanese black-and-white manga + screentone + strong shadows\"}",
+    "tone": "{argument name=\"tone\" default=\"mystery + tense\"}",
+    "color": "{argument name=\"color\" default=\"black-and-white + grayscale\"}"
   },
   "page_layout": {
     "panel_count": "{argument name=\"panel count\" default=\"6\"}",
-    "reading_direction": "{argument name=\"reading direction\" default=\"日式：从右到左、从上到下\"}",
+    "reading_direction": "{argument name=\"reading direction\" default=\"Japanese: right-to-left, top-to-bottom\"}",
     "panels": [
       {
         "id": 1,
-        "size": "大格 跨上半部分",
-        "scene": "{argument name=\"panel 1\" default=\"主角侧脸特写，电话靠耳边\"}",
-        "text": "{argument name=\"text 1\" default=\"旁白：那通电话，改变了一切\"}"
+        "size": "large panel spanning the top half",
+        "scene": "{argument name=\"panel 1\" default=\"close-up of protagonist's profile, phone to ear\"}",
+        "text": "{argument name=\"text 1\" default=\"Narration: That call changed everything\"}"
       },
       {
         "id": 2,
-        "size": "中格 右下",
-        "scene": "{argument name=\"panel 2\" default=\"特写电话听筒里的杂音\"}",
-        "text": "{argument name=\"text 2\" default=\"对方：今晚十点，老地方\"}"
+        "size": "medium panel, bottom right",
+        "scene": "{argument name=\"panel 2\" default=\"close-up of static in the receiver\"}",
+        "text": "{argument name=\"text 2\" default=\"Other party: Tonight at ten, the usual place\"}"
       },
       {
         "id": 3,
-        "size": "小格 左下",
-        "scene": "{argument name=\"panel 3\" default=\"主角眼神特写，瞳孔放大\"}",
-        "text": "{argument name=\"text 3\" default=\"心声：又是他\"}"
+        "size": "small panel, bottom left",
+        "scene": "{argument name=\"panel 3\" default=\"close-up of protagonist's eyes, pupils dilated\"}",
+        "text": "{argument name=\"text 3\" default=\"Thought: It's him again\"}"
       },
       {
         "id": 4,
-        "size": "中格 右",
-        "scene": "{argument name=\"panel 4\" default=\"主角穿上风衣的动作分镜\"}",
+        "size": "medium panel, right",
+        "scene": "{argument name=\"panel 4\" default=\"panel sequence of the protagonist putting on the trench coat\"}",
         "text": ""
       },
       {
         "id": 5,
-        "size": "中格 中",
-        "scene": "{argument name=\"panel 5\" default=\"主角推开门，雨夜街道\"}",
+        "size": "medium panel, middle",
+        "scene": "{argument name=\"panel 5\" default=\"protagonist pushing open the door, rainy night street\"}",
         "text": ""
       },
       {
         "id": 6,
-        "size": "大格 跨下半部分",
-        "scene": "{argument name=\"panel 6\" default=\"主角背影远去，路灯昏黄\"}",
-        "text": "{argument name=\"text 6\" default=\"旁白：这是赴约，还是赴死\"}"
+        "size": "large panel spanning the bottom half",
+        "scene": "{argument name=\"panel 6\" default=\"protagonist's back receding, dim yellow streetlamp\"}",
+        "text": "{argument name=\"text 6\" default=\"Narration: Is this a date, or walking to death\"}"
       }
     ]
   },
   "dialogue_design": {
-    "balloon_style": "白底 + 黑描边 + 尖角指向",
-    "narration_box": "矩形 + 灰底 + 黑边",
-    "thought_balloon": "云形 + 虚线尾巴",
-    "font_style": "无衬线漫画体"
+    "balloon_style": "white fill + black outline + pointing tail",
+    "narration_box": "rectangle + gray fill + black border",
+    "thought_balloon": "cloud shape + dashed tail",
+    "font_style": "sans-serif comic lettering"
   },
   "aspect_ratio": "{argument name=\"aspect ratio\" default=\"3:4\"}",
   "constraints": {
     "must_keep": [
-      "分镜大小有节奏（大 + 小 + 大）",
-      "阅读顺序清晰",
-      "主角在多格中保持一致",
-      "对话框不挡关键人物动作"
+      "panel sizes rhythmically varied (large + small + large)",
+      "clear reading order",
+      "protagonist consistent across panels",
+      "dialogue boxes do not block key character actions"
     ],
     "avoid": [
-      "分镜全部一样大（节奏单调）",
-      "阅读顺序混乱",
-      "主角形象漂移",
-      "色调突变（黑白页里突然有彩色）"
+      "all panels the same size (monotonous rhythm)",
+      "chaotic reading order",
+      "protagonist appearance drift",
+      "sudden tone shift (color appearing in a black-and-white page)"
     ]
   }
 }
 ```
 
-### 参数策略
+### Parameter Strategy
 
-- 必问：故事概要、分镜数、主角
-- 可默认：风格、阅读方向、对话框样式
-- 可随机：背景细节
+- Must ask: story summary, panel count, protagonist
+- Can default: style, reading direction, bubble style
+- Can randomize: background details
 
-### 自动补全策略
+### Auto-fill Strategy
 
-- 用户只给故事时：自动决定 5-7 格分镜节奏
-- 默认日式黑白漫画 + 网点
-- 默认日式阅读方向
+- Given only the story, auto-decide the 5-7 panel rhythm
+- Default Japanese black-and-white manga + screentone
+- Default Japanese reading direction
 
-## 变体 1：跨页 spread（左右两页）
+## Variant 1: Spread (Two Facing Pages)
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "跨页 spread 漫画",
+  "type": "Spread comic",
   "page_layout": {
-    "panel_count": "8-12（左右两页加起来）",
-    "format": "横向 spread，画面分左右两页"
+    "panel_count": "8-12 (two facing pages combined)",
+    "format": "horizontal spread, image split into left and right pages"
   },
   "aspect_ratio": "16:11",
   "constraints": {
-    "must_feel": "左右两页连贯，中央 gutter 不要切到关键元素"
+    "must_feel": "two pages continuous; the central gutter must not cut key elements"
   }
 }
 ```
 
-## 变体 2：彩色商业漫画页
+## Variant 2: Color Commercial Comic Page
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "彩色商业漫画页",
+  "type": "Color commercial comic page",
   "style": {
-    "color": "全彩 + 平涂 + 数字漫画质感",
-    "art_style": "美漫 / 韩漫 风"
+    "color": "full color + flat coloring + digital comic texture",
+    "art_style": "American comic / Korean manhwa style"
   },
   "constraints": {
-    "must_feel": "可作为商业漫画连载页"
+    "must_feel": "usable as a serialized commercial comic page"
   }
 }
 ```
 
-## 变度 3：自动补全模式
+## Variant 3: Auto-fill Mode
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "漫画跨页自动补全",
+  "type": "Manga spread auto-fill",
   "mode": "auto-fill",
-  "rule": "用户给一段故事，自动切分镜、排版、对话",
+  "rule": "Given a story segment, auto-split panels, lay out, and write dialogue",
   "constraints": {
-    "must_feel": "出版社编辑可直接放入排版"
+    "must_feel": "ready for an editor to drop into layout"
   }
 }
 ```
 
-## 避免事项
+## Pitfalls to Avoid
 
-- 不要让分镜全部等大
-- 不要让阅读顺序难以辨认
-- 不要让对话框挡脸 / 挡动作
-- 不要在黑白漫画页里突然出现强彩色
-- 不要让主角形象在不同格里像不同人
-- 跨页时不要让关键元素正好在中央装订线
+- Do not make all panels equal size
+- Do not make the reading order hard to follow
+- Do not let dialogue boxes cover faces / actions
+- Do not let strong color appear suddenly on a black-and-white page
+- Do not make the protagonist look like a different person in different panels
+- On a spread, do not place key elements exactly on the central binding line

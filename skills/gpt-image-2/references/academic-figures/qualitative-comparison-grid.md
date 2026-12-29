@@ -1,64 +1,64 @@
-# 多方法 Qualitative 对比网格模板
+# Multi-method Qualitative Comparison Grid Template
 
-本文件用于生成"论文 qualitative results 对比网格"：
+This file generates "paper qualitative results comparison grids":
 
-- CV 论文：多方法分割 / 检测 / 生成结果对比
-- NLP 论文：多方法生成文本对比（截图式）
-- 3D / 重建论文：多方法重建结果对比
-- Diffusion / 图像生成论文：不同 prompt × 不同方法的网格
-- Ablation study 的视觉对比
+- CV papers: multi-method segmentation / detection / generation result comparison
+- NLP papers: multi-method generated text comparison (screenshot style)
+- 3D / reconstruction papers: multi-method reconstruction result comparison
+- Diffusion / image generation papers: grid of different prompts × different methods
+- Visual comparison of ablation studies
 
-特征：
+Characteristics:
 
-- 严格的网格：行 = 样本 / 输入，列 = 方法（含 GT 和 Ours）
-- 列首行有方法名（带 citation）
-- Ours 列通常加边框 / 高亮
-- 单元格内容统一（图片 / 文本片段 / heatmap）
-- 网格之间留细 gap，整体白底
-- 可附 caption 解释
+- Strict grid: rows = samples / inputs, columns = methods (including GT and Ours)
+- Top row carries method names (with citation)
+- The Ours column usually gets a border / highlight
+- Cell content is uniform (image / text snippet / heatmap)
+- Thin gaps between grid cells, white background overall
+- Optional explanatory caption
 
-## 适用范围
+## Applicable scope
 
-- 论文 qualitative results section
-- Ablation study 的视觉对比
-- 顶会 supplementary 大网格图
-- 综述论文 method gallery
-- 答辩 PPT 对比页
+- Paper qualitative results section
+- Visual comparison of ablation studies
+- Large grid figures for top-conference supplementary material
+- Survey paper method gallery
+- Defense slide comparison page
 
-## 何时使用
+## When to use
 
-- 用户提到 "qualitative / 对比图 / comparison grid / methods comparison / ablation visual"
-- 用户希望「行=样本、列=方法的标准论文对比网格」
+- The user mentions "qualitative / comparison figure / comparison grid / methods comparison / ablation visual"
+- The user wants "the standard paper comparison grid with rows = samples, columns = methods"
 
-不要使用：
+Do not use:
 
-- 用户要的是「双产品消费对比」 → 用 `infographics/comparison-infographic.md`
-- 用户要的是「多人头像网格」 → 用 `avatars-and-profile/character-grid-portrait.md`
-- 用户要的是「数据图表」 → 用 `academic-figures/publication-chart.md`
-- 用户要的是「视频帧序列」 → 用 `storyboards-and-sequences/`
+- The user wants a "dual-product consumer comparison" -> use `infographics/comparison-infographic.md`
+- The user wants a "multi-person avatar grid" -> use `avatars-and-profile/character-grid-portrait.md`
+- The user wants a "data chart" -> use `academic-figures/publication-chart.md`
+- The user wants a "video frame sequence" -> use `storyboards-and-sequences/`
 
-## 缺失信息优先提问顺序
+## Priority order for asking about missing information
 
-1. 行数（样本数，建议 3-6 行）
-2. 列数（方法数，建议 3-6 列，含 Input/GT 和 Ours）
-3. 每列的方法名（含 citation 引用，如 "Method A [12]"）
-4. 单元格内容类型（RGB 图 / mask / heatmap / 文本片段 / 3D 渲染）
-5. 是否要 row labels（左侧标"Sample 1 / 2 / ..."或"Easy / Medium / Hard"）
-6. 是否要在某些位置加红框 zoom-in（focus area）
-7. 是否要 caption 注释
+1. Number of rows (sample count, 3-6 rows recommended)
+2. Number of columns (method count, 3-6 columns recommended, including Input/GT and Ours)
+3. Method name per column (including citation reference, e.g. "Method A [12]")
+4. Cell content type (RGB image / mask / heatmap / text snippet / 3D render)
+5. Whether row labels are needed (marking "Sample 1 / 2 / ..." or "Easy / Medium / Hard" on the left)
+6. Whether red zoom-in boxes (focus area) need to be added at certain positions
+7. Whether caption annotation is needed
 
-## 主模板：Qualitative comparison grid (M rows × N cols)
+## Main template: Qualitative comparison grid (M rows × N cols)
 
-📖 描述
+📖 Description
 
-整张图是严格的 M×N 网格：每一行是一个样本，每一列是一个方法。最左可加 row labels，最上一行是列首（方法名 + citation）。Ours 列加边框高亮，可在某些 cell 内画红色 zoom-in 框。
+The whole image is a strict M×N grid: each row is a sample, each column is a method. Row labels can be added on the far left; the top row holds the column headers (method name + citation). The Ours column gets a highlighted border; a red zoom-in box can be drawn inside certain cells.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "Qualitative Comparison Grid（论文级多方法多样本对比网格）",
-  "goal": "生成一张可直接放进论文 qualitative results 章节的网格对比图，要求严格对齐、清晰列首、Ours 高亮、可单色印刷可读",
+  "type": "Qualitative Comparison Grid (paper-grade multi-method multi-sample comparison grid)",
+  "goal": "Generate a grid comparison figure ready for a paper's qualitative results section: strict alignment, clear column headers, Ours highlight, readable in single-color print",
   "canvas": {
     "aspect_ratio": "{argument name=\"aspect_ratio\" default=\"4:3\"}",
     "background": "white #FFFFFF",
@@ -148,21 +148,21 @@
 }
 ```
 
-### 参数策略
+### Parameter strategy
 
-- **必问**：`rows`、`cols`、每列方法名（含 citation）、`content_type`
-- **可默认**：`aspect_ratio`（4:3）、`row_labels_enabled`（true）、`caption_enabled`（true）
-- **可随机**：列间 gap 精确像素、字体大小（在合理范围内）
+- **Ask-first**: `rows`, `cols`, each column's method name (including citation), `content_type`
+- **Defaultable**: `aspect_ratio` (4:3), `row_labels_enabled` (true), `caption_enabled` (true)
+- **Randomizable**: exact pixel gaps between columns, font size (within a reasonable range)
 
-### 自动补全策略
+### Auto-fill strategy
 
-- 用户给 "我有 4 个方法 + ours" → 自动加上 Input 列（成为 5 列：Input / M1 / M2 / M3 / M4 / Ours，共 6 列）
-- 用户没给 row labels → 默认用 "Sample 1, 2, 3, ..." 或反问是否要分难易度
-- 用户没给 citation → 提示 "建议加 [n] 引用占位" 而不是擅自编造
-- 用户说 "ablation study" → 列名改为 "w/o A", "w/o B", "Full" 等消融变体
-- 用户说 "需要 zoom-in" → 启用 `zoom_in_enabled` 并提示需要标 region 坐标
+- If the user gives "I have 4 methods + ours" -> automatically add an Input column (becoming 6 columns in total: Input / M1 / M2 / M3 / M4 / Ours)
+- If the user does not give row labels -> default to "Sample 1, 2, 3, ..." or ask whether difficulty levels should be marked
+- If the user does not give a citation -> suggest adding an "[n]" citation placeholder rather than fabricating one on your own
+- If the user says "ablation study" -> change column names to ablation variants such as "w/o A", "w/o B", "Full"
+- If the user says "zoom-in needed" -> enable `zoom_in_enabled` and note that region coordinates need to be marked
 
-## 变体 1：纯文本 NLP qualitative 对比
+## Variant 1: plain-text NLP qualitative comparison
 
 ```json
 {
@@ -171,31 +171,31 @@
     "content_type": "text_snippet",
     "cell_aspect": "tall rectangle (e.g. 2:3 portrait)",
     "cell_styling": "monospace font in cell, black text on white, with key tokens highlighted in colored boxes",
-    "row_labels": "input prompt / question 显示在每一行最左",
-    "use_case": "对比多个 LLM / 翻译 / summarization 输出"
+    "row_labels": "input prompt / question shown at the far left of each row",
+    "use_case": "comparing outputs of multiple LLMs / translation / summarization"
   }
 }
 ```
 
-适用：NLP 论文生成结果对比、机器翻译质量对比。
+Applicable to: NLP paper generation result comparison, machine translation quality comparison.
 
-## 变体 2：分割 mask 多列对比（含彩色 overlay）
+## Variant 2: segmentation mask multi-column comparison (with color overlay)
 
 ```json
 {
   "type": "Segmentation mask comparison grid",
   "modify": {
     "content_type": "segmentation_mask",
-    "cell_styling": "RGB image base + 半透明 mask 叠加；每类颜色一致；GT 列与 Ours 列容易对比",
-    "extras": "在 cells 下方可加 'mIoU: 0.78' 等定量指标小字",
-    "color_legend": "图右下角附小图例：颜色 → 类别名"
+    "cell_styling": "RGB image base + semi-transparent mask overlay; the color per class is consistent; the GT column and Ours column are easy to compare",
+    "extras": "small quantitative metrics such as 'mIoU: 0.78' can be added below cells",
+    "color_legend": "attach a small legend at the figure's bottom-right: color -> class name"
   }
 }
 ```
 
-适用：语义分割、实例分割、医学影像分割论文。
+Applicable to: semantic segmentation, instance segmentation, medical image segmentation papers.
 
-## 变体 3：Diffusion / 生成模型 prompt × method 矩阵
+## Variant 3: Diffusion / generation model prompt × method matrix
 
 ```json
 {
@@ -204,21 +204,21 @@
     "rows": "different text prompts (left labels show prompt text)",
     "cols": "different generation methods or different sampling steps",
     "cell_content": "generated images, all from same prompt across the row",
-    "extras": "可在 ours 列加 '↑ +0.3 CLIP score' 小标"
+    "extras": "a small label such as '↑ +0.3 CLIP score' can be added in the Ours column"
   }
 }
 ```
 
-适用：扩散模型、文本到图像生成、图像编辑方法对比。
+Applicable to: diffusion models, text-to-image generation, image editing method comparison.
 
-## 避免事项
+## Things to avoid
 
-- 单元格大小不一致 → 完全失去对比意义
-- 缺 citation → 同行评审会扣分
-- Ours 列没有标记 → 读者不知道哪个是你的
-- 同一行的样本不一致（这一行第一列是猫，第二列是狗）→ 对比不成立
-- 添加渐变 / 阴影 / 圆角过大 → 不像论文
-- 用 emoji 或 cartoon 装饰 → 严重不专业
-- 列数 > 6 → 论文双栏排版下看不清
-- 没有 caption → 读者不知道这张图想说什么
-- zoom-in 框位置在不同 cell 不一致 → 对比不公平
+- Inconsistent cell sizes -> the comparison loses all meaning
+- Missing citations -> reviewers will deduct points
+- Ours column unmarked -> readers cannot tell which is yours
+- Inconsistent samples within the same row (first column a cat, second column a dog) -> the comparison does not hold
+- Adding gradients / shadows / oversized rounded corners -> does not look like a paper
+- Emoji or cartoon decoration -> severely unprofessional
+- More than 6 columns -> unreadable in a two-column paper layout
+- No caption -> readers cannot tell what the figure means to say
+- Zoom-in box positions inconsistent across cells -> unfair comparison

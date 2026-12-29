@@ -1,188 +1,188 @@
-# 动漫立项 Pitch Board 模板
+# Anime Pitch Board Template
 
-本文件用于"一张图里同时呈现 poster + 角色 + 设定 + 文案"的立项级文档视觉：
+This file generates proposal-level document visuals that "present poster + characters + settings + copy in one image":
 
-- 动漫 / 游戏立项 pitch
-- IP 全套设定文档
-- 影视项目 pitch deck 单页
-- 出版社新作品提案
-- 动画工作室 in-house 提案
+- Anime / game project pitch
+- Complete IP settings document
+- Single page of a film/TV project pitch deck
+- Publisher new-work proposal
+- Animation studio in-house proposal
 
-特征：
+Characteristics:
 
-- 一张大图分多区块
-- 主区：海报 / KV
-- 次区：角色卡 / 设定 / 世界观
-- 文案区：标题 + tagline + log line
-- 看起来"专业项目文档"而不是单图
+- One large image divided into multiple blocks
+- Main area: poster / KV
+- Secondary areas: character cards / settings / worldbuilding
+- Copy area: title + tagline + logline
+- Looks like a "professional project document", not a single image
 
-## 适用范围
+## Applicable scope
 
-- 动漫 / 游戏立项 pitch
-- 影视提案
-- IP 全套提案
+- Anime / game project pitch
+- Film/TV proposal
+- Complete IP proposal
 
-## 何时使用
+## When to use
 
-- 用户提到"立项 / pitch / 提案 / 全套设定 / 一张图讲完作品"
-- 用户希望出"项目文档级"视觉
+- The user mentions "project initiation / pitch / proposal / full settings / tell the whole work in one image"
+- The user wants a "project-document-level" visual
 
-不要使用：
+Do not use:
 
-- 单图 KV（用 `storyboards-and-sequences/anime-key-visual.md`）
-- 角色设定稿（用 `portraits-and-characters/character-sheet.md`）
-- 关系图（用 `storyboards-and-sequences/character-relationship-diagram.md`）
-- 一般营销海报（用 `poster-and-campaigns/brand-poster.md`）
+- Single-image KV (use `storyboards-and-sequences/anime-key-visual.md`)
+- Character sheet (use `portraits-and-characters/character-sheet.md`)
+- Relationship diagram (use `storyboards-and-sequences/character-relationship-diagram.md`)
+- General marketing poster (use `poster-and-campaigns/brand-poster.md`)
 
-## 缺失信息优先提问顺序
+## Priority order for asking about missing information
 
-1. 作品名 + 一句 tagline
-2. 题材 + 类型（科幻 / 校园 / 末世 / ...）
-3. 主角数 + 主角描述
-4. 世界观 / 时代
-5. 风格基底
-6. 是否需要日 / 英 / 中 标题
+1. Work title + one-line tagline
+2. Theme + genre (sci-fi / campus / post-apocalyptic / ...)
+3. Number of protagonists + protagonist description
+4. Worldbuilding / era
+5. Style basis
+6. Whether Japanese / English / Chinese titles are needed
 
-## 主模板：动漫立项 Pitch Board
+## Main template: anime pitch board
 
-📖 描述
+📖 Description
 
-整体一张大图，分为 KV 主区 + 角色卡区 + 世界观区 + 文案区。
+One whole large image, divided into a KV main area + character card area + worldbuilding area + copy area.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "动漫立项 Pitch Board",
-  "goal": "生成一张可作为动漫 / 游戏立项 pitch 的全套视觉文档单页",
+  "type": "Anime pitch board",
+  "goal": "Generate a single-page complete visual document usable as an anime / game project pitch",
   "ip": {
-    "title": "{argument name=\"title\" default=\"霜白幻想曲\"}",
+    "title": "{argument name=\"title\" default=\"Frostwhite Fantasia\"}",
     "title_localized": "{argument name=\"title localized\" default=\"FROZEN FANTASIA\"}",
-    "tagline": "{argument name=\"tagline\" default=\"这场雪，下了一千年\"}",
-    "logline": "{argument name=\"logline\" default=\"在永恒冬季的王国里，一个忘记自己名字的少女遇到一只能听懂雪的狐狸，他们决定一起寻找春天的源头\"}",
-    "genre": "{argument name=\"genre\" default=\"奇幻 / 治愈 / 冒险\"}"
+    "tagline": "{argument name=\"tagline\" default=\"This snow has fallen for a thousand years\"}",
+    "logline": "{argument name=\"logline\" default=\"In a kingdom of eternal winter, a girl who forgot her own name meets a fox that can listen to the snow; together they set out to find the source of spring\"}",
+    "genre": "{argument name=\"genre\" default=\"Fantasy / Healing / Adventure\"}"
   },
   "regions": {
     "main_kv": {
-      "position": "{argument name=\"kv position\" default=\"上半部分占 60%\"}",
-      "content": "{argument name=\"kv content\" default=\"少女主角站在雪原中，背景为冰封城堡，狐狸在脚边\"}",
-      "style": "电影海报级 anime 厚涂"
+      "position": "{argument name=\"kv position\" default=\"upper half, 60%\"}",
+      "content": "{argument name=\"kv content\" default=\"The heroine standing in a snowfield, an ice-sealed castle in the background, the fox at her feet\"}",
+      "style": "movie-poster-grade anime thick paint"
     },
     "character_cards": {
-      "position": "{argument name=\"character region\" default=\"左下\"}",
+      "position": "{argument name=\"character region\" default=\"bottom-left\"}",
       "count": "{argument name=\"character count\" default=\"3\"}",
       "items": [
-        "{argument name=\"char 1\" default=\"少女主角 · 霜白发 · 失忆\"}",
-        "{argument name=\"char 2\" default=\"剑士同伴 · 黑发 · 守护者\"}",
-        "{argument name=\"char 3\" default=\"狐狸伙伴 · 雪白 · 通灵\"}"
+        "{argument name=\"char 1\" default=\"Heroine · frost-white hair · amnesiac\"}",
+        "{argument name=\"char 2\" default=\"Swordswoman companion · black hair · guardian\"}",
+        "{argument name=\"char 3\" default=\"Fox companion · snow-white · spirit-talker\"}"
       ],
-      "card_design": "圆角方形头像 + 名 + 一句简介"
+      "card_design": "rounded-square avatar + name + one-line intro"
     },
     "world_setting": {
-      "position": "{argument name=\"world region\" default=\"右下\"}",
-      "content": "{argument name=\"world content\" default=\"被冬天封印一千年的浮空王国，唯一的活物是飘雪与极光\"}",
-      "extras": ["地图缩略图（可选）", "重要道具图标 3 个"]
+      "position": "{argument name=\"world region\" default=\"bottom-right\"}",
+      "content": "{argument name=\"world content\" default=\"A floating kingdom sealed in winter for a thousand years; the only living things are falling snow and the aurora\"}",
+      "extras": ["map thumbnail (optional)", "3 key item icons"]
     },
     "title_block": {
-      "position": "{argument name=\"title position\" default=\"画面顶部居中\"}",
-      "components": ["主标题（大字）", "本地化标题", "tagline（小字斜体）"]
+      "position": "{argument name=\"title position\" default=\"top center of the frame\"}",
+      "components": ["main title (large)", "localized title", "tagline (small italic)"]
     },
     "footer_meta": {
-      "position": "底部",
+      "position": "bottom",
       "content": "{argument name=\"footer\" default=\"PRESENTED BY · X STUDIO · 2026\"}"
     }
   },
   "style": {
-    "art_style": "{argument name=\"art style\" default=\"现代 anime + 半写实 + 厚涂背景\"}",
-    "color_palette": "{argument name=\"color palette\" default=\"冰蓝 + 月白 + 暖金\"}",
-    "typography": "标题 serif + 正文 sans"
+    "art_style": "{argument name=\"art style\" default=\"modern anime + semi-realistic + thick-paint background\"}",
+    "color_palette": "{argument name=\"color palette\" default=\"ice blue + moon white + warm gold\"}",
+    "typography": "serif headings + sans body"
   },
   "aspect_ratio": "{argument name=\"aspect ratio\" default=\"3:4\"}",
   "constraints": {
     "must_keep": [
-      "KV 区始终是视觉锚点",
-      "角色卡风格统一",
-      "信息分区清晰、不混乱",
-      "色板严格统一"
+      "KV area always the visual anchor",
+      "unified character card style",
+      "clear, orderly information zones",
+      "strictly unified palette"
     ],
     "avoid": [
-      "信息塞太多导致 KV 区被挤压",
-      "角色卡风格漂移",
-      "标题字体 > 2 种",
-      "缺少 tagline / logline"
+      "cramming too much information and squeezing the KV area",
+      "character card style drift",
+      "more than 2 title fonts",
+      "missing tagline / logline"
     ]
   }
 }
 ```
 
-### 参数策略
+### Parameter strategy
 
-- 必问：作品名、tagline、主角
-- 可默认：layout、风格、色板、字体
-- 可随机：背景细节
+- Ask-first: work title, tagline, protagonists
+- Defaultable: layout, style, palette, fonts
+- Randomizable: background details
 
-### 自动补全策略
+### Auto-fill strategy
 
-- 用户给一句作品概念时：自动展开标题 + tagline + logline + 主角 + 世界观
-- 默认 KV 占 60% + 角色卡 + 世界观分区
-- 默认竖版 3:4
+- When the user gives a one-line work concept: automatically expand title + tagline + logline + protagonists + worldbuilding
+- Default KV 60% + character cards + worldbuilding zones
+- Default portrait 3:4
 
-## 变体 1：游戏立项 pitch
+## Variant 1: game project pitch
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "游戏立项 pitch board",
+  "type": "Game project pitch board",
   "regions": {
-    "main_kv": {"content": "游戏主视觉 + 玩法核心场景"},
-    "character_cards": {"content": "可玩角色 + 简介"},
-    "world_setting": {"content": "玩法核心循环 + 关键系统"}
+    "main_kv": {"content": "game key visual + core gameplay scene"},
+    "character_cards": {"content": "playable characters + intro"},
+    "world_setting": {"content": "core gameplay loop + key systems"}
   },
   "constraints": {
-    "must_feel": "GDC pitch 级"
+    "must_feel": "GDC pitch grade"
   }
 }
 ```
 
-## 变体 2：影视项目 pitch
+## Variant 2: film/TV project pitch
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "影视项目 pitch board",
+  "type": "Film/TV project pitch board",
   "regions": {
-    "main_kv": {"content": "电影主视觉"},
-    "character_cards": {"content": "主要角色 + 演员候选"},
-    "world_setting": {"content": "时代 + 美术参考"}
+    "main_kv": {"content": "film key visual"},
+    "character_cards": {"content": "main characters + actor candidates"},
+    "world_setting": {"content": "era + art references"}
   },
   "constraints": {
-    "must_feel": "可发投资人"
+    "must_feel": "ready to send to investors"
   }
 }
 ```
 
-## 变体 3：自动补全模式
+## Variant 3: auto-fill mode
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "Pitch board 自动补全",
+  "type": "Pitch board auto-fill",
   "mode": "auto-fill",
-  "rule": "用户给一句作品概念，自动展开所有区块",
+  "rule": "Given a one-line work concept, expand all regions automatically",
   "constraints": {
-    "must_feel": "可作为正式 pitch deck 首页"
+    "must_feel": "usable as the first page of a formal pitch deck"
   }
 }
 ```
 
-## 避免事项
+## Things to avoid
 
-- 不要让 KV 区被挤压成不到 50%
-- 不要让角色卡风格漂移
-- 不要让信息分区混乱
-- 不要漏掉 tagline / logline
-- 不要让色板出现 > 4 主色
-- 不要让标题字体超过 2 种
+- Squeezing the KV area below 50%
+- Character card style drift
+- Disorderly information zones
+- Missing tagline / logline
+- More than 4 primary colors in the palette
+- More than 2 title fonts

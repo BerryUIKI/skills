@@ -1,198 +1,198 @@
-# 社交平台界面样机模板
+# Social Platform Interface Mockup Template
 
-本文件用于生成“社交媒体 App 界面 + 内容”的高度仿真样机，比如微博 / Twitter(X) / 小红书 / Threads / Instagram 等平台的发帖页、动态详情页、评论区。
+This file is used to generate high-fidelity mockups of "social media app interface + content", such as post pages, post detail pages, comment sections on Weibo / Twitter(X) / Xiaohongshu / Threads / Instagram.
 
-不是用来做真实截图，而是用来做：
+Not for real screenshots, but for:
 
-- 概念产品视觉
-- 角色 / 历史人物 / 虚拟 IP 在社交平台的“假账号”
-- 营销 demo
-- 内容创意展示
+- Concept product visual
+- "fake accounts" for characters / historical figures / virtual IPs on social platforms
+- Marketing demo
+- Content creative showcase
 
-## 适用范围
+## Applicable Scope
 
-- 单条动态详情页（推文 / 帖子）
-- 评论区样机
-- 社交平台个人主页头部
-- 暗黑 / 浅色模式 UI 模拟
-- 多图九宫格 / 多图卡片样机
+- Single post detail page (tweet / post)
+- Comment section mockup
+- Social platform profile header
+- Dark / light mode UI mock
+- Multi-image 3x3 grid / multi-image card mockup
 
-## 何时使用
+## When to Use
 
-- 用户提到“社交媒体样机 / 推文样机 / 微博样机 / Twitter 样机 / 朋友圈样机 / 小红书样机”
-- 用户希望让一个名人 / 角色 / 虚拟身份“在某个平台发了一条 xx”
-- 用户希望生成 UI + 内容融合的运营素材，而不是真实截屏
+- The user mentions "social media mockup / tweet mockup / Weibo mockup / Twitter mockup / Moments mockup / Xiaohongshu mockup"
+- The user wants a celebrity / character / virtual identity to "post something on a platform"
+- The user wants operations material blending UI + content, not a real screenshot
 
-不要使用本模板的场景：
+Scenarios where this template must not be used:
 
-- 用户只想要一张人物头像
-- 用户想要的是真实功能截图
-- 用户要的是直播带货界面（去 `live-commerce-ui.md`）
+- User only wants a person avatar
+- User wants a real feature screenshot
+- User wants a live selling interface (go to `live-commerce-ui.md`)
 
-## 缺失信息优先提问顺序
+## Priority Order for Missing Information
 
-当用户只说“做一个社交平台样机”时，按以下顺序提问，能合并的合并：
+When the user only says "make a social platform mockup", ask in this order, merging where possible:
 
-1. 平台风格：Twitter/X、小红书、微博、Threads、Instagram、通用社交 App
-2. 颜色模式：深色还是浅色
-3. 账号主体：真人 / 名人 / 虚构人物 / 历史人物 / 品牌账号
-4. 帖子内容：核心文案
-5. 是否需要配图，配图主题是什么
-6. 是否允许我自动补全互动数据（点赞、转发、评论文案）
+1. Platform style: Twitter/X, Xiaohongshu, Weibo, Threads, Instagram, generic social app
+2. Color mode: dark or light
+3. Account subject: real person / celebrity / fictional character / historical figure / brand account
+4. Post content: core copy
+5. Whether images are needed, and the image topic
+6. Whether I may auto-fill engagement stats (likes, reposts, comment copy)
 
-如果用户说“你帮我补全”，则只问平台风格 + 主体身份 + 帖子主题，其余字段自动填充。
+If the user says "help me fill it in", ask only platform style + subject identity + post topic; other fields auto-filled.
 
-## 主模板：单条社交动态详情页
+## Main Template: Single Post Detail Page
 
-📖 描述
+📖 Description
 
-仿真“某社交平台动态详情页”的截图样机，包含：
+Simulates a "social platform post detail page" screenshot mockup, including:
 
-- 顶部状态栏与导航
-- 帖子作者信息（头像 / 昵称 / handle / 认证标）
-- 帖子正文与可选 hashtags
-- 多图卡片（可选）
-- 互动统计与操作行
-- 底部回复栏与底部 Tab Bar
+- Top status bar and navigation
+- Post author info (avatar / display name / handle / verified badge)
+- Post body and optional hashtags
+- Multi-image card (optional)
+- Engagement stats and action row
+- Bottom reply bar and bottom Tab Bar
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "移动端社交平台动态详情页样机",
-  "goal": "生成一张高仿真度的社交平台帖子详情页截图，用于做内容样机或概念演示",
+  "type": "mobile social platform post detail page mockup",
+  "goal": "Generate a high-fidelity social platform post detail page screenshot for content mockup or concept demo",
   "platform": {
     "name": "{argument name=\"platform\" default=\"Twitter / X\"}",
     "color_mode": "{argument name=\"color mode\" default=\"dark\"}",
-    "language": "{argument name=\"interface language\" default=\"中文\"}"
+    "language": "{argument name=\"interface language\" default=\"Chinese\"}"
   },
   "header": {
-    "status_bar": "顶部状态栏，显示时间 '{argument name=\"status time\" default=\"19:28\"}'，信号、Wi-Fi、电量图标",
-    "navigation": "返回箭头 + 标题 '{argument name=\"page title\" default=\"帖子\"}'"
+    "status_bar": "top status bar, showing time '{argument name=\"status time\" default=\"19:28\"}', signal, Wi-Fi, battery icons",
+    "navigation": "back arrow + title '{argument name=\"page title\" default=\"Post\"}'"
   },
   "post": {
     "author": {
-      "avatar": "{argument name=\"avatar description\" default=\"身穿红袍头戴黑帽的中国古代帝王半身肖像\"}",
-      "display_name": "{argument name=\"display name\" default=\"朱元璋\"}",
+      "avatar": "{argument name=\"avatar description\" default=\"half-body portrait of an ancient Chinese emperor in a red robe and black hat\"}",
+      "display_name": "{argument name=\"display name\" default=\"Zhu Yuanzhang\"}",
       "verified_badge": true,
       "handle": "{argument name=\"handle\" default=\"@Emperor_Ming\"}",
-      "extra_badges": "{argument name=\"author extra badges\" default=\"皇室认证\"}"
+      "extra_badges": "{argument name=\"author extra badges\" default=\"Royal Verified\"}"
     },
     "content": {
-      "text": "{argument name=\"post text\" default=\"今日登基，开启洪武元年。愿与诸卿共建大明！\"}",
-      "hashtags": "{argument name=\"hashtags\" default=\"#洪武元年 #登基大典 #大明王朝\"}",
+      "text": "{argument name=\"post text\" default=\"Ascended the throne today, beginning the Hongwu era. May we build the Great Ming together, my lords!\"}",
+      "hashtags": "{argument name=\"hashtags\" default=\"#Hongwu Era #Coronation #GreatMing\"}",
       "media_grid": {
         "count": "{argument name=\"image count\" default=\"3\"}",
         "images": [
-          "{argument name=\"image 1\" default=\"金色龙椅上的帝王正面照\"}",
-          "{argument name=\"image 2\" default=\"宫殿庭院前万人朝拜的远景\"}",
-          "{argument name=\"image 3\" default=\"帝王骑马率军前进的场景\"}"
+          "{argument name=\"image 1\" default=\"frontal portrait of the emperor on a golden dragon throne\"}",
+          "{argument name=\"image 2\" default=\"wide shot of ten thousand people paying homage before the palace courtyard\"}",
+          "{argument name=\"image 3\" default=\"scene of the emperor riding a horse leading the army forward\"}"
         ]
       }
     },
     "metadata": {
-      "timestamp": "{argument name=\"timestamp\" default=\"下午 1:36 · 1368 年 1 月 23 日\"}",
-      "engagement": "{argument name=\"engagement stats\" default=\"5,432 转发 · 8,765 引用 · 2.01 万 点赞 · 10.23 万 浏览\"}"
+      "timestamp": "{argument name=\"timestamp\" default=\"1:36 PM · Jan 23, 1368\"}",
+      "engagement": "{argument name=\"engagement stats\" default=\"5,432 Reposts · 8,765 Quotes · 20.1K Likes · 102.3K Views\"}"
     },
-    "actions": "底部一行操作图标：回复、转发、点赞（红色心形带计数 '1'）、分享、上传"
+    "actions": "bottom row of action icons: reply, repost, like (red heart with count '1'), share, upload"
   },
   "comments_preview": {
     "show": "{argument name=\"show top comment\" default=\"true\"}",
     "top_comment": {
-      "avatar": "随机普通用户头像",
-      "name": "{argument name=\"top commenter\" default=\"红巾军老张\"}",
-      "text": "{argument name=\"top comment text\" default=\"陛下圣明！愿大明永昌！\"}"
+      "avatar": "random regular user avatar",
+      "name": "{argument name=\"top commenter\" default=\"Old Zhang of the Red Scarves\"}",
+      "text": "{argument name=\"top comment text\" default=\"Your Majesty is wise! May the Great Ming prosper forever!\"}"
     }
   },
   "footer": {
     "reply_bar": {
-      "avatar": "当前登录用户的小头像",
-      "placeholder": "{argument name=\"reply placeholder\" default=\"回复给 朱元璋...\"}"
+      "avatar": "current logged-in user's small avatar",
+      "placeholder": "{argument name=\"reply placeholder\" default=\"Reply to Zhu Yuanzhang...\"}"
     },
-    "navigation_bar": "底部 Tab：首页、搜索、通知（带红点 '1'）、消息"
+    "navigation_bar": "bottom tabs: Home, Search, Notifications (with red dot '1'), Messages"
   },
   "style": {
-    "rendering": "高保真移动端 UI 截图，1:2 左右纵向比例，看起来像真实手机截屏",
-    "consistency": "整体配色严格遵循平台官方风格"
+    "rendering": "high-fidelity mobile UI screenshot, ~1:2 portrait ratio, looks like a real phone screenshot",
+    "consistency": "overall palette strictly follows the platform's official style"
   },
   "constraints": {
     "must_keep": [
-      "平台 UI 元素层级清晰",
-      "头像、昵称、认证标、handle 都必须正确呈现",
-      "正文文字必须清晰可读"
+      "platform UI elements clearly layered",
+      "avatar, display name, verified badge, handle all rendered correctly",
+      "body text clear and readable"
     ],
     "avoid": [
-      "看起来像图片拼接而不是真实 UI",
-      "比例错误导致像桌面网页",
-      "头像与昵称配不上"
+      "looks like image collage rather than real UI",
+      "wrong ratio making it look like a desktop web page",
+      "avatar mismatched with nickname"
     ]
   }
 }
 ```
 
-### 参数策略
+### Parameter Strategy
 
-- 必问：平台、颜色模式、账号主体、帖子文案
-- 可默认：状态栏时间、底部 Tab Bar 文案、操作行图标
-- 可随机：互动统计数字、热门评论文案、hashtags 中的次要标签
+- Must ask: platform, color mode, account subject, post copy
+- Can default: status bar time, bottom Tab Bar copy, action row icons
+- Can randomize: engagement stats numbers, popular comment copy, secondary hashtags
 
-### 自动补全策略
+### Auto-fill Strategy
 
-当用户说“你帮我补全”时：
+When the user says "help me fill it in":
 
-- 时间默认下午时段
-- 浏览数与点赞数按帖子内容热度估算（小众内容用 K，热点用 W）
-- 评论用真实社区口吻，不要生成空洞模板话
-- hashtags 与帖子主题保持一致，不要塞入无关流量词
+- Time defaults to afternoon
+- Views and likes estimated by post heat (K for niche content, W for hot topics)
+- Comments in a real community tone, no empty template phrases
+- Hashtags consistent with post topic, no irrelevant traffic words
 
-## 变体 1：明亮模式 + 中文小红书风
+## Variant 1: Light Mode + Chinese Xiaohongshu Style
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "小红书风格图文动态详情页样机",
+  "type": "Xiaohongshu-style image-text post detail page mockup",
   "platform": {
-    "name": "小红书",
+    "name": "Xiaohongshu",
     "color_mode": "light",
-    "language": "中文"
+    "language": "Chinese"
   },
-  "header": "顶部为搜索栏 + 头像 + 关注按钮",
+  "header": "top: search bar + avatar + Follow button",
   "post": {
     "author": {
-      "display_name": "{argument name=\"display name\" default=\"小满 Maya\"}",
-      "tag": "{argument name=\"author tag\" default=\"穿搭 | 探店\"}"
+      "display_name": "{argument name=\"display name\" default=\"Xiaoman Maya\"}",
+      "tag": "{argument name=\"author tag\" default=\"Outfits | Café Hopping\"}"
     },
-    "title": "{argument name=\"post title\" default=\"上海周末 City Walk 路线分享\"}",
-    "cover_image": "{argument name=\"cover image\" default=\"街头年轻女生侧身行走\"}",
+    "title": "{argument name=\"post title\" default=\"Shanghai Weekend City Walk Route\"}",
+    "cover_image": "{argument name=\"cover image\" default=\"young woman walking sideways on a street\"}",
     "swipeable_images_count": 4,
-    "body_text": "{argument name=\"body text\" default=\"安福路 → 武康路 → 五原路，全程 3 公里...\"}",
-    "tags": ["#周末出片", "#City Walk", "#上海周末去哪儿"]
+    "body_text": "{argument name=\"body text\" default=\"Anfu Rd → Wukang Rd → Wuyuan Rd, 3 km total...\"}",
+    "tags": ["#WeekendPhotos", "#CityWalk", "#ShanghaiWeekend"]
   },
-  "interaction_bar": "点赞、收藏、评论、分享，全部带数字",
+  "interaction_bar": "like, save, comment, share, all with numbers",
   "comments_preview": {
     "count": 3,
     "messages": [
-      "想要详细攻略！",
-      "这条路线我也走过，超出片",
-      "求穿搭链接 🔗"
+      "Want the detailed guide!",
+      "I walked this route too, very photogenic",
+      "Outfit links please 🔗"
     ]
   },
   "constraints": {
-    "must_feel": "像真实小红书图文笔记，而不是海报"
+    "must_feel": "like a real Xiaohongshu image-text note, not a poster"
   }
 }
 ```
 
-## 变体 2：品牌账号官方公告
+## Variant 2: Brand Account Official Announcement
 
-适合品牌、应用、企业账号风格。
+Suitable for brand, app, company account style.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "品牌官方账号公告样机",
+  "type": "brand official account announcement mockup",
   "platform": {
     "name": "{argument name=\"platform\" default=\"Twitter / X\"}",
     "color_mode": "{argument name=\"color mode\" default=\"light\"}"
@@ -207,44 +207,44 @@
       "text": "{argument name=\"announcement text\" default=\"Today we're introducing Claude Opus 4.7 — our most capable model yet for coding and complex reasoning.\"}",
       "media_grid": {
         "count": 1,
-        "images": ["产品发布主视觉，带 '{argument name=\"product name\" default=\"Claude Opus 4.7\"}' 大字"]
+        "images": ["product launch key visual with large '{argument name=\"product name\" default=\"Claude Opus 4.7\"}' text"]
       }
     },
     "metadata": {
-      "engagement": "高互动量级，例如 '12K 转发 / 36K 引用 / 158K 点赞 / 2.3M 浏览'"
+      "engagement": "high engagement volume, e.g. '12K Reposts / 36K Quotes / 158K Likes / 2.3M Views'"
     }
   },
   "constraints": {
-    "must_feel": "像官方账号正式发布",
-    "avoid": "出现明显的私人化、口语化措辞"
+    "must_feel": "like an official account formal release",
+    "avoid": "obviously personal, colloquial wording"
   }
 }
 ```
 
-## 变体 3：自动补全模式
+## Variant 3: Auto-fill Mode
 
-适合用户只说“给我做一个社交平台样机”。
+For when the user only says "make me a social platform mockup".
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "社交动态样机自动补全模板",
+  "type": "Social post mockup auto-fill template",
   "mode": "auto-fill",
-  "platform_generation": "若用户没说，默认 Twitter / X，深色模式，中文界面",
-  "author_generation": "随机生成一个看起来真实但不冒犯的账号主体",
-  "content_generation": "围绕一个具体且具体感强的话题展开，不要泛而空",
-  "media_generation": "默认 1-3 张配图，与正文紧密相关",
+  "platform_generation": "if unspecified, default Twitter / X, dark mode, Chinese interface",
+  "author_generation": "randomly generate a realistic, inoffensive account subject",
+  "content_generation": "build around a concrete, vivid topic, not vague and empty",
+  "media_generation": "default 1-3 images tightly related to the body",
   "constraints": {
-    "must_feel": "真实、有人味、可信"
+    "must_feel": "realistic, human, credible"
   }
 }
 ```
 
-## 避免事项
+## Pitfalls to Avoid
 
-- 不要让 UI 元素只是纯文字堆叠，必须有头像、按钮、图标三要素
-- 不要把社交平台风格混搭到分不清是哪个平台
-- 不要让正文超过截图所能正常显示的长度，否则会出现严重截断
-- 不要在“品牌官方账号”里生成太私人化或太情绪化的话术
-- 不要生成与平台官方颜色明显冲突的主色（比如 X 出现纯小红书红）
+- Do not let UI elements be pure text stacking; must have avatar, button, icon three elements
+- Do not mix social platform styles until the platform is unrecognizable
+- Do not let body text exceed what the screenshot can display normally; otherwise severe truncation
+- Do not generate too personal or emotional wording in "brand official account"
+- Do not generate a primary color clearly clashing with the platform's official color (e.g., pure Xiaohongshu red on X)

@@ -1,67 +1,67 @@
-# 长页面 Landing Page / Case Study UI 样机模板
+# Long-Page Landing Page / Case Study UI Mockup Template
 
-本文件用于生成"完整的一整页 SaaS / 营销 / case study 落地页 UI 样机"——把多个 section（hero / strategy / performance / social proof / CTA）从上到下拼到一张超长图里。
+This file is used to generate "a complete full-page SaaS / marketing / case study landing page UI mockup" — stitching multiple sections (hero / strategy / performance / social proof / CTA) top to bottom into one extra-long image.
 
-典型用途：
+Typical uses:
 
-- SaaS 产品官网首页 mockup
-- 营销 case study 长页面（投后报告 / KPI 复盘）
-- 增长 / agency 业务介绍页
-- Y Combinator 风格 demo day 项目页
-- 客户提案稿 / 投资人 deck 的网页化展示
+- SaaS product website homepage mockup
+- Marketing case study long page (post-investment report / KPI review)
+- Growth / agency business intro page
+- Y Combinator style demo day project page
+- Client proposal / investor deck web-rendered presentation
 
-特征（与现有 UI 模板的区别）：
+Characteristics (difference from existing UI templates):
 
-| 模板 | 视觉范围 | 适用场景 |
+| Template | Visual scope | Applicable scenarios |
 |---|---|---|
-| `chat-interface-scene.md` | 单屏聊天界面 | iMessage / 微信 / 群聊 |
-| `social-interface-mockup.md` | 单屏社交动态详情 | Twitter / 小红书 / 微博 |
-| `live-commerce-ui.md` | 单屏直播 UI 叠加 | 抖音 / 淘宝直播 |
-| `product-card-overlay.md` | 单屏 hero / 详情主图 | 电商详情页主图 |
-| **本模板** | **完整长页面**（5-7 个 section 纵向拼接） | **SaaS / 营销长页面 / case study** |
+| `chat-interface-scene.md` | single-screen chat interface | iMessage / WeChat / group chat |
+| `social-interface-mockup.md` | single-screen social post detail | Twitter / Xiaohongshu / Weibo |
+| `live-commerce-ui.md` | single-screen live UI overlay | Douyin / Taobao Live |
+| `product-card-overlay.md` | single-screen hero / detail main image | e-commerce detail page main image |
+| **This template** | **complete long page** (5-7 sections stitched vertically) | **SaaS / marketing long page / case study** |
 
-## 适用范围
+## Applicable Scope
 
-- SaaS 落地页 / 产品官网首页
-- 营销 case study 长页面
-- 增长复盘报告 web 版
-- 投资人 / 客户提案的网页样机
-- Agency 业务介绍长页面
+- SaaS landing page / product homepage
+- Marketing case study long page
+- Growth review report web version
+- Investor / client proposal web mockup
+- Agency business intro long page
 
-## 何时使用
+## When to Use
 
-- 用户提到"落地页 / landing page / case study / 一整页 / 长页面 / 网站 mockup"
-- 用户希望出"从上到下完整 section 结构"而不是单屏截图
-- 客户需要看到「hero → 数据 → 时间线 → 社交证明 → CTA」完整营销叙事
+- The user mentions "landing page / landing page / case study / full page / long page / website mockup"
+- The user wants "complete top-to-bottom section structure" rather than a single-screen screenshot
+- The client needs to see the complete marketing narrative "hero → data → timeline → social proof → CTA"
 
-不要使用：
+Do not use:
 
-- 单屏 UI 截图 → 用 `chat-interface-scene` / `social-interface-mockup` / `live-commerce-ui`
-- 仅 hero section → 用 `poster-and-campaigns/banner-hero.md`
-- 真实可交互的 HTML 网页 → 应当生成 HTML 代码而非图片
+- Single-screen UI screenshot → use `chat-interface-scene` / `social-interface-mockup` / `live-commerce-ui`
+- Hero section only → use `poster-and-campaigns/banner-hero.md`
+- Real interactive HTML web page → should generate HTML code rather than an image
 
-## 缺失信息优先提问顺序
+## Priority Order for Missing Information
 
-1. 业务类型（SaaS / agency / 课程 / case study / 投后报告）
-2. 品牌 / 主标 + 一句话定位
-3. 是「营销 case study」（要展示数据 + 客户 logo）还是「产品官网首页」（要展示功能 + 截图）
-4. 配色基调（**深色 + 霓虹 / 纯白 + 强色 accent / 浅米色商务 / 玻璃拟态**）
-5. 必须出现的核心数据（GMV / 播放量 / 客户数 / 增长率）
-6. 是否要客户 logo 墙 / 推荐语 / CTA 表单
-7. 比例（**3:4 / 9:16 长截图 / 整张 desktop 截图**）
+1. Business type (SaaS / agency / course / case study / post-investment report)
+2. Brand / main headline + one-line positioning
+3. "Marketing case study" (show data + client logos) or "product homepage" (show features + screenshots)
+4. Color tone (**dark + neon / pure white + strong accent / light beige business / glassmorphism**)
+5. Core data that must appear (GMV / views / customer count / growth rate)
+6. Whether to include client logo wall / testimonials / CTA form
+7. Aspect ratio (**3:4 / 9:16 long screenshot / full desktop screenshot**)
 
-## 主模板：营销 case study 长页面 mockup
+## Main Template: Marketing Case Study Long-Page Mockup
 
-📖 描述
+📖 Description
 
-一张超长截图，从上到下 6-7 个独立 section，整体用统一深色 + 霓虹 accent，每个 section 都长得像真实落地页里会出现的模块。
+One extra-long screenshot with 6-7 independent sections top to bottom; unified dark + neon accent overall; each section looks like a module that would appear on a real landing page.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
   "type": "UI/UX landing page mockup",
-  "goal": "生成一张高仿真的营销 case study 长页面截图，可以作为提案稿、投后报告或作品集封面",
+  "goal": "Generate a high-fidelity marketing case study long-page screenshot usable as proposal, post-investment report, or portfolio cover",
   "theme": "{argument name=\"theme\" default=\"dark mode, sleek modern aesthetic, glassmorphism, neon purple and blue glowing accents\"}",
   "viewport": {
     "width": "{argument name=\"viewport width\" default=\"desktop 1440px width\"}",
@@ -82,11 +82,11 @@
         "name": "Hero",
         "position": "top",
         "headline": "{argument name=\"hero headline\" default=\"How We Created 10M+ Viral Impact\"}",
-        "subheadline": "{argument name=\"hero subhead\" default=\"3 天引爆全网, 助力品牌实现指数级增长\"}",
+        "subheadline": "{argument name=\"hero subhead\" default=\"Trended across the web in 3 days, driving exponential growth for the brand\"}",
         "stats_row": {
           "count": 4,
-          "labels": ["{argument name=\"stat label 1\" default=\"总播放量\"}", "{argument name=\"stat label 2\" default=\"互动率\"}", "{argument name=\"stat label 3\" default=\"转化咨询\"}", "{argument name=\"stat label 4\" default=\"执行周期\"}"],
-          "values": ["{argument name=\"stat value 1\" default=\"10,240,000+\"}", "{argument name=\"stat value 2\" default=\"18.7%\"}", "{argument name=\"stat value 3\" default=\"3,200+\"}", "{argument name=\"stat value 4\" default=\"72小时\"}"]
+          "labels": ["{argument name=\"stat label 1\" default=\"Total Views\"}", "{argument name=\"stat label 2\" default=\"Engagement Rate\"}", "{argument name=\"stat label 3\" default=\"Converted Leads\"}", "{argument name=\"stat label 4\" default=\"Execution Cycle\"}"],
+          "values": ["{argument name=\"stat value 1\" default=\"10,240,000+\"}", "{argument name=\"stat value 2\" default=\"18.7%\"}", "{argument name=\"stat value 3\" default=\"3,200+\"}", "{argument name=\"stat value 4\" default=\"72 hours\"}"]
         },
         "visual": "{argument name=\"hero visual\" default=\"cinematic shot of a person in a hoodie looking at glowing digital screens and graphs, large play button overlay\"}"
       },
@@ -136,7 +136,7 @@
         "title": "{argument name=\"cta title\" default=\"READY TO GO VIRAL?\"}",
         "interactive_elements": [
           "text input field with placeholder '{argument name=\"input placeholder\" default=\"Your work email\"}'",
-          "glowing button with text '{argument name=\"call to action text\" default=\"获取专属增长方案 ->\"}'"
+          "glowing button with text '{argument name=\"call to action text\" default=\"Get a tailored growth plan ->\"}'"
         ],
         "visual": "{argument name=\"cta visual\" default=\"3D render of a rocket ship taking off with purple and blue flames\"}"
       }
@@ -157,37 +157,37 @@
   },
   "constraints": {
     "must_keep": [
-      "6 个 section 从上到下顺序清晰、可独立识别",
-      "每个 section 的内部组件都符合常规网页设计（卡片 / 网格 / 时间线 / chart）",
-      "数据可读、字体清晰、对比度足够",
-      "整体看起来像真实可滚动的网页截图，而不是 PPT 拼贴"
+      "6 sections in clear top-to-bottom order, independently identifiable",
+      "internal components of each section follow conventional web design (cards / grid / timeline / chart)",
+      "data readable, type clear, sufficient contrast",
+      "overall looks like a real scrollable web screenshot, not a PPT collage"
     ],
     "avoid": [
-      "section 之间没有视觉分隔（容易混在一起）",
-      "把 chart 画成示意图而非真实数据可视化",
-      "logo 墙的品牌名变得不可读",
-      "CTA 按钮颜色与全页配色冲突",
-      "Hero 占据 80%+ 高度（导致下面 section 被压扁）"
+      "no visual separation between sections (easily blended together)",
+      "charts drawn as sketches rather than real data visualizations",
+      "brand names in the logo wall becoming unreadable",
+      "CTA button color clashing with the page palette",
+      "Hero taking 80%+ height (flattening the sections below)"
     ]
   }
 }
 ```
 
-### 参数策略
+### Parameter Strategy
 
-- **必问**：brand name + 业务定位、core data values、配色基调
-- **可默认**：nav items、footer columns、stat labels（按业务类型推荐）
-- **可随机**：客户 logo 墙的具体品牌（按行业匹配真实存在的品牌名）、推荐语 quote 内容
+- **Must ask**: brand name + business positioning, core data values, color tone
+- **Can default**: nav items, footer columns, stat labels (recommended by business type)
+- **Can randomize**: specific brands in the logo wall (match real existing brand names by industry), testimonial quote content
 
-### 自动补全策略
+### Auto-fill Strategy
 
-- 用户只说"营销 case study 落地页"→ 默认深色 + 霓虹方案 + 6 section 标准结构
-- 用户给了核心数据（如「3 天 1000 万播放」）→ 自动反推 stat label / chart / strategy timeline
-- 用户没说客户 logo → 按行业生成 8 个真实存在的品牌名（不要造假名）
+- Given only "marketing case study landing page", default dark + neon scheme + standard 6-section structure
+- Given core data (e.g., "10M views in 3 days"), reverse-derive stat labels / charts / strategy timeline
+- Client logos unspecified → generate 8 real existing brand names by industry (do not invent names)
 
-## 变体 1：SaaS 产品官网首页（feature-driven）
+## Variant 1: SaaS Product Homepage (Feature-Driven)
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
@@ -207,15 +207,15 @@
 }
 ```
 
-### 何时选这个变体
+### When to Choose This Variant
 
-- 用户做的是 SaaS 产品官网而非 case study
-- 需要展示「产品长什么样」（截图嵌套截图）
-- 需要 pricing table
+- Building a SaaS product website rather than a case study
+- Need to show "what the product looks like" (screenshot nested in screenshot)
+- Need a pricing table
 
-## 变体 2：投资人 / 客户 deck 网页化版
+## Variant 2: Investor / Client Deck Web Version
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
@@ -236,15 +236,15 @@
 }
 ```
 
-### 何时选这个变体
+### When to Choose This Variant
 
-- 创业者要做 demo day 提案的网页化版
-- 把 Keynote deck 转成可分享的网页样机
-- 需要"传统 deck"的所有要素（market / team / ask）
+- Founder needs a web version of the demo day pitch
+- Convert a Keynote deck into a shareable web mockup
+- Need all elements of a "traditional deck" (market / team / ask)
 
-## 变体 3：玻璃拟态 + 渐变（流行 2026 风格）
+## Variant 3: Glassmorphism + Gradient (Popular 2026 Style)
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
@@ -261,19 +261,19 @@
 }
 ```
 
-### 何时选这个变体
+### When to Choose This Variant
 
-- 设计驱动型品牌 / AI 工具 / 创意产品
-- 需要在 SNS 引发设计师转发
-- 客户希望做「视觉惊艳」而非「企业稳重」
+- Design-driven brand / AI tool / creative product
+- Needs to trigger designer shares on SNS
+- Client wants "visually stunning" rather than "corporate steady"
 
-## 避免事项
+## Pitfalls to Avoid
 
-- ❌ section 之间分隔不清 → 必须有 80-120px 留白 + 颜色 / 背景微差
-- ❌ 把图表画成纯装饰（必须看起来像真实数据曲线）
-- ❌ logo 墙强行造假品牌名（用真实知名品牌或明确标注「示例」）
-- ❌ CTA 按钮颜色和品牌色冲突 → 应该是品牌色的 accent 版本
-- ❌ Hero 区域过大压扁后续 section（hero ≤ 35% 总高度）
-- ❌ 全页只用一种字号 → 必须有 ≥ 4 级 hierarchy（H1 / H2 / Body / Caption）
-- ❌ 把模板里的占位文字（"VIEW DETAIL"）原样保留 → 应根据业务替换成真实文案
-- ❌ 输出比例选错（如 1:1 会装不下完整长页面，建议 3:4 / 9:16）
+- ❌ Unclear section separation → must have 80-120px whitespace + subtle color/background difference
+- ❌ Charts as pure decoration (must look like real data curves)
+- ❌ Forcing fake brand names in the logo wall (use real well-known brands or clearly mark "sample")
+- ❌ CTA button color clashing with brand color → should be an accent version of the brand color
+- ❌ Hero area too large, flattening later sections (hero ≤ 35% of total height)
+- ❌ Only one font size across the page → must have ≥ 4 hierarchy levels (H1 / H2 / Body / Caption)
+- ❌ Keeping placeholder text ("VIEW DETAIL") as-is → replace with real copy per business
+- ❌ Wrong output ratio (e.g., 1:1 cannot fit the full long page; 3:4 / 9:16 recommended)

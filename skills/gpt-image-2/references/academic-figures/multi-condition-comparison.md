@@ -1,59 +1,59 @@
-# 多工况 / 多条件结果对比图模板
+# Multi-condition / Multi-case Result Comparison Figure Template
 
-本文件用于生成「同一研究对象在不同工况 / 条件 / 组别下的多面板结果对比图」：
+This file generates "multi-panel comparison figures of the same research object under different working conditions / conditions / groups":
 
-- 不同温度 / 压力 / 浓度 / 配比 / 时间下的实验或仿真结果
-- 不同处理组 / 对照组 / 工艺方案的并列结果
-- 多面板 (a)(b)(c)(d) 形式的论文 result figure
+- Experimental or simulation results under different temperatures / pressures / concentrations / ratios / times
+- Side-by-side results of different treatment groups / control groups / process schemes
+- Paper result figures in multi-panel (a)(b)(c)(d) form
 
-特征：
+Characteristics:
 
-- 2×2 / 1×3 / 1×4 等统一网格布局
-- **所有 panel 严格统一**：相同尺寸、相同色彩逻辑、相同图例、相同字体层级、相同边距
-- 白底、低饱和工程色，论文结果图风格
-- **无真实数据时只做定性表达，禁止虚构数值 / 等值线 / 色标范围**
+- Unified grid layout such as 2×2 / 1×3 / 1×4
+- **All panels strictly consistent**: same size, same color logic, same legend, same font hierarchy, same margins
+- White background, low-saturation engineering colors, paper result-figure style
+- **Without real data, only qualitative expression; fabricated values / isolines / color-scale ranges are prohibited**
 
-## 适用范围
+## Applicable scope
 
-- 工程 / 物理 / 化学 / 能源 / 材料 / 环境方向的多工况结果对比
-- 燃烧 / 流场 / 温度场 / 应力场 / 浓度场 等场图对比
-- 不同处理组 / 不同剂量 / 不同时间点 的实验对照
-- 同一指标在多个 condition 下的多面板可视化
+- Multi-condition result comparison in engineering / physics / chemistry / energy / materials / environmental directions
+- Comparison of field maps such as combustion / flow field / temperature field / stress field / concentration field
+- Experimental control across different treatment groups / doses / time points
+- Multi-panel visualization of the same metric under multiple conditions
 
-## 何时使用
+## When to use
 
-- 用户提到「多工况 / 多条件 / 不同 X 下的对比 / panel (a)(b)(c)(d) / 结果对比图」
-- 用户希望视觉「论文 result figure，不是营销信息图」
-- 比较的是**同一对象在不同条件下的同类结果**
+- The user mentions "multi-condition / multi-case / comparison under different X / panel (a)(b)(c)(d) / result comparison figure"
+- The user wants a "paper result figure, not a marketing infographic"
+- What is compared is **same-type results of the same object under different conditions**
 
-不要使用：
+Do not use:
 
-- 用户要的是「不同方法在同一样本上的输出对比」（行=样本，列=方法） → 用 `academic-figures/qualitative-comparison-grid.md`
-- 用户要的是「单个 publication-ready 图表」（bar / line / scatter） → 用 `academic-figures/publication-chart.md`
-- 用户要的是「营销 / 信息图风格的二元对比」 → 用 `infographics/comparison-infographic.md`
+- The user wants "output comparison of different methods on the same sample" (rows = samples, columns = methods) -> use `academic-figures/qualitative-comparison-grid.md`
+- The user wants a "single publication-ready chart" (bar / line / scatter) -> use `academic-figures/publication-chart.md`
+- The user wants a "binary comparison in marketing / infographic style" -> use `infographics/comparison-infographic.md`
 
-## 缺失信息优先提问顺序
+## Priority order for asking about missing information
 
-1. 比较对象是什么（同一现象 / 同一指标）
-2. 比较的是哪些工况 / 条件（建议 2-6 个；超过 6 个考虑分两张图）
-3. 每个 panel 显示的是什么（场图 / 折线 / 柱图 / 等值线 / 显微图）—— 必须**所有 panel 同类型**
-4. 是否有真实数据（**关键**：决定是定性图还是定量图）
-5. 网格布局（2×2 / 1×3 / 1×4 / 2×3）
-6. 标签语言（中文 / 英文 / 双语）
-7. 共享图例 / 共享色标（强烈建议共享）
+1. What is the comparison object (same phenomenon / same metric)
+2. Which working conditions / conditions are compared (2-6 recommended; consider splitting into two figures if more than 6)
+3. What each panel shows (field map / line chart / bar chart / contour / micrograph) — **all panels must be the same type**
+4. Whether there is real data (**key**: determines whether the figure is qualitative or quantitative)
+5. Grid layout (2×2 / 1×3 / 1×4 / 2×3)
+6. Label language (Chinese / English / bilingual)
+7. Shared legend / shared color scale (strongly recommended to share)
 
-## 主模板：N panel 多工况对比（统一规格）
+## Main template: N-panel multi-condition comparison (uniform spec)
 
-📖 描述
+📖 Description
 
-整张图按统一网格分割成 N 个 panel，每个 panel 展示同一类结果在不同工况下的表现。所有 panel 共享色标 / 图例 / 字体层级 / 边距。子图标记为 (a)(b)(c)(d)，标签简短克制。**绝对不允许每个 panel 自成一套风格。**
+The whole image is split into N panels on a unified grid, each panel showing the same type of result under a different working condition. All panels share the color scale / legend / font hierarchy / margins. Subfigures are marked (a)(b)(c)(d), with short restrained labels. **Each panel is absolutely not allowed to form its own separate style.**
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "学术多工况结果对比图（multi-condition comparison figure）",
-  "goal": "生成一张可直接放进论文 results 章节的多面板对比图，要求所有 panel 严格统一、白底、低饱和工程色、可单色印刷可读",
+  "type": "Academic multi-condition result comparison figure (multi-condition comparison figure)",
+  "goal": "Generate a multi-panel comparison figure ready for a paper's results section: all panels strictly consistent, white background, low-saturation engineering colors, readable in single-color print",
   "canvas": {
     "aspect_ratio": "{argument name=\"aspect_ratio\" default=\"4:3\"}",
     "background": "pure white #FFFFFF",
@@ -111,7 +111,7 @@
     "position": "{argument name=\"shared_legend_position\" default=\"right-of-grid\"}",
     "rule": "single legend / colorbar shared across ALL panels; never give each panel its own legend with different range",
     "colorbar_range": "{argument name=\"colorbar_range\" default=\"qualitative-low-to-high\"}",
-    "colorbar_range_rule": "if user provided a numerical range, use it; otherwise render as a qualitative gradient labeled 'low → high' with NO fabricated numerical ticks"
+    "colorbar_range_rule": "if user provided a numerical range, use it; otherwise render as a qualitative gradient labeled 'low -> high' with NO fabricated numerical ticks"
   },
   "color_logic": {
     "rule": "≤ 3 main colors total; if a sequential colormap is used, choose a perceptually uniform low-saturation engineering colormap (e.g. viridis-like, blue-to-orange, gray-to-deep-blue); apply the SAME colormap and SAME range to every panel",
@@ -145,74 +145,74 @@
 }
 ```
 
-### 参数策略
+### Parameter strategy
 
-- **必问**：`panel_count`、`panel_type`（所有 panel 同一类型）、`has_real_data`
-- **可默认**：`aspect_ratio`、`grid_layout`（2×2 是最常见）、`shared_legend_enabled`（true）
-- **可随机**：每个 condition 的 `*_detail` 措辞（用户给了控制变量名时可学术化）
+- **Ask-first**: `panel_count`, `panel_type` (all panels the same type), `has_real_data`
+- **Defaultable**: `aspect_ratio`, `grid_layout` (2×2 is most common), `shared_legend_enabled` (true)
+- **Randomizable**: the wording of each condition's `*_detail` (academic polish when the user gives the control variable name)
 
-### 自动补全策略
+### Auto-fill strategy
 
-- 用户没说有没有真实数据 → **必须先确认**：`has_real_data` = false 时全图走定性渲染
-- 用户给了不同 condition 但没说每 panel 的具体取值 → 在 condition_detail 里用占位短语（如 `λ = X1`），**不要编造数字**
-- 用户给了 panel 数但 row × col 不匹配 → 自动选最接近正方的网格（2×2 / 2×3 / 3×3）
-- 用户说"中文论文 / 答辩" → 切换标签为中文 + 字体 PingFang / 思源黑
+- If the user does not say whether there is real data -> **must confirm first**: when `has_real_data` = false, the whole figure uses qualitative rendering
+- If the user gives different conditions but not the specific value per panel -> use placeholder phrases in condition_detail (e.g. `λ = X1`); **do not invent numbers**
+- If the user gives a panel count but row × col does not match -> automatically pick the closest square grid (2×2 / 2×3 / 3×3)
+- If the user says "Chinese paper / defense" -> switch labels to Chinese + PingFang / Source Han Sans fonts
 
-## 变体 1：横向 1×N（适合窄 panel 比较）
+## Variant 1: horizontal 1×N (suited to narrow-panel comparison)
 
 ```json
 {
-  "type": "横向 1×N 多工况对比",
+  "type": "Horizontal 1×N multi-condition comparison",
   "modify": {
-    "layout": "rows = 1, cols = N（建议 N ≤ 4）",
-    "use_case": "panel 内部是窄柱图 / 窄折线，更适合横向铺开；或论文双栏排版需要横向单行"
+    "layout": "rows = 1, cols = N (N ≤ 4 recommended)",
+    "use_case": "Panels contain narrow bar charts / narrow line charts better spread horizontally; or the paper's two-column layout needs a single horizontal row"
   }
 }
 ```
 
-适用：单栏 / 双栏论文格式中的横向比较。
+Applicable to: horizontal comparison in single-column / two-column paper formats.
 
-## 变体 2：行列双因子矩阵（M×N）
+## Variant 2: row-column two-factor matrix (M×N)
 
 ```json
 {
-  "type": "双因子矩阵对比",
+  "type": "Two-factor matrix comparison",
   "modify": {
-    "layout": "rows = M（一种因子的不同水平），cols = N（另一种因子的不同水平）",
-    "rule": "顶部一行写列因子标签，最左一列写行因子标签；panel 内部样式严格统一",
-    "use_case": "需要同时变化两个独立变量（如温度 × 含水率，或时间 × 浓度）"
+    "layout": "rows = M (different levels of one factor), cols = N (different levels of another factor)",
+    "rule": "Write the column-factor label on the top row and the row-factor label on the leftmost column; the internal panel styles are strictly consistent",
+    "use_case": "Two independent variables vary simultaneously (e.g. temperature × moisture content, or time × concentration)"
   }
 }
 ```
 
-适用：双因子实验设计的结果展示，正交试验结果可视化。
+Applicable to: result presentation of two-factor experimental designs, orthogonal test result visualization.
 
-## 变体 3：定性场图渲染（无真实数据）
+## Variant 3: qualitative field-map rendering (no real data)
 
 ```json
 {
-  "type": "定性场图多工况对比",
+  "type": "Qualitative field-map multi-condition comparison",
   "modify": {
     "panel_type": "contour-field",
     "data_authenticity": {
       "user_provided_real_data": false,
-      "rule": "render smooth qualitative gradient fields with NO numerical tick labels and NO specific isoline values; the colorbar shows 'low → high' as a qualitative scale only",
+      "rule": "render smooth qualitative gradient fields with NO numerical tick labels and NO specific isoline values; the colorbar shows 'low -> high' as a qualitative scale only",
       "intent": "visually communicate 'higher temperature in panel (b)' without claiming any specific value"
     },
-    "use_case": "答辩 / 开题阶段尚未拿到数据，需要先讲清研究思路时使用"
+    "use_case": "Used when data are not yet available at the defense / proposal stage and the research approach needs to be explained first"
   }
 }
 ```
 
-适用：示意性结果对比、方法论说明阶段。
+Applicable to: schematic result comparison, methodology explanation stage.
 
-## 避免事项
+## Things to avoid
 
-- 给每个 panel 用不同 colormap / 不同 range → 直接破坏可比性
-- 在没有真实数据时画出带具体数值的等值线 / 色标刻度（**严格禁止虚构数据**）
-- 让某一 panel 视觉权重明显大于其他 panel（不允许"主图 + 辅图"的结构）
-- 在每个 panel 加独立的装饰性标题
-- 把不同类型的图（bar / line / contour）混排在同一对比图里
-- 使用饱和 brand 色或霓虹渐变
-- 把"对比方法"的逻辑（行=样本×列=方法）误用到本模板（请改用 `qualitative-comparison-grid.md`）
-- 加水印 / 期刊 logo / 设备品牌标
+- Using a different colormap / different range per panel -> directly destroys comparability
+- Drawing isolines / color-scale ticks with specific values when there is no real data (**fabricated data is strictly prohibited**)
+- Making one panel visually heavier than the others (a "main figure + auxiliary figures" structure is not allowed)
+- Adding an independent decorative title to each panel
+- Mixing different chart types (bar / line / contour) in the same comparison figure
+- Using saturated brand colors or neon gradients
+- Misapplying the "comparison method" logic (rows = samples × columns = methods) to this template (use `qualitative-comparison-grid.md` instead)
+- Adding watermarks / journal logos / device brand marks

@@ -1,59 +1,59 @@
-# Graphical Abstract / 图形摘要模板
+# Graphical Abstract Template
 
-本文件用于生成「期刊投稿 Graphical Abstract / 论文图形摘要 / 投稿封面图」：
+This file generates a "journal submission Graphical Abstract / paper graphical abstract / submission cover image":
 
-- 期刊投稿要求附带的 Graphical Abstract
-- 论文一图概览（"一图讲清主贡献"）
-- 答辩首页 / 组会汇报首页里的研究亮点图
+- Graphical Abstract required as an attachment for journal submissions
+- One-image paper overview ("explain the main contribution in one image")
+- Research highlights figure for defense opening pages / group meeting opening pages
 
-特征：
+Characteristics:
 
-- 极简、紧凑、4 部分核心叙事（问题 → 方法 → 关键过程 → 结果）
-- 横向左→右 或 中心展开布局
-- 白底、低饱和工程色、≤3 主色，**像高质量期刊图形摘要，绝不像营销海报**
-- 文字精炼到短语，禁止段落式说明
+- Minimal, compact, 4-part core narrative (problem -> method -> key process -> result)
+- Horizontal left-to-right or center-expanded layout
+- White background, low-saturation engineering colors, ≤3 primary colors; **looks like a high-quality journal graphical abstract, never like a marketing poster**
+- Text refined to phrases; paragraph-style explanations are prohibited
 
-## 适用范围
+## Applicable scope
 
-- Elsevier / ACS / Wiley / Springer / IEEE 等期刊投稿要求的 Graphical Abstract
-- arXiv / 预印本 README 顶部的"研究一图"
-- 论文 supplementary 或 highlight figure
-- 答辩 / 汇报"研究亮点"页
+- Graphical Abstract required by journal submissions such as Elsevier / ACS / Wiley / Springer / IEEE
+- "One-image research overview" at the top of an arXiv / preprint README
+- Paper supplementary or highlight figure
+- "Research highlights" page for defense / presentations
 
-## 何时使用
+## When to use
 
-- 用户提到「graphical abstract / 图形摘要 / 投稿摘要图 / 一图讲清 / highlight figure」
-- 用户希望视觉「期刊封面级摘要图，简洁克制学术风」
-- 用户已能用 1-2 句话讲清"这篇论文做了什么、得到了什么"
+- The user mentions "graphical abstract / graphical summary / submission abstract figure / explain it in one image / highlight figure"
+- The user wants a "journal-cover-grade abstract figure, concise and restrained academic style"
+- The user can already explain "what this paper did and what it obtained" in 1-2 sentences
 
-不要使用：
+Do not use:
 
-- 用户要的是「方法 pipeline 总览」 → 用 `academic-figures/method-pipeline-overview.md`
-- 用户要的是「开题 / 答辩首页总览图」 → 用 `academic-figures/research-overview-poster.md`
-- 用户要的是「机制 / 机理图」 → 用 `academic-figures/mechanism-diagram.md`
-- 用户要的是「营销 / 品牌 / 杂志封面感」 → 用 `poster-and-campaigns/editorial-cover.md`
+- The user wants a "method pipeline overview" -> use `academic-figures/method-pipeline-overview.md`
+- The user wants a "proposal / defense opening overview figure" -> use `academic-figures/research-overview-poster.md`
+- The user wants a "mechanism / mechanism diagram" -> use `academic-figures/mechanism-diagram.md`
+- The user wants a "marketing / brand / magazine cover feel" -> use `poster-and-campaigns/editorial-cover.md`
 
-## 缺失信息优先提问顺序
+## Priority order for asking about missing information
 
-1. 研究主题（一句话；写在标题或图注里）
-2. 目标期刊或目标场景（决定纵横比 + 主色调；不同期刊偏好不同）
-3. 4 个核心要素：研究问题 / 方法或系统 / 关键过程或机制 / 主要结果
-4. 是否有"研究对象"的简化示意（颗粒 / 分子 / 器件 / 流程）
-5. 标签语言（中文 / 英文 / 双语；多数期刊要求英文）
-6. 比例（默认横向 16:9 / 2:1；部分期刊要求方形 1:1，要先确认）
+1. Research topic (one sentence; written in the title or caption)
+2. Target journal or target scenario (determines aspect ratio + primary color; different journals have different preferences)
+3. Four core elements: research problem / method or system / key process or mechanism / main result
+4. Whether there is a simplified schematic of the "research object" (particle / molecule / device / process)
+5. Label language (Chinese / English / bilingual; most journals require English)
+6. Aspect ratio (default horizontal 16:9 / 2:1; some journals require square 1:1, confirm first)
 
-## 主模板：横向 4 段式 Graphical Abstract
+## Main template: horizontal 4-segment Graphical Abstract
 
-📖 描述
+📖 Description
 
-整张图横向流动：从最左边的「研究问题 / 研究对象」开始，依次到「方法 / 系统」、「关键过程 / 机制」、「主要结果」。四个区域比例均匀，文字精炼到短语，视觉层级清晰，整体像高质量工程类期刊摘要图。
+The whole image flows horizontally: starting from the leftmost "research problem / research object", proceeding to "method / system", "key process / mechanism", and "main result". The four areas have even proportions, text is refined to phrases, the visual hierarchy is clear, and the whole looks like a high-quality engineering-journal abstract figure.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "学术期刊图形摘要（Graphical Abstract）",
-  "goal": "生成一张可直接用于期刊投稿的 Graphical Abstract，要求极简、白底、工程化克制配色、几秒内可读、绝无营销海报感",
+  "type": "Academic journal Graphical Abstract",
+  "goal": "Generate a Graphical Abstract ready for journal submission: minimal, white background, restrained engineering palette, readable in seconds, with absolutely no marketing-poster feel",
   "canvas": {
     "aspect_ratio": "{argument name=\"aspect_ratio\" default=\"2:1\"}",
     "background": "pure white #FFFFFF",
@@ -112,7 +112,7 @@
   },
   "typography": {
     "language": "{argument name=\"language\" default=\"english\"}",
-    "rule": "english → Inter / Helvetica / Arial; chinese → PingFang SC / Source Han Sans; bilingual → english as primary, chinese as smaller secondary line",
+    "rule": "english -> Inter / Helvetica / Arial; chinese -> PingFang SC / Source Han Sans; bilingual -> english as primary, chinese as smaller secondary line",
     "consistency": "all section headers identical size; all summaries identical size; never mix serif and sans-serif"
   },
   "constraints": {
@@ -138,72 +138,72 @@
 }
 ```
 
-### 参数策略
+### Parameter strategy
 
-- **必问**：4 个 `*_summary`（问题 / 方法 / 关键过程 / 结果）至少能给出短语
-- **可默认**：`aspect_ratio`（2:1）、`background`（白色）、`color_palette`（深蓝/灰蓝/黑灰）
-- **可随机**：每个 section 的 `*_depiction` 具体造型（用户给了对象/方法名时可推断；否则反问）
+- **Ask-first**: the 4 `*_summary` fields (problem / method / key process / result) must yield at least a phrase
+- **Defaultable**: `aspect_ratio` (2:1), `background` (white), `color_palette` (deep blue / slate blue / charcoal)
+- **Randomizable**: the specific depiction shape of each section's `*_depiction` (inferable when the user gives an object/method name; otherwise ask back)
 
-### 自动补全策略
+### Auto-fill strategy
 
-- 用户只给主题但没给 4 段 → 反问 4 个 summary，**禁止编造研究内容**
-- 用户给了定性贡献但没数 → 用 `qualitatively shows` / `consistently reduces` 这类无数字表达
-- 用户给了数（如"NOx 降低 18%"）→ 直接写 `~18%`，不要伪造其他指标
-- 用户说"中文期刊 / 中文摘要图" → 切换中文 + 字体 PingFang / 思源黑
+- If the user gives only the topic without the 4 segments -> ask back for the 4 summaries; **fabricating research content is prohibited**
+- If the user gives a qualitative contribution without numbers -> use number-free expressions such as `qualitatively shows` / `consistently reduces`
+- If the user gives numbers (e.g. "NOx reduced by 18%") -> write `~18%` directly; do not fabricate other metrics
+- If the user says "Chinese journal / Chinese abstract figure" -> switch to Chinese + PingFang / Source Han Sans fonts
 
-## 变体 1：中心展开式（Hub-and-spoke）
+## Variant 1: Hub-and-spoke
 
 ```json
 {
-  "type": "中心展开式 Graphical Abstract",
+  "type": "Hub-and-spoke Graphical Abstract",
   "modify": {
-    "layout": "中心放置研究对象 / 核心系统的简化示意，向外辐射出 3-4 个扇区，每个扇区代表一个核心要素（问题、方法、机制、结果之一）",
-    "rule": "扇区在视觉上等权，使用细线条分隔；中央对象占画面 30-40%",
-    "use_case": "适合系统型研究、平台型研究，或难以线性叙事的多模态贡献"
+    "layout": "Place a simplified schematic of the research object / core system at the center, radiating 3-4 sectors outward; each sector represents one core element (one of problem, method, mechanism, result)",
+    "rule": "Sectors are visually equal-weight and separated by thin lines; the central object occupies 30-40% of the image",
+    "use_case": "Suited to system-type research, platform-type research, or multimodal contributions that are hard to narrate linearly"
   }
 }
 ```
 
-适用：综合性研究、系统性贡献（如新平台、新框架）。
+Applicable to: comprehensive research, systematic contributions (e.g. a new platform, a new framework).
 
-## 变体 2：方形 1:1（部分期刊要求）
+## Variant 2: Square 1:1 (required by some journals)
 
 ```json
 {
-  "type": "方形 Graphical Abstract",
+  "type": "Square Graphical Abstract",
   "modify": {
     "aspect_ratio": "1:1",
-    "layout": "2×2 网格，左上 = 问题 / 对象，右上 = 方法，左下 = 关键过程，右下 = 结果",
-    "rule": "四象限严格等大、对齐；象限间留出统一间距；箭头沿 Z 字型走 P1 → P2 → P3 → P4",
-    "use_case": "ACS / Wiley 等部分期刊要求方形 Graphical Abstract"
+    "layout": "2×2 grid: top-left = problem / object, top-right = method, bottom-left = key process, bottom-right = result",
+    "rule": "The four quadrants are strictly equal-sized and aligned; a uniform gap separates them; arrows follow a Z-shaped path P1 -> P2 -> P3 -> P4",
+    "use_case": "Some journals such as ACS / Wiley require a square Graphical Abstract"
   }
 }
 ```
 
-适用：投稿要求方形比例的期刊。
+Applicable to: journals whose submission requires a square aspect ratio.
 
-## 变体 3：竖版（社交媒体 / 预印本卡片）
+## Variant 3: Portrait (social media / preprint card)
 
 ```json
 {
-  "type": "竖版 Graphical Abstract",
+  "type": "Portrait Graphical Abstract",
   "modify": {
     "aspect_ratio": "3:4",
-    "layout": "上 → 下 四段式：Problem → Method → Mechanism → Outcome",
-    "rule": "宽度紧凑，每段保留呼吸空间；适合手机端或 Twitter / LinkedIn 卡片预览",
-    "use_case": "用于社交媒体推广预印本、Lab 主页 highlight 卡"
+    "layout": "Top-to-bottom four segments: Problem -> Method -> Mechanism -> Outcome",
+    "rule": "Compact width; each segment keeps breathing room; suited to mobile or Twitter / LinkedIn card previews",
+    "use_case": "Used for social-media promotion of preprints and Lab homepage highlight cards"
   }
 }
 ```
 
-适用：投稿之外的科研宣传，但仍保持学术克制风格。
+Applicable to: research promotion outside submission, while still retaining the restrained academic style.
 
-## 避免事项
+## Things to avoid
 
-- 把 Graphical Abstract 画成"全文压缩版"——塞进所有方法步骤、所有公式、所有结果
-- 用任何形式的渐变 / 玻璃质感 / 光晕 / 3D → 立刻像营销图
-- 中英文标签随意混用（除非显式要求双语）
-- 在没有真实数据时画出带具体数值的柱图 / 折线（**严格禁止虚构数据**；只能定性展示）
-- 用饱和 brand 色或霓虹色——期刊摘要图应保持低饱和工程色
-- 把研究对象画成超现实 3D 渲染（学术风需要的是简化线稿）
-- 加期刊 logo / 水印 / "submitted to ..." 等标签
+- Drawing the Graphical Abstract as a "compressed full paper" — cramming in every method step, every formula, and every result
+- Any form of gradient / glass texture / glow / 3D -> instantly looks like a marketing image
+- Randomly mixing Chinese and English labels (unless bilingual is explicitly requested)
+- Drawing bar charts / line charts with specific values when there is no real data (**fabricated data is strictly prohibited**; qualitative presentation only)
+- Using saturated brand colors or neon colors — journal abstract figures should keep low-saturation engineering colors
+- Rendering the research object as a surreal 3D render (the academic style calls for a simplified line sketch)
+- Adding journal logos / watermarks / labels such as "submitted to ..."

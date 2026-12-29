@@ -1,60 +1,60 @@
-# 杂志 / 编辑封面模板
+# Magazine / Editorial Cover Template
 
-本文件用于生成“杂志封面 / 编辑式视觉 / 出版物封面”：
+This file is used to generate "magazine covers / editorial-style visuals / publication covers":
 
-- 时尚杂志封面
-- 行业刊物封面
-- 内部刊物 / 报告封面
-- 自媒体特刊封面
-- 编辑式专题主图
+- Fashion magazine covers
+- Industry journal covers
+- Internal publication / report covers
+- Self-media special issue covers
+- Editorial feature main image
 
-特征：
+Characteristics:
 
-- 强烈的“出版物气质”
-- 主视觉肖像 / 单一物品占主导
-- 大字标题 + 小字栏目导引
-- 比例多为竖版 3:4 / 4:5
-- 留刊名 + 期号位置
+- Strong "publication temperament"
+- Main visual portrait / single object dominant
+- Large title + small section teasers
+- Mostly portrait 3:4 / 4:5
+- Space reserved for masthead + issue number
 
-## 适用范围
+## Applicable Scenarios
 
-- 杂志 / 期刊封面
-- 行业报告封面
-- 自媒体特刊封面
-- 出版物风视觉海报
+- Magazine / journal covers
+- Industry report covers
+- Self-media special issue covers
+- Publication-style visual posters
 
-## 何时使用
+## When to Use
 
-- 用户提到“杂志 / 封面 / 期刊 / cover / 出版风”
-- 用户希望视觉极具“编辑感”，而不是广告海报感
+- The user mentions "magazine / cover / journal / cover / publication style"
+- The visual should be highly "editorial" rather than advertising-poster-like
 
-不要使用：
+Do not use:
 
-- 通用品牌海报（用 `brand-poster.md`）
-- Banner（用 `banner-hero.md`）
-- Campaign KV（用 `campaign-kv.md`）
+- Generic brand poster (use `brand-poster.md`)
+- Banner (use `banner-hero.md`)
+- Campaign KV (use `campaign-kv.md`)
 
-## 缺失信息优先提问顺序
+## Priority Order for Asking for Missing Information
 
-1. 刊名 / 期号 / 出版方
-2. 主标题（封面大字）
-3. 主视觉（人 / 物 / 概念）
-4. 子栏目 / 内页导引短句（3-5 条）
-5. 风格：高级时装 / 文化 / 财经 / 科技 / 复古
-6. 比例
+1. Publication name / issue number / publisher
+2. Main title (large cover type)
+3. Main visual (person / object / concept)
+4. Sub-section / inside-page teaser short lines (3-5)
+5. Style: high fashion / culture / finance / tech / vintage
+6. Ratio
 
-## 主模板：杂志封面（人物肖像）
+## Main Template: Magazine Cover (Portrait)
 
-📖 描述
+📖 Description
 
-竖版封面，主视觉为人物肖像或单物，左上角刊名 + 期号，主标题大字横排或竖排，左右栏目导引小字。
+Portrait cover; main visual is a portrait or single object, masthead + issue number in the top-left, main title in large type horizontal or vertical, small section teasers on the sides.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "杂志封面",
-  "goal": "生成一张可作为时尚 / 文化 / 行业杂志封面的视觉，编辑感强烈",
+  "type": "Magazine cover",
+  "goal": "Generate an editorial cover visual ready for a fashion / culture / industry magazine",
   "publication": {
     "name": "{argument name=\"publication name\" default=\"NEUE\"}",
     "tagline": "{argument name=\"tagline\" default=\"Culture · Design · Future\"}",
@@ -62,119 +62,119 @@
   },
   "aspect_ratio": "{argument name=\"aspect ratio\" default=\"3:4\"}",
   "main_visual": {
-    "type": "{argument name=\"main visual type\" default=\"人物肖像\"}",
-    "description": "{argument name=\"main visual\" default=\"东亚年轻女性正面肖像，眼神平静，自然光\"}",
-    "composition": "{argument name=\"composition\" default=\"占满画面，头部居中略偏右\"}"
+    "type": "{argument name=\"main visual type\" default=\"portrait\"}",
+    "description": "{argument name=\"main visual\" default=\"front portrait of a young East Asian woman, calm gaze, natural light\"}",
+    "composition": "{argument name=\"composition\" default=\"fills the frame, head centered slightly right\"}"
   },
   "title_block": {
-    "main_title": "{argument name=\"main title\" default=\"重启与重启之间\"}",
-    "main_title_style": "{argument name=\"title style\" default=\"超大粗衬线，叠加在主视觉上\"}",
-    "kicker": "{argument name=\"kicker\" default=\"专访\"}"
+    "main_title": "{argument name=\"main title\" default=\"Between One Reboot and the Next\"}",
+    "main_title_style": "{argument name=\"title style\" default=\"oversized bold serif, overlaid on the main visual\"}",
+    "kicker": "{argument name=\"kicker\" default=\"Interview\"}"
   },
   "side_teasers": {
     "count": "{argument name=\"teaser count\" default=\"4\"}",
     "items": [
-      "{argument name=\"teaser 1\" default=\"AI 时代的写作 · 韩松落 vs ChatGPT\"}",
-      "{argument name=\"teaser 2\" default=\"建筑师手记 · 在杭州慢慢盖一座房子\"}",
-      "{argument name=\"teaser 3\" default=\"特别企划 · 30 位 30 岁\"}",
-      "{argument name=\"teaser 4\" default=\"长读 · 一个失败的创业\"}"
+      "{argument name=\"teaser 1\" default=\"Writing in the AI era · Han Songluo vs ChatGPT\"}",
+      "{argument name=\"teaser 2\" default=\"Architect's notes · slowly building a house in Hangzhou\"}",
+      "{argument name=\"teaser 3\" default=\"Special feature · 30 under 30\"}",
+      "{argument name=\"teaser 4\" default=\"Long read · a failed startup\"}"
     ],
-    "position": "{argument name=\"teaser position\" default=\"画面下方 + 左侧 vertical\"}"
+    "position": "{argument name=\"teaser position\" default=\"bottom of frame + left vertical\"}"
   },
-  "color_palette": "{argument name=\"color palette\" default=\"米白 + 墨黑 + 一抹品牌橙\"}",
+  "color_palette": "{argument name=\"color palette\" default=\"off-white + ink black + a touch of brand orange\"}",
   "barcode": {
     "enabled": "{argument name=\"barcode enabled\" default=\"true\"}",
-    "position": "右下角"
+    "position": "bottom-right"
   },
   "constraints": {
     "must_keep": [
-      "主视觉作为绝对锚点",
-      "刊名清晰可读且不被遮挡",
-      "主标题字号最大",
-      "栏目导引不抢戏"
+      "Main visual as the absolute anchor",
+      "Masthead clear and legible, unobscured",
+      "Main title largest font size",
+      "Section teasers not overpowering"
     ],
     "avoid": [
-      "主视觉与文字争抢同一区域",
-      "字体多于 3 种",
-      "色板出现额外色",
-      "出现广告 logo"
+      "Main visual and text competing for the same area",
+      "More than 3 typefaces",
+      "Extra colors appearing in the palette",
+      "Ad logos appearing"
     ]
   }
 }
 ```
 
-### 参数策略
+### Parameter Strategy
 
-- 必问：刊名、期号、主标题、主视觉
-- 可默认：色板、栏目导引、条码
-- 可随机：装饰小元素
+- Must ask: publication name, issue number, main title, main visual
+- Can default: palette, section teasers, barcode
+- Can randomize: small decorative elements
 
-### 自动补全策略
+### Auto-Completion Strategy
 
-- 风格根据刊型自动选（时尚 = 高对比 + 极简，财经 = 蓝灰 + 衬线，文化 = 暖米 + 衬线）
-- 主标题默认 6-12 字
-- 栏目默认 3-4 条
+- Style chosen automatically by publication type (fashion = high contrast + minimal, finance = blue-gray + serif, culture = warm beige + serif)
+- Main title defaults to 6-12 characters
+- Sections default to 3-4 teasers
 
-## 变体 1：单物封面（产品 / 物品）
+## Variant 1: Single-Object Cover (Product / Item)
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "单物杂志封面",
+  "type": "Single-object magazine cover",
   "main_visual": {
     "type": "object",
-    "description": "{argument name=\"object\" default=\"一把保养良好的复古打字机\"}"
+    "description": "{argument name=\"object\" default=\"a well-preserved vintage typewriter\"}"
   },
   "title_block": {
-    "main_title": "{argument name=\"title\" default=\"工具的灵魂\"}"
+    "main_title": "{argument name=\"title\" default=\"The Soul of Tools\"}"
   },
   "constraints": {
-    "must_feel": "静物、克制、文学感"
+    "must_feel": "Still life, restrained, literary"
   }
 }
 ```
 
-## 变体 2：财经 / 科技刊封面
+## Variant 2: Finance / Tech Journal Cover
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "财经科技刊封面",
+  "type": "Finance and tech journal cover",
   "main_visual": {
     "type": "concept",
-    "description": "{argument name=\"concept\" default=\"信息流抽象图形 + 主体人物剪影\"}"
+    "description": "{argument name=\"concept\" default=\"abstract information-flow graphics + silhouetted main figure\"}"
   },
-  "color_palette": "深蓝 + 银 + 一抹荧光",
+  "color_palette": "deep blue + silver + a touch of neon",
   "title_block": {
-    "main_title": "{argument name=\"title\" default=\"AI 重写商业\"}"
+    "main_title": "{argument name=\"title\" default=\"AI Rewrites Business\"}"
   },
   "constraints": {
-    "must_feel": "前沿、可信、行业旗舰"
+    "must_feel": "Cutting-edge, credible, industry flagship"
   }
 }
 ```
 
-## 变体 3：自动补全模式
+## Variant 3: Auto-Completion Mode
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "杂志封面自动补全模板",
+  "type": "Magazine cover auto-completion template",
   "mode": "auto-fill",
-  "rule": "用户给刊型 + 主题，自动生成刊名、期号、主标题、栏目导引、风格",
+  "rule": "The user gives publication type + theme; masthead, issue number, main title, section teasers, and style are generated automatically",
   "constraints": {
-    "must_feel": "可放上书报亭"
+    "must_feel": "Ready to place on a newsstand"
   }
 }
 ```
 
-## 避免事项
+## Pitfalls to Avoid
 
-- 不要让刊名被主视觉遮住
-- 不要让主标题与主视觉色彩对比过低
-- 不要让栏目导引超过 5 条
-- 不要使用 > 3 种字体
-- 不要让条码出现在主视觉中心
+- Do not let the masthead be covered by the main visual
+- Do not let main title and main visual have too-low color contrast
+- Do not exceed 5 section teasers
+- Do not use more than 3 typefaces
+- Do not let the barcode appear in the center of the main visual

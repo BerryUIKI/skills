@@ -21,17 +21,17 @@ if (gardenEnabled && apiKey) {
   mode = "A";
   recommendation = "garden";
   summary =
-    "MODE A · Garden 本地生图：用 scripts/generate.js / scripts/edit.js 直接出图并落盘。";
+    "MODE A · Garden local image generation: use scripts/generate.js / scripts/edit.js to generate images directly and save them to disk.";
 } else if (gardenEnabled && !apiKey) {
   mode = "A?";
   recommendation = "garden-missing-key";
   summary =
-    "ENABLE_GARDEN_IMAGEGEN 已开，但缺 OPENAI_API_KEY。先向用户索要 key，或临时降级到 MODE B / C。";
+    "ENABLE_GARDEN_IMAGEGEN is enabled, but OPENAI_API_KEY is missing. Ask the user for a key first, or temporarily fall back to MODE B / C.";
 } else {
   mode = "B-or-C";
   recommendation = "host-or-advisor";
   summary =
-    "MODE B / C · 未启用 Garden。若宿主 Agent 自带图像工具（image_generation / dalle / mcp__*image* 等）→ MODE B：把 prompt 交给宿主出图。若宿主无图像工具 → MODE C：仅产出高质量 prompt 给用户。";
+    "MODE B / C · Garden is not enabled. If the host Agent has a built-in image tool (image_generation / dalle / mcp__*image*, etc.) -> MODE B: hand the prompt to the host for generation. If the host has no image tool -> MODE C: only produce a high-quality prompt for the user.";
 }
 
 const result = {

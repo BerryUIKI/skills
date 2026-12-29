@@ -1,125 +1,125 @@
-# 人像局部修改工作流模板
+# Portrait Local Edit Workflow Template
 
-本文件用于“对人像图做局部修改”的编辑任务：
+This file covers editing tasks that "make local modifications to a portrait image":
 
-- 修改发型 / 发色
-- 修改服装颜色 / 款式
-- 修改眼镜 / 配饰
-- 修改妆容
-- 修改表情（轻度）
+- Modify hairstyle / hair color
+- Modify clothing color / style
+- Modify glasses / accessories
+- Modify makeup
+- Modify expression (mild)
 
-特征：
+Characteristics:
 
-- 必须保留人物身份（脸型 / 五官比例）
-- 仅局部修改
-- 必要时配合蒙版
-- 不修改场景
+- The person's identity must be preserved (face shape / facial proportions)
+- Local modifications only
+- Coordinate with a mask when necessary
+- The scene is not modified
 
-## 适用范围
+## Applicable scope
 
-- 人像局部修改
-- 服装 / 配饰修改
-- 妆容修改
-- 发型 / 发色修改
+- Portrait local edits
+- Clothing / accessory edits
+- Makeup edits
+- Hairstyle / hair color edits
 
-## 何时使用
+## When to use
 
-- 用户提供人像图 + 想修改某一局部
-- 用户希望保留“是同一个人”的感觉
+- The user provides a portrait + wants to modify one local area
+- The user wants to keep the "same person" feel
 
-不要使用：
+Do not use:
 
-- 整张换背景（用 `background-replacement.md`）
-- 替换为另一对象 / 物品（用 `local-object-replacement.md`）
-- 删除某物（用 `object-removal.md`）
+- Swapping the whole background (use `background-replacement.md`)
+- Replacing with another object / item (use `local-object-replacement.md`)
+- Deleting something (use `object-removal.md`)
 
-## 缺失信息优先提问顺序
+## Priority order for asking about missing information
 
-1. 想修改的部位（发型 / 服装 / 妆容 / 配饰）
-2. 修改后的样子描述
-3. 是否提供蒙版
-4. 是否保留表情 / 姿势
-5. 是否调整光线
+1. Area to modify (hairstyle / clothing / makeup / accessory)
+2. Description of the desired result after modification
+3. Whether a mask is provided
+4. Whether to preserve expression / pose
+5. Whether to adjust the lighting
 
-## 主模板：发型 / 发色修改
+## Main template: hairstyle / hair color edit
 
-📖 描述
+📖 Description
 
-保留人物身份与构图，仅修改发型 / 发色。
+Preserve the person's identity and composition; modify only the hairstyle / hair color.
 
-📝 提示词
-
-```text
-以 REFERENCE_0 为基础，保留人物的脸型、五官比例、肤色、表情、姿势、服装与背景，仅修改发型 / 发色为：
-{argument name="new hair description" default="齐肩短发 + 自然黑色 + 轻微微卷"}。
-新发型的阴影、反光、发际线必须与原图灯光方向一致；
-不要修改人物身份特征（眼睛形状、嘴形、鼻子、耳朵）；
-不要修改背景。
-```
-
-### 参数策略
-
-- 必问：修改部位、新样子
-- 可默认：保留身份、保留背景、保留灯光
-- 可随机：发丝细节
-
-### 自动补全策略
-
-- 默认保留人物身份
-- 默认保留构图与灯光
-- 默认仅做局部修改，不动其它
-
-## 变体 1：服装修改
-
-📝 提示词
+📝 Prompt
 
 ```text
-以 REFERENCE_0 为基础，保留人物的脸、发型、姿势、表情与背景，仅修改服装为：
-{argument name="new outfit description" default="米色长袖衬衫 + 卡其色西装外套"}；
-新服装的褶皱、阴影必须与原图灯光方向一致；
-不要修改人物身份特征；
-不要修改背景。
+Based on REFERENCE_0, preserve the person's face shape, facial proportions, skin tone, expression, pose, clothing, and background, and modify only the hairstyle / hair color to:
+{argument name="new hair description" default="shoulder-length short hair + natural black + slight soft waves"}.
+The new hairstyle's shadows, reflections, and hairline must be consistent with the original lighting direction;
+do not modify identity features (eye shape, mouth shape, nose, ears);
+do not modify the background.
 ```
 
-## 变体 2：妆容修改
+### Parameter strategy
 
-📝 提示词
+- Ask-first: area to modify, desired result
+- Defaultable: preserve identity, preserve background, preserve lighting
+- Randomizable: hair strand details
+
+### Auto-fill strategy
+
+- Default preserve the person's identity
+- Default preserve composition and lighting
+- Default make local modifications only, leaving everything else untouched
+
+## Variant 1: clothing edit
+
+📝 Prompt
 
 ```text
-以 REFERENCE_0 为基础，保留人物身份与构图，仅修改妆容为：
-{argument name="new makeup description" default="哑光裸色唇 + 棕调眼影 + 自然腮红"}；
-保留肤色、肤质细节、五官形状；
-不要让妆容显得过浓或与肤色不匹配；
-不要修改背景。
+Based on REFERENCE_0, preserve the person's face, hairstyle, pose, expression, and background, and modify only the clothing to:
+{argument name="new outfit description" default="beige long-sleeve shirt + khaki blazer"};
+the new clothing's folds and shadows must be consistent with the original lighting direction;
+do not modify identity features;
+do not modify the background.
 ```
 
-## 变体 3：配饰修改 / 添加
+## Variant 2: makeup edit
 
-📝 提示词
+📝 Prompt
 
 ```text
-以 REFERENCE_0 为基础，保留人物身份与构图，添加 / 修改配饰为：
-{argument name="accessory description" default="一副细金属边圆框眼镜"}；
-配饰的角度、阴影必须与原图灯光方向一致；
-不要修改其它身体部位；
-不要修改背景。
+Based on REFERENCE_0, preserve the person's identity and composition, and modify only the makeup to:
+{argument name="new makeup description" default="matte nude lip + brown-toned eyeshadow + natural blush"};
+preserve skin tone, skin texture details, and facial feature shapes;
+do not let the makeup look too heavy or mismatched with the skin tone;
+do not modify the background.
 ```
 
-## 变体 4：自动补全模式
+## Variant 3: accessory edit / addition
 
-📝 提示词
+📝 Prompt
 
 ```text
-以 REFERENCE_0 为基础，对人物做轻度风格升级（发型 / 妆容 / 服装 任一），自动判断当前最不协调处并修复；
-保持人物身份不变；
-保持背景不变。
+Based on REFERENCE_0, preserve the person's identity and composition, and add / modify the accessory to:
+{argument name="accessory description" default="a pair of thin metal-rimmed round glasses"};
+the accessory's angle and shadows must be consistent with the original lighting direction;
+do not modify other body parts;
+do not modify the background.
 ```
 
-## 避免事项
+## Variant 4: auto-fill mode
 
-- 不要修改人物五官导致换脸
-- 不要让修改后的局部光线方向与原图不一致
-- 不要顺带修改背景与肤色
-- 不要让妆容浓到“滤镜假皮肤”
-- 没有蒙版时，告诉用户结果可能略有偏差
-- 不要在用户没要求时修改性别 / 种族特征
+📝 Prompt
+
+```text
+Based on REFERENCE_0, give the person a mild style upgrade (any one of hairstyle / makeup / clothing); automatically judge the most currently mismatched area and fix it;
+keep the person's identity unchanged;
+keep the background unchanged.
+```
+
+## Things to avoid
+
+- Modifying facial features to the point of a face swap
+- Modified local area's lighting direction inconsistent with the original image
+- Casually modifying the background and skin tone along the way
+- Makeup heavy enough to look like "filter fake skin"
+- Without a mask, tell the user the result may deviate slightly
+- Do not modify gender / racial features unless the user requests it

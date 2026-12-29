@@ -1,182 +1,182 @@
-# 化妆品 / 护肤品包装模板
+# Cosmetic / Skincare Packaging Template
 
-本文件用于"化妆品 / 护肤品瓶身、盒装、套装"包装设计视觉：
+This file generates packaging design visuals for "cosmetic / skincare bottles, boxes, and sets":
 
-- 单瓶护肤品包装设计
-- 化妆品系列套装包装
-- 礼盒装包装
-- 美妆电商主图（含包装）
+- Single-bottle skincare packaging design
+- Cosmetic series set packaging
+- Gift box packaging
+- Beauty e-commerce main image (with packaging)
 
-特征：
+Characteristics:
 
-- 强调瓶身形态 + 标签 + 材质
-- 强调材质质感（玻璃 / 磨砂 / 金属盖）
-- 通常含品牌名 + 产品名 + 容量
-- 配色克制，高级感
-- 单瓶或系列展示
+- Emphasizes bottle form + label + material
+- Emphasizes material texture (glass / frosted / metal cap)
+- Usually includes brand name + product name + volume
+- Restrained palette, premium feel
+- Single bottle or series display
 
-## 适用范围
+## Applicable scope
 
-- 护肤品 / 化妆品包装设计
-- 美妆礼盒
-- 美妆电商主图
+- Skincare / cosmetic packaging design
+- Beauty gift box
+- Beauty e-commerce main image
 
-## 何时使用
+## When to use
 
-- 用户提到"护肤品 / 化妆品 / 包装设计 / 瓶子"
-- 用户希望产品包装的视觉
+- The user mentions "skincare / cosmetics / packaging design / bottle"
+- The user wants a product packaging visual
 
-不要使用：
+Do not use:
 
-- 食品 / 饮料标签（用 `beverage-label-design.md`）
-- 礼盒摄影（用 `product-visuals/packaging-showcase.md`）
-- 单品白底图（用 `product-visuals/white-background-product.md`）
+- Food / beverage label (use `beverage-label-design.md`)
+- Gift box photography (use `product-visuals/packaging-showcase.md`)
+- Single-product white-background image (use `product-visuals/white-background-product.md`)
 
-## 缺失信息优先提问顺序
+## Priority order for asking about missing information
 
-1. 品牌名 + 风格定位（高奢 / 极简 / 文艺 / Y2K）
-2. 产品类型（精华 / 面霜 / 洁面 / 香水）
-3. 瓶身材质（玻璃 / 磨砂玻璃 / PETG / 陶瓷）
-4. 主色 1-2 个
-5. 单品 / 套装
-6. 容量
+1. Brand name + style positioning (premium / minimal / literary / Y2K)
+2. Product type (serum / cream / cleanser / perfume)
+3. Bottle material (glass / frosted glass / PETG / ceramic)
+4. 1-2 primary colors
+5. Single product / set
+6. Volume
 
-## 主模板：单瓶护肤精华包装设计
+## Main template: single-bottle skincare serum packaging design
 
-📖 描述
+📖 Description
 
-整体一张图，主体为一支护肤精华瓶 + 外盒，背景为简洁场景。
+One whole image: the subject is a skincare serum bottle + outer box, on a clean scene background.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "护肤精华单瓶包装设计",
-  "goal": "生成一张可作为产品发布主图 / 包装提案 / 电商主图的化妆品包装视觉",
+  "type": "Skincare serum single-bottle packaging design",
+  "goal": "Generate a cosmetic packaging visual usable as a product launch main image / packaging proposal / e-commerce main image",
   "brand": {
     "name": "{argument name=\"brand name\" default=\"LUMEN\"}",
-    "positioning": "{argument name=\"positioning\" default=\"科学护肤 + 极简\"}"
+    "positioning": "{argument name=\"positioning\" default=\"scientific skincare + minimal\"}"
   },
   "product": {
-    "name": "{argument name=\"product name\" default=\"光子修护精华\"}",
+    "name": "{argument name=\"product name\" default=\"Photon Repair Serum\"}",
     "subtitle": "{argument name=\"product subtitle\" default=\"PHOTON REPAIR SERUM\"}",
     "volume": "{argument name=\"volume\" default=\"30ml\"}",
-    "form": "{argument name=\"bottle form\" default=\"圆柱形玻璃瓶 + 滴管\"}",
-    "key_ingredient": "{argument name=\"ingredient\" default=\"5% 烟酰胺\"}"
+    "form": "{argument name=\"bottle form\" default=\"cylindrical glass bottle + dropper\"}",
+    "key_ingredient": "{argument name=\"ingredient\" default=\"5% niacinamide\"}"
   },
   "design": {
-    "bottle_material": "{argument name=\"bottle material\" default=\"磨砂透明玻璃\"}",
-    "label_material": "{argument name=\"label material\" default=\"哑光不干胶 + 烫银字\"}",
-    "primary_color": "{argument name=\"primary color\" default=\"#0F4C81 深蓝\"}",
-    "accent_color": "{argument name=\"accent color\" default=\"哑银\"}",
-    "typography": "{argument name=\"typography\" default=\"现代 sans + 中文小字号\"}"
+    "bottle_material": "{argument name=\"bottle material\" default=\"frosted transparent glass\"}",
+    "label_material": "{argument name=\"label material\" default=\"matte sticker + silver-foil lettering\"}",
+    "primary_color": "{argument name=\"primary color\" default=\"#0F4C81 deep blue\"}",
+    "accent_color": "{argument name=\"accent color\" default=\"matte silver\"}",
+    "typography": "{argument name=\"typography\" default=\"modern sans + small-size Chinese type\"}"
   },
   "outer_box": {
     "enabled": "{argument name=\"outer box\" default=\"true\"}",
-    "shape": "{argument name=\"box shape\" default=\"立方体硬纸盒\"}",
-    "finish": "{argument name=\"box finish\" default=\"哑光纸 + 烫银 logo\"}"
+    "shape": "{argument name=\"box shape\" default=\"rigid cardboard cube box\"}",
+    "finish": "{argument name=\"box finish\" default=\"matte paper + silver-foil logo\"}"
   },
   "scene": {
-    "background": "{argument name=\"background\" default=\"米白色丝绸 + 柔光\"}",
-    "props": "{argument name=\"props\" default=\"一片透明亚克力板 + 几滴水珠\"}",
-    "lighting": "{argument name=\"lighting\" default=\"高级感软光 + 顶部主光\"}"
+    "background": "{argument name=\"background\" default=\"off-white silk + soft light\"}",
+    "props": "{argument name=\"props\" default=\"one transparent acrylic panel + a few water droplets\"}",
+    "lighting": "{argument name=\"lighting\" default=\"premium soft light + top key light\"}"
   },
   "format": {
     "aspect_ratio": "{argument name=\"aspect ratio\" default=\"4:5\"}",
-    "composition": "瓶子主体居中偏右 + 外盒在后侧"
+    "composition": "bottle main subject centered slightly right + outer box behind"
   },
   "constraints": {
     "must_keep": [
-      "瓶身材质质感真实（玻璃应有反光与折射）",
-      "标签字体清晰可读",
-      "整体配色 ≤ 3 种",
-      "高级感、克制"
+      "realistic bottle material texture (glass should show reflection and refraction)",
+      "clear readable label font",
+      "overall palette ≤ 3 colors",
+      "premium, restrained"
     ],
     "avoid": [
-      "标签字体 > 2 种",
-      "背景过亮压过产品",
-      "瓶身比例失真",
-      "出现廉价塑料感（如果不是有意）"
+      "more than 2 label fonts",
+      "background bright enough to overpower the product",
+      "distorted bottle proportions",
+      "cheap plastic feel (unless intentional)"
     ]
   }
 }
 ```
 
-### 参数策略
+### Parameter strategy
 
-- 必问：品牌名、产品类型、瓶身形态
-- 可默认：材质、配色、外盒、场景
-- 可随机：道具细节
+- Ask-first: brand name, product type, bottle form
+- Defaultable: material, palette, outer box, scene
+- Randomizable: prop details
 
-### 自动补全策略
+### Auto-fill strategy
 
-- 用户给品牌定位 + 产品类型时：自动展开瓶身 / 标签 / 配色 / 场景
-- 高奢 = 黑金 / 极简 = 白蓝 / 文艺 = 米色木质 / Y2K = 高饱和
-- 默认 4:5 竖版
+- When the user gives brand positioning + product type: automatically expand bottle / label / palette / scene
+- Premium = black-gold / minimal = white-blue / literary = beige wood / Y2K = high saturation
+- Default 4:5 portrait
 
-## 变体 1：化妆品系列套装
+## Variant 1: cosmetic series set
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "化妆品系列套装",
+  "type": "Cosmetic series set",
   "product": {
-    "form": "5 件套（洁面 + 化妆水 + 精华 + 面霜 + 防晒）"
+    "form": "5-piece set (cleanser + toner + serum + cream + sunscreen)"
   },
   "design": {
-    "consistency_rule": "5 件包装严格统一系统：相同瓶身比例 + 相同字体 + 相同配色"
+    "consistency_rule": "the 5 packages follow a strictly unified system: same bottle proportions + same fonts + same palette"
   },
   "scene": {
-    "composition": "5 件按高度排开 + 居中"
+    "composition": "5 pieces lined up by height + centered"
   },
   "constraints": {
-    "must_feel": "套装级 + 系列识别度"
+    "must_feel": "set-grade + series recognizability"
   }
 }
 ```
 
-## 变体 2：礼盒装
+## Variant 2: gift box
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "化妆品礼盒装",
+  "type": "Cosmetic gift box",
   "outer_box": {
     "enabled": true,
-    "shape": "扁长方形礼盒（半开）",
-    "finish": "丝绒包面 + 烫金 logo + 缎带"
+    "shape": "shallow rectangular gift box (half open)",
+    "finish": "velvet wrapping + gold-foil logo + ribbon"
   },
   "scene": {
-    "background": "深色背景 + 聚光"
+    "background": "dark background + spotlight"
   },
   "constraints": {
-    "must_feel": "节日 / 礼物级"
+    "must_feel": "holiday / gift-grade"
   }
 }
 ```
 
-## 变体 3：自动补全模式
+## Variant 3: auto-fill mode
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "化妆品包装自动补全",
+  "type": "Cosmetic packaging auto-fill",
   "mode": "auto-fill",
-  "rule": "用户给品牌 + 产品类型 + 风格定位，自动决定瓶身 / 标签 / 外盒 / 场景",
+  "rule": "Given brand + product type + style positioning, decide bottle / label / outer box / scene automatically",
   "constraints": {
-    "must_feel": "可发产品发布会"
+    "must_feel": "ready for a product launch event"
   }
 }
 ```
 
-## 避免事项
+## Things to avoid
 
-- 不要让产品名 + 容量字号差异过大
-- 不要让标签字体超过 2 种
-- 不要让瓶身比例失真
-- 不要让背景过亮压过产品
-- 不要让品牌 logo 出现在不显眼位置
-- 不要让"高奢定位"的产品出现廉价材质
+- Too large a size difference between product name and volume
+- More than 2 label fonts
+- Distorted bottle proportions
+- Background bright enough to overpower the product
+- Brand logo in an inconspicuous position
+- A "premium-positioned" product with cheap materials

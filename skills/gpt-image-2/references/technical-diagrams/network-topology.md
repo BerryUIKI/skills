@@ -1,66 +1,66 @@
-# 网络拓扑图模板
+# Network Topology Diagram Template
 
-> ⚠️ **本模板生成的是位图（PNG）**，不是 NetBox / Cisco Packet Tracer / draw.io 可编辑网络拓扑。
-> 需要可编辑请用 NetBox / Lucidchart / draw.io / Cisco Packet Tracer。
+> ⚠️ **This template generates a raster image (PNG)**, not an editable network topology from NetBox / Cisco Packet Tracer / draw.io.
+> For editable diagrams, use NetBox / Lucidchart / draw.io / Cisco Packet Tracer.
 
-本文件用于生成"工程感网络拓扑图"：
+This file is used to generate engineering-style network topology diagrams:
 
-- 公司 / 数据中心 网络拓扑
-- 多区域 / 多 zone 部署拓扑
-- 微服务 / 服务网格 拓扑
-- VPC / 子网 / 路由表拓扑
-- 边缘 / CDN / 多云互联拓扑
+- Company / data center network topology
+- Multi-region / multi-zone deployment topology
+- Microservice / service mesh topology
+- VPC / subnet / routing table topology
+- Edge / CDN / multi-cloud interconnect topology
 
-特征：
+Characteristics:
 
-- 设备节点用类型化 glyph：路由器（菱形交叉）/ 交换机（矩形多端口）/ 服务器（带散热条小机箱）/ 防火墙（砖墙）/ 云（云朵）/ DB（圆柱）
-- 物理连线用粗线，逻辑连线用虚线
-- 大虚线框包围 zone / VLAN / VPC
-- 带宽 / 协议标在线上（如 "10 Gbps" / "BGP" / "TLS 1.3"）
-- 暗色 grid + 等宽字体（沿用视觉系统）
+- Device nodes use typed glyphs: router (diamond with X cross) / switch (multi-port rectangle) / server (small chassis with vents) / firewall (brick wall) / cloud (cloud shape) / DB (cylinder)
+- Physical links thick lines, logical links dashed
+- Large dashed boxes enclose zones / VLANs / VPCs
+- Bandwidth / protocol labeled on links (e.g., "10 Gbps" / "BGP" / "TLS 1.3")
+- Dark grid + monospace font (following the visual system)
 
-## 适用范围
+## Applicable Scope
 
-- 数据中心 / 机房网络拓扑
-- 云架构网络拓扑（VPC / subnet / NAT / IGW）
-- 多区域 / 多云互联
-- 服务网格拓扑（service mesh）
-- 边缘 / CDN / 公网入口拓扑
+- Data center / server room network topology
+- Cloud architecture network topology (VPC / subnet / NAT / IGW)
+- Multi-region / multi-cloud interconnect
+- Service mesh topology
+- Edge / CDN / public entry topology
 
-## 何时使用
+## When to Use
 
-- 用户提到 "网络拓扑 / network topology / 部署拓扑 / VPC / 子网 / 数据中心 / 机房 / 服务网格"
-- 用户希望「带网络设备 glyph + 区域分组 + 连线带宽标注」标准网络图
-- 用户接受位图
+- The user mentions "network topology / network topology / deployment topology / VPC / subnet / data center / server room / service mesh"
+- The user wants the standard network diagram "with network device glyphs + zone grouping + link bandwidth labels"
+- The user accepts a raster image
 
-不要使用：
+Do not use:
 
-- 用户要的是「应用层系统架构」 → 用 `technical-diagrams/system-architecture.md`
-- 用户要的是「业务流程」 → 用 `technical-diagrams/flowchart-decision.md`
-- 用户要的是「时序图」 → 用 `technical-diagrams/sequence-diagram.md`
+- The user wants "application-layer system architecture" → use `technical-diagrams/system-architecture.md`
+- The user wants a "business process" → use `technical-diagrams/flowchart-decision.md`
+- The user wants a "sequence diagram" → use `technical-diagrams/sequence-diagram.md`
 
-## 缺失信息优先提问顺序
+## Priority Order for Missing Information
 
-1. 拓扑名称（"AWS VPC 拓扑 / 公司机房拓扑 / 多区域部署"）
-2. 主要 zones / subnets / VPCs（建议 2-5 个区域）
-3. 每个区域内的设备 / 实例（路由器 / 交换机 / 服务器 / DB / 负载均衡）
-4. 区域间的连接（VPN / Peering / IGW / Direct Connect）
-5. 连线的协议 / 带宽（可选）
-6. 是否标 IP 段 / CIDR
-7. 比例（默认 16:9 横版）
+1. Topology name ("AWS VPC topology / company server room topology / multi-region deployment")
+2. Main zones / subnets / VPCs (recommend 2-5 regions)
+3. Devices / instances per zone (router / switch / server / DB / load balancer)
+4. Connections between zones (VPN / Peering / IGW / Direct Connect)
+5. Link protocol / bandwidth (optional)
+6. Whether to label IP ranges / CIDR
+7. Aspect ratio (default 16:9 landscape)
 
-## 主模板：标准云 / 数据中心 网络拓扑图
+## Main Template: Standard Cloud / Data Center Network Topology
 
-📖 描述
+📖 Description
 
-整张图按 zone / VPC 划分大虚线框区域，每个区域内放设备节点（带类型化 glyph），节点间用粗线连接（标带宽 / 协议），跨区域连接用专门的网关 / VPN 节点。整体在暗色 grid 背景上呈现工程感。
+The diagram partitions large dashed-box areas by zone / VPC; device nodes (with typed glyphs) sit in each zone, connected by thick lines (labeled with bandwidth / protocol); cross-zone connections use dedicated gateway / VPN nodes. Overall engineering feel on a dark grid background.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "工程感网络拓扑图",
-  "goal": "生成一张工程感网络拓扑图作为部署文档 / 网络架构 review / 培训材料",
+  "type": "Engineering-style network topology diagram",
+  "goal": "Generate an engineering-style network topology diagram for deployment docs / network architecture review / training material",
   "canvas": {
     "aspect_ratio": "{argument name=\"aspect_ratio\" default=\"16:9\"}",
     "background": "deep slate #0F172A with subtle 1px grid #1E293B at 32px spacing",
@@ -72,7 +72,7 @@
     "position": "top-left, JetBrains Mono / SF Mono, light gray"
   },
   "device_glyphs": {
-    "rule": "每种设备使用统一的极简几何 glyph，避免使用真实厂商图标",
+    "rule": "use a unified minimal geometric glyph per device type; avoid real vendor icons",
     "types": [
       { "type": "router", "glyph": "diamond shape with X cross inside", "color": "amber #FBBF24" },
       { "type": "switch", "glyph": "rectangle with multiple port dots along the bottom edge", "color": "amber #FBBF24" },
@@ -109,7 +109,7 @@
       { "id": "N7", "type": "database", "label": "RDS PostgreSQL\\n(Multi-AZ)", "zone": "Z4" },
       { "id": "N8", "type": "cloud_service", "label": "S3\\n(static assets)", "zone": "Z1" }
     ],
-    "node_label_format": "device name + optional second line with detail (count / class / role)，mono 10pt 标在 glyph 下方"
+    "node_label_format": "device name + optional second line with detail (count / class / role), mono 10pt below the glyph"
   },
   "connections": {
     "items": [
@@ -128,63 +128,63 @@
       "redundant": "double-line in violet #A78BFA (HA pair, redundant link)",
       "encrypted": "solid line 2px emerald #34D399 with small lock glyph in middle"
     },
-    "label_format": "protocol + optional bandwidth, e.g. 'HTTPS / 443' / '10 Gbps' / 'BGP' / 'TLS 1.3'，mono 9pt 标在线中央",
-    "rule_routing": "正交走线为主；跨 zone 时穿过 zone 边界画"
+    "label_format": "protocol + optional bandwidth, e.g. 'HTTPS / 443' / '10 Gbps' / 'BGP' / 'TLS 1.3', mono 9pt at the middle of the link",
+    "rule_routing": "orthogonal routing mainly; crossing zone boundaries when going cross-zone"
   },
   "annotations": {
     "ip_cidr_labels": {
       "enabled": "{argument name=\"ip_labels_enabled\" default=\"true\"}",
-      "rule": "每个 zone 标 CIDR；关键节点标 IP 或 hostname"
+      "rule": "label CIDR per zone; label IP or hostname on key nodes"
     },
     "az_labels": {
       "enabled": "{argument name=\"az_labels_enabled\" default=\"true\"}",
-      "rule": "云环境下标可用区 (AZ-a / AZ-b)"
+      "rule": "label availability zones in cloud environments (AZ-a / AZ-b)"
     }
   },
   "legend": {
     "enabled": true,
     "position": "bottom-right",
-    "content": "device glyph → device type，line style → connection type (physical / logical / redundant / encrypted)，zone color → zone type",
+    "content": "device glyph → device type; line style → connection type (physical / logical / redundant / encrypted); zone color → zone type",
     "style": "small panel, semi-transparent bg, mono 10pt"
   },
   "constraints": {
     "must_keep": [
-      "每种设备 glyph 一致，不混用",
-      "zone 用大虚线框清晰包围",
-      "zone 标签含 CIDR / AZ（云环境）或 VLAN ID（数据中心）",
-      "连线粗细 / 颜色编码反映连接类型",
-      "暗色 grid 背景 + 等宽字体",
-      "legend 必画"
+      "glyph consistent per device type, no mixing",
+      "zones clearly enclosed in large dashed boxes",
+      "zone labels include CIDR / AZ (cloud) or VLAN ID (data center)",
+      "link thickness / color coding reflect connection type",
+      "dark grid background + monospace font",
+      "legend mandatory"
     ],
     "avoid": [
-      "用真实厂商 logo (Cisco / AWS / Azure 真实图标) → 容易侵权 + 破坏统一视觉",
-      "设备 glyph 不一致 (一个用方框一个用真实图标)",
-      "用 emoji 当设备图标",
-      "zone 不用虚线框 → 失去区域感",
-      "连线无 protocol 标 → 失去工程价值",
-      "节点 > 15 个 → 拥挤，考虑分子图",
-      "用 3D / 渐变 / 玻璃质感",
-      "声称这是可编辑 SVG"
+      "using real vendor logos (actual Cisco / AWS / Azure icons) → copyright risk + breaks unified visual",
+      "inconsistent device glyphs (one box, one real icon)",
+      "emoji as device icons",
+      "zone without dashed box → loses sense of area",
+      "link without protocol label → loses engineering value",
+      "more than 15 nodes (crowded; consider splitting into sub-diagrams)",
+      "3D / gradient / glass texture",
+      "claiming it is an editable SVG"
     ]
   }
 }
 ```
 
-### 参数策略
+### Parameter Strategy
 
-- **必问**：`title`、zones 列表（含 CIDR / 名称）、nodes 列表（含 type + zone）、connections（含 from/to）
-- **可默认**：`background`（暗色 grid）、`device_glyphs`（默认全套）、`ip_labels_enabled`（true）、`az_labels_enabled`（true）
-- **可随机**：节点摆放位置（在 zone 内自动布局）
+- **Must ask**: `title`, zones list (with CIDR / names), nodes list (with type + zone), connections (with from/to)
+- **Can default**: `background` (dark grid), `device_glyphs` (full default set), `ip_labels_enabled` (true), `az_labels_enabled` (true)
+- **Can randomize**: node placement (auto-layout within zones)
 
-### 自动补全策略
+### Auto-fill Strategy
 
-- 用户给"AWS 单 AZ VPC + ALB + ECS + RDS" → 用 default 拓扑
-- 用户没给 CIDR → 反问（不能瞎编 IP 段）
-- 用户说"加多 AZ HA" → 复制 private subnet 到 AZ-b，标 redundant 连线
-- 用户说"加 WAF / Shield" → 在 ALB 前加 firewall glyph
-- 用户说要 light 模式 → 用变体 1
+- Given "AWS single-AZ VPC + ALB + ECS + RDS", use the default topology
+- CIDR not provided → ask back (cannot fabricate IP ranges)
+- User says "add multi-AZ HA" → duplicate private subnet to AZ-b, mark redundant links
+- User says "add WAF / Shield" → add firewall glyph in front of the ALB
+- User asks for light mode → use Variant 1
 
-## 变体 1：浅色 Light 网络拓扑
+## Variant 1: Light Network Topology
 
 ```json
 {
@@ -194,52 +194,52 @@
     "node_glyph_border": "1.5px solid (deeper shade for white bg)",
     "label_color": "deep slate #0F172A",
     "zone_border_color": "deeper shade",
-    "vibe": "白底文档 / 印刷版"
+    "vibe": "white-background docs / print"
   }
 }
 ```
 
-## 变体 2：服务网格 (Service Mesh) 拓扑
+## Variant 2: Service Mesh Topology
 
 ```json
 {
   "modify": {
     "title_format": "Service Mesh Topology",
-    "node_emphasis": "每个 service node 旁边贴一个小 sidecar (proxy) glyph，表达 sidecar 模式",
-    "connections_emphasis": "service-to-service 连线全部经过 sidecar；标 mTLS 加密",
-    "extras": "可加 control plane node (Istio / Linkerd) 在右上角，连线用虚线表示控制流",
-    "use_case": "Istio / Linkerd / Consul / Cilium service mesh 文档"
+    "node_emphasis": "attach a small sidecar (proxy) glyph next to each service node to express the sidecar pattern",
+    "connections_emphasis": "all service-to-service links pass through sidecars; label mTLS encryption",
+    "extras": "optionally add a control plane node (Istio / Linkerd) in the top right; dashed links denote control flow",
+    "use_case": "Istio / Linkerd / Consul / Cilium service mesh docs"
   }
 }
 ```
 
-适用：服务网格架构、零信任网络、SRE 培训材料。
+Applicable: service mesh architecture, zero-trust networks, SRE training material.
 
-## 变体 3：多云互联拓扑（hybrid cloud）
+## Variant 3: Multi-Cloud Interconnect Topology (hybrid cloud)
 
 ```json
 {
   "modify": {
-    "zones": "横向并排画多个云的大框：'AWS Region' + 'GCP Region' + 'On-Prem DC'",
-    "interconnect": "云间用 'Direct Connect' / 'Cloud Interconnect' / 'VPN' 粗连线连接，标带宽 / SLA",
-    "extras": "可加 transit gateway / 中央 routing hub 在画布中央",
-    "use_case": "混合云 / 多云架构、灾备拓扑、迁移规划"
+    "zones": "draw large boxes for multiple clouds side by side: 'AWS Region' + 'GCP Region' + 'On-Prem DC'",
+    "interconnect": "connect clouds with thick 'Direct Connect' / 'Cloud Interconnect' / 'VPN' links, labeled with bandwidth / SLA",
+    "extras": "optionally add a transit gateway / central routing hub in the middle of the canvas",
+    "use_case": "hybrid cloud / multi-cloud architecture, DR topology, migration planning"
   }
 }
 ```
 
-适用：混合云架构、多云部署、灾备 / DR 拓扑。
+Applicable: hybrid cloud architecture, multi-cloud deployment, DR topology.
 
-## 避免事项
+## Pitfalls to Avoid
 
-- 用真实厂商图标（容易侵权）
-- 设备 glyph 不一致（同一种设备用不同形状）
-- 用 emoji 当设备图标
-- zone 没有虚线框 → 失去区域感
-- 连线无 protocol / 带宽标 → 失去工程价值
-- 节点 > 15 → 视觉爆炸
-- 用 3D / 渐变 / 玻璃质感（破坏工程感）
-- 中央 hub-and-spoke 但中心节点没标"作什么"
-- 把"应用层"组件塞进网络拓扑（应该用 system-architecture）
-- 假装这是可导出可编辑的 SVG
-- IP / CIDR 信息缺失（云环境网络图核心信息）
+- Real vendor icons (copyright risk)
+- Inconsistent device glyphs (different shapes for the same device)
+- Emoji as device icons
+- Zone without dashed box → loses sense of area
+- Link without protocol / bandwidth label → loses engineering value
+- More than 15 nodes → visual overload
+- 3D / gradient / glass texture (breaks engineering feel)
+- Central hub-and-spoke but the center node not labeled with its role
+- Stuffing "application-layer" components into a network topology (use system-architecture)
+- Pretending it is an exportable editable SVG
+- Missing IP / CIDR info (core info for cloud network diagrams)

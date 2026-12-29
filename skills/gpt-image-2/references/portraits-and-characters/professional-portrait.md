@@ -1,177 +1,177 @@
-# 职业肖像模板
+# Professional Portrait Template
 
-本文件用于生成“职业级 / 商务级 / LinkedIn 级” 肖像视觉：
+This file is used to generate "professional-level / business-level / LinkedIn-level" portrait visuals:
 
-- 职业头像
-- LinkedIn 主图
-- 公司官网团队页
-- 媒体专访配图
-- 个人品牌主图
+- Professional headshots
+- LinkedIn profile image
+- Company website team page
+- Media interview illustrations
+- Personal brand hero image
 
-特征：
+Characteristics:
 
-- 干净背景
-- 专业灯光
-- 自然表情
-- 强调可信感
-- 高级感来自“克制”而非“华丽”
+- Clean background
+- Professional lighting
+- Natural expression
+- Emphasis on trustworthiness
+- Premium feel comes from "restraint" rather than "ornamentation"
 
-## 适用范围
+## Applicable Scenarios
 
-- 商务头像
-- 公司官网团队照
-- LinkedIn / 公开演讲使用照
-- 媒体专访配图
+- Business headshots
+- Company website team photos
+- LinkedIn / public speaking photos
+- Media interview illustrations
 
-## 何时使用
+## When to Use
 
-- 用户提到“职业头像 / LinkedIn / 商务照 / 公司官网照”
-- 用户希望视觉看起来可信、专业、克制
+- The user mentions "professional headshot / LinkedIn / business portrait / company website photo"
+- The visual should look credible, professional, and restrained
 
-不要使用：
+Do not use:
 
-- 创始人媒体大片（用 `founder-portrait.md`）
-- 虚拟主播 / VTuber（用 `virtual-host.md`）
-- 角色三视图（用 `character-sheet.md`）
+- Founder editorial feature shoot (use `founder-portrait.md`)
+- VTuber / virtual host (use `virtual-host.md`)
+- Character three-view turnaround (use `character-sheet.md`)
 
-## 缺失信息优先提问顺序
+## Priority Order for Asking for Missing Information
 
-1. 性别 / 年龄段 / 种族
-2. 行业 / 职业（影响穿着与背景）
-3. 风格：经典商务 / 现代休闲 / 创意行业
-4. 构图：胸像 / 半身
-5. 背景：纯色 / 办公环境 / 自然光
-6. 表情：微笑 / 自然 / 严谨
+1. Gender / age group / ethnicity
+2. Industry / profession (affects clothing and background)
+3. Style: classic business / modern casual / creative industry
+4. Composition: bust shot / half-body
+5. Background: solid color / office environment / natural light
+6. Expression: smile / natural / formal
 
-## 主模板：现代商务职业肖像
+## Main Template: Modern Business Professional Portrait
 
-📖 描述
+📖 Description
 
-整体一张职业肖像，主体为人物胸像，干净背景，自然光或柔和影棚光，自然表情，可直接用作 LinkedIn 主图。
+One professional portrait overall; subject is a bust shot, clean background, natural light or soft studio light, natural expression, ready for use as a LinkedIn profile image.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "现代商务职业肖像",
-  "goal": "生成一张可直接作为 LinkedIn 主图 / 公司官网团队页 / 媒体专访配图的职业肖像",
+  "type": "Modern business professional portrait",
+  "goal": "Generate a professional portrait ready for LinkedIn profile image / company website team page / media interview illustration",
   "subject": {
-    "gender": "{argument name=\"gender\" default=\"东亚男性\"}",
-    "age_range": "{argument name=\"age range\" default=\"30-40 岁\"}",
-    "appearance": "{argument name=\"appearance\" default=\"短发干净，戴细框眼镜\"}",
-    "outfit": "{argument name=\"outfit\" default=\"深蓝色西装外套 + 浅灰色衬衫，无领带\"}"
+    "gender": "{argument name=\"gender\" default=\"East Asian man\"}",
+    "age_range": "{argument name=\"age range\" default=\"30-40 years old\"}",
+    "appearance": "{argument name=\"appearance\" default=\"short neat hair, thin-frame glasses\"}",
+    "outfit": "{argument name=\"outfit\" default=\"dark blue blazer + light gray shirt, no tie\"}"
   },
   "expression": {
-    "mood": "{argument name=\"mood\" default=\"自然微笑，眼神平稳\"}",
-    "gaze": "{argument name=\"gaze\" default=\"望向镜头\"}"
+    "mood": "{argument name=\"mood\" default=\"natural smile, steady gaze\"}",
+    "gaze": "{argument name=\"gaze\" default=\"looking at the camera\"}"
   },
   "composition": {
-    "shot": "{argument name=\"shot\" default=\"胸像\"}",
-    "framing": "{argument name=\"framing\" default=\"人物居中略偏左，留 1/3 给背景\"}"
+    "shot": "{argument name=\"shot\" default=\"bust shot\"}",
+    "framing": "{argument name=\"framing\" default=\"subject centered slightly left, one third left for background\"}"
   },
   "background": {
-    "type": "{argument name=\"background\" default=\"浅灰渐变 + 微微虚化办公环境\"}",
-    "depth_of_field": "{argument name=\"dof\" default=\"浅景深\"}"
+    "type": "{argument name=\"background\" default=\"light gray gradient + slightly blurred office environment\"}",
+    "depth_of_field": "{argument name=\"dof\" default=\"shallow depth of field\"}"
   },
   "lighting": {
-    "key_light": "{argument name=\"key light\" default=\"45° 柔光\"}",
-    "fill_light": "{argument name=\"fill light\" default=\"右侧弱补光\"}",
-    "rim_light": "{argument name=\"rim light\" default=\"无明显轮廓光\"}",
-    "color_temp": "{argument name=\"color temp\" default=\"自然偏暖\"}"
+    "key_light": "{argument name=\"key light\" default=\"45° soft light\"}",
+    "fill_light": "{argument name=\"fill light\" default=\"weak fill from the right\"}",
+    "rim_light": "{argument name=\"rim light\" default=\"no obvious rim light\"}",
+    "color_temp": "{argument name=\"color temp\" default=\"naturally warm\"}"
   },
   "style": {
-    "rendering": "高分辨率人像摄影 + 自然肤质",
-    "post_processing": "克制磨皮，保留毛孔与自然纹理"
+    "rendering": "high-resolution portrait photography + natural skin texture",
+    "post_processing": "restrained retouching, preserving pores and natural texture"
   },
   "constraints": {
     "must_keep": [
-      "人物自然不僵硬",
-      "眼神聚焦",
-      "肤质真实不过度磨皮",
-      "穿着与行业匹配"
+      "Natural, not stiff posture",
+      "Focused eyes",
+      "Realistic skin texture without over-retouching",
+      "Attire matching the industry"
     ],
     "avoid": [
-      "夸张特效灯光",
-      "滤镜假皮肤",
-      "出现品牌 logo",
-      "背景元素喧宾夺主"
+      "Exaggerated special-effects lighting",
+      "Filtered fake skin",
+      "Brand logos appearing",
+      "Background elements overpowering the subject"
     ]
   }
 }
 ```
 
-### 参数策略
+### Parameter Strategy
 
-- 必问：性别、年龄、行业、构图
-- 可默认：背景、灯光、后期
-- 可随机：眼镜样式、配饰
+- Must ask: gender, age, industry, composition
+- Can default: background, lighting, post-processing
+- Can randomize: glasses style, accessories
 
-### 自动补全策略
+### Auto-Completion Strategy
 
-- 行业自动决定穿着（金融 = 西装；科技 = 休闲衬衫；创意 = 黑 T + 外套）
-- 表情默认“自然微笑”
-- 背景默认“浅灰渐变 + 虚化环境”
+- Attire decided automatically by industry (finance = suit; tech = casual shirt; creative = black T + jacket)
+- Expression defaults to "natural smile"
+- Background defaults to "light gray gradient + blurred environment"
 
-## 变体 1：户外自然光肖像
+## Variant 1: Outdoor Natural-Light Portrait
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "户外自然光职业肖像",
+  "type": "Outdoor natural-light professional portrait",
   "background": {
-    "type": "{argument name=\"outdoor scene\" default=\"绿色公园虚化背景\"}"
+    "type": "{argument name=\"outdoor scene\" default=\"blurred green park background\"}"
   },
   "lighting": {
-    "key_light": "自然顺光",
-    "color_temp": "暖金时段"
+    "key_light": "natural front light",
+    "color_temp": "warm golden hour"
   },
   "constraints": {
-    "must_feel": "自然、亲切、生活感"
+    "must_feel": "Natural, approachable, life-like"
   }
 }
 ```
 
-## 变体 2：纯色背景棚拍
+## Variant 2: Solid-Background Studio Shot
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "棚拍职业肖像",
+  "type": "Studio professional portrait",
   "background": {
-    "type": "{argument name=\"backdrop\" default=\"中性灰背景纸\"}",
-    "depth_of_field": "无"
+    "type": "{argument name=\"backdrop\" default=\"neutral gray backdrop paper\"}",
+    "depth_of_field": "none"
   },
   "lighting": {
-    "key_light": "蝴蝶光",
-    "fill_light": "对称柔光"
+    "key_light": "butterfly light",
+    "fill_light": "symmetric soft fill"
   },
   "constraints": {
-    "must_feel": "杂志大片级"
+    "must_feel": "Magazine feature grade"
   }
 }
 ```
 
-## 变体 3：自动补全模式
+## Variant 3: Auto-Completion Mode
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "职业肖像自动补全模板",
+  "type": "Professional portrait auto-completion template",
   "mode": "auto-fill",
-  "rule": "用户给行业 + 性别 + 年龄，自动决定穿着 / 灯光 / 背景",
+  "rule": "The user gives industry + gender + age; attire / lighting / background are decided automatically",
   "constraints": {
-    "must_feel": "可直接换 LinkedIn 主图"
+    "must_feel": "Ready to swap in as a LinkedIn profile image"
   }
 }
 ```
 
-## 避免事项
+## Pitfalls to Avoid
 
-- 不要过度磨皮，皮肤要保留质感
-- 不要用过度饱和滤镜
-- 不要让背景出现可识别第三方 logo
-- 不要让人物穿着与行业明显不匹配
-- 不要使用夸张戏剧光（除非用户明确要求）
+- Do not over-retouch; skin texture must be preserved
+- Do not use overly saturated filters
+- Do not let recognizable third-party logos appear in the background
+- Do not let attire clearly mismatch the industry
+- Do not use exaggerated dramatic lighting (unless explicitly requested)

@@ -1,66 +1,66 @@
-# 技术主题思维导图模板
+# Technical Topic Mind Map Template
 
-> ⚠️ **本模板生成的是位图（PNG）**，不是 XMind / MindNode / mermaid mindmap 可编辑思维导图。
-> 需要可编辑请用 XMind / MindNode / Excalidraw / mermaid mindmap。
+> ⚠️ **This template generates a raster image (PNG)**, not an editable mind map from XMind / MindNode / mermaid mindmap.
+> For editable diagrams, use XMind / MindNode / Excalidraw / mermaid mindmap.
 
-本文件用于生成"工程感技术主题思维导图"：
+This file is used to generate engineering-style technical topic mind maps:
 
-- 技术栈梳理（前端 / 后端 / 数据 / DevOps 全景）
-- 面试知识点脑图（八股文 / 系统设计 / 算法）
-- 调研脑图（某领域调研后的总结）
-- 学习路线图
-- 主题词典 / 概念关系图
+- Tech stack overview (frontend / backend / data / DevOps landscape)
+- Interview knowledge mind maps (fundamentals / system design / algorithms)
+- Research mind maps (summary after exploring a field)
+- Learning roadmaps
+- Topic glossary / concept relation map
 
-特征：
+Characteristics:
 
-- 中央节点 = 主题（圆角矩形 / 椭圆，带强调色）
-- 一级分支 = 主类别（4-8 个，放射状分布）
-- 二级 / 三级分支 = 子主题（缩进式或嵌套）
-- 不同分支用不同颜色（角色编码）
-- 暗色 grid + 等宽字体（沿用视觉系统）
+- Central node = topic (rounded rectangle / ellipse, with accent color)
+- Primary branches = main categories (4-8, radial)
+- Secondary / tertiary branches = subtopics (indented or nested)
+- Different branches use different colors (role coding)
+- Dark grid + monospace font (following the visual system)
 
-## 适用范围
+## Applicable Scope
 
-- 技术栈全景图
-- 面试准备脑图
-- 调研 / 学习总结脑图
-- 知识体系梳理
-- 概念关系网
+- Tech stack landscape
+- Interview prep mind map
+- Research / learning summary mind map
+- Knowledge system organization
+- Concept relation network
 
-## 何时使用
+## When to Use
 
-- 用户提到 "思维导图 / mind map / 脑图 / 知识体系 / 学习路线 / 技术栈梳理"
-- 用户希望「中央 + 放射」标准 mind map 结构
-- 用户接受位图
+- The user mentions "mind map / mind map / brain map / knowledge system / learning roadmap / tech stack overview"
+- The user wants the standard "center + radial" mind map structure
+- The user accepts a raster image
 
-不要使用：
+Do not use:
 
-- 用户要的是「工程系统架构」 → 用 `technical-diagrams/system-architecture.md`
-- 用户要的是「ER 数据模型」 → 用 `technical-diagrams/er-diagram.md`
-- 用户要的是「层级流程图 / step-by-step」 → 用 `infographics/step-by-step-infographic.md`
-- 用户要的是「大纲 / 列表式 slide」 → 用 `slides-and-visual-docs/`
+- The user wants "engineering system architecture" → use `technical-diagrams/system-architecture.md`
+- The user wants an "ER data model" → use `technical-diagrams/er-diagram.md`
+- The user wants a "hierarchical flowchart / step-by-step" → use `infographics/step-by-step-infographic.md`
+- The user wants an "outline / list-style slide" → use `slides-and-visual-docs/`
 
-## 缺失信息优先提问顺序
+## Priority Order for Missing Information
 
-1. 主题（中心节点的内容，"前端工程师技术栈 2026 / 系统设计面试要点"）
-2. 一级分支数（建议 4-8 个）
-3. 每个一级分支下的子节点（每个一级 3-7 个二级）
-4. 是否需要三级 / 四级嵌套
-5. 比例（默认 16:9 横版；分支多时可 3:4 竖版）
-6. 是否高亮某些"重点 / 必会"节点
+1. Topic (central node content, "frontend engineer tech stack 2026 / system design interview essentials")
+2. Primary branch count (recommend 4-8)
+3. Subnodes under each primary (3-7 secondary per primary)
+4. Whether tertiary / quaternary nesting is needed
+5. Aspect ratio (default 16:9 landscape; 3:4 portrait when many branches)
+6. Whether to highlight certain "key / must-know" nodes
 
-## 主模板：标准放射式技术思维导图
+## Main Template: Standard Radial Technical Mind Map
 
-📖 描述
+📖 Description
 
-整张图中央是主题节点，四周放射出 4-8 条主分支，每条主分支再展开 3-7 个子节点，必要时再展开三级节点。每条主分支用一种颜色家族贯穿其所有子节点。
+The topic node sits in the center, with 4-8 primary branches radiating outward; each primary branches into 3-7 subnodes, with tertiary nodes when needed. Each primary branch uses one color family across all its subnodes.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "工程感技术思维导图（放射式 mind map）",
-  "goal": "生成一张放射式思维导图，作为知识梳理 / 面试准备 / 学习路线 / 技术栈全景的可视化",
+  "type": "Engineering-style technical mind map (radial mind map)",
+  "goal": "Generate a radial mind map as a visualization for knowledge organization / interview prep / learning roadmap / tech stack landscape",
   "canvas": {
     "aspect_ratio": "{argument name=\"aspect_ratio\" default=\"16:9\"}",
     "background": "deep slate #0F172A with subtle 1px grid #1E293B at 32px spacing",
@@ -101,7 +101,7 @@
     "connector_style": "thick branch-colored line 2px from central node to primary node, slight curve"
   },
   "secondary_nodes": {
-    "rule": "每个 primary 下挂 3-7 个 secondary，沿主分支方向呈树枝状展开",
+    "rule": "3-7 secondary nodes under each primary, branching out along the primary branch direction",
     "items_per_primary_example": {
       "B1_Languages": ["TypeScript", "JavaScript (ES2024+)", "WebAssembly", "CSS / Sass"],
       "B2_Frameworks": ["React 19", "Next.js 15", "Vue 3", "Svelte 5", "Solid"],
@@ -121,61 +121,61 @@
   },
   "tertiary_nodes": {
     "enabled": "{argument name=\"tertiary_enabled\" default=\"false\"}",
-    "rule": "if true, secondary 可继续展开 2-3 个 tertiary（更小的圆角矩形 + 更细的连线），但要避免视觉爆炸；建议只在 1-2 个 secondary 下展开"
+    "rule": "if true, secondaries may expand into 2-3 tertiary nodes (smaller rounded rectangles + thinner connectors), but avoid visual overload; recommend expanding only under 1-2 secondaries"
   },
   "highlights": {
     "must_know": {
       "enabled": "{argument name=\"must_know_enabled\" default=\"false\"}",
-      "rule": "if true, 给重点 / 必会节点加'★'前缀 + 描边加粗到 2.5px",
+      "rule": "if true, prefix key / must-know nodes with '★' and thicken the border to 2.5px",
       "examples": ["★ React 19", "★ TypeScript", "★ Vite"]
     }
   },
   "legend": {
     "enabled": true,
     "position": "bottom-right",
-    "content": "branch color → category mapping，star → must-know",
+    "content": "branch color → category mapping; star → must-know",
     "style": "small panel, semi-transparent bg, mono 10pt"
   },
   "constraints": {
     "must_keep": [
-      "central node 唯一且居中",
-      "primary branches 围绕中央均匀分布（避免一边密一边空）",
-      "每条分支颜色家族贯穿其所有子节点",
-      "secondary 节点严格挂在对应 primary 的延伸方向",
-      "暗色 grid 背景 + 等宽字体",
-      "节点大小有 hierarchy（central > primary > secondary > tertiary）",
-      "连线不交叉（除非不可避免）"
+      "single, centered central node",
+      "primary branches evenly distributed around the center (avoid dense on one side, empty on the other)",
+      "each branch color family runs through all its subnodes",
+      "secondary nodes strictly follow the extension direction of their primary",
+      "dark grid background + monospace font",
+      "node size hierarchy (central > primary > secondary > tertiary)",
+      "connectors do not cross (unless unavoidable)"
     ],
     "avoid": [
-      "所有节点同尺寸 → 失去层级",
-      "primary 集中在一侧 → 视觉失衡",
-      "secondary 颜色与所属 primary 不一致",
-      "连线大量交叉 → 可读性崩溃",
-      "用 emoji 当节点图标（除非主题需要）",
-      "primary > 8 个（拥挤；考虑分子图）",
-      "三级以下嵌套全开 → 视觉爆炸",
-      "用 3D / 渐变 / 玻璃质感",
-      "声称这是可编辑 SVG"
+      "all nodes same size → hierarchy lost",
+      "primaries clustered on one side → visual imbalance",
+      "secondary color inconsistent with its primary",
+      "many crossing connectors → readability collapses",
+      "using emoji as node icons (unless the topic requires it)",
+      "more than 8 primaries (crowded; consider splitting into sub-diagrams)",
+      "all nesting levels opened up → visual overload",
+      "3D / gradient / glass texture",
+      "claiming it is an editable SVG"
     ]
   }
 }
 ```
 
-### 参数策略
+### Parameter Strategy
 
-- **必问**：`title`、`central_label`、primary 分支列表（含名称）、每条 primary 下的 secondary 列表
-- **可默认**：`background`（暗色 grid）、`primary_branches.color`（默认 6 色组合）、`tertiary_enabled`（false）、`must_know_enabled`（false）
-- **可随机**：每条 primary 的 angle_position（基于数量自动等距分布）、节点轻微微调避免重叠
+- **Must ask**: `title`, `central_label`, primary branch list (with names), secondary list per primary
+- **Can default**: `background` (dark grid), `primary_branches.color` (default 6-color combo), `tertiary_enabled` (false), `must_know_enabled` (false)
+- **Can randomize**: angle_position per primary (auto-equidistant by count), slight node nudges to avoid overlap
 
-### 自动补全策略
+### Auto-fill Strategy
 
-- 用户给"主题 + 4-6 个分支" → 自动用 default secondary 数量（每分支 4 个）
-- 用户给"我要前端技术栈脑图" → 用 default 6 分支（Languages / Frameworks / State&Data / Build / Testing / Performance）
-- 用户没指定颜色 → 自动按角色顺序分配 6 色组合
-- 用户说"加重点标记" → 启用 `must_know_enabled`
-- 用户说要 light 模式 → 用变体 1
+- Given "topic + 4-6 branches", use the default secondary count (4 per branch)
+- User asks for "frontend tech stack mind map" → use default 6 branches (Languages / Frameworks / State&Data / Build / Testing / Performance)
+- Colors unspecified → auto-assign the 6-color combo by role order
+- User says "add key markings" → enable `must_know_enabled`
+- User asks for light mode → use Variant 1
 
-## 变体 1：浅色 Light 思维导图
+## Variant 1: Light Mind Map
 
 ```json
 {
@@ -185,51 +185,51 @@
     "node_border": "1.5px solid (deeper shade for white bg)",
     "label_color": "deep slate #0F172A",
     "connector_color": "branch color (deeper shade)",
-    "vibe": "白底文档站 / 印刷友好"
+    "vibe": "white-background documentation / print friendly"
   }
 }
 ```
 
-## 变体 2：层级树形图（左到右）
+## Variant 2: Hierarchical Tree Chart (left to right)
 
 ```json
 {
   "modify": {
-    "layout": "替换放射式为'左到右树形'：central node 在最左，primary 垂直排列在右侧第二列，secondary 在第三列，以此类推",
-    "use_case": "更适合'学习路线 / 知识层级' (而不是'全景概览')",
-    "vibe": "更像 XMind 的 logical chart 视图"
+    "layout": "replace radial with a 'left-to-right tree': central node on the far left, primaries vertically arranged in the second column on the right, secondaries in the third column, and so on",
+    "use_case": "better suited for 'learning roadmap / knowledge hierarchy' (rather than 'landscape overview')",
+    "vibe": "more like XMind's logical chart view"
   }
 }
 ```
 
-适用：学习路线、知识层级、决策树形知识。
+Applicable: learning roadmaps, knowledge hierarchy, decision-tree knowledge.
 
-## 变体 3：组织 / 团队结构脑图
+## Variant 3: Organization / Team Structure Mind Map
 
 ```json
 {
   "modify": {
     "central_label": "team / company / org name",
-    "primary_branches": "部门 / 职能 (Engineering / Design / Product / Ops / Marketing)",
-    "secondary_nodes": "具体角色 / 团队成员 (用 'Name · Title' 格式)",
-    "highlights_extra": "team lead 用 ★ 标记 + 边框加粗",
-    "use_case": "团队介绍 deck、组织架构图"
+    "primary_branches": "departments / functions (Engineering / Design / Product / Ops / Marketing)",
+    "secondary_nodes": "specific roles / team members (use 'Name · Title' format)",
+    "highlights_extra": "team leads marked with ★ + bold border",
+    "use_case": "team intro deck, org chart"
   }
 }
 ```
 
-适用：团队 / 组织架构展示、新人 onboarding 文档。
+Applicable: team / org structure display, newcomer onboarding docs.
 
-## 避免事项
+## Pitfalls to Avoid
 
-- primary 分支集中在画布一侧 → 视觉失衡
-- 节点全部同尺寸 → 失去层级
-- 连线大量交叉 → 不可读
-- secondary 颜色与所属 primary 不一致 → 视觉混乱
-- 三级以下全展开 → 视觉爆炸
-- 用 emoji 当节点 icon（除非主题相关，如"美食脑图"）
-- primary > 8 个 → 拥挤，考虑拆分主题
-- 用 3D / 渐变 / 玻璃质感
-- 中央节点不在中心 / 不唯一
-- 把"系统架构 / ER 图"做成 mind map（语义错位）
-- 字号过小 / mono 字体丢失（破坏工程感）
+- Primary branches clustered on one side → visual imbalance
+- All nodes same size → hierarchy lost
+- Many crossing connectors → illegible
+- Secondary color inconsistent with its primary → visual chaos
+- All nesting levels opened → visual overload
+- Emoji as node icons (unless topic-related, e.g., "food mind map")
+- More than 8 primaries → crowded, consider splitting topics
+- 3D / gradient / glass texture
+- Central node not centered / not unique
+- Making a "system architecture / ER diagram" into a mind map (semantic mismatch)
+- Font too small / monospace lost (breaks engineering feel)

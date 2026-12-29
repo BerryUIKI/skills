@@ -1,69 +1,69 @@
-# 18+ 模块吉祥物全流程品牌设计文档模板
+# 18+ Module Mascot End-to-End Brand Design Document Template
 
-本文件用于生成"一张超大画布、把吉祥物从 DNA 分析到落地应用的整套设计文档拍扁到一张图"的视觉。
+This file generates visuals that "flatten a complete design document — from mascot DNA analysis to deployed applications — onto one oversized canvas."
 
-典型用途：
+Typical uses:
 
-- 设计公司给客户的 brand book / IP guideline 提案图
-- 设计师作品集封面（一张图秀完整设计流程）
-- IP 上线前的"design rationale"看板
-- 教学示例：「一个吉祥物从概念到落地」全过程
-- 投标 / 比稿用的能力展示图
+- Brand book / IP guideline proposal image from a design agency to a client
+- Designer portfolio cover (one image showing the complete design process)
+- "Design rationale" board before IP launch
+- Teaching example: the full process of "a mascot from concept to deployment"
+- Capability showcase image for bids / pitches
 
-特征（与现有 `mascot-brand-kit.md` 的区别）：
+Characteristics (how it differs from the existing `mascot-brand-kit.md`):
 
-| 维度 | `mascot-brand-kit.md`（已有） | 本模板（新增） |
+| Dimension | `mascot-brand-kit.md` (existing) | This template (new) |
 |---|---|---|
-| 模块数 | 4-6 个区块 | **18-24 个模块** |
-| 视角 | 主形象 + 三视图 + 表情 + 应用 | **DNA 分析 → moodboard → 探索草图 → 线稿 → 3D → 配色 → 材质 → 设计系统 → 数字应用 → 实物应用 → 终稿** |
-| 用途 | IP 介绍页 / 周边 catalog | **完整 brand book / 设计提案 / 投标稿** |
-| 渲染密度 | 中等 | 极高（接近 brand book PDF 的整页拼合） |
+| Module count | 4-6 blocks | **18-24 modules** |
+| Perspective | Main figure + three views + expressions + applications | **DNA analysis -> moodboard -> exploration sketches -> line art -> 3D -> colors -> materials -> design system -> digital applications -> physical applications -> final art** |
+| Use | IP intro page / merchandise catalog | **Complete brand book / design proposal / bid document** |
+| Render density | Medium | Very high (close to assembling full pages of a brand book PDF) |
 
-## 适用范围
+## Applicable scope
 
-- 18+ 模块吉祥物全流程设计文档
-- 完整 brand book / IP guideline 一图概览
-- 设计公司投标 / 提案 hero 图
-- 「设计过程可视化」教学板
+- 18+ module mascot end-to-end design document
+- Complete brand book / IP guideline one-image overview
+- Design agency bid / proposal hero image
+- "Design process visualization" teaching board
 
-## 何时使用
+## When to use
 
-- 用户提到"完整品牌设计流程 / brand guideline / IP design book"
-- 用户希望出"包含设计推导过程"而不仅是结果
-- 客户需要一张图涵盖「DNA → 草图 → 线稿 → 3D → 应用」全部环节
+- The user mentions "complete brand design process / brand guideline / IP design book"
+- The user wants something showing the "design derivation process", not just the result
+- The client needs one image covering the whole chain "DNA -> sketch -> line art -> 3D -> application"
 
-不要使用：
+Do not use:
 
-- 仅需 IP 形象集合 → 用 `branding-and-packaging/mascot-brand-kit.md`
-- 仅需通用品牌识别（logo / 色 / 字 / 应用）→ 用 `branding-and-packaging/brand-identity-board.md`
-- 单角色三视图 / 表情 → 用 `portraits-and-characters/character-sheet.md`
-- IP 周边商品图 → 用 `branding-and-packaging/character-merch-board.md`
+- Only an IP image collection -> use `branding-and-packaging/mascot-brand-kit.md`
+- Only general brand identity (logo / colors / type / applications) -> use `branding-and-packaging/brand-identity-board.md`
+- Single-character three views / expressions -> use `portraits-and-characters/character-sheet.md`
+- IP merchandise image -> use `branding-and-packaging/character-merch-board.md`
 
-## 缺失信息优先提问顺序
+## Priority order for asking about missing information
 
-1. 品牌 / IP 名 + 行业（茶饮 / 教育 / 数码 / 文创…）
-2. 吉祥物主形态（动物 / 人形 / 拟物 / 食物 / 抽象）
-3. 主色 + 副色（如不指定按行业默认）
-4. 渲染风格（**3D Pixar 写实卡通 / 扁平 2D / Q 版 chibi / 拟人**）
-5. 模块密度（18 / 24 / 自定义清单）
-6. 必须出现的应用场景（plush 玩偶 / 包装 / app icon / 门店 / 等）
+1. Brand / IP name + industry (tea / education / digital / cultural creative ...)
+2. Mascot main form (animal / humanoid / skeuomorphic / food / abstract)
+3. Primary + secondary colors (defaulted by industry if unspecified)
+4. Rendering style (**3D Pixar realistic cartoon / flat 2D / chibi / anthropomorphic**)
+5. Module density (18 / 24 / custom list)
+6. Application scenarios that must appear (plush toy / packaging / app icon / storefront / etc.)
 
-## 主模板：18 模块吉祥物全流程品牌设计文档
+## Main template: 18-module mascot end-to-end brand design document
 
-📖 描述
+📖 Description
 
-3 列 × 6 行 = 18 个等大模块，每个模块自成一段设计流程。整体像把一份 18 页 brand book PDF 的每页缩成一格拼到一张大图里。
+3 columns × 6 rows = 18 equal-sized modules, each a self-contained design stage. Overall it looks like shrinking each page of an 18-page brand book PDF into one cell and assembling them into one large image.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
   "type": "18-panel brand identity and character design document",
-  "goal": "生成一张完整记录吉祥物从 DNA 分析到落地应用全流程的设计文档大图，可作为 brand book 一图概览或设计提案 hero 图",
+  "goal": "Generate a large design-document image that completely records the mascot's full process from DNA analysis to deployed applications, usable as a brand book one-image overview or a design proposal hero image",
   "brand": {
-    "name": "{argument name=\"brand name\" default=\"沐阳 MUYANG TEA\"}",
+    "name": "{argument name=\"brand name\" default=\"Muyang MUYANG TEA\"}",
     "industry": "{argument name=\"industry\" default=\"tea shop\"}",
-    "tagline": "{argument name=\"tagline\" default=\"温暖一杯,陪你慢慢喝\"}",
+    "tagline": "{argument name=\"tagline\" default=\"A warm cup, drinking it slowly with you\"}",
     "colors": [
       "{argument name=\"primary color\" default=\"yellow\"}",
       "{argument name=\"secondary color\" default=\"green\"}",
@@ -80,98 +80,98 @@
     "grid": "3 columns by 6 rows",
     "panel_count": 18,
     "panel_borders": "thin light-gray dividers, generous white margin between cells",
-    "global_typography": "section titles in bilingual Chinese + English, small body text, panel numbers 01-18 prominently labeled",
+    "global_typography": "section titles in bilingual English + Chinese, small body text, panel numbers 01-18 prominently labeled",
     "background": "{argument name=\"page background\" default=\"clean off-white paper\"}"
   },
   "sections": [
     {
       "id": "01",
-      "title": "01 品牌DNA分析 / BRAND DNA ANALYSIS",
+      "title": "01 BRAND DNA ANALYSIS",
       "elements": ["small logo lockup", "5 color swatches with HEX codes", "6 brand keyword icons", "small target audience donut chart"]
     },
     {
       "id": "02",
-      "title": "02 概念构思 / CONCEPT MOODBOARD",
-      "elements": ["5 inspiration photo references", "4 mood / vibe icons", "1 design equation diagram (e.g. 茶 + 狗 + 温暖 = MUYANG)"]
+      "title": "02 CONCEPT MOODBOARD",
+      "elements": ["5 inspiration photo references", "4 mood / vibe icons", "1 design equation diagram (e.g. tea + dog + warmth = MUYANG)"]
     },
     {
       "id": "03",
-      "title": "03 形态研究 / FORM STUDY",
+      "title": "03 FORM STUDY",
       "elements": ["4 logo anatomy icons", "4 evolution steps from primitive shape to refined silhouette", "4 final silhouette variants"]
     },
     {
       "id": "04",
-      "title": "04 概念探索 / CONCEPT EXPLORATION",
+      "title": "04 CONCEPT EXPLORATION",
       "elements": ["12 quick line-art character sketches with subtle pose / expression variation"]
     },
     {
       "id": "05",
-      "title": "05 精细线稿 / REFINED LINE ART",
+      "title": "05 REFINED LINE ART",
       "elements": ["3 rows showing front and side line-art with proportion guides, head-body ratio markers, and grid alignment"]
     },
     {
       "id": "06",
-      "title": "06 细节精修 / DETAIL REFINEMENT",
+      "title": "06 DETAIL REFINEMENT",
       "elements": ["2 large full-body 3D renders with annotation labels", "4 circular close-up callouts (eyes, paw, apron stitch, tail)"]
     },
     {
       "id": "07",
-      "title": "07 表情设定 / EXPRESSION SHEET",
+      "title": "07 EXPRESSION SHEET",
       "elements": ["11 3D rendered head expressions: happy, sad, surprised, sleepy, angry, shy, proud, worried, laughing, wink, neutral"]
     },
     {
       "id": "08",
-      "title": "08 姿势库 / POSE LIBRARY",
+      "title": "08 POSE LIBRARY",
       "elements": ["9 full-body 3D rendered poses: waving, bowing, holding tea, jumping, sitting, sleeping, presenting, running, hugging cup"]
     },
     {
       "id": "09",
-      "title": "09 转身视图 / TURNAROUND VIEW",
+      "title": "09 TURNAROUND VIEW",
       "elements": ["5 full-body 3D renders at 0°/45°/90°/135°/180°", "5 matching line-art turnaround views below"]
     },
     {
       "id": "10",
-      "title": "10 色彩开发 / COLOR DEVELOPMENT",
+      "title": "10 COLOR DEVELOPMENT",
       "elements": ["5 rows of 5-color palettes (primary, accent, monochrome, seasonal, dark mode)", "short color psychology paragraph"]
     },
     {
       "id": "11",
-      "title": "11 材质规格 / MATERIAL SPECIFICATION",
+      "title": "11 MATERIAL SPECIFICATION",
       "elements": ["5 texture swatches (plush, vinyl, ceramic, fabric, plastic)", "property sliders (softness / glossiness / transparency)", "4 manufacturing process icons"]
     },
     {
       "id": "12",
-      "title": "12 色彩应用 / COLOR APPLICATION",
+      "title": "12 COLOR APPLICATION",
       "elements": ["4 mascot color variant renders", "2 light-mode and dark-mode renders", "4 contrast rating circles (AAA / AA / A / fail)"]
     },
     {
       "id": "13",
-      "title": "13 构造指南 / CONSTRUCTION GUIDE",
+      "title": "13 CONSTRUCTION GUIDE",
       "elements": ["1 line-art geometry construction diagram (with circles / triangles / proportion lines)", "1 grid alignment diagram"]
     },
     {
       "id": "14",
-      "title": "14 设计系统规则 / DESIGN SYSTEM RULES",
+      "title": "14 DESIGN SYSTEM RULES",
       "elements": ["minimum size icons (16px / 24px / 48px)", "clear-space diagram with X-height markers", "4 do/don't usage examples"]
     },
     {
       "id": "15",
-      "title": "15 资产变体 / ASSET VARIANTS",
+      "title": "15 ASSET VARIANTS",
       "elements": ["3 size variants (S / M / L)", "3 line-art variants", "3 simplified flat icon-style heads"]
     },
     {
       "id": "16",
-      "title": "16 数字应用 / DIGITAL APPLICATIONS",
+      "title": "16 DIGITAL APPLICATIONS",
       "elements": ["1 app icon mockup", "2 social avatar mockups", "small UI element row (button / loader / badge)", "3-step animation cycle thumbnails"]
     },
     {
       "id": "17",
-      "title": "17 实物应用 / PHYSICAL APPLICATIONS",
+      "title": "17 PHYSICAL APPLICATIONS",
       "elements": ["1 plush toy mockup", "1 product packaging mockup", "1 merchandise (tote / mug) mockup", "1 storefront / signage mockup"]
     },
     {
       "id": "18",
-      "title": "18 最终主视觉 / FINAL RENDERING",
+      "title": "18 FINAL RENDERING",
       "elements": ["1 large hero-size 3D render of mascot in signature pose holding brand product", "logo lockup", "file format / deliverable list"]
     }
   ],
@@ -183,38 +183,38 @@
   },
   "constraints": {
     "must_keep": [
-      "18 个模块编号清晰、双语标题",
-      "吉祥物造型在所有 3D 模块中保持完全一致",
-      "整体像 brand book 一页拼合，而不是 18 张独立海报",
-      "每个模块的子元素数量精确（11 表情 / 9 姿势 / 5 转身 / 等）"
+      "18 modules clearly numbered, bilingual titles",
+      "the mascot design stays completely consistent across all 3D modules",
+      "overall looks like one assembled brand book page, not 18 independent posters",
+      "the number of sub-elements per module is precise (11 expressions / 9 poses / 5 turnarounds / etc.)"
     ],
     "avoid": [
-      "模块间风格漂移（一个模块 3D 写实、另一个忽然手绘）",
-      "省略编号或双语标题",
-      "把表情 / 姿势 / 转身画成同一姿势复制",
-      "应用 mockup 不像真实物体（如 plush 看起来像截图）"
+      "style drift between modules (one module 3D realistic, another suddenly hand-drawn)",
+      "omitting numbers or bilingual titles",
+      "drawing expressions / poses / turnarounds as copies of the same pose",
+      "application mockups not looking like real objects (e.g. plush looking like a screenshot)"
     ]
   }
 }
 ```
 
-### 参数策略
+### Parameter strategy
 
-- **必问**：brand name + industry、character description、render style、primary/secondary colors
-- **可默认**：tagline、page background、aspect ratio
-- **可随机**：表情库 / 姿势库的具体 11 / 9 项内容（按 IP 性格自动）
+- **Ask-first**: brand name + industry, character description, render style, primary/secondary colors
+- **Defaultable**: tagline, page background, aspect ratio
+- **Randomizable**: the specific 11 / 9 items in the expression / pose library (automatic by IP personality)
 
-### 自动补全策略
+### Auto-fill strategy
 
-- 用户只说"吉祥物"+ 行业 → 自动按行业语义生成形象（茶饮 → 柴犬 / 兔子；科技 → 机器人 / 像素小怪；母婴 → 萌兽 / 云朵小人）
-- 不指定 11 表情 / 9 姿势具体内容 → 用模板里的标准集
-- 不指定材质 / 应用场景 → 按行业默认（餐饮强调包装 / 玩偶；科技强调 app icon / UI）
+- When the user only says "mascot" + industry: generate the figure automatically by industry semantics (tea -> Shiba Inu / rabbit; tech -> robot / pixel monster; maternal/infant -> cute beast / cloud figure)
+- If the specific 11 expressions / 9 poses are not specified: use the standard sets in the template
+- If materials / application scenarios are not specified: default by industry (F&B emphasizes packaging / plush; tech emphasizes app icon / UI)
 
-## 变体 1：24 模块完整 IP guideline（适合大客户提案）
+## Variant 1: 24-module complete IP guideline (suited to large client proposals)
 
-把上面 18 模块基础上再加 6 个模块，覆盖 IP 商业化更深维度。
+On top of the 18 modules above, add 6 more modules covering deeper dimensions of IP commercialization.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
@@ -222,49 +222,49 @@
   "extra_sections_after_18": [
     {
       "id": "19",
-      "title": "19 联名场景 / CO-BRANDING SCENARIOS",
-      "elements": ["4 联名 mockup（与不同行业品牌跨界）"]
+      "title": "19 CO-BRANDING SCENARIOS",
+      "elements": ["4 co-branding mockups (crossover with brands from different industries)"]
     },
     {
       "id": "20",
-      "title": "20 节庆主题包 / SEASONAL VARIATIONS",
-      "elements": ["4 节庆变体（春节 / 中秋 / 圣诞 / 万圣节）"]
+      "title": "20 SEASONAL VARIATIONS",
+      "elements": ["4 holiday variants (Spring Festival / Mid-Autumn / Christmas / Halloween)"]
     },
     {
       "id": "21",
-      "title": "21 表情包 / STICKER PACK",
-      "elements": ["16 chibi 表情贴纸网格"]
+      "title": "21 STICKER PACK",
+      "elements": ["16 chibi expression sticker grid"]
     },
     {
       "id": "22",
-      "title": "22 周边商品矩阵 / MERCH MATRIX",
-      "elements": ["6 周边类目（公仔 / 文具 / 服饰 / 家居 / 数码 / 食品）"]
+      "title": "22 MERCH MATRIX",
+      "elements": ["6 merchandise categories (plush / stationery / apparel / home goods / digital / food)"]
     },
     {
       "id": "23",
-      "title": "23 内容平台应用 / SOCIAL CONTENT KIT",
-      "elements": ["1 公众号头图 + 1 视频封面 + 1 朋友圈九宫格 + 1 直播间背景"]
+      "title": "23 SOCIAL CONTENT KIT",
+      "elements": ["1 official account header image + 1 video cover + 1 Moments nine-grid + 1 live-room background"]
     },
     {
       "id": "24",
-      "title": "24 商业化路径 / COMMERCIALIZATION ROADMAP",
-      "elements": ["timeline with 4 phases: 上线 / 周边 / 联名 / IP 授权"]
+      "title": "24 COMMERCIALIZATION ROADMAP",
+      "elements": ["timeline with 4 phases: launch / merchandise / co-branding / IP licensing"]
     }
   ]
 }
 ```
 
-### 何时选这个变体
+### When to choose this variant
 
-- 大客户 IP 比稿
-- 提案需要展示「不仅会设计，还懂商业化」
-- 想一图秀完整 IP 商业蓝图
+- Large client IP pitch
+- The proposal needs to show "we not only design but also understand commercialization"
+- Want one image to show the complete IP commercial blueprint
 
-## 变体 2：极简 9 模块快速 brand kit
+## Variant 2: minimal 9-module quick brand kit
 
-适合中小客户预算、不需要全流程，但要比单图丰富。
+For small and medium clients on a budget who do not need the full process but want something richer than a single image.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
@@ -272,29 +272,29 @@
   "layout": { "grid": "3 columns by 3 rows", "panel_count": 9 },
   "sections": [
     "01 LOGO + COLOR",
-    "02 主形象 3D HERO",
-    "03 表情 6 个",
-    "04 姿势 4 个",
-    "05 三视图",
-    "06 配色调色板",
-    "07 字体规范",
-    "08 应用 mockup（包装 + app icon）",
-    "09 终稿主视觉"
+    "02 MAIN FIGURE 3D HERO",
+    "03 6 EXPRESSIONS",
+    "04 4 POSES",
+    "05 THREE VIEWS",
+    "06 COLOR PALETTE",
+    "07 TYPE SPEC",
+    "08 APPLICATION MOCKUP (packaging + app icon)",
+    "09 FINAL HERO ART"
   ]
 }
 ```
 
-### 何时选这个变体
+### When to choose this variant
 
-- 客户预算有限 / 时间紧
-- 一图 = 一份 mini 设计文档（朋友圈级别可读）
-- 试稿阶段先出这版，确认方向再升级 18 / 24 模块
+- Limited client budget / tight schedule
+- One image = one mini design document (readable at Moments level)
+- Produce this version at the trial stage, then upgrade to 18 / 24 modules after the direction is confirmed
 
-## 变体 3：纯设计推导版（无 3D，全是草图 + 线稿）
+## Variant 3: pure design derivation edition (no 3D, all sketches + line art)
 
-适合学院派 / 文创 / 手作品牌，强调「设计思考过程」。
+For academic / cultural creative / handcraft brands emphasizing "the design thinking process."
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
@@ -305,18 +305,18 @@
 }
 ```
 
-### 何时选这个变体
+### When to choose this variant
 
-- 文创 / 出版 / 手作 / 学院派品牌
-- 想强调「人手设计、有温度」
-- 对接独立设计师 / 插画师作品集
+- Cultural creative / publishing / handcraft / academic brands
+- Want to emphasize "human-designed, with warmth"
+- Delivering to independent designers / illustrators' portfolios
 
-## 避免事项
+## Things to avoid
 
-- ❌ 模块编号缺失或顺序错乱（18 个模块的编号是模板的灵魂）
-- ❌ 让吉祥物造型在不同模块漂移（必须严格保持同一形态）
-- ❌ 表情 / 姿势 / 转身的数量不精确（11 / 9 / 5 是经过验证的视觉密度）
-- ❌ 把 mockup 区画成贴图拼贴而非真实材质渲染
-- ❌ 全图 18 模块共用一种字号 → hierarchy 崩塌；section 标题必须比 body 大 ≥ 1.6×
-- ❌ 整体像 18 张独立海报拼贴 → 应该有共享背景 + 一致 margin + 一致标题样式
-- ❌ 在画质有限时硬上 24 模块 → 单格细节会塌陷，建议 18 模块为上限
+- ❌ Missing module numbers or disordered order (the 18 modules' numbering is the soul of the template)
+- ❌ Mascot design drifting between modules (the same form must be strictly preserved)
+- ❌ Imprecise counts of expressions / poses / turnarounds (11 / 9 / 5 are validated visual densities)
+- ❌ Drawing the mockup region as a pasted collage rather than a real material render
+- ❌ All 18 modules sharing one font size -> hierarchy collapses; section titles must be ≥1.6× the body
+- ❌ Overall looking like 18 independent poster pastes -> there should be a shared background + consistent margin + consistent title style
+- ❌ Forcing 24 modules when image quality is limited -> per-cell details collapse; 18 modules are recommended as the upper limit

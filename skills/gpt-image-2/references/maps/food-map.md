@@ -1,189 +1,189 @@
-# 手绘城市美食地图模板
+# Hand-Drawn City Food Map Template
 
-本文件用于生成“某座城市 / 某个区域的吃货地图”视觉，常见用途：
+This file is used to generate the "foodie map of a city / area" visual, common uses:
 
-- 旅行 / 美食攻略主视觉
-- 自媒体引流图
-- 餐饮品牌活动主视觉
-- 教育 / 文化科普图
-- 城市 IP 周边图
+- Travel / food guide main visual
+- Social media traffic-driving graphic
+- Restaurant brand campaign main visual
+- Educational / cultural explainer graphics
+- City IP merchandise graphics
 
-主要特征：
+Main characteristics:
 
-- 手绘水彩 / 复古插画风
-- 编号点位 + 文字标签
-- 图例与方向标
-- 中心 IP（熊猫 / 城市吉祥物 / 美食吉祥物）
-- 边角装饰
+- Hand-drawn watercolor / vintage illustration style
+- Numbered points + text labels
+- Legend and compass rose
+- Central IP mascot (panda / city mascot / food mascot)
+- Corner decorations
 
-## 适用范围
+## Applicable Scenarios
 
-- 城市美食地图
-- 街区美食路线图
-- 节日 / 主题活动美食地图
-- 单一菜系 / 单一品类美食地图（火锅 / 茶饮 / 烘焙）
+- City food maps
+- Neighborhood food route maps
+- Festival / themed event food maps
+- Single cuisine / single category food maps (hotpot / tea drinks / baking)
 
-## 何时使用
+## When to Use
 
-- 用户提到“美食地图 / 吃货地图 / 城市美食 / 探店地图”
-- 用户希望视觉手绘感强，适合社交分享
-- 用户希望有“一张图能讲清楚去哪吃”的感觉
+- The user mentions "food map / foodie map / city eats / store-visit map"
+- The user wants a strongly hand-drawn visual suitable for social sharing
+- The user wants "one image that clearly conveys where to eat"
 
-不要使用：
+Do not use:
 
-- 用户要的是“通用城市地图”（用 `illustrated-city-map.md`）
-- 用户要的是“路线导航图”（用 `travel-route-map.md`）
-- 用户要的是“门店分布图”（用 `store-distribution-map.md`）
+- The user wants a "general city map" (use `illustrated-city-map.md`)
+- The user wants a "route navigation map" (use `travel-route-map.md`)
+- The user wants a "store distribution map" (use `store-distribution-map.md`)
 
-## 缺失信息优先提问顺序
+## Priority Order for Asking for Missing Information
 
-1. 城市 / 区域名
-2. 主题：美食 / 网红店 / 小吃 / 饮品
-3. 美食条目：用户指定 or 我帮你列
-4. 是否需要包含地标（10 处以内）
-5. 风格：复古羊皮纸 / 现代水彩 / Q 萌插画
-6. 是否需要中心吉祥物（熊猫、辣椒、城市象征）
-7. 语言：中文 / 双语
+1. City / area name
+2. Theme: food / trendy spots / snacks / drinks
+3. Food entries: specified by the user, or listed for you
+4. Whether to include landmarks (within 10)
+5. Style: vintage parchment / modern watercolor / cute chibi illustration
+6. Whether a central mascot is needed (panda, chili, city symbol)
+7. Language: Chinese / bilingual
 
-## 主模板：复古手绘城市美食地图
+## Main Template: Vintage Hand-Drawn City Food Map
 
-📖 描述
+📖 Description
 
-整体为一张复古纹理羊皮纸或米色背景，上面绘有道路、河流、公园等抽象底图；地标与美食以编号小插画形式分布在地图上，右下角图例，画面中心一个吉祥物，边角点缀植物。
+The whole image sits on a vintage textured parchment or beige background, with an abstract base map of roads, rivers, and parks drawn on it. Landmarks and food spots are distributed as numbered small illustrations; a legend in the bottom-right corner, a mascot in the center, and plants accenting the corners.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "手绘地图信息图",
-  "goal": "生成一张高完成度的城市美食地图，可作为旅游攻略 / 自媒体首图 / 城市文化主视觉",
-  "style": "{argument name=\"art style\" default=\"复古羊皮纸上的水彩墨水手绘插画\"}",
+  "type": "Hand-drawn map infographic",
+  "goal": "Generate a polished city food map, usable as a travel guide / social post cover / city culture main visual",
+  "style": "{argument name=\"art style\" default=\"watercolor-ink hand-drawn illustration on vintage parchment\"}",
   "title_section": {
-    "city": "{argument name=\"city name\" default=\"成都\"}",
-    "title_text": "{argument name=\"map title\" default=\"吃货暴走地图\"}",
-    "mascot": "{argument name=\"title mascot\" default=\"戴着墨镜并竖起大拇指的卡通红辣椒\"}"
+    "city": "{argument name=\"city name\" default=\"Chengdu\"}",
+    "title_text": "{argument name=\"map title\" default=\"Foodie Walking Map\"}",
+    "mascot": "{argument name=\"title mascot\" default=\"a cartoon red chili wearing sunglasses and giving a thumbs up\"}"
   },
-  "border": "{argument name=\"border decoration\" default=\"绿叶与红辣椒藤蔓\"}",
+  "border": "{argument name=\"border decoration\" default=\"green leaves and red chili vines\"}",
   "layout": {
-    "background": "{argument name=\"background description\" default=\"带有黄色道路、蓝色河流和绿色公园区域的纹理米色羊皮纸\"}",
+    "background": "{argument name=\"background description\" default=\"textured beige parchment with yellow roads, blue rivers, and green park areas\"}",
     "sections": [
       {
-        "title": "地标建筑",
+        "title": "Landmark buildings",
         "count": "{argument name=\"landmark count\" default=\"6\"}",
-        "illustrations": "{argument name=\"landmark illustrations\" default=\"传统凉亭、传统寺院、带攀爬熊猫的现代摩天大楼、电视塔、传统牌坊、工业建筑\"}",
-        "labels": "{argument name=\"landmark labels\" default=\"人民公园、文殊院、IFS、339电视塔、宽窄巷子、东郊记忆\"}"
+        "illustrations": "{argument name=\"landmark illustrations\" default=\"traditional pavilion, traditional temple, modern skyscraper with a climbing panda, TV tower, traditional paifang arch, industrial building\"}",
+        "labels": "{argument name=\"landmark labels\" default=\"People's Park, Wenshu Monastery, IFS, 339 TV Tower, Kuanzhai Alley, East Suburb Memory\"}"
       },
       {
-        "title": "美食地点",
+        "title": "Food spots",
         "count": "{argument name=\"food count\" default=\"12\"}",
-        "illustrations": "{argument name=\"food illustrations\" default=\"麻婆豆腐、红油水饺、冷锅串串、三大炮、蛋烘糕、九宫格火锅、肥肠粉、钵钵鸡、冒菜、盖碗茶、冰粉、兔头\"}",
-        "labels": "{argument name=\"food labels\" default=\"1 陈麻婆豆腐、2 钟水饺、3 春熙路、4 宽窄巷子·三大炮、5 建设路·叶婆婆蛋烘糕、6 玉林路·小龙坎火锅、7 香香巷·肥肠粉、8 武侯祠大街·钵钵鸡、9 东郊记忆·冒椒火辣、10 人民公园·鹤鸣茶社、11 锦里古街·冰粉、12 双流老妈兔头\"}"
+        "illustrations": "{argument name=\"food illustrations\" default=\"Mapo tofu, chili-oil dumplings, spicy cold skewers, San-da-pan rice cakes, egg pancake, nine-grid hotpot, pig-intestine noodles, bobo chicken, maocai, covered-bowl tea, ice jelly, rabbit heads\"}",
+        "labels": "{argument name=\"food labels\" default=\"1 Chen Mapo Tofu, 2 Zhong Dumplings, 3 Chunxi Road, 4 Kuanzhai Alley San-da-pan, 5 Jianshe Road Ye Popo Egg Pancake, 6 Yulin Road Xiaolongkan Hotpot, 7 Xiangxiang Alley Intestine Noodles, 8 Wuhou Shrine Street Bobo Chicken, 9 East Suburb Memory Mao Jiao La Hua, 10 People's Park Heming Teahouse, 11 Jinli Ancient Street Ice Jelly, 12 Shuangliu Mom's Rabbit Heads\"}"
       },
       {
-        "title": "图例",
-        "position": "右下角",
-        "items": ["红点：美食地点", "绿色建筑：地标景点", "绿树：公园绿地", "蓝线：河流湖泊", "黄色双线：主要道路"]
+        "title": "Legend",
+        "position": "bottom-right",
+        "items": ["Red dot: food spot", "Green building: landmark sight", "Green tree: park green space", "Blue line: river or lake", "Yellow double line: main road"]
       }
     ],
-    "centerpiece": "{argument name=\"centerpiece\" default=\"坐着吃竹子的大熊猫\"}",
+    "centerpiece": "{argument name=\"centerpiece\" default=\"a giant panda sitting and eating bamboo\"}",
     "extras": [
-      "{argument name=\"compass\" default=\"带有东南西北方向的复古罗盘\"}",
-      "{argument name=\"disclaimer\" default=\"带有红辣椒图标的免责声明：温馨提示：吃辣需谨慎，肠胃要保护~\"}"
+      "{argument name=\"compass\" default=\"vintage compass rose showing north, south, east, and west\"}",
+      "{argument name=\"disclaimer\" default=\"disclaimer with a red chili icon: gentle reminder: enjoy spicy food carefully, and protect your stomach~\"}"
     ]
   },
   "constraints": {
     "must_keep": [
-      "美食条目数量与编号必须一致",
-      "标签文字清晰可读",
-      "中心吉祥物视觉抢眼但不抢图例位置",
-      "整体保持手绘水彩风"
+      "Number of food entries and numbers must match",
+      "Label text clear and legible",
+      "Central mascot eye-catching but not taking the legend's space",
+      "Overall hand-drawn watercolor style maintained"
     ],
     "avoid": [
-      "出现真实地图比例（这是插画地图）",
-      "美食条目过多导致拥挤",
-      "标签字体多种风格混用",
-      "图例缺失或与点位不对应"
+      "Real map scale (this is an illustrated map)",
+      "Too many food entries causing crowding",
+      "Mixed label typeface styles",
+      "Missing legend, or legend not matching the points"
     ]
   }
 }
 ```
 
-### 参数策略
+### Parameter Strategy
 
-- 必问：城市名、主题、美食列表（或允许我帮列）、风格
-- 可默认：背景纹理、图例、罗盘
-- 可随机：地标具体名称（在该城市内合理）
+- Must ask: city name, theme, food list (or permission to list one), style
+- Can default: background texture, legend, compass
+- Can randomize: specific landmark names (reasonable within the city)
 
-### 自动补全策略
+### Auto-Completion Strategy
 
-- 用户只给城市名时：从该城市知名美食里挑 8-12 项 + 6 处经典地标
-- 风格默认“复古水彩 + 米色羊皮纸”
-- 中心吉祥物按城市选：成都熊猫、重庆熊猫拿火锅、广州烧鹅、北京龙、长沙臭豆腐
-- slogan 不超过 12 字
+- When the user only gives a city name: pick 8-12 well-known dishes from that city + 6 classic landmarks
+- Style defaults to "vintage watercolor + beige parchment"
+- Central mascot chosen by city: Chengdu panda, Chongqing panda with hotpot, Guangzhou roasted goose, Beijing dragon, Changsha stinky tofu
+- Slogan no longer than 12 characters
 
-## 变体 1：单品类美食地图（火锅 / 茶饮 / 甜品）
+## Variant 1: Single-Category Food Map (Hotpot / Tea Drinks / Desserts)
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "单品类美食地图",
-  "city": "{argument name=\"city\" default=\"重庆\"}",
-  "category": "{argument name=\"category\" default=\"火锅\"}",
-  "title_text": "{argument name=\"title\" default=\"火锅地图\"}",
-  "mascot": "{argument name=\"mascot\" default=\"举着红汤勺的卡通熊猫\"}",
+  "type": "Single-category food map",
+  "city": "{argument name=\"city\" default=\"Chongqing\"}",
+  "category": "{argument name=\"category\" default=\"hotpot\"}",
+  "title_text": "{argument name=\"title\" default=\"Hotpot Map\"}",
+  "mascot": "{argument name=\"mascot\" default=\"a cartoon panda holding a red soup ladle\"}",
   "sections": [
     {
-      "title": "推荐门店",
+      "title": "Recommended stores",
       "count": "{argument name=\"store count\" default=\"10\"}"
     },
     {
-      "title": "图例",
-      "items": ["红点：门店", "辣椒数：辣度等级", "金标：必吃"]
+      "title": "Legend",
+      "items": ["Red dot: store", "Number of chilies: spice level", "Gold badge: must-eat"]
     }
   ],
   "constraints": {
-    "must_feel": "门店主题鲜明，不要混入其它品类"
+    "must_feel": "Store theme distinct; no other categories mixed in"
   }
 }
 ```
 
-## 变体 2：现代扁平风美食地图
+## Variant 2: Modern Flat-Style Food Map
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "扁平插画风格美食地图",
-  "city": "{argument name=\"city\" default=\"上海\"}",
-  "style": "扁平矢量插画，柔和粉色 + 米色 + 灰蓝",
-  "title_text": "{argument name=\"title\" default=\"周末探店地图\"}",
-  "centerpiece": "卡通女孩拿地图",
+  "type": "Flat-illustration style food map",
+  "city": "{argument name=\"city\" default=\"Shanghai\"}",
+  "style": "flat vector illustration, soft pink + beige + gray-blue",
+  "title_text": "{argument name=\"title\" default=\"Weekend Store-Hopping Map\"}",
+  "centerpiece": "cartoon girl holding a map",
   "constraints": {
-    "must_feel": "适合小红书 / 朋友圈分享，干净不复古"
+    "must_feel": "Suitable for Xiaohongshu / Moments sharing; clean, not vintage"
   }
 }
 ```
 
-## 变体 3：自动补全模式
+## Variant 3: Auto-Completion Mode
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "美食地图自动补全模板",
+  "type": "Food map auto-completion template",
   "mode": "auto-fill",
-  "rule": "用户只给城市，自动决定地标、美食列表、风格、吉祥物",
+  "rule": "The user only gives the city; landmarks, food list, style, and mascot are decided automatically",
   "constraints": {
-    "must_feel": "完整、可分享、不用户不需要再补任何信息"
+    "must_feel": "Complete and shareable, with no further information needed from the user"
   }
 }
 ```
 
-## 避免事项
+## Pitfalls to Avoid
 
-- 不要把美食地图画成真实地理比例尺地图
-- 不要让美食条目超过 15 个，太多会让标签彼此挤压
-- 不要让图例位置与地标重叠
-- 不要在一张地图里混 “美食 + 路线 + 门店分布”三种功能（拆开为不同模板）
-- 不要让吉祥物比标题更显眼（吉祥物是辅助）
+- Do not draw the food map as a real geographic scale map
+- Do not exceed 15 food entries; too many will make labels squeeze each other
+- Do not let the legend overlap with landmarks
+- Do not mix three functions in one map: "food + route + store distribution" (split into separate templates)
+- Do not let the mascot stand out more than the title (the mascot is auxiliary)

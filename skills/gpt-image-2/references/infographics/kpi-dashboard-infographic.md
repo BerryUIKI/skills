@@ -1,71 +1,71 @@
-# KPI 仪表盘式信息图模板
+# KPI Dashboard-Style Infographic Template
 
-本文件用于生成"KPI / 仪表盘 / 数据回顾"信息图：
+This file is used to generate "KPI / dashboard / data review" infographics:
 
-- 年度 / 季度 / 月度数据回顾图
-- 产品关键指标 overview
-- 个人年度复盘（读了多少书 / 跑了多少 km / 看了多少电影）
-- 团队业绩看板
-- 公司年报关键页
-- "X 年我做了什么" 数据可视化总结
+- Annual / quarterly / monthly data review graphics
+- Product key-metric overview
+- Personal annual retrospective (books read / km run / movies watched)
+- Team performance board
+- Key pages of an annual report
+- Data-visualized summary of "what I did over X years"
 
-特征：
+Characteristics:
 
-- 大量数字 + 进度条 + 迷你图表 + 图标
-- 多个独立的"指标卡"组合
-- 主指标用极大字号
-- 视觉上像"信息可视化仪表盘"，有数据感
+- Plenty of numbers + progress bars + mini charts + icons
+- A combination of multiple independent "metric cards"
+- Primary metrics in oversized type
+- Visually like a "data visualization dashboard", with a strong data feel
 
-## 适用范围
+## Applicable Scenarios
 
-- 年度 / 季度 / 月度回顾
-- 个人复盘 / 数据总结
-- 产品 / 业务 KPI 概览
-- 公司年报关键页
-- 用户 wrapped（Spotify Wrapped 风）
+- Annual / quarterly / monthly reviews
+- Personal retrospectives / data summaries
+- Product / business KPI overviews
+- Key pages of annual reports
+- User Wrapped (Spotify Wrapped style)
 
-## 何时使用
+## When to Use
 
-- 用户提到 "KPI / dashboard / 仪表盘 / 年度回顾 / wrapped / 数据总结 / 复盘"
-- 用户希望视觉「数据感强、像 SaaS 后台、像 Wrapped」
-- 用户有真实的数字要展示
+- The user mentions "KPI / dashboard / dashboard / annual review / wrapped / data summary / retrospective"
+- The user wants a visual that "feels data-driven, like a SaaS backend, like Wrapped"
+- The user has real numbers to display
 
-不要使用：
+Do not use:
 
-- 用户要的是「便当格内容多元」（用 `infographics/bento-grid-infographic.md`）
-- 用户要的是「严肃出版级数据图表」（用 `academic-figures/publication-chart.md`）
-- 用户要的是「商业报告 slide」（用 `slides-and-visual-docs/visual-report-page.md`）
-- 用户要的是「品牌识别系统板」（用 `branding-and-packaging/brand-identity-board.md`）
+- The user wants "varied bento-grid content" (use `infographics/bento-grid-infographic.md`)
+- The user wants a "serious publication-grade data chart" (use `academic-figures/publication-chart.md`)
+- The user wants a "business report slide" (use `slides-and-visual-docs/visual-report-page.md`)
+- The user wants a "brand identity system board" (use `branding-and-packaging/brand-identity-board.md`)
 
-## 缺失信息优先提问顺序
+## Priority Order for Asking for Missing Information
 
-1. 主题 + 时间范围（如"2025 年阅读复盘 / Q3 业务概览 / 月度跑步数据"）
-2. 主指标（1-3 个最大的数字，比如「读了 47 本书」「营收 ¥1,200 万」「跑了 612 km」）
-3. 次级指标（4-8 个，如「最常读的类型」「最快单圈」「最忙的月份」）
-4. 是否要趋势图 / 排行榜 / 占比图（哪些数据天然适合视觉化）
-5. 配色（科技深色 / 暖系总结 / Spotify Wrapped 渐变 / 极简白底）
-6. 比例（小红书 3:4 / 公众号 16:9 / 1:1）
+1. Topic + time range (e.g., "2025 reading retrospective / Q3 business overview / monthly running data")
+2. Primary metrics (1-3 biggest numbers, e.g., "read 47 books", "revenue ¥12M", "ran 612 km")
+3. Secondary metrics (4-8, e.g., "most-read genre", "fastest lap", "busiest month")
+4. Whether trend charts / rankings / proportion charts are needed (which data naturally suits visualization)
+5. Palette (tech dark / warm summary / Spotify Wrapped gradient / minimal white background)
+6. Aspect ratio (Xiaohongshu 3:4 / Official Account 16:9 / 1:1)
 
-## 主模板：KPI 仪表盘信息图
+## Main Template: KPI Dashboard Infographic
 
-📖 描述
+📖 Description
 
-整张图被划分为多个指标卡，顶部是「主指标」（极大数字），下方排布次级指标卡（数字 + 进度环 / 迷你 chart / 排行榜 / 趋势线），整体像一份精心设计的数据快照。
+The whole image is divided into multiple metric cards. At the top are the "primary metrics" (oversized numbers); below are arranged secondary metric cards (number + progress ring / mini chart / ranking / trend line). The overall look is a carefully designed data snapshot.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "KPI 仪表盘信息图",
-  "goal": "把一组数字以'数据可视化仪表盘'的形式呈现，让读者一眼感知数据规模和分布",
+  "type": "KPI dashboard infographic",
+  "goal": "Present a set of numbers as a data-visualized dashboard, so the reader grasps the scale and distribution of the data at a glance",
   "canvas": {
     "aspect_ratio": "{argument name=\"aspect_ratio\" default=\"3:4 portrait\"}",
-    "background": "{argument name=\"background\" default=\"deep ink #0F172A 渐变到 #1E293B（暗色模式）\"}",
-    "alt_background_light": "warm cream #F8F5EE（如果用户偏好亮色）"
+    "background": "{argument name=\"background\" default=\"deep ink #0F172A gradient to #1E293B (dark mode)\"}",
+    "alt_background_light": "warm cream #F8F5EE (if the user prefers light)"
   },
   "header": {
-    "main_title": "{argument name=\"main_title\" default=\"2025 年阅读复盘\"}",
-    "subtitle": "{argument name=\"subtitle\" default=\"全年读完 / 在读 / 弃读 一览\"}",
+    "main_title": "{argument name=\"main_title\" default=\"2025 Reading Retrospective\"}",
+    "subtitle": "{argument name=\"subtitle\" default=\"Completed / in progress / abandoned, all in one view\"}",
     "period": "{argument name=\"period\" default=\"2025.01 - 2025.12\"}"
   },
   "palette": {
@@ -73,132 +73,132 @@
     "accent_main": "{argument name=\"accent_main\" default=\"cyan #22D3EE\"}",
     "accent_secondary": "{argument name=\"accent_secondary\" default=\"violet #A78BFA\"}",
     "accent_alert": "{argument name=\"accent_alert\" default=\"rose #FB7185\"}",
-    "rule": "限制 4 主色，accent 用于'高亮关键数字'"
+    "rule": "Limit to 4 main colors; accents used to highlight key numbers"
   },
   "hero_metrics": {
     "count": "{argument name=\"hero_count\" default=\"3\"}",
-    "rule": "顶部 1-3 个'主指标'卡，每个用超大数字 + 简短标签 + 同比变化箭头",
+    "rule": "1-3 primary metric cards at the top, each with an oversized number + short label + year-over-year change arrow",
     "examples": [
-      { "value": "47", "label": "本书读完", "delta": "↑ +12 vs 2024" },
-      { "value": "23,140", "label": "总页数", "delta": "↑ +28%" },
-      { "value": "8.2", "label": "平均评分", "delta": "↓ -0.1" }
+      { "value": "47", "label": "books completed", "delta": "↑ +12 vs 2024" },
+      { "value": "23,140", "label": "total pages", "delta": "↑ +28%" },
+      { "value": "8.2", "label": "average rating", "delta": "↓ -0.1" }
     ]
   },
   "sub_metrics": {
     "count": "{argument name=\"sub_count\" default=\"6\"}",
     "card_types_to_use": [
-      "progress_ring  — 圆环进度图，中央数字 + 标签（适合「目标完成度 78%」）",
-      "bar_mini       — 迷你横向 bar，多 entity 排行（适合「TOP 5 读得最多的类型」）",
-      "trend_line     — 迷你折线，沿时间趋势（适合「每月阅读数趋势」）",
-      "donut_split    — 占比饼图，2-4 段（适合「电子书 vs 纸质书 比例」）",
-      "big_number_card — 单个大数字 + 标签（适合「最快读完一本：3 天」）",
-      "ranked_list    — 编号列表，3-5 项（适合「TOP 3 评分最高的书」）"
+      "progress_ring  — ring progress chart, center number + label (suitable for \"goal completion 78%\")",
+      "bar_mini       — mini horizontal bars, ranking multiple entities (suitable for \"TOP 5 most-read genres\")",
+      "trend_line     — mini line chart, trend over time (suitable for \"monthly reading trend\")",
+      "donut_split    — proportion pie, 2-4 segments (suitable for \"e-book vs paperback ratio\")",
+      "big_number_card — single large number + label (suitable for \"fastest finish: 3 days\")",
+      "ranked_list    — numbered list, 3-5 items (suitable for \"TOP 3 highest-rated books\")"
     ],
-    "rule": "每张卡都有: 卡片标题（小） + 主视觉（chart） + 简短数据备注（≤1 行）",
+    "rule": "Every card has: card title (small) + main visual (chart) + brief data note (≤1 line)",
     "examples": [
-      { "type": "ranked_list", "title": "TOP 3 评分最高", "items": ["《...》 9.5", "《...》 9.3", "《...》 9.1"] },
-      { "type": "donut_split", "title": "纸质 vs 电子", "values": "60% / 40%" },
-      { "type": "trend_line", "title": "月度阅读量", "delta": "高峰：8 月 7 本" },
-      { "type": "progress_ring", "title": "年度目标", "value": "94%（47/50）" },
-      { "type": "bar_mini", "title": "TOP 5 类型", "items": "科普 / 小说 / 历史 / 经管 / 哲学" },
-      { "type": "big_number_card", "title": "最快读完一本", "value": "3 天" }
+      { "type": "ranked_list", "title": "TOP 3 highest-rated", "items": ["Book ... 9.5", "Book ... 9.3", "Book ... 9.1"] },
+      { "type": "donut_split", "title": "Paperback vs e-book", "values": "60% / 40%" },
+      { "type": "trend_line", "title": "Monthly reading", "delta": "peak: 7 books in August" },
+      { "type": "progress_ring", "title": "Annual goal", "value": "94% (47/50)" },
+      { "type": "bar_mini", "title": "TOP 5 genres", "items": "Science / Fiction / History / Business / Philosophy" },
+      { "type": "big_number_card", "title": "Fastest book finish", "value": "3 days" }
     ]
   },
   "layout": {
-    "structure": "顶部 hero_metrics 横排 → 中部 sub_metrics 网格（2 列 × 3 行 或 3 列 × 2 行） → 底部 footer 横条",
-    "card_styling": "圆角 16-24px，半透明深色填充 + 1px 浅边框，内填充充足，文字层级清晰"
+    "structure": "Top row of hero_metrics → middle sub_metrics grid (2 columns × 3 rows or 3 columns × 2 rows) → bottom footer bar",
+    "card_styling": "Rounded corners 16-24px, semi-transparent dark fill + 1px light border, ample internal padding, clear text hierarchy"
   },
   "footer": {
-    "tagline": "{argument name=\"footer_tagline\" default=\"明年继续 📚\"}",
+    "tagline": "{argument name=\"footer_tagline\" default=\"Keep going next year 📚\"}",
     "credit": "{argument name=\"credit\" default=\"@your_handle · made with gpt-image-2\"}"
   },
   "constraints": {
     "must_keep": [
-      "数字必须真实可读（字号大、对比强）",
-      "每张卡都有'数据视觉化'，不能纯文字",
-      "颜色对应明确：accent_main 用于关键数字，alert 只用于负向 / 异常",
-      "卡片之间留固定 gap，圆角统一",
-      "至少有 1 张卡用 trend_line 或 progress_ring（带'变化'感）"
+      "Numbers must be truly legible (large type, strong contrast)",
+      "Every card carries a data visualization; no pure-text cards",
+      "Colors map clearly: accent_main for key numbers, alert only for negative / abnormal values",
+      "Fixed gaps between cards, uniform rounded corners",
+      "At least one card uses a trend_line or progress_ring (conveying a sense of change)"
     ],
     "avoid": [
-      "数字太小读不清",
-      "卡片内只有文字（失去仪表盘感）",
-      "颜色超过 5 种（不像 dashboard 像彩虹）",
-      "图表精度伪装真实数据（如假冒精确坐标）→ 标明这是 illustrative",
-      "把 dashboard 做成纯表格",
-      "字体使用 Comic Sans / 手写体（数据感丢失）"
+      "Numbers too small to read",
+      "Cards with text only (loses the dashboard feel)",
+      "More than 5 colors (looks like a rainbow, not a dashboard)",
+      "Disguising fabricated precise data (e.g., fake exact coordinates) → mark it as illustrative",
+      "Turning the dashboard into a pure table",
+      "Using Comic Sans / handwritten typefaces (loses the data feel)"
     ]
   }
 }
 ```
 
-### 参数策略
+### Parameter Strategy
 
-- **必问**：`hero_metrics`（至少 1 个主指标的具体数字 + 标签）、`sub_metrics` 数量、配色偏好（暗 / 亮）
-- **可默认**：`aspect_ratio`（3:4）、`palette`（cyan + violet 暗色）、卡片圆角 / 间距
-- **可随机**：每张 sub 卡选哪种 chart 类型（如果用户没指定）
+- **Must ask**: `hero_metrics` (specific number + label for at least one primary metric), number of `sub_metrics`, color preference (dark / light)
+- **Can default**: `aspect_ratio` (3:4), `palette` (cyan + violet dark), card corner radius / spacing
+- **Can randomize**: which chart type each sub-card uses (if unspecified by the user)
 
-### 自动补全策略
+### Auto-Completion Strategy
 
-- 用户只给主题和几个数字 → 自动补全合理的卡片类型组合，确保至少 1 个 trend、1 个 ranked_list、1 个 progress_ring
-- 用户说"Spotify Wrapped 风" → 切换到 vivid 渐变背景（粉紫橙），字体更大胆
-- 用户说"年报严肃版" → 切换到亮色背景 + mono palette，字体改 Inter，去掉 emoji
-- 用户说"个人复盘" → 加 footer credit，用暖色 accent，可加可爱 emoji
+- When the user only gives a topic and a few numbers → automatically assemble a reasonable mix of card types, ensuring at least one trend, one ranked_list, and one progress_ring
+- User says "Spotify Wrapped style" → switch to vivid gradient background (pink-purple-orange), bolder type
+- User says "serious annual report version" → switch to light background + mono palette, change typeface to Inter, remove emojis
+- User says "personal retrospective" → add a footer credit, use warm accents, optional cute emoji
 
-## 变体 1：Spotify Wrapped 风
+## Variant 1: Spotify Wrapped Style
 
 ```json
 {
-  "type": "Wrapped 风 KPI 仪表盘",
+  "type": "Wrapped-style KPI dashboard",
   "modify": {
-    "background": "vivid 渐变（紫红 → 蓝紫 → 橙）",
+    "background": "vivid gradient (purple-red → blue-purple → orange)",
     "typography": "extreme bold display font, slogan-style",
-    "hero_metrics": "数字超大占满屏宽，每页只放 1 个主指标",
-    "vibe": "像音乐播放器年度总结，有节奏感、强情绪"
+    "hero_metrics": "Numbers oversized to fill the screen width; only one primary metric per page",
+    "vibe": "like a music player's year-end summary: rhythmic, strongly emotional"
   }
 }
 ```
 
-适用：年度个人总结、品牌 wrapped 活动、社交平台年终图。
+Suitable for: personal annual summaries, brand Wrapped campaigns, year-end social graphics.
 
-## 变体 2：商业 / 业务 dashboard 严肃版
+## Variant 2: Business / Serious Dashboard Version
 
 ```json
 {
-  "type": "商业业务 KPI dashboard 信息图",
+  "type": "Business KPI dashboard infographic",
   "modify": {
-    "background": "纯白 #FFFFFF 或极浅灰 #F8FAFC",
-    "palette": "primary text 深灰 #0F172A，accent 单一深蓝 #1E40AF",
-    "typography": "Inter / Söhne, 极克制",
-    "vibe": "投资人 deck / 年报 / 季报"
+    "background": "pure white #FFFFFF or very light gray #F8FAFC",
+    "palette": "primary text dark gray #0F172A, single deep-blue accent #1E40AF",
+    "typography": "Inter / Söhne, highly restrained",
+    "vibe": "investor deck / annual report / quarterly report"
   }
 }
 ```
 
-适用：公司年报、季度业务回顾、投资人简报。
+Suitable for: company annual reports, quarterly business reviews, investor briefings.
 
-## 变体 3：复古 / Newspaper 风数据回顾
+## Variant 3: Vintage / Newspaper Style Data Review
 
 ```json
 {
-  "type": "复古报纸风 KPI 信息图",
+  "type": "Vintage newspaper-style KPI infographic",
   "modify": {
     "background": "warm aged paper",
-    "palette": "黑 + 红 + 米色 三色",
-    "typography": "serif title (Playfair / Bodoni) + monospace 数字",
-    "vibe": "像 The Economist / Wall Street Journal 数据特辑页"
+    "palette": "black + red + beige, three colors",
+    "typography": "serif title (Playfair / Bodoni) + monospace numerals",
+    "vibe": "like a data special feature page in The Economist / Wall Street Journal"
   }
 }
 ```
 
-适用：媒体年度数据特辑、复古风格内容、严肃读者向。
+Suitable for: media annual data specials, vintage-style content, serious readers.
 
-## 避免事项
+## Pitfalls to Avoid
 
-- 数据全是文字 → 失去 dashboard 视觉化的意义
-- 卡片之间没有 gap → 看不出独立性
-- 颜色超过 5 种主色 → 像彩虹板不像 dashboard
-- 用 Comic Sans 等手写感字体 → 数据可信度直接归零
-- 假装精确（虚构 X 轴 Y 轴标尺真值）→ 误导
-- 卡片内信息空荡（一个大数字+一个标签就完了）→ 留白过度
-- 没有 hero metric（每个卡同等大小）→ 失去视觉重心
+- Data all in text → defeats the dashboard's visualization purpose
+- No gaps between cards → independence cannot be seen
+- More than 5 main colors → looks like a rainbow board, not a dashboard
+- Using handwritten typefaces such as Comic Sans → data credibility drops to zero
+- Faking precision (fabricating true X/Y axis scale values) → misleading
+- Cards packed with empty content (just one big number + one label) → excessive whitespace
+- No hero metric (every card the same size) → loses the visual center of gravity

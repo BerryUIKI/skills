@@ -1,63 +1,63 @@
-# 概念 / 原理示意图模板
+# Concept / Principle Schematic Template
 
-本文件用于生成"科学概念 / 原理 / 实验装置"示意图：
+This file generates "scientific concept / principle / experimental setup" schematics:
 
-- 物理 / 化学 / 生物 实验装置图
-- 算法 / 数学 概念示意（如 attention 机制、流形、坐标系）
-- 机制 / 通路 / 过程示意（细胞通路、化学反应）
-- 教科书风原理图
-- Nature / Science 综述里的"我们这个领域大概是这样工作的"概念图
+- Physics / chemistry / biology experimental apparatus diagram
+- Algorithm / mathematics concept schematic (e.g. attention mechanism, manifold, coordinate system)
+- Mechanism / pathway / process schematic (cell pathway, chemical reaction)
+- Textbook-style principle diagram
+- Concept figure in a Nature / Science survey explaining "roughly how our field works"
 
-特征：
+Characteristics:
 
-- **自由度极高**：每张科学示意图都长得不一样，不像 pipeline / network 那样可被网格化
-- 极简白底 / 浅灰底
-- 几何精确：标尺 / 坐标轴 / 角度对齐
-- 简化但非卡通的风格（科学严谨）
-- 标注线 + 编号 + 公式
-- 出版物字体（Helvetica / Inter / Computer Modern 数学公式）
+- **Extremely high freedom**: every scientific schematic looks different; it cannot be gridded like a pipeline / network
+- Minimal white / light-gray background
+- Geometrically precise: scales, axes, angles aligned
+- Simplified but non-cartoon style (scientific rigor)
+- Leader lines + numbering + equations
+- Publication fonts (Helvetica / Inter / Computer Modern math equations)
 
-> 设计判断：**这类图自由度极高、变化丰富，强行 JSON 反而限制构图**。本模板采用「**结构化自然语言提示词 + 关键参数 + 示例**」的混合形式，把控约束但不锁死构图。
+> Design judgment: **this kind of figure has extremely high freedom and rich variation; forcing JSON would constrain the composition instead.** This template uses a mixed form of "structured natural-language prompt + key parameters + examples", keeping constraints in check without locking the composition.
 
-## 适用范围
+## Applicable scope
 
-- 实验装置示意（光学 / 力学 / 流体 / 化学反应器）
-- 生物机制 / 通路 / 解剖示意
-- 算法 / 数学概念可视化（attention / convex set / manifold / 坐标变换）
-- 物理过程示意（波 / 场 / 粒子轨迹）
-- 综述论文里"领域 big picture"概念图
+- Experimental setup schematic (optics / mechanics / fluid / chemical reactor)
+- Biological mechanism / pathway / anatomy schematic
+- Algorithm / mathematics concept visualization (attention / convex set / manifold / coordinate transform)
+- Physical process schematic (waves / fields / particle trajectories)
+- "Field big picture" concept figure in a survey paper
 
-## 何时使用
+## When to use
 
-- 用户提到 "schematic / illustration / 示意图 / 原理图 / 实验装置 / 机制图 / Nature 风 / 教科书风"
-- 用户希望"自由构图、白底、几何精确、有学术感"
-- 用户的内容是「单一概念 / 单一装置 / 单一机制」而非「pipeline / 网络 / 多方法」
+- The user mentions "schematic / illustration / schematic diagram / principle diagram / experimental setup / mechanism figure / Nature style / textbook style"
+- The user wants "free composition, white background, geometrically precise, academic feel"
+- The content is "a single concept / single apparatus / single mechanism" rather than "pipeline / network / multiple methods"
 
-不要使用：
+Do not use:
 
-- 用户要的是「方法 pipeline」（多 stage 流）→ 用 `academic-figures/method-pipeline-overview.md`
-- 用户要的是「神经网络架构」 → 用 `academic-figures/neural-network-architecture.md`
-- 用户要的是「数据图表」 → 用 `academic-figures/publication-chart.md`
-- 用户要的是「手绘卡通示意」 → 用 `infographics/hand-drawn-infographic.md`
-- 用户要的是「儿童科普」 → 用 `scenes-and-illustrations/picture-book-scene.md`
+- The user wants a "method pipeline" (multi-stage flow) -> use `academic-figures/method-pipeline-overview.md`
+- The user wants a "neural network architecture" -> use `academic-figures/neural-network-architecture.md`
+- The user wants a "data chart" -> use `academic-figures/publication-chart.md`
+- The user wants a "hand-drawn cartoon schematic" -> use `infographics/hand-drawn-infographic.md`
+- The user wants "children's popular science" -> use `scenes-and-illustrations/picture-book-scene.md`
 
-## 缺失信息优先提问顺序
+## Priority order for asking about missing information
 
-1. 要解释什么概念 / 装置 / 机制？（一句话定义）
-2. 主体是什么？（中央那个核心实体——分子 / 细胞 / 透镜 / 反应器 / 矩阵 / ...）
-3. 配套元素？（标注线 / 公式 / 坐标 / 参数）
-4. 风格倾向（Nature 综述风 / 教科书风 / 顶会论文严肃风 / BioRender 友好风）
-5. 是否需要数学公式标注？需要的话哪些？
-6. 是否中英文（默认英文）
-7. 比例（论文常用 1:1、4:3、16:9）
+1. What concept / apparatus / mechanism needs to be explained? (one-sentence definition)
+2. What is the subject? (the central core entity — molecule / cell / lens / reactor / matrix / ...)
+3. Supporting elements? (leader lines / equations / coordinates / parameters)
+4. Style tendency (Nature survey style / textbook style / serious top-conference paper style / BioRender-friendly style)
+5. Whether math equation annotations are needed; if so, which ones?
+6. Whether bilingual Chinese-English (default English)
+7. Aspect ratio (papers commonly use 1:1, 4:3, 16:9)
 
-## 主模板：科学概念 / 原理示意图（自然语言结构化）
+## Main template: scientific concept / principle schematic (structured natural language)
 
-📖 描述
+📖 Description
 
-整张图围绕一个中心概念 / 装置 / 机制展开，用极简几何元素 + 标注线 + 公式 + 简洁辅助色构成，达到出版物级的清晰度和严谨感。
+The whole figure revolves around one central concept / apparatus / mechanism, built from minimal geometric elements + leader lines + equations + simple auxiliary colors, reaching publication-grade clarity and rigor.
 
-📝 提示词（结构化自然语言模板）
+📝 Prompt (structured natural-language template)
 
 ```
 A scientific schematic illustration in the style of {argument name="reference_style" default="a Nature / Science methods figure"}.
@@ -110,21 +110,21 @@ CAPTION (optional, drawn below figure)
 {argument name="caption_text" default="Figure 2. Illustration of the cross-attention mechanism. Queries (Q) attend to keys (K) via scaled dot-product, producing attention weights that aggregate values (V)."}
 ```
 
-### 参数策略
+### Parameter strategy
 
-- **必问**：`core_concept`、`central_subject` 至少一句话描述
-- **可默认**：`reference_style`（Nature methods 风）、`color_count`（3-4）、配色三件套（深蓝 + 橙 + 灰）、`label_font`、`aspect_ratio`
-- **可随机**：annotation 摆放角度、leader line 走向（应避开关键内容）、equations 是否启用
+- **Ask-first**: at least a one-sentence description of `core_concept` and `central_subject`
+- **Defaultable**: `reference_style` (Nature methods style), `color_count` (3-4), the three-color set (deep blue + orange + gray), `label_font`, `aspect_ratio`
+- **Randomizable**: annotation placement angle, leader line routing (should avoid key content), whether equations are enabled
 
-### 自动补全策略
+### Auto-fill strategy
 
-- 用户给"我要画 attention 机制示意图"但没说细节 → 自动用 default 给出 cross-attention 示意，问用户是否还需要 self-attention 单独一张
-- 用户给"光学双缝干涉实验" → central_subject = 双缝挡板 + 屏幕 + 入射光，supporting = 干涉条纹小图 + 公式 d sinθ = mλ
-- 用户给"细胞 receptor 信号通路" → 用 BioRender 友好风：圆角细胞膜 + 受体 + 配体 + 内部信号链
-- 用户没给 reference_style：根据领域猜——CV/ML 用 "顶会论文风"；生物用 "BioRender / Nature methods 风"；物理用 "教科书 + 公式风"
-- 用户说"我要无英文，全中文" → 切换 label_font 为思源黑 / 宋体 + 公式保留 LaTeX 数学体
+- If the user says "I want an attention mechanism schematic" but gives no details -> automatically use the default cross-attention schematic, and ask the user whether a separate self-attention figure is also needed
+- If the user gives "optical double-slit interference experiment" -> central_subject = double-slit barrier + screen + incident light, supporting = interference fringes inset + equation d sinθ = mλ
+- If the user gives "cell receptor signaling pathway" -> use a BioRender-friendly style: rounded cell membrane + receptor + ligand + internal signal chain
+- If the user does not give reference_style: guess by field — CV/ML uses "serious top-conference paper style"; biology uses "BioRender / Nature methods style"; physics uses "textbook + equation style"
+- If the user says "no English at all, all Chinese" -> switch label_font to Source Han Sans / Song typeface, keep equations in LaTeX math type
 
-## 变体 1：实验装置示意图（光学 / 化学）
+## Variant 1: experimental apparatus schematic (optics / chemistry)
 
 ```
 Modify the main template:
@@ -134,7 +134,7 @@ A precise schematic of an experimental apparatus, drawn in side view (orthograph
 
 LAYOUT
 - Equipment components arranged from left to right along the optical / fluid path:
-  light source / reactant inlet → first optical / chemical element → second element → ... → detector / outlet
+  light source / reactant inlet -> first optical / chemical element -> second element -> ... -> detector / outlet
 - Components shown as simplified geometric primitives:
   - Lasers / lamps: small box with arrows indicating beam direction
   - Lenses: standard biconvex / planoconvex symbol (two arcs)
@@ -151,9 +151,9 @@ VIBE
 Like a JOSA / Optics Letters experimental setup figure, or like a chemistry textbook reaction apparatus.
 ```
 
-适用：光学实验、化学反应装置、流体 / 力学装置、半导体制造流程示意。
+Applicable to: optical experiments, chemical reaction apparatuses, fluid / mechanics apparatuses, semiconductor manufacturing process schematics.
 
-## 变体 2：生物 / 医学机制示意（BioRender 风）
+## Variant 2: biological / medical mechanism schematic (BioRender style)
 
 ```
 Modify the main template:
@@ -175,9 +175,9 @@ VIBE
 Like a Cell / Nature review pathway figure, balanced between scientific accuracy and visual approachability.
 ```
 
-适用：分子生物学通路、细胞机制、解剖示意、药物作用机制。
+Applicable to: molecular biology pathways, cell mechanisms, anatomical schematics, drug action mechanisms.
 
-## 变体 3：数学 / 算法概念可视化
+## Variant 3: mathematics / algorithm concept visualization
 
 ```
 Modify the main template:
@@ -202,18 +202,18 @@ VIBE
 Like a figure from "Convex Optimization" by Boyd, or from a SIGGRAPH technical paper.
 ```
 
-适用：优化理论、几何 / 拓扑、概率分布、信号处理、计算机图形数学基础。
+Applicable to: optimization theory, geometry / topology, probability distributions, signal processing, computer graphics mathematical foundations.
 
-## 避免事项
+## Things to avoid
 
-- 卡通化、夸张化的元素 → 失去科学严谨感
-- 渐变 / 玻璃质感 / drop shadow → 像 PPT 不像论文
-- 颜色超过 4 种 / 高饱和 / 霓虹色
-- 公式用非数学字体（必须斜体变量 + serif 数学体）
-- 中英文混排（除非显式双语）
-- 装饰性背景纹理 / 图案
-- 标注线穿过主体 / 标签碰撞
-- 用 emoji 当生物 / 化学元素图标
-- 多个互不相关概念塞在一张图（应拆分）
-- 模糊或低分辨率（论文图必须矢量级清晰）
-- 自由手绘风的"草图感" → 用 `infographics/hand-drawn-infographic.md` 才对，本模板必须几何精确
+- Cartoonish, exaggerated elements -> lose the sense of scientific rigor
+- Gradients / glass texture / drop shadow -> looks like a PPT, not a paper
+- More than 4 colors / high saturation / neon colors
+- Equations in a non-math font (must use italic variables + serif math typeface)
+- Mixing Chinese and English typesetting (unless explicitly bilingual)
+- Decorative background textures / patterns
+- Leader lines crossing the subject / labels colliding
+- Using emoji as biology / chemistry element icons
+- Cramming multiple unrelated concepts into one figure (they should be split)
+- Blurry or low resolution (paper figures must be vector-level crisp)
+- Freehand "sketch" feel -> `infographics/hand-drawn-infographic.md` is the right match; this template must be geometrically precise

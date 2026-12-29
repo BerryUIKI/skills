@@ -1,175 +1,175 @@
-# 极简氛围插画模板
+# Minimalist Mood Illustration Template
 
-本文件用于生成“极简留白 / 强氛围” 插画：
+This file is used to generate minimalist negative-space / strong-atmosphere illustrations:
 
-- 极简海报
-- 文学性氛围图
-- 品牌情绪图
-- 公众号文末图
-- 桌面 / 手机壁纸
+- Minimalist posters
+- Literary mood images
+- Brand emotion images
+- Official account end-of-article images
+- Desktop / phone wallpapers
 
-特征：
+Characteristics:
 
-- 大留白
-- 单一主体或极少元素
-- 一种主导色
-- 强情绪 / 强气质
-- 文字（如有）极少
+- Large negative space
+- Single subject or very few elements
+- One dominant color
+- Strong emotion / strong character
+- Minimal text (if any)
 
-## 适用范围
+## Applicable Scope
 
-- 文学性氛围图
-- 极简海报
-- 品牌情绪图
-- 壁纸 / 文末图
+- Literary mood images
+- Minimalist posters
+- Brand emotion images
+- Wallpapers / end-of-article images
 
-## 何时使用
+## When to Use
 
-- 用户提到“极简 / 留白 / 氛围 / 一种心情 / 文学风”
-- 用户希望视觉以“情绪为先”，不需要叙事
+- The user mentions "minimalist / negative space / mood / a feeling / literary style"
+- The user wants emotion-first visuals without narrative
 
-不要使用：
+Do not use:
 
-- 治愈日常（用 `healing-scene.md`）
-- 概念大场景（用 `concept-scene.md`）
-- 童书插画（用 `picture-book-scene.md`）
+- Cozy everyday scenes (use `healing-scene.md`)
+- Concept grand scenes (use `concept-scene.md`)
+- Children's book illustrations (use `picture-book-scene.md`)
 
-## 缺失信息优先提问顺序
+## Priority Order for Missing Information
 
-1. 一种心情 / 一句话
-2. 主体（一个人 / 一只鸟 / 一棵树 / 抽象图形）
-3. 主导色
-4. 是否需要文字
-5. 比例
+1. A mood / a one-liner
+2. Subject (a person / a bird / a tree / abstract shape)
+3. Dominant color
+4. Whether text is needed
+5. Aspect ratio
 
-## 主模板：极简留白氛围图
+## Main Template: Minimalist Negative-Space Mood Image
 
-📖 描述
+📖 Description
 
-整体大量留白，主体小且偏置，色调统一，文字（如有）只 1 句话。
+Ample negative space overall; subject small and offset, consistent tone, and at most one sentence of text (if any).
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "极简留白氛围图",
-  "goal": "生成一张以情绪为主、留白极致的极简插画",
+  "type": "Minimalist negative-space mood image",
+  "goal": "Generate a minimalist illustration that puts emotion first and maximizes negative space",
   "mood": {
-    "feeling": "{argument name=\"feeling\" default=\"安静、独处、深秋\"}",
-    "one_sentence": "{argument name=\"one sentence\" default=\"风停了，我也终于停了一下。\"}"
+    "feeling": "{argument name=\"feeling\" default=\"quiet, solitude, deep autumn\"}",
+    "one_sentence": "{argument name=\"one sentence\" default=\"The wind stopped, and I finally paused for a moment.\"}"
   },
   "subject": {
-    "description": "{argument name=\"main subject\" default=\"远处一棵孤零零的小树\"}",
-    "scale": "{argument name=\"subject scale\" default=\"占画面 10%\"}",
-    "position": "{argument name=\"subject position\" default=\"画面右下\"}"
+    "description": "{argument name=\"main subject\" default=\"a lone small tree in the distance\"}",
+    "scale": "{argument name=\"subject scale\" default=\"takes up 10% of the frame\"}",
+    "position": "{argument name=\"subject position\" default=\"bottom right of the frame\"}"
   },
   "background": {
-    "type": "{argument name=\"background\" default=\"米白色雾气 + 微微纸纹\"}",
-    "main_color": "{argument name=\"main color\" default=\"米白 + 一抹暖灰\"}"
+    "type": "{argument name=\"background\" default=\"off-white mist + faint paper texture\"}",
+    "main_color": "{argument name=\"main color\" default=\"off-white + a touch of warm gray\"}"
   },
   "text_overlay": {
     "enabled": "{argument name=\"text enabled\" default=\"true\"}",
-    "text": "{argument name=\"text\" default=\"风停了，我也终于停了一下。\"}",
-    "position": "{argument name=\"text position\" default=\"画面左上\"}",
-    "font_style": "{argument name=\"font style\" default=\"细衬线体\"}",
-    "color": "深灰"
+    "text": "{argument name=\"text\" default=\"The wind stopped, and I finally paused for a moment.\"}",
+    "position": "{argument name=\"text position\" default=\"top left of the frame\"}",
+    "font_style": "{argument name=\"font style\" default=\"thin serif\"}",
+    "color": "dark gray"
   },
   "style": {
-    "rendering": "极简插画 + 微纸纹 + 柔和颗粒",
-    "lighting": "整体柔光、几乎无戏剧光",
-    "color_palette": "≤ 2 种主色"
+    "rendering": "minimalist illustration + faint paper texture + soft grain",
+    "lighting": "overall soft light, almost no dramatic lighting",
+    "color_palette": "no more than 2 primary colors"
   },
   "aspect_ratio": "{argument name=\"aspect ratio\" default=\"3:4\"}",
   "constraints": {
     "must_keep": [
-      "留白 ≥ 画面 70%",
-      "主体小但不可缺",
-      "色调严格统一",
-      "情绪通过色 + 留白传达，不靠装饰"
+      "negative space ≥ 70% of the frame",
+      "subject small but essential",
+      "strictly consistent tone",
+      "emotion conveyed through color + negative space, not decoration"
     ],
     "avoid": [
-      "次要元素堆叠",
-      "颜色多于 2 种",
-      "文字超过 1 句",
-      "出现品牌 logo"
+      "stacking secondary elements",
+      "more than 2 colors",
+      "more than one sentence of text",
+      "brand logos appearing"
     ]
   }
 }
 ```
 
-### 参数策略
+### Parameter Strategy
 
-- 必问：心情、主体
-- 可默认：背景、配色、字体
-- 可随机：主体小细节
+- Must ask: mood, subject
+- Can default: background, palette, font
+- Can randomize: small subject details
 
-### 自动补全策略
+### Auto-fill Strategy
 
-- 心情 → 配色（独处 = 米白；夜晚 = 深蓝；秋 = 暖棕；春 = 樱粉）
-- 主体根据心情选（孤独 = 一棵树 / 一只鸟；平静 = 一片海；思念 = 远去的背影）
-- 文字 ≤ 18 字
+- Mood → palette (solitude = off-white; night = deep blue; autumn = warm brown; spring = cherry pink)
+- Subject chosen by mood (loneliness = a tree / a bird; calm = a sea; longing = a receding back view)
+- Text ≤ 18 characters
 
-## 变体 1：纯色极简海报
+## Variant 1: Solid-Color Minimalist Poster
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "纯色极简海报",
+  "type": "Solid-color minimalist poster",
   "subject": {
-    "description": "{argument name=\"subject\" default=\"一只飞鸟剪影\"}",
+    "description": "{argument name=\"subject\" default=\"silhouette of a flying bird\"}",
     "scale": "5%"
   },
   "background": {
-    "type": "纯色",
-    "main_color": "{argument name=\"main color\" default=\"深蓝\"}"
+    "type": "solid color",
+    "main_color": "{argument name=\"main color\" default=\"deep blue\"}"
   },
   "text_overlay": {
-    "text": "{argument name=\"text\" default=\"自由\"}",
-    "font_style": "极粗黑体"
+    "text": "{argument name=\"text\" default=\"freedom\"}",
+    "font_style": "extra-bold sans-serif"
   },
   "constraints": {
-    "must_feel": "强一句话、克制、概念"
+    "must_feel": "strong one-liner, restrained, conceptual"
   }
 }
 ```
 
-## 变体 2：抽象图形氛围
+## Variant 2: Abstract Shape Mood
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "抽象图形氛围图",
+  "type": "Abstract shape mood image",
   "subject": {
-    "description": "{argument name=\"abstract\" default=\"两个相切的圆\"}",
+    "description": "{argument name=\"abstract\" default=\"two tangent circles\"}",
     "scale": "30%"
   },
   "constraints": {
-    "must_feel": "概念、设计感、品牌资产"
+    "must_feel": "conceptual, designed feel, brand asset"
   }
 }
 ```
 
-## 变体 3：自动补全模式
+## Variant 3: Auto-fill Mode
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "极简氛围图自动补全模板",
+  "type": "Minimalist mood image auto-fill template",
   "mode": "auto-fill",
-  "rule": "用户给一句心情或一个词，自动决定主体、配色、文字、比例",
+  "rule": "Given a one-line mood or a single word, automatically decide subject, palette, text, and aspect ratio",
   "constraints": {
-    "must_feel": "可做壁纸 / 文末图"
+    "must_feel": "usable as wallpaper / end-of-article image"
   }
 }
 ```
 
-## 避免事项
+## Pitfalls to Avoid
 
-- 不要让画面塞满
-- 不要使用 > 2 种主色
-- 不要让文字超过 18 字
-- 不要让主体居正中（极简通常偏置）
-- 不要使用花哨字体
+- Do not crowd the frame
+- Do not use more than 2 primary colors
+- Do not let text exceed 18 characters
+- Do not center the subject (minimalist layouts usually offset it)
+- Do not use fancy fonts

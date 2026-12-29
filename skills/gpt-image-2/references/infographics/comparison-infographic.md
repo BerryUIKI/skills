@@ -1,107 +1,107 @@
-# 对比信息图模板
+# Comparison Infographic Template
 
-本文件用于生成"二元 / 多元对比"信息图：
+This file is used to generate "binary / multi-party comparison" infographics:
 
-- A vs B 双栏对比（产品 / 概念 / 方法）
-- 三方对比（如三种方案 / 三档套餐）
-- 多维度评测对比（多产品 × 多维度）
-- 优劣 / 利弊 / 正反对比
-- "传统做法 vs 新做法"科普图
-- 价格档位对比图
+- A vs B two-column comparison (products / concepts / methods)
+- Three-way comparison (e.g., three solutions / three tiers)
+- Multi-dimensional evaluation comparison (multiple products × multiple dimensions)
+- Pros and cons / advantages and disadvantages / pros-and-cons comparison
+- "Traditional approach vs new approach" explainer graphics
+- Price tier comparison graphics
 
-特征：
+Characteristics:
 
-- 视觉上左右 / 多列分栏，对齐严格
-- 每列有清晰的列首（角色 / 名称 / 大图）
-- 每行是一个对比维度
-- 用 ✓ ✗ 颜色 评分等手段做明显区分
-- 一眼能看出"谁赢"
+- Visual left-right / multi-column split, strictly aligned
+- Each column has a clear column header (role / name / large image)
+- Each row is one comparison dimension
+- Obvious differentiation via ✓ ✗, color, ratings, and other means
+- At a glance you can tell "who wins"
 
-## 适用范围
+## Applicable Scenarios
 
-- 产品 vs 产品对比图
-- 方法 / 方案 / 流派对比图
-- 套餐档位对比图
-- 优劣 / 利弊对比图
-- "误区 vs 正解"科普
+- Product vs product comparison graphics
+- Method / solution / school-of-thought comparison graphics
+- Plan tier comparison graphics
+- Pros and cons comparison graphics
+- "Misconception vs correct answer" explainers
 
-## 何时使用
+## When to Use
 
-- 用户提到 "对比 / 比较 / vs / pk / 优劣 / 利弊 / 双栏 / 多列对比 / 套餐 / 档位"
-- 用户希望"读者一眼分清谁更适合自己"
-- 用户希望视觉上有"对决感 / 选择感"
+- The user mentions "compare / comparison / vs / pk / pros and cons / advantages and disadvantages / two columns / multi-column comparison / plan / tier"
+- The reader should be able to tell at a glance "which suits them better"
+- The user wants a visual sense of "showdown / choice"
 
-不要使用：
+Do not use:
 
-- 用户要的是「步骤 / 流程」（用 `infographics/step-by-step-infographic.md`）
-- 用户要的是「便当格高密度信息」（用 `infographics/bento-grid-infographic.md`）
-- 用户要的是「Slide 单页讲解」（用 `slides-and-visual-docs/`）
-- 用户要的是「真正的工程对比表 / 配置表」纯表格图（用 `academic-figures/qualitative-comparison-grid.md`）
+- The user wants "steps / a process" (use `infographics/step-by-step-infographic.md`)
+- The user wants "bento grid high-density information" (use `infographics/bento-grid-infographic.md`)
+- The user wants "a single-slide explanation" (use `slides-and-visual-docs/`)
+- The user wants a "real engineering comparison table / spec sheet" as a pure table graphic (use `academic-figures/qualitative-comparison-grid.md`)
 
-## 缺失信息优先提问顺序
+## Priority Order for Asking for Missing Information
 
-1. 对比对象数量（2 / 3 / 4）
-2. 每个对象的名称
-3. 对比维度数量（建议 4-7 个维度，比如：价格、性能、易用性、扩展性、生态、学习曲线）
-4. 每个维度下每个对象的具体差异
-5. 是否要明显「胜出标记」（皇冠 / TOP 1 标签）
-6. 配色基调（中性 / 暖色 / 科技 / 黑白）
-7. 比例（小红书 3:4 / 公众号 16:9 / 1:1）
+1. Number of compared objects (2 / 3 / 4)
+2. Name of each object
+3. Number of comparison dimensions (4-7 recommended, e.g., price, performance, ease of use, extensibility, ecosystem, learning curve)
+4. The specific difference of each object under each dimension
+5. Whether a clear "winner marker" is needed (crown / TOP 1 badge)
+6. Palette tone (neutral / warm / tech / black and white)
+7. Aspect ratio (Xiaohongshu 3:4 / Official Account 16:9 / 1:1)
 
-## 主模板：双列对比信息图
+## Main Template: Two-Column Comparison Infographic
 
-📖 描述
+📖 Description
 
-整张图分为左右两列，列首是两个被对比的对象（带 logo / 头像 / 大图），下面 4-7 行对比维度，每行用图标 + 短文字 + 颜色 / ✓✗ 表达差异，底部一句话结论。
+The whole image splits into left and right columns. The column headers are the two compared objects (with logo / avatar / large image), followed by 4-7 comparison rows. Each row expresses the difference with an icon + short text + color / ✓✗, and a one-sentence conclusion sits at the bottom.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "双列对比信息图",
-  "goal": "生成一张让读者一眼分清「谁更适合自己」的对比图",
+  "type": "Two-column comparison infographic",
+  "goal": "Generate a comparison graphic where the reader can tell at a glance which suits them better",
   "canvas": {
     "aspect_ratio": "{argument name=\"aspect_ratio\" default=\"3:4 portrait\"}",
     "background": "{argument name=\"background\" default=\"warm off-white #F8F6F2\"}",
-    "split_line": "{argument name=\"split_line\" default=\"中央一条细分割线 / 或一个交错的对决符号 'VS'\"}"
+    "split_line": "{argument name=\"split_line\" default=\"a thin divider line in the center / or a VS showdown mark\"}"
   },
   "header": {
-    "main_title": "{argument name=\"main_title\" default=\"React vs Vue 选谁？2026 实战对比\"}",
-    "subtitle": "{argument name=\"subtitle\" default=\"7 个维度帮你拍板\"}"
+    "main_title": "{argument name=\"main_title\" default=\"React vs Vue: Which to Choose? Practical Comparison for 2026\"}",
+    "subtitle": "{argument name=\"subtitle\" default=\"7 dimensions to help you decide\"}"
   },
   "columns": [
     {
       "id": "left",
       "name": "{argument name=\"left_name\" default=\"React\"}",
-      "color_theme": "{argument name=\"left_color\" default=\"cyan #61DAFB + 深灰\"}",
-      "header_visual": "{argument name=\"left_visual\" default=\"React logo (大尺寸 + 浅色底卡片)\"}",
-      "tagline": "{argument name=\"left_tagline\" default=\"灵活、生态强、社区大\"}"
+      "color_theme": "{argument name=\"left_color\" default=\"cyan #61DAFB + dark gray\"}",
+      "header_visual": "{argument name=\"left_visual\" default=\"React logo (large size + light-background card)\"}",
+      "tagline": "{argument name=\"left_tagline\" default=\"Flexible, strong ecosystem, large community\"}"
     },
     {
       "id": "right",
       "name": "{argument name=\"right_name\" default=\"Vue\"}",
-      "color_theme": "{argument name=\"right_color\" default=\"emerald #41B883 + 深灰\"}",
-      "header_visual": "{argument name=\"right_visual\" default=\"Vue logo (大尺寸 + 浅色底卡片)\"}",
-      "tagline": "{argument name=\"right_tagline\" default=\"上手快、文档好、约定多\"}"
+      "color_theme": "{argument name=\"right_color\" default=\"emerald #41B883 + dark gray\"}",
+      "header_visual": "{argument name=\"right_visual\" default=\"Vue logo (large size + light-background card)\"}",
+      "tagline": "{argument name=\"right_tagline\" default=\"Quick to pick up, good docs, strong conventions\"}"
     }
   ],
   "comparison_rows": {
     "count": "{argument name=\"row_count\" default=\"7\"}",
-    "structure": "每一行：左侧维度图标 + 维度名（居中）→ 左列表现 + 右列表现，右侧用色块 / ✓✗ / 1-5 星标记",
+    "structure": "Each row: dimension icon on the left + dimension name (centered) → left column performance + right column performance, marked on the right with color blocks / ✓✗ / 1-5 stars",
     "items": [
-      "学习曲线",
-      "上手速度",
-      "生态成熟度",
-      "招聘市场",
-      "性能表现",
-      "TypeScript 体验",
-      "适合的项目类型"
+      "Learning curve",
+      "Speed to get started",
+      "Ecosystem maturity",
+      "Job market",
+      "Performance",
+      "TypeScript experience",
+      "Suitable project types"
     ],
-    "marker_style": "{argument name=\"marker_style\" default=\"5 星评分 + 颜色对比\"}",
+    "marker_style": "{argument name=\"marker_style\" default=\"5-star rating + color contrast\"}",
     "highlight_winner_per_row": true
   },
   "footer": {
-    "verdict": "{argument name=\"verdict\" default=\"看团队偏好：要快上手选 Vue，要长期生态选 React\"}",
+    "verdict": "{argument name=\"verdict\" default=\"Depends on team preference: pick Vue for quick onboarding, React for long-term ecosystem\"}",
     "winner_badge": {
       "enabled": "{argument name=\"winner_badge_enabled\" default=\"false\"}",
       "label": "{argument name=\"winner_badge_label\" default=\"Editor's Choice\"}",
@@ -110,92 +110,92 @@
   },
   "constraints": {
     "must_keep": [
-      "左右列宽度对称",
-      "每行高度对齐",
-      "维度名居中（属于"中柱"），左右各表现各的",
-      "颜色不要让一边明显压另一边（除非显式 winner）",
-      "字体一致",
-      "数据 / 评分有视觉化标记，不要纯文字"
+      "Symmetrical column widths",
+      "Row heights aligned",
+      "Dimension names centered (the middle column); each side shows its own performance",
+      "Colors must not make one side visibly dominate the other (unless an explicit winner)",
+      "Consistent typeface",
+      "Data / ratings carry visual markers, not pure text"
     ],
     "avoid": [
-      "左右列尺寸不对称",
-      "维度行没有图标",
-      "颜色冲突让人分不清哪边是哪边",
-      "对比维度只有 1-2 个（信息密度太低）",
-      "对比维度 > 10 个（每行变得太挤）",
-      "结论太主观（最好客观一句话总结）"
+      "Asymmetric column widths",
+      "Dimension rows without icons",
+      "Conflicting colors making it hard to tell which side is which",
+      "Only 1-2 comparison dimensions (information density too low)",
+      "More than 10 comparison dimensions (rows become too cramped)",
+      "Overly subjective conclusion (prefer an objective one-sentence summary)"
     ]
   }
 }
 ```
 
-### 参数策略
+### Parameter Strategy
 
-- **必问**：`left_name`、`right_name`、`row_count`（或具体维度列表）
-- **可默认**：`background`、`marker_style`（5 星）、`color_theme`（基于品牌色 / 默认色）
-- **可随机**：维度图标具体造型、`split_line` 是细线还是 VS 符号
+- **Must ask**: `left_name`, `right_name`, `row_count` (or a specific dimension list)
+- **Can default**: `background`, `marker_style` (5 stars), `color_theme` (based on brand color / default color)
+- **Can randomize**: the specific design of dimension icons, whether `split_line` is a thin line or a VS mark
 
-### 自动补全策略
+### Auto-Completion Strategy
 
-- 用户只给两个对象时（如"React vs Vue"）：自动推断 7 个常见对比维度
-- 用户只给主题（如"对比 React 和 Vue"）：补全名称、tagline、色彩主题（用品牌色）
-- 用户没说 winner：默认不放 winner badge，结论写中立
-- 用户说"我要明显的对决感" → 加 VS 符号 + winner badge + 更对比的色彩
+- When the user only gives two objects (e.g., "React vs Vue"): automatically infer 7 common comparison dimensions
+- When the user only gives the topic (e.g., "compare React and Vue"): fill in names, taglines, and color themes (using brand colors)
+- If the user does not mention a winner: omit the winner badge by default and keep the conclusion neutral
+- User says "I want a clear showdown feel" → add a VS mark + winner badge + more contrasting colors
 
-## 变体 1：三列对比（套餐档位 / 三方案）
+## Variant 1: Three-Column Comparison (Plan Tiers / Three Solutions)
 
 ```json
 {
-  "type": "三列档位对比信息图",
+  "type": "Three-column tier comparison infographic",
   "columns_count": 3,
   "column_examples": ["Free", "Pro", "Enterprise"],
-  "rule": "中间列稍宽 + 底色稍亮 + 加 'Most Popular' 角标，行 = 功能维度 + ✓ ✗ 量化指标"
+  "rule": "Middle column slightly wider + slightly brighter background + a 'Most Popular' corner badge; rows = feature dimensions + ✓ ✗ quantitative metrics"
 }
 ```
 
-适用：SaaS 定价页、套餐对比、会员等级对比。
+Suitable for: SaaS pricing pages, plan comparisons, membership tier comparisons.
 
-## 变体 2：误区 vs 正解（科普向）
+## Variant 2: Misconception vs Correct Answer (Explainer Style)
 
 ```json
 {
-  "type": "误区 vs 正解 二栏对比",
+  "type": "Misconception vs correct answer two-column comparison",
   "left_column": {
-    "label": "❌ 常见误区",
+    "label": "❌ Common misconception",
     "color": "muted red / gray",
-    "items": "3-5 个常见错误说法"
+    "items": "3-5 common wrong claims"
   },
   "right_column": {
-    "label": "✅ 正确做法",
+    "label": "✅ Correct approach",
     "color": "muted green / fresh",
-    "items": "3-5 条正确说法 + 简单解释"
+    "items": "3-5 correct statements + brief explanation"
   },
-  "vibe": "教育 / 科普 / 健康 / 育儿向"
+  "vibe": "educational / explainer / health / parenting"
 }
 ```
 
-适用：健康科普、育儿误区、消费避坑、健身误区。
+Suitable for: health explainers, parenting misconceptions, consumer pitfalls, fitness misconceptions.
 
-## 变体 3：多产品 × 多维度评测矩阵（横向）
+## Variant 3: Multi-Product × Multi-Dimension Evaluation Matrix (Horizontal)
 
 ```json
 {
-  "type": "多列横向评测矩阵",
-  "layout": "顶行 = 多个产品（4-6 个），左列 = 评测维度（5-8 行），格内 = 评分 / ✓✗ / 简短文字",
-  "highlight_rule": "每一行最高分用颜色高亮 + 每列底部统计冠军次数",
-  "vibe": "媒体测评图、消费报告"
+  "type": "Multi-column horizontal evaluation matrix",
+  "layout": "Top row = multiple products (4-6); left column = evaluation dimensions (5-8 rows); cells = rating / ✓✗ / short text",
+  "highlight_rule": "Highlight the top score in each row in color; tally wins per column at the bottom",
+  "vibe": "Media review graphics, consumer reports"
 }
 ```
 
-适用：相机评测、笔记本评测、APP 横评、SUV 横评。
+Suitable for: camera reviews, laptop reviews, app comparisons, SUV comparisons.
 
-## 避免事项
+## Pitfalls to Avoid
 
-- 双列宽度不对称（视觉偏向感 → 显失公允）
-- 行高不一致 → 看不齐对比项
-- 没有维度图标 → 行与行难以区分
-- 颜色完全相同 → 失去左右区分
-- 颜色对比过强（一边鲜红一边鲜绿）→ 像情绪化判决
-- 评分只有 1 / 0 表达 → 没有梯度感（建议 1-5 星 / 圆点 / 进度条）
-- 没有结论 footer → 读者不知道你想推哪个
-- 把对比图做成纯文字表格 → 失去信息图的"一眼可读"
+- Asymmetric two-column widths (visual bias → looks unfair)
+- Inconsistent row heights → comparison items cannot be lined up
+- No dimension icons → rows are hard to tell apart
+- Exactly the same colors → loses left-right distinction
+- Overly strong color contrast (one side bright red, the other bright green) → looks like an emotional verdict
+- Rating expressed only as 1 / 0 → no sense of gradient (recommend 1-5 stars / dots / progress bars)
+- No conclusion footer → the reader does not know which one you are pushing
+- Turning the comparison into a pure text table → loses the infographic's "readable at a glance" quality

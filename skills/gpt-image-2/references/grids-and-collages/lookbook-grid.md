@@ -1,196 +1,196 @@
-# Lookbook / 9 宫格信息图模板
+# Lookbook / 9-Grid Infographic Template
 
-本文件用于"一张图里有 N 格主题清单"：
+This file generates "a list of themes arranged in N cells in one image":
 
-- 7 日穿搭 lookbook
-- 9 宫格 self-care 清单
-- 一周食谱 lookbook
-- 月度计划 9 宫格
-- 主题清单图（10 个 best、7 天习惯）
+- 7-day outfit lookbook
+- 9-grid self-care checklist
+- Weekly recipe lookbook
+- Monthly plan 9-grid
+- Themed list image (10 bests, 7-day habits)
 
-特征：
+Characteristics:
 
-- 多格清单（7 / 9 / 12）
-- 每格独立可读
-- 通常带编号 / 日期 / 标签
-- 无强叙事，重清单展示
-- 顶部主标题 + 底部小总结
+- Multi-cell list (7 / 9 / 12)
+- Each cell independently readable
+- Usually with number / date / label
+- No strong narrative, emphasis on list display
+- Top main title + bottom short summary
 
-## 适用范围
+## Applicable scope
 
-- 穿搭 lookbook
-- 食谱周历
-- 习惯打卡卡片
-- TOP N 清单视觉
+- Outfit lookbook
+- Recipe weekly calendar
+- Habit check-in cards
+- TOP N list visual
 
-## 何时使用
+## When to use
 
-- 用户提到"7 日 / 9 宫格 / 月度 / lookbook / TOP N"
-- 用户希望一张图能列完一个清单
+- The user mentions "7-day / 9-grid / monthly / lookbook / TOP N"
+- The user wants one image that lists a whole checklist
 
-不要使用：
+Do not use:
 
-- 营销 banner 套装（用 `banner-grid-2x2.md`）
-- 关系图（用 `storyboards-and-sequences/character-relationship-diagram.md`）
-- 表情九宫格（用 `avatars-and-profile/character-grid-portrait.md`）
+- Marketing banner kit (use `banner-grid-2x2.md`)
+- Relationship diagram (use `storyboards-and-sequences/character-relationship-diagram.md`)
+- Expression 9-grid (use `avatars-and-profile/character-grid-portrait.md`)
 
-## 缺失信息优先提问顺序
+## Priority order for asking about missing information
 
-1. 主题（穿搭 / 食谱 / 习惯 / TOP）
-2. 格子数（7 / 9 / 12）
-3. 每格内容
-4. 是否带编号 / 日期 / 标签
-5. 风格：拍照实拍 / 插画 / 极简
-6. 比例
+1. Theme (outfit / recipe / habit / TOP)
+2. Cell count (7 / 9 / 12)
+3. Content per cell
+4. Whether to include number / date / label
+5. Style: real photo / illustration / minimal
+6. Aspect ratio
 
-## 主模板：7 日穿搭 lookbook
+## Main template: 7-day outfit lookbook
 
-📖 描述
+📖 Description
 
-整体一张图，顶部有标题，主体为 7 格穿搭，每格是一个全身搭配，底部有简短风格总结。
+One whole image: title at the top, 7 outfit cells as the main body, each a full-body outfit, with a short style summary at the bottom.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "7 日穿搭 lookbook",
-  "goal": "生成一张可发小红书 / Instagram 的 7 日穿搭信息图",
+  "type": "7-day outfit lookbook",
+  "goal": "Generate a 7-day outfit infographic ready for posting on Xiaohongshu / Instagram",
   "title_block": {
-    "main_title": "{argument name=\"main title\" default=\"一周穿什么\"}",
+    "main_title": "{argument name=\"main title\" default=\"What to wear this week\"}",
     "subtitle": "{argument name=\"subtitle\" default=\"7 days · 7 outfits\"}",
-    "position": "顶部居中"
+    "position": "top center"
   },
   "subject": {
-    "model": "{argument name=\"model description\" default=\"东亚年轻女性，自然微笑\"}",
-    "consistency": "7 格里必须是同一人"
+    "model": "{argument name=\"model description\" default=\"young East Asian woman, natural smile\"}",
+    "consistency": "must be the same person across all 7 cells"
   },
   "layout": {
-    "format": "{argument name=\"layout\" default=\"上 4 + 下 3 错位排版\"}",
+    "format": "{argument name=\"layout\" default=\"4 on top + 3 on bottom, offset layout\"}",
     "panel_count": 7,
     "panel_design": {
       "label_top": "{argument name=\"label format\" default=\"DAY 1 / MON\"}",
-      "outfit_caption": "1 句话风格描述"
+      "outfit_caption": "one-line style description"
     }
   },
   "outfits": [
-    {"day": 1, "label": "MON", "style": "{argument name=\"day 1\" default=\"通勤白衬衫 + 米色西裤\"}"},
-    {"day": 2, "label": "TUE", "style": "{argument name=\"day 2\" default=\"针织开衫 + 牛仔裤\"}"},
-    {"day": 3, "label": "WED", "style": "{argument name=\"day 3\" default=\"连衣裙 + 平底鞋\"}"},
-    {"day": 4, "label": "THU", "style": "{argument name=\"day 4\" default=\"运动卫衣 + 短裙\"}"},
-    {"day": 5, "label": "FRI", "style": "{argument name=\"day 5\" default=\"皮衣 + 黑直筒裤\"}"},
-    {"day": 6, "label": "SAT", "style": "{argument name=\"day 6\" default=\"棉麻衬衫 + 阔腿裤\"}"},
-    {"day": 7, "label": "SUN", "style": "{argument name=\"day 7\" default=\"卫衣 + 运动短裤\"}"}
+    {"day": 1, "label": "MON", "style": "{argument name=\"day 1\" default=\"commute white shirt + beige trousers\"}"},
+    {"day": 2, "label": "TUE", "style": "{argument name=\"day 2\" default=\"knit cardigan + jeans\"}"},
+    {"day": 3, "label": "WED", "style": "{argument name=\"day 3\" default=\"dress + flats\"}"},
+    {"day": 4, "label": "THU", "style": "{argument name=\"day 4\" default=\"sports sweatshirt + short skirt\"}"},
+    {"day": 5, "label": "FRI", "style": "{argument name=\"day 5\" default=\"leather jacket + black straight-leg pants\"}"},
+    {"day": 6, "label": "SAT", "style": "{argument name=\"day 6\" default=\"cotton-linen shirt + wide-leg pants\"}"},
+    {"day": 7, "label": "SUN", "style": "{argument name=\"day 7\" default=\"hoodie + athletic shorts\"}"}
   ],
   "style": {
-    "art_style": "{argument name=\"art style\" default=\"日杂时尚摄影 + 米色背景\"}",
-    "color_palette": "{argument name=\"color palette\" default=\"米色 + 大地色 + 黑\"}"
+    "art_style": "{argument name=\"art style\" default=\"Japanese magazine fashion photography + beige background\"}",
+    "color_palette": "{argument name=\"color palette\" default=\"beige + earth tones + black\"}"
   },
   "footer": {
-    "summary": "{argument name=\"summary\" default=\"工作日通勤 + 周末松弛\"}"
+    "summary": "{argument name=\"summary\" default=\"workday commute + relaxed weekends\"}"
   },
   "aspect_ratio": "{argument name=\"aspect ratio\" default=\"3:4\"}",
   "constraints": {
     "must_keep": [
-      "7 格里是同一人",
-      "穿搭风格符合一周节奏",
-      "色板严格统一",
-      "标签字体一致"
+      "the same person across the 7 cells",
+      "outfit style fits the weekly rhythm",
+      "strictly unified palette",
+      "consistent label font"
     ],
     "avoid": [
-      "7 格里像不同人",
-      "色板出现高饱和荧光色",
-      "穿搭风格漂移到完全不搭",
-      "字体超过 2 种"
+      "looking like different people across the 7 cells",
+      "high-saturation neon colors in the palette",
+      "outfit style drifting into total mismatch",
+      "more than 2 fonts"
     ]
   }
 }
 ```
 
-### 参数策略
+### Parameter strategy
 
-- 必问：主题、模特描述、7 个穿搭
-- 可默认：layout、风格、色板
-- 可随机：背景细节
+- Ask-first: theme, model description, 7 outfits
+- Defaultable: layout, style, palette
+- Randomizable: background details
 
-### 自动补全策略
+### Auto-fill strategy
 
-- 用户给"风格关键词"（极简 / 复古 / 街头）时：自动展开 7 套穿搭
-- 默认 7 格 + 错位排版
-- 默认日杂摄影风
+- When the user gives "style keywords" (minimal / retro / street): automatically expand 7 outfits
+- Default 7 cells + offset layout
+- Default Japanese magazine photography style
 
-## 变体 1：9 宫格 self-care 清单
+## Variant 1: 9-grid self-care checklist
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "9 宫格 self-care 清单",
+  "type": "9-grid self-care checklist",
   "title_block": {
-    "main_title": "{argument name=\"main title\" default=\"每日自我关照 9 件事\"}"
+    "main_title": "{argument name=\"main title\" default=\"9 daily self-care rituals\"}"
   },
   "layout": {
     "format": "3x3 grid",
     "panel_count": 9
   },
   "outfits": [
-    {"label": "1", "style": "8 杯水"},
-    {"label": "2", "style": "10 分钟拉伸"},
-    {"label": "3", "style": "晒 15 分钟太阳"},
-    {"label": "4", "style": "深呼吸"},
-    {"label": "5", "style": "记 3 件感谢"},
-    {"label": "6", "style": "听一首喜欢的歌"},
-    {"label": "7", "style": "和家人通话"},
-    {"label": "8", "style": "10 页书"},
-    {"label": "9", "style": "11 点睡觉"}
+    {"label": "1", "style": "8 glasses of water"},
+    {"label": "2", "style": "10-minute stretch"},
+    {"label": "3", "style": "15 minutes of sun"},
+    {"label": "4", "style": "deep breathing"},
+    {"label": "5", "style": "write down 3 things to be grateful for"},
+    {"label": "6", "style": "listen to a favorite song"},
+    {"label": "7", "style": "call family"},
+    {"label": "8", "style": "10 pages of a book"},
+    {"label": "9", "style": "sleep by 11"}
   ],
   "style": {
-    "art_style": "极简插画 + 柔色"
+    "art_style": "minimal illustration + soft colors"
   },
   "constraints": {
-    "must_feel": "可作为打卡海报"
+    "must_feel": "usable as a check-in poster"
   }
 }
 ```
 
-## 变体 2：TOP 12 清单图
+## Variant 2: TOP 12 list image
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "TOP 12 清单图",
+  "type": "TOP 12 list image",
   "title_block": {
-    "main_title": "{argument name=\"main title\" default=\"2026 年最值得读的 12 本书\"}"
+    "main_title": "{argument name=\"main title\" default=\"The 12 most worthwhile books of 2026\"}"
   },
   "layout": {
     "format": "3x4 grid",
     "panel_count": 12
   },
   "constraints": {
-    "must_feel": "推荐感 + 可分享"
+    "must_feel": "recommendation feel + shareable"
   }
 }
 ```
 
-## 变体 3：自动补全模式
+## Variant 3: auto-fill mode
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "Lookbook / 清单自动补全",
+  "type": "Lookbook / checklist auto-fill",
   "mode": "auto-fill",
-  "rule": "用户给主题，自动决定格数、内容、风格",
+  "rule": "Given a theme, decide cell count, content, and style automatically",
   "constraints": {
-    "must_feel": "可发小红书"
+    "must_feel": "ready to post on Xiaohongshu"
   }
 }
 ```
 
-## 避免事项
+## Things to avoid
 
-- 不要让格数超过 16
-- 不要让格子大小差异 > 2x（除非主图规则一致）
-- 不要让背景配色与主题脱节
-- 不要让标题字号 / 字体多种
-- 不要让一个 lookbook 里出现多个不同模特（保持身份一致）
+- More than 16 cells
+- Cell size difference > 2× (unless the main image rules are consistent)
+- Background palette disconnected from the theme
+- Multiple headline sizes / fonts
+- Multiple different models in one lookbook (keep identity consistent)

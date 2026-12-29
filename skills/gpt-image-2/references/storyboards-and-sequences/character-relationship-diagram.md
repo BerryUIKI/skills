@@ -1,197 +1,197 @@
-# 人物关系图模板
+# Character Relationship Diagram Template
 
-本文件用于"基于一部作品 / 一个组织生成角色关系图"：
+This file is used to generate character relationship diagrams based on a work / an organization:
 
-- 动漫 / 电影 / 小说人物关系图
-- 公司 / 组织成员关系图
-- 历史事件参与者关系图
-- 团队 / 派系关系图
+- Anime / film / novel character relationship diagrams
+- Company / organization member relationship diagrams
+- Historical event participant relationship diagrams
+- Team / faction relationship diagrams
 
-特征：
+Characteristics:
 
-- 多个角色卡片（头像 + 名字 + 标签）
-- 不同颜色 / 线型表示不同关系
-- 视觉层级清晰（主角大、配角小）
-- 强调"信息可视化 + 海报设计感"
-- 整体克制不杂乱
+- Multiple character cards (avatar + name + tags)
+- Different colors / line styles denote different relationships
+- Clear visual hierarchy (lead large, supporting small)
+- Emphasizes "information visualization + poster design feel"
+- Overall restrained, not cluttered
 
-## 适用范围
+## Applicable Scope
 
-- IP 角色关系图
-- 组织 / 团队结构图
-- 历史事件人物关系图
-- 自媒体科普图
+- IP character relationship diagrams
+- Organization / team structure charts
+- Historical event character diagrams
+- Self-media explainer graphics
 
-## 何时使用
+## When to Use
 
-- 用户提到"关系图 / 关系网 / 角色 graph / 派系图"
-- 用户希望一张图能讲清楚谁和谁是什么关系
+- The user mentions "relationship diagram / relationship network / character graph / faction chart"
+- The user wants one image to explain who has what relationship with whom
 
-不要使用：
+Do not use:
 
-- 单图 KV（用 `anime-key-visual.md`）
-- 角色设定稿（用 `portraits-and-characters/character-sheet.md`）
-- 一般信息图（用 `infographics/legend-heavy-infographic.md`）
+- Single-image KV (use `anime-key-visual.md`)
+- Character design sheet (use `portraits-and-characters/character-sheet.md`)
+- General infographic (use `infographics/legend-heavy-infographic.md`)
 
-## 缺失信息优先提问顺序
+## Priority Order for Missing Information
 
-1. 主题（哪部作品 / 哪个组织）
-2. 角色数量（建议 6-12）
-3. 主角是谁（视觉权重最高）
-4. 关系类型（血缘 / 友情 / 师徒 / 敌对 / 联盟 / 暗恋）
-5. 风格：贴合原作画风 / 通用现代设计风
-6. 比例
+1. Topic (which work / which organization)
+2. Character count (recommend 6-12)
+3. Who is the lead (highest visual weight)
+4. Relationship types (bloodline / friendship / mentor-student / enemy / alliance / secret crush)
+5. Style: faithful to original art / generic modern design
+6. Aspect ratio
 
-## 主模板：作品角色关系图海报
+## Main Template: Work Character Relationship Poster
 
-📖 描述
+📖 Description
 
-整体一张大图，多个角色卡片按关系网排布，连线区分不同关系类型，配图例与标题。
+One large image: multiple character cards arranged along the relationship network, connecting lines distinguish relationship types, with a legend and title.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "作品角色关系图海报",
-  "goal": "生成一张高完成度的角色关系图，可作为科普 / 同人 / 入坑指南海报",
+  "type": "Work character relationship poster",
+  "goal": "Generate a high-finished character relationship diagram usable as an explainer / doujin / entry-guide poster",
   "ip": {
-    "name": "{argument name=\"ip name\" default=\"鬼灭之刃\"}",
-    "tone": "{argument name=\"ip tone\" default=\"贴合原作风格 + 海报设计感\"}"
+    "name": "{argument name=\"ip name\" default=\"Demon Slayer\"}",
+    "tone": "{argument name=\"ip tone\" default=\"faithful to original style + poster design feel\"}"
   },
   "characters": {
     "count": "{argument name=\"character count\" default=\"9\"}",
     "auto_select": "{argument name=\"auto select\" default=\"true\"}",
-    "rule": "若 auto_select 为 true，则按主题自动选 6-12 个最具代表性的角色",
+    "rule": "if auto_select is true, automatically select the 6-12 most representative characters for the topic",
     "user_list": "{argument name=\"user list\" default=\"\"}",
     "card_design": {
-      "components": ["头像", "名字", "派系 / 身份标签"],
-      "shape": "{argument name=\"card shape\" default=\"圆角方形\"}"
+      "components": ["avatar", "name", "faction / identity tag"],
+      "shape": "{argument name=\"card shape\" default=\"rounded square\"}"
     }
   },
   "composition": {
-    "structure": "{argument name=\"composition\" default=\"主角中心 + 同伴左右 + 敌对在远端\"}",
-    "hierarchy": "主角卡片最大、重要配角中等、次要角色最小"
+    "structure": "{argument name=\"composition\" default=\"protagonist center + companions left and right + enemies at the far end\"}",
+    "hierarchy": "lead card largest, key supporting medium, minor characters smallest"
   },
   "relationships": {
     "types": [
-      {"name": "血缘", "color": "深红", "line": "实线"},
-      {"name": "友情 / 同伴", "color": "暖橙", "line": "实线"},
-      {"name": "师徒", "color": "金色", "line": "双实线"},
-      {"name": "敌对", "color": "深紫", "line": "锯齿线"},
-      {"name": "暗恋", "color": "粉色", "line": "虚线"},
-      {"name": "联盟", "color": "绿色", "line": "粗实线"}
+      {"name": "bloodline", "color": "deep red", "line": "solid line"},
+      {"name": "friendship / companion", "color": "warm orange", "line": "solid line"},
+      {"name": "mentor-student", "color": "gold", "line": "double solid line"},
+      {"name": "enemy", "color": "deep purple", "line": "zigzag line"},
+      {"name": "secret crush", "color": "pink", "line": "dashed line"},
+      {"name": "alliance", "color": "green", "line": "thick solid line"}
     ],
-    "annotation_rule": "在每条线中段标注关系简短文字"
+    "annotation_rule": "label each line at its midpoint with a short relationship text"
   },
   "title_block": {
-    "main_title": "{argument name=\"main title\" default=\"鬼灭之刃 · 人物关系图\"}",
-    "subtitle": "{argument name=\"subtitle\" default=\"一图入坑\"}",
-    "position": "顶部"
+    "main_title": "{argument name=\"main title\" default=\"Demon Slayer · Character Relationship Diagram\"}",
+    "subtitle": "{argument name=\"subtitle\" default=\"Get into the series in one image\"}",
+    "position": "top"
   },
   "legend": {
     "enabled": "{argument name=\"legend enabled\" default=\"true\"}",
-    "position": "{argument name=\"legend position\" default=\"右下角\"}"
+    "position": "{argument name=\"legend position\" default=\"bottom right\"}"
   },
   "style": {
-    "art_style": "{argument name=\"art style\" default=\"贴合原作画风的角色头像 + 现代海报排版\"}",
-    "color_palette": "{argument name=\"color palette\" default=\"参考原作主色\"}"
+    "art_style": "{argument name=\"art style\" default=\"character avatars faithful to the original art + modern poster layout\"}",
+    "color_palette": "{argument name=\"color palette\" default=\"reference the original work's main colors\"}"
   },
   "aspect_ratio": "{argument name=\"aspect ratio\" default=\"3:4\"}",
   "constraints": {
     "must_keep": [
-      "主角视觉最大",
-      "关系线不交叉混乱",
-      "每个角色名清晰可读",
-      "图例与关系类型严格对应"
+      "lead visually largest",
+      "relationship lines do not cross chaotically",
+      "every character name clearly legible",
+      "legend strictly corresponds to relationship types"
     ],
     "avoid": [
-      "信息过载（>15 个角色）",
-      "线型 > 6 种",
-      "颜色超过 8 种",
-      "出现廉价流程图感"
+      "information overload (>15 characters)",
+      "more than 6 line styles",
+      "more than 8 colors",
+      "cheap flowchart feel"
     ]
   }
 }
 ```
 
-### 参数策略
+### Parameter Strategy
 
-- 必问：主题、角色数量
-- 可默认：关系类型、layout、图例、风格
-- 可随机：背景纹理
+- Must ask: topic, character count
+- Can default: relationship types, layout, legend, style
+- Can randomize: background texture
 
-### 自动补全策略
+### Auto-fill Strategy
 
-- 用户给主题时：自动选代表性角色 + 自动判断关系类型
-- 默认主角中心构图
-- 默认 6 种关系类型，按需要简化
+- Given a topic, auto-select representative characters + auto-determine relationship types
+- Default lead-centered composition
+- Default 6 relationship types, simplify as needed
 
-## 变体 1：组织 / 团队结构图
+## Variant 1: Organization / Team Structure Chart
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "组织 / 团队结构图",
+  "type": "Organization / team structure chart",
   "ip": {
-    "name": "{argument name=\"organization\" default=\"某 AI 创业公司\"}",
-    "tone": "现代企业海报"
+    "name": "{argument name=\"organization\" default=\"An AI startup\"}",
+    "tone": "modern corporate poster"
   },
   "composition": {
-    "structure": "金字塔型：CEO 顶 + 高管中 + 普通员工底"
+    "structure": "pyramid: CEO at top + executives middle + regular employees bottom"
   },
   "relationships": {
     "types": [
-      {"name": "汇报", "color": "灰", "line": "实线"},
-      {"name": "协作", "color": "蓝", "line": "虚线"}
+      {"name": "reporting", "color": "gray", "line": "solid line"},
+      {"name": "collaboration", "color": "blue", "line": "dashed line"}
     ]
   },
   "constraints": {
-    "must_feel": "专业 + 可发布"
+    "must_feel": "professional + releasable"
   }
 }
 ```
 
-## 变体 2：历史事件参与者图
+## Variant 2: Historical Event Participant Chart
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "历史事件参与者关系图",
+  "type": "Historical event participant relationship diagram",
   "ip": {
-    "name": "{argument name=\"event\" default=\"三国赤壁之战\"}",
-    "tone": "历史插画 + 海报设计"
+    "name": "{argument name=\"event\" default=\"Battle of Chibi, Three Kingdoms\"}",
+    "tone": "historical illustration + poster design"
   },
   "composition": {
-    "structure": "三派对峙：曹操方 / 孙权方 / 刘备方"
+    "structure": "three opposing factions: Cao Cao's side / Sun Quan's side / Liu Bei's side"
   },
   "constraints": {
-    "must_feel": "教科书与海报兼具"
+    "must_feel": "both textbook and poster quality"
   }
 }
 ```
 
-## 变体 3：自动补全模式
+## Variant 3: Auto-fill Mode
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "角色关系图自动补全",
+  "type": "Character relationship diagram auto-fill",
   "mode": "auto-fill",
-  "rule": "用户给一个主题（作品 / 组织 / 事件），自动选角色 + 关系 + 风格 + 图例",
+  "rule": "Given a topic (work / organization / event), auto-select characters + relationships + style + legend",
   "constraints": {
-    "must_feel": "一图入坑级"
+    "must_feel": "entry-guide-grade"
   }
 }
 ```
 
-## 避免事项
+## Pitfalls to Avoid
 
-- 不要让角色超过 15 个
-- 不要让线型超过 6 种
-- 不要让所有线交叉成网（要有清晰阅读顺序）
-- 不要简单复制官方海报排版
-- 不要让标签字号比角色名小
-- 不要忽略图例
+- Do not exceed 15 characters
+- Do not use more than 6 line styles
+- Do not let all lines cross into a net (keep a clear reading order)
+- Do not simply copy the official poster layout
+- Do not make tag font smaller than the character name
+- Do not omit the legend

@@ -1,191 +1,191 @@
-# 吉祥物品牌套装模板
+# Mascot Brand Kit Template
 
-本文件用于"以吉祥物为核心的多面板品牌识别 / 周边视觉文档"：
+This file generates "multi-panel brand identity / merchandise visual documents centered on a mascot":
 
-- 吉祥物多角度 + 表情 + 应用场景
-- 吉祥物周边商品 catalog
-- 品牌 IP 完整介绍页
-- 卡通人设品牌识别文档
+- Mascot multiple views + expressions + application scenarios
+- Mascot merchandise catalog
+- Complete brand IP intro page
+- Cartoon character brand identity document
 
-特征：
+Characteristics:
 
-- 一张大图，多区块
-- 主区：吉祥物三视图 + 主形象
-- 次区：表情 + 配色 + 周边
-- 风格强调"亲切 + 可爱 + 一致"
-- 通常含 IP 名 + 性格描述
+- One large image, multiple blocks
+- Main area: mascot three views + main figure
+- Secondary areas: expressions + colors + merchandise
+- Style emphasizes "friendly + cute + consistent"
+- Usually includes IP name + personality description
 
-## 适用范围
+## Applicable scope
 
-- 吉祥物品牌识别套装
-- IP 周边商品 catalog
-- 卡通人设介绍页
-- 营销活动 IP 包
+- Mascot brand identity kit
+- IP merchandise catalog
+- Cartoon character intro page
+- Marketing campaign IP pack
 
-## 何时使用
+## When to use
 
-- 用户提到"吉祥物 / mascot / IP 形象 / 卡通代言"
-- 用户希望出"完整 IP 套装"而不是单图
+- The user mentions "mascot / IP character / cartoon spokesperson"
+- The user wants a "complete IP kit" rather than a single image
 
-不要使用：
+Do not use:
 
-- 单个角色设定稿（用 `portraits-and-characters/character-sheet.md`）
-- 通用品牌识别（用 `brand-identity-board.md`）
-- 单个动漫 KV（用 `storyboards-and-sequences/anime-key-visual.md`）
+- Single character sheet (use `portraits-and-characters/character-sheet.md`)
+- General brand identity (use `brand-identity-board.md`)
+- Single anime KV (use `storyboards-and-sequences/anime-key-visual.md`)
 
-## 缺失信息优先提问顺序
+## Priority order for asking about missing information
 
-1. 品牌 / IP 名 + 一句性格描述
-2. 吉祥物主形态（动物 / 人 / 拟物 / 食物）
-3. 配色 1-2 个
-4. 是否需要表情包 / 周边 / 服装
-5. 渲染风格（2D 卡通 / 3D Q 萌 / Pixar 写实卡通）
-6. 比例
+1. Brand / IP name + one-line personality description
+2. Mascot main form (animal / person / skeuomorphic / food)
+3. 1-2 palette colors
+4. Whether sticker pack / merchandise / apparel are needed
+5. Rendering style (2D cartoon / 3D cute-chibi / Pixar realistic cartoon)
+6. Aspect ratio
 
-## 主模板：吉祥物品牌识别套装
+## Main template: mascot brand identity kit
 
-📖 描述
+📖 Description
 
-整体一张大图，分主形象区 + 三视图区 + 表情区 + 应用区。
+One whole large image, divided into a main-figure area + three-view area + expression area + application area.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "吉祥物品牌识别套装",
-  "goal": "生成一张可作为吉祥物 brand kit / 周边介绍页的多面板视觉文档",
+  "type": "Mascot brand identity kit",
+  "goal": "Generate a multi-panel visual document usable as a mascot brand kit / merchandise intro page",
   "ip": {
-    "name": "{argument name=\"ip name\" default=\"AURORA 小光\"}",
-    "tagline": "{argument name=\"tagline\" default=\"陪你度过每个夜晚\"}",
-    "personality": "{argument name=\"personality\" default=\"温柔、好奇、爱发光\"}",
-    "brand_owner": "{argument name=\"brand owner\" default=\"AURORA 家居灯光\"}"
+    "name": "{argument name=\"ip name\" default=\"AURORA Xiaoguang\"}",
+    "tagline": "{argument name=\"tagline\" default=\"With you through every night\"}",
+    "personality": "{argument name=\"personality\" default=\"gentle, curious, loves to glow\"}",
+    "brand_owner": "{argument name=\"brand owner\" default=\"AURORA home lighting\"}"
   },
   "mascot": {
-    "form": "{argument name=\"mascot form\" default=\"小型半透明灯泡精灵，圆乎乎，有发光的尾巴\"}",
-    "color_palette": "{argument name=\"color palette\" default=\"暖金 + 米白 + 浅蓝\"}",
-    "rendering": "{argument name=\"rendering\" default=\"3D Pixar 风 + Q 萌\"}"
+    "form": "{argument name=\"mascot form\" default=\"small translucent lightbulb sprite, round and chubby, with a glowing tail\"}",
+    "color_palette": "{argument name=\"color palette\" default=\"warm gold + off-white + light blue\"}",
+    "rendering": "{argument name=\"rendering\" default=\"3D Pixar style + cute chibi\"}"
   },
   "regions": {
     "hero": {
-      "position": "{argument name=\"hero position\" default=\"左上大区\"}",
-      "content": "吉祥物主形象 + 名字 + 一句性格描述",
-      "background": "纯色 + 微光晕"
+      "position": "{argument name=\"hero position\" default=\"large top-left area\"}",
+      "content": "mascot main figure + name + one-line personality description",
+      "background": "solid color + subtle halo"
     },
     "three_view": {
-      "position": "{argument name=\"three view position\" default=\"右上\"}",
-      "content": "正面 / 侧面 / 背面三视图",
+      "position": "{argument name=\"three view position\" default=\"top-right\"}",
+      "content": "front / side / back three views",
       "label": "FRONT / SIDE / BACK"
     },
     "expressions": {
-      "position": "{argument name=\"expression position\" default=\"左下\"}",
+      "position": "{argument name=\"expression position\" default=\"bottom-left\"}",
       "count": "{argument name=\"expression count\" default=\"6\"}",
-      "items": ["开心", "好奇", "困了", "惊讶", "害羞", "小生气"]
+      "items": ["happy", "curious", "sleepy", "surprised", "shy", "slightly annoyed"]
     },
     "applications": {
-      "position": "{argument name=\"app position\" default=\"右下\"}",
+      "position": "{argument name=\"app position\" default=\"bottom-right\"}",
       "items": [
-        "{argument name=\"app 1\" default=\"产品包装盒角落\"}",
-        "{argument name=\"app 2\" default=\"app 启动页\"}",
-        "{argument name=\"app 3\" default=\"周边贴纸\"}",
-        "{argument name=\"app 4\" default=\"短视频片头吉祥物动画静帧\"}"
+        "{argument name=\"app 1\" default=\"corner of a product packaging box\"}",
+        "{argument name=\"app 2\" default=\"app splash screen\"}",
+        "{argument name=\"app 3\" default=\"merchandise sticker\"}",
+        "{argument name=\"app 4\" default=\"still frame of mascot animation for a short-video intro\"}"
       ]
     }
   },
   "style": {
-    "background": "{argument name=\"background\" default=\"米色纸纹 + 细灰辅助线\"}",
-    "typography": "圆润 sans + 一行手写体强调"
+    "background": "{argument name=\"background\" default=\"beige paper texture + thin gray guide lines\"}",
+    "typography": "rounded sans + one handwritten accent line"
   },
   "aspect_ratio": "{argument name=\"aspect ratio\" default=\"3:4\"}",
   "constraints": {
     "must_keep": [
-      "吉祥物在所有区块外观一致",
-      "三视图比例严格统一",
-      "表情清晰可识别",
-      "应用场景符合品牌"
+      "the mascot looks consistent across all blocks",
+      "three-view proportions strictly unified",
+      "expressions clearly recognizable",
+      "application scenarios match the brand"
     ],
     "avoid": [
-      "吉祥物在不同区块画风漂移",
-      "表情夸张到失真",
-      "配色出现强烈对比破坏 IP 调性",
-      "应用 mockup 风格冲突"
+      "mascot art style drifting between blocks",
+      "expressions exaggerated to the point of distortion",
+      "palette with strong contrast that breaks the IP tone",
+      "conflicting mockup styles"
     ]
   }
 }
 ```
 
-### 参数策略
+### Parameter strategy
 
-- 必问：IP 名、形态、性格、主色
-- 可默认：layout、表情、应用场景
-- 可随机：周边细节
+- Ask-first: IP name, form, personality, primary color
+- Defaultable: layout, expressions, application scenarios
+- Randomizable: merchandise details
 
-### 自动补全策略
+### Auto-fill strategy
 
-- 用户给一句"我想要一个 X 行业的可爱代言"时：自动决定形态 + 性格 + 配色 + 6 表情 + 4 应用
-- 默认 3D Q 萌渲染
-- 默认 4 区块布局
+- When the user gives one line like "I want a cute spokesperson for the X industry": automatically decide form + personality + palette + 6 expressions + 4 applications
+- Default 3D cute-chibi rendering
+- Default 4-block layout
 
-## 变体 1：吉祥物周边 catalog（重点是商品）
+## Variant 1: mascot merchandise catalog (focus on products)
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "吉祥物周边 catalog",
+  "type": "Mascot merchandise catalog",
   "regions": {
-    "hero": {"content": "吉祥物 + IP 名"},
+    "hero": {"content": "mascot + IP name"},
     "three_view": null,
     "expressions": null,
     "applications": {
       "items": [
-        "T 恤", "马克杯", "手机壳", "贴纸包", "钥匙扣", "毛绒玩偶", "帆布包", "手机支架"
+        "T-shirt", "mug", "phone case", "sticker pack", "key chain", "plush toy", "canvas tote", "phone stand"
       ]
     }
   },
   "constraints": {
-    "must_feel": "电商商品 catalog 感"
+    "must_feel": "e-commerce product catalog feel"
   }
 }
 ```
 
-## 变体 2：极简吉祥物介绍页（仅主形象 + 性格）
+## Variant 2: minimal mascot intro page (main figure + personality only)
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "极简吉祥物介绍页",
+  "type": "Minimal mascot intro page",
   "regions": {
-    "hero": {"content": "吉祥物 + 名 + 性格"},
+    "hero": {"content": "mascot + name + personality"},
     "three_view": null,
     "expressions": {"count": 4},
     "applications": null
   },
   "constraints": {
-    "must_feel": "干净、易读"
+    "must_feel": "clean, easy to read"
   }
 }
 ```
 
-## 变体 3：自动补全模式
+## Variant 3: auto-fill mode
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "Mascot brand kit 自动补全",
+  "type": "Mascot brand kit auto-fill",
   "mode": "auto-fill",
-  "rule": "用户给品牌 + 行业 + 性格关键词，自动决定吉祥物形态 + 表情 + 应用",
+  "rule": "Given brand + industry + personality keywords, decide mascot form + expressions + applications automatically",
   "constraints": {
-    "must_feel": "可发布周边 / 公关图"
+    "must_feel": "ready for merchandise / PR release"
   }
 }
 ```
 
-## 避免事项
+## Things to avoid
 
-- 不要让吉祥物在不同区块比例不一致
-- 不要让表情夸张到看起来另一个角色
-- 不要在应用 mockup 上加太多其他设计元素
-- 不要让配色超过 4 种主色
-- 不要漏掉 IP 名 + 性格描述
+- Inconsistent mascot proportions across blocks
+- Expressions exaggerated to look like a different character
+- Too many extra design elements on application mockups
+- More than 4 primary colors in the palette
+- Missing the IP name + personality description

@@ -1,172 +1,172 @@
-# 治愈系场景插画模板
+# Cozy Scene Illustration Template
 
-本文件用于生成“柔光、温暖、治愈”的场景插画：
+This file is used to generate soft, warm, healing scene illustrations:
 
-- 治愈系日常场景
-- 季节氛围插画
-- 卡片 / 周边封面图
-- 公众号 / 小红书首图
-- 品牌温柔向主图
+- Cozy everyday scenes
+- Seasonal mood illustrations
+- Card / merchandise cover art
+- Official account / Xiaohongshu cover images
+- Gentle brand key art
 
-特征：
+Characteristics:
 
-- 柔和配色
-- 自然光感
-- 留白克制
-- 角色 + 场景 + 微小道具构成
-- 不强调戏剧冲突
+- Soft color palette
+- Natural light feel
+- Restrained negative space
+- Built from character + scene + small props
+- No dramatic conflict emphasized
 
-## 适用范围
+## Applicable Scope
 
-- 治愈系日常场景
-- 季节氛围图
-- 公众号首图
-- 周边卡片
+- Cozy everyday scenes
+- Seasonal mood images
+- Official account cover images
+- Merchandise cards
 
-## 何时使用
+## When to Use
 
-- 用户提到“治愈系 / 温柔 / 柔光 / 日常 / Studio Ghibli 风”
-- 用户希望视觉让人想停下来看一眼
+- The user mentions "cozy / gentle / soft light / everyday / Studio Ghibli style"
+- The user wants visuals that make people stop and take a look
 
-不要使用：
+Do not use:
 
-- 概念 / 史诗大片场景（用 `concept-scene.md`）
-- 童书插画（用 `picture-book-scene.md`）
-- 极简留白氛围（用 `minimalist-mood-scene.md`）
+- Concept / epic blockbuster scenes (use `concept-scene.md`)
+- Children's book illustrations (use `picture-book-scene.md`)
+- Minimalist negative-space mood (use `minimalist-mood-scene.md`)
 
-## 缺失信息优先提问顺序
+## Priority Order for Missing Information
 
-1. 场景（咖啡馆 / 房间 / 窗边 / 海边 / 街角）
-2. 季节 / 时间
-3. 是否有人物
-4. 道具（书 / 猫 / 茶 / 植物）
-5. 风格：手绘 anime / 水彩 / 数字插画
-6. 配色基调
+1. Setting (cafe / room / windowsill / seaside / street corner)
+2. Season / time of day
+3. Whether a person is present
+4. Props (book / cat / tea / plants)
+5. Style: hand-drawn anime / watercolor / digital illustration
+6. Color tone
 
-## 主模板：治愈系日常场景
+## Main Template: Cozy Everyday Scene
 
-📖 描述
+📖 Description
 
-整体一张柔光场景插画，主体是日常环境，可有一位人物或一只动物，配色温暖自然。
+A single soft-lit scene illustration; the subject is an everyday environment, optionally with one person or one animal, with a warm, natural palette.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "治愈系日常场景插画",
-  "goal": "生成一张让人想停下来看一眼的治愈系日常场景插画",
+  "type": "Cozy everyday scene illustration",
+  "goal": "Generate a cozy everyday scene illustration that makes people stop and take a look",
   "scene": {
-    "location": "{argument name=\"location\" default=\"窗边的小书桌\"}",
-    "season": "{argument name=\"season\" default=\"初夏\"}",
-    "time_of_day": "{argument name=\"time of day\" default=\"清晨\"}",
-    "weather_or_mood": "{argument name=\"mood\" default=\"晴朗、微风、刚醒来的感觉\"}"
+    "location": "{argument name=\"location\" default=\"small desk by the window\"}",
+    "season": "{argument name=\"season\" default=\"early summer\"}",
+    "time_of_day": "{argument name=\"time of day\" default=\"early morning\"}",
+    "weather_or_mood": "{argument name=\"mood\" default=\"sunny, light breeze, just-woken-up feeling\"}"
   },
   "subject": {
-    "human_or_animal": "{argument name=\"main subject\" default=\"短发少女背影，托腮看窗外\"}",
-    "scale": "{argument name=\"subject scale\" default=\"占画面 1/3\"}"
+    "human_or_animal": "{argument name=\"main subject\" default=\"back view of a short-haired girl, chin resting on her hand, looking out the window\"}",
+    "scale": "{argument name=\"subject scale\" default=\"takes up one third of the frame\"}"
   },
   "props": {
     "items": [
-      "{argument name=\"prop 1\" default=\"打开的书 + 半杯热茶\"}",
-      "{argument name=\"prop 2\" default=\"窗台上的小盆栽\"}",
-      "{argument name=\"prop 3\" default=\"折叠的米色毛毯\"}"
+      "{argument name=\"prop 1\" default=\"open book + half a cup of hot tea\"}",
+      "{argument name=\"prop 2\" default=\"small potted plant on the windowsill\"}",
+      "{argument name=\"prop 3\" default=\"folded beige blanket\"}"
     ]
   },
   "lighting": {
-    "type": "{argument name=\"light type\" default=\"自然光\"}",
-    "direction": "{argument name=\"light direction\" default=\"侧光，从窗户洒入\"}",
-    "intensity": "{argument name=\"light intensity\" default=\"柔和\"}",
-    "color_temp": "{argument name=\"color temp\" default=\"暖金色\"}"
+    "type": "{argument name=\"light type\" default=\"natural light\"}",
+    "direction": "{argument name=\"light direction\" default=\"side light streaming in through the window\"}",
+    "intensity": "{argument name=\"light intensity\" default=\"soft\"}",
+    "color_temp": "{argument name=\"color temp\" default=\"warm gold\"}"
   },
   "style": {
-    "art_style": "{argument name=\"art style\" default=\"手绘 anime + 水彩柔光\"}",
-    "rendering": "颗粒感 + 柔光 + 低饱和度",
-    "color_palette": "{argument name=\"color palette\" default=\"米白 + 暖橙 + 绿\"}"
+    "art_style": "{argument name=\"art style\" default=\"hand-drawn anime + soft watercolor\"}",
+    "rendering": "grainy texture + soft light + low saturation",
+    "color_palette": "{argument name=\"color palette\" default=\"off-white + warm orange + green\"}"
   },
   "constraints": {
     "must_keep": [
-      "整体氛围温暖治愈",
-      "光线方向统一",
-      "色调克制不浮夸",
-      "道具与场景同一氛围"
+      "overall warm and healing atmosphere",
+      "consistent light direction",
+      "restrained, non-flashy tone",
+      "props and scene share the same mood"
     ],
     "avoid": [
-      "出现戏剧化情绪",
-      "色彩过度饱和",
-      "场景元素过密",
-      "出现品牌广告"
+      "dramatic emotions",
+      "oversaturated colors",
+      "overcrowded scene elements",
+      "brand advertising"
     ]
   }
 }
 ```
 
-### 参数策略
+### Parameter Strategy
 
-- 必问：场景、季节、主体
-- 可默认：风格、灯光、配色
-- 可随机：道具具体形态
+- Must ask: setting, season, subject
+- Can default: style, lighting, palette
+- Can randomize: specific forms of props
 
-### 自动补全策略
+### Auto-fill Strategy
 
-- 季节自动决定配色（春 = 樱粉 / 夏 = 蓝白 / 秋 = 暖棕 / 冬 = 雪白）
-- 主体默认背影或局部，避免脸部抢戏
-- 风格默认手绘 anime + 水彩
+- Season auto-decides palette (spring = cherry pink / summer = blue-white / autumn = warm brown / winter = snow white)
+- Subject defaults to back view or partial figure to avoid the face stealing focus
+- Style defaults to hand-drawn anime + watercolor
 
-## 变体 1：宠物治愈场景
+## Variant 1: Pet Cozy Scene
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "宠物治愈场景插画",
+  "type": "Pet cozy scene illustration",
   "subject": {
-    "human_or_animal": "{argument name=\"animal\" default=\"窝在毛毯里的橘猫\"}"
+    "human_or_animal": "{argument name=\"animal\" default=\"orange cat curled up in a blanket\"}"
   },
   "constraints": {
-    "must_feel": "毛茸茸、安心、想抚摸"
+    "must_feel": "fluffy, reassuring, wants to be petted"
   }
 }
 ```
 
-## 变体 2：户外治愈场景
+## Variant 2: Outdoor Cozy Scene
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "户外治愈场景插画",
+  "type": "Outdoor cozy scene illustration",
   "scene": {
-    "location": "{argument name=\"outdoor\" default=\"湖边的木栈道\"}",
-    "weather_or_mood": "黄昏 + 微风"
+    "location": "{argument name=\"outdoor\" default=\"wooden boardwalk by the lake\"}",
+    "weather_or_mood": "dusk + light breeze"
   },
   "subject": {
-    "human_or_animal": "一对人物背影，并肩走"
+    "human_or_animal": "two people walking side by side, seen from behind"
   },
   "constraints": {
-    "must_feel": "电影感、留白、慢节奏"
+    "must_feel": "cinematic, negative space, slow pace"
   }
 }
 ```
 
-## 变体 3：自动补全模式
+## Variant 3: Auto-fill Mode
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "治愈系场景自动补全模板",
+  "type": "Cozy scene auto-fill template",
   "mode": "auto-fill",
-  "rule": "用户给季节 / 时间 / 一句心情，自动决定场景、主体、道具、配色",
+  "rule": "Given a season / time of day / one-line mood, automatically decide scene, subject, props, and palette",
   "constraints": {
-    "must_feel": "可作为公众号 / 小红书首图"
+    "must_feel": "usable as official account / Xiaohongshu cover image"
   }
 }
 ```
 
-## 避免事项
+## Pitfalls to Avoid
 
-- 不要让人物正脸抢戏
-- 不要让光源方向不统一
-- 不要让色彩饱和到“甜腻”
-- 不要塞太多道具
-- 不要出现可识别 logo
+- Do not let the front-facing face steal focus
+- Do not use inconsistent light source directions
+- Do not let colors saturate to the point of being cloying
+- Do not cram in too many props
+- Do not show recognizable logos

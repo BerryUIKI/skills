@@ -1,66 +1,66 @@
-# 手绘风信息图模板
+# Hand-Drawn Style Infographic Template
 
-本文件用于生成"手绘 / 笔记本 / 涂鸦 / 暖色 macaron / morandi 雾感"质感的信息图：
+This file is used to generate infographics with a "hand-drawn / notebook / doodle / warm macaron / morandi misty" feel:
 
-- 学习笔记 / 知识卡 / 概念图解
-- 公众号 / 小红书"手绘种草"图文
-- 教学讲义 / 课堂涂鸦
-- 旅行手账 / 美食手账 / 阅读笔记
-- 活动通知 / 暖系活动海报
+- Study notes / knowledge cards / concept diagrams
+- WeChat Official Account / Xiaohongshu "hand-drawn recommendation" posts
+- Teaching handouts / classroom doodles
+- Travel journal / food journal / reading notes
+- Event notices / warm-toned event posters
 
-特征：
+Characteristics:
 
-- 所有线条都有轻微抖动 / 不规则（hand-drawn wobble）
-- 配色低饱和、温暖、像水彩或彩铅
-- 元素之间有大量"留白 + 涂鸦装饰"
-- 字体是手写感（非电脑字体）
-- 颜色填充会"留边"，像手工上色
+- All lines have slight wobble / irregularity (hand-drawn wobble)
+- Low-saturation, warm colors, like watercolor or colored pencils
+- Plenty of "whitespace + doodle decorations" between elements
+- Lettering has a handwritten feel (not a computer font)
+- Color fills leave a margin, like hand coloring
 
-> 设计判断：手绘风是「风格语言」，自由度极高，不同主题（学习 / 美食 / 旅行 / 心情）的具体元素差异极大。**强行 JSON 反而会限制画面自由度**，因此本模板采用「**结构化自然语言提示词 + 参数表 + 元素清单**」的混合形式，比纯 JSON 更自然。
+> Design judgment: hand-drawn style is a "style language" with extremely high freedom; concrete elements differ greatly across topics (study / food / travel / mood). **Forcing JSON would instead restrict the freedom of the composition**, so this template uses a hybrid form of "**structured natural-language prompt + parameter table + element checklist**", which feels more natural than pure JSON.
 
-## 适用范围
+## Applicable Scenarios
 
-- 学习笔记 / 概念解析 / 知识卡片
-- 步骤教程 / how-to / 操作流程的"手绘版"
-- 列表 / 清单 / 排行榜的"手绘版"
-- 暖系内容（情绪 / 治愈 / 美食 / 旅行）
-- 公众号 / 小红书 / 社交平台"手账风"配图
+- Study notes / concept breakdowns / knowledge cards
+- "Hand-drawn version" of step tutorials / how-tos / operational flows
+- "Hand-drawn version" of lists / checklists / rankings
+- Warm-toned content (emotions / healing / food / travel)
+- Official Account / Xiaohongshu / social platform "journal style" visuals
 
-## 何时使用
+## When to Use
 
-- 用户提到 "手绘 / 手账 / sketch notes / 涂鸦 / 笔记 / 课堂笔记 / macaron / morandi / 暖色 / 治愈"
-- 用户希望视觉「亲切、好读、不像 PPT」
-- 用户希望「读者感觉是真人手画的」
+- The user mentions "hand-drawn / journal / sketch notes / doodle / notes / class notes / macaron / morandi / warm / healing"
+- The user wants a visual that is "friendly, easy to read, and does not look like a PPT"
+- The user wants "the reader to feel it was drawn by a real person"
 
-不要使用：
+Do not use:
 
-- 用户要的是高密度科普因果链 / 解剖图（用 `infographics/legend-heavy-infographic.md`）
-- 用户要的是模块化便当格（用 `infographics/bento-grid-infographic.md`）
-- 用户要的是工程精度的流程图 / 架构图（用 `technical-diagrams/`）
-- 用户要的是出版级图表（用 `academic-figures/publication-chart.md`）
-- 用户要的是真正的治愈系场景插画（用 `scenes-and-illustrations/healing-scene.md`）
+- The user wants a high-density explainer causal chain / anatomy diagram (use `infographics/legend-heavy-infographic.md`)
+- The user wants a modular bento grid (use `infographics/bento-grid-infographic.md`)
+- The user wants an engineering-precision flowchart / architecture diagram (use `technical-diagrams/`)
+- The user wants a publication-grade chart (use `academic-figures/publication-chart.md`)
+- The user wants a genuine healing-style scene illustration (use `scenes-and-illustrations/healing-scene.md`)
 
-## 缺失信息优先提问顺序
+## Priority Order for Asking for Missing Information
 
-1. 主题（要讲什么？比如"5 种泡咖啡的方法"、"番茄工作法"、"上海 City Walk Top 10"）
-2. 信息条数（建议 3-7 条）
-3. 配色基调（macaron 暖奶油 / morandi 雾感 / kraft 牛皮纸 / 黑板色）
-4. 是否有人物 / 吉祥物（一只猫 / 简笔小人 / 无人物）
-5. 比例（小红书 3:4 竖版 / 公众号 16:9 横版 / 1:1 方版）
-6. 是否要配色块「条目分区」还是"自由排布"
+1. Topic (what to convey? e.g., "5 Ways to Brew Coffee", "Pomodoro Technique", "Top 10 Shanghai City Walks")
+2. Number of items (3-7 recommended)
+3. Palette tone (macaron warm cream / morandi misty / kraft paper / chalkboard)
+4. Whether there is a character / mascot (a cat / a stick-figure person / no character)
+5. Aspect ratio (Xiaohongshu 3:4 portrait / Official Account 16:9 landscape / 1:1 square)
+6. Whether to divide entries with color blocks or use a "free layout"
 
-## 主模板：手绘风信息图
+## Main Template: Hand-Drawn Style Infographic
 
-📖 描述
+📖 Description
 
-整张图是一张「像被人在笔记本上手画出来」的信息图：暖色背景 + 手写体大标题 + 3-7 条手绘卡片 / 圆圈 / 气泡 + 简笔图标 + 涂鸦装饰 + 手绘箭头连接。
+The whole image is an infographic "as if hand-drawn in a notebook": warm background + large hand-lettered title + 3-7 hand-drawn cards / circles / bubbles + stick-figure icons + doodle decorations + hand-drawn connecting arrows.
 
-📝 提示词（结构化自然语言模板）
+📝 Prompt (structured natural-language template)
 
 ```
 A hand-drawn educational infographic in the style of a high-quality bullet journal page.
 
-Topic: {argument name="topic" default="番茄工作法的 5 个核心步骤"}.
+Topic: {argument name="topic" default="5 core steps of the Pomodoro Technique"}.
 
 Aspect ratio: {argument name="aspect_ratio" default="3:4 portrait"}.
 
@@ -78,7 +78,7 @@ Color palette:
 - Limit to 4-5 colors total. Use the accent color sparingly for emphasis.
 
 Title:
-- "{argument name="title" default="番茄工作法 5 步"}" in large hand-lettered calligraphy at the top.
+- "{argument name="title" default="5 Steps of the Pomodoro Technique"}" in large hand-lettered calligraphy at the top.
 - Title sits inside a hand-drawn frame: irregular oval, scalloped rectangle, or wavy banner.
 - Optional subtitle below in smaller handwritten print.
 
@@ -109,29 +109,29 @@ Composition:
 - Information hierarchy: title > item titles > body > doodle decorations
 - Items are large enough to be readable; do not cram
 
-Language: {argument name="language" default="中文（手写体感）"}; technical / proper nouns can stay in English.
+Language: {argument name="language" default="English (handwritten feel)"}; technical / proper nouns can stay in English.
 ```
 
-### 参数策略
+### Parameter Strategy
 
-- **必问**：`topic`、`item_count`、`aspect_ratio`
-- **可默认**：`palette`（默认 macaron）、`background_color`（跟随 palette）、`language`（默认中文）
-- **可随机**：mascot 是否出现 / 用什么吉祥物、doodle 装饰的具体造型、卡片形状（圆角矩形 / 云朵 / 圆圈）
+- **Must ask**: `topic`, `item_count`, `aspect_ratio`
+- **Can default**: `palette` (macaron by default), `background_color` (follows palette), `language` (English by default)
+- **Can randomize**: whether a mascot appears and which mascot, the specific doodle shapes, card shape (rounded rectangle / cloud / circle)
 
-### 自动补全策略
+### Auto-Completion Strategy
 
-- 用户只给 `topic` 时：
-  - 自动决定 5 条要点（除非主题明显是 list 类的，比如"7 个习惯"那就用 7 条）
-  - 自动用 macaron 配色
-  - 自动用 3:4 portrait（小红书友好）
-  - 不放 mascot（除非主题适合，如"猫咪护理 5 步"自然出现猫）
-- 用户说"我要小红书风" → palette 自动选 macaron 或 morandi，aspect 3:4
-- 用户说"教学 / 课堂" → palette 自动选 chalkboard 或 macaron
-- 用户说"暖系 / 美食 / 治愈" → palette 自动选 morandi 或 kraft
+- When the user only gives `topic`:
+  - Automatically decide 5 key points (unless the topic is clearly list-like, e.g., "7 habits", in which case use 7 items)
+  - Automatically use the macaron palette
+  - Automatically use 3:4 portrait (Xiaohongshu-friendly)
+  - Omit the mascot (unless the topic suits one, e.g., a cat naturally appears for "5 Steps of Cat Care")
+- User says "I want Xiaohongshu style" → palette automatically picks macaron or morandi, aspect 3:4
+- User says "teaching / classroom" → palette automatically picks chalkboard or macaron
+- User says "warm / food / healing" → palette automatically picks morandi or kraft
 
-## 变体 1：黑板粉笔风手绘信息图
+## Variant 1: Blackboard Chalk Hand-Drawn Infographic
 
-把上面提示词里的 palette 换成 `chalkboard`：
+Replace the palette in the prompt above with `chalkboard`:
 
 ```
 Background: dark slate / chalkboard green (#2F4F4F) with faint chalk dust texture.
@@ -140,11 +140,11 @@ Highlights: yellow chalk for important keywords, coral / mint chalk for accents.
 Decorations: hand-erased smudges in the background, chalk arrows, chalk underlines.
 ```
 
-适用：教学讲义、班级文化墙、知识科普"上课"感。
+Suitable for: teaching handouts, class culture walls, knowledge explainers with a "classroom" feel.
 
-## 变体 2：牛皮纸 / Kraft 暖系手绘信息图
+## Variant 2: Kraft Paper Warm Hand-Drawn Infographic
 
-把背景换成 `kraft paper`：
+Replace the background with `kraft paper`:
 
 ```
 Background: warm kraft paper #C9A876 with visible paper fibers.
@@ -153,9 +153,9 @@ Accents: tomato red #E63946, muted teal #457B9D.
 Decorations: stamp marks, dotted borders, thread / yarn doodles, postal style elements.
 ```
 
-适用：复古手账、咖啡 / 烘焙 / 慢生活、文创周边。
+Suitable for: vintage journals, coffee / baking / slow living, cultural merchandise.
 
-## 变体 3：单色铅笔 / 极简手绘信息图
+## Variant 3: Monochrome Pencil / Minimal Hand-Drawn Infographic
 
 ```
 Background: pure cream #FAF7F2.
@@ -164,15 +164,15 @@ NO multi-color fills. Use varying line weight and cross-hatching for shading.
 Decorations: minimal — just dotted lines and small symbols.
 ```
 
-适用：克制 / 文艺 / 严肃但仍要手绘感的内容（哲学、读书笔记）。
+Suitable for: restrained / literary / serious content that still needs a hand-drawn feel (philosophy, reading notes).
 
-## 避免事项
+## Pitfalls to Avoid
 
-- 任何元素出现完美的几何形状 / 直线 → 失去手绘灵魂
-- 使用 Helvetica / Arial / 思源黑等电脑字体 → 立刻塑感
-- 颜色填满到边缘没有留白 → 像电子贴纸，不像手画
-- 渐变 / 阴影 / 玻璃质感 / 金属质感 → 完全跑偏
-- 一张图 ≥ 6 种主色 → 失去手账的克制感
-- 文字行距过紧 / 字号一致 → 失去层次感
-- 装饰物太多到喧宾夺主 → 信息读不出来
-- 所有信息卡造型完全一致（一模一样的圆角矩形 ×5）→ 失去手绘的有机感
+- Any element with a perfect geometric shape / straight line → loses the hand-drawn soul
+- Using computer fonts such as Helvetica / Arial / Source Han Sans → instantly feels plastic
+- Filling color to the edges with no margin → looks like a digital sticker, not hand-drawn
+- Gradients / shadows / glassmorphism / metallic textures → completely off track
+- 6 or more main colors in one image → loses the journal's restraint
+- Too-tight line spacing / uniform font size → loses hierarchy
+- Decorations overpowering the information → content becomes unreadable
+- All information cards exactly the same shape (five identical rounded rectangles) → loses the hand-drawn organic feel

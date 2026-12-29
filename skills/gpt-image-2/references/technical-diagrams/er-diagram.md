@@ -1,64 +1,64 @@
-# ER 图 / 数据模型图模板
+# ER Diagram / Data Model Diagram Template
 
-> ⚠️ **本模板生成的是位图（PNG）**，不是 dbdiagram.io / draw.io 可编辑 ER 图。
-> 需要可编辑请用 dbdiagram.io / draw.io / DBeaver。
+> ⚠️ **This template generates a raster image (PNG)**, not an editable ER diagram from dbdiagram.io / draw.io.
+> For editable diagrams, use dbdiagram.io / draw.io / DBeaver.
 
-本文件用于生成"工程感 ER 图 / 数据模型图"：
+This file is used to generate engineering-style ER diagrams / data model diagrams:
 
-- 数据库表结构图（PG / MySQL / SQLite）
-- 领域模型图（DDD 实体 + 关系）
-- 文档型数据库 schema（MongoDB / DynamoDB）
-- API 数据契约 schema 图
-- 微服务边界 + 数据所有权图
+- Database table structure diagrams (PG / MySQL / SQLite)
+- Domain model diagrams (DDD entities + relations)
+- Document database schema (MongoDB / DynamoDB)
+- API data contract schema diagrams
+- Microservice boundaries + data ownership diagrams
 
-特征：
+Characteristics:
 
-- 实体框 = 圆角矩形，分上下两区：上区表名 / 下区字段列表
-- 字段行 = 字段名 + 类型 + 主键 PK / 外键 FK 标记
-- 关系连线 = 1:1 / 1:N / N:M（用 crow's foot 或 UML 多重性）
-- 暗色 grid + 等宽字体（沿用视觉系统）
+- Entity box = rounded rectangle split into two zones: upper zone table name / lower zone field list
+- Field row = field name + type + PK / FK marker
+- Relationship line = 1:1 / 1:N / N:M (crow's foot or UML multiplicity)
+- Dark grid + monospace font (following the visual system)
 
-## 适用范围
+## Applicable Scope
 
-- 数据库表结构
-- 领域模型 / DDD 实体
-- API schema 文档
-- 数据库设计 review
-- 微服务数据所有权图
+- Database table structure
+- Domain model / DDD entities
+- API schema documentation
+- Database design review
+- Microservice data ownership diagrams
 
-## 何时使用
+## When to Use
 
-- 用户提到 "ER 图 / Entity-Relationship / 数据模型 / 数据库设计 / schema 图 / 表结构"
-- 用户希望「实体 + 字段 + 关系」标准 ER 图样式
-- 用户接受位图
+- The user mentions "ER diagram / Entity-Relationship / data model / database design / schema diagram / table structure"
+- The user wants the standard "entity + fields + relations" ER diagram style
+- The user accepts a raster image
 
-不要使用：
+Do not use:
 
-- 用户要的是「系统架构」 → 用 `technical-diagrams/system-architecture.md`
-- 用户要的是「类图 / UML 类图」（含方法）→ 暂未做专门模板，可借用本模板加方法行
-- 用户要的是「思维导图」 → 用 `technical-diagrams/mind-map-tech.md`
+- The user wants "system architecture" → use `technical-diagrams/system-architecture.md`
+- The user wants a "class diagram / UML class diagram" (with methods) → no dedicated template yet; reuse this template and add method rows
+- The user wants a "mind map" → use `technical-diagrams/mind-map-tech.md`
 
-## 缺失信息优先提问顺序
+## Priority Order for Missing Information
 
-1. 数据库 / 领域名称（"e-commerce 数据模型 / SaaS 用户管理 schema"）
-2. 实体列表（建议 4-12 个，超过考虑分子图）
-3. 每个实体的字段（字段名 + 类型 + PK/FK + 是否 nullable）
-4. 实体间关系（1:1 / 1:N / N:M，是否级联）
-5. 是否包含枚举 / 索引 / 约束
-6. 比例（默认 4:3 或 16:9）
+1. Database / domain name ("e-commerce data model / SaaS user management schema")
+2. Entity list (recommend 4-12; beyond that consider splitting into sub-diagrams)
+3. Fields per entity (field name + type + PK/FK + nullable)
+4. Relations between entities (1:1 / 1:N / N:M, whether cascading)
+5. Whether enums / indexes / constraints are included
+6. Aspect ratio (default 4:3 or 16:9)
 
-## 主模板：标准 ER 图（暗色工程风）
+## Main Template: Standard ER Diagram (dark engineering style)
 
-📖 描述
+📖 Description
 
-整张图由若干实体框组成，每个实体框上半显示表名 + 表标签 (📦 entity)，下半列字段（含类型 + PK/FK 标记），实体之间用关系线连接，端点用 crow's foot 表达 1 / N。
+The whole diagram consists of several entity boxes: the upper half shows the table name + table tag (📦 entity), the lower half lists fields (with type + PK/FK markers); entities are connected by relationship lines whose endpoints use crow's foot to express 1 / N.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "工程感 ER 图 / 数据模型图",
-  "goal": "生成一张工程感 ER 图作为数据库设计文档 / API schema / 领域模型 review 配图",
+  "type": "Engineering-style ER diagram / data model diagram",
+  "goal": "Generate an engineering-style ER diagram for use in database design docs / API schema / domain model review",
   "canvas": {
     "aspect_ratio": "{argument name=\"aspect_ratio\" default=\"4:3\"}",
     "background": "deep slate #0F172A with subtle 1px grid #1E293B at 32px spacing",
@@ -186,43 +186,43 @@
   },
   "constraints": {
     "must_keep": [
-      "实体框形状统一（圆角矩形 + header strip）",
-      "字段行用等宽字体，类型靠右或冒号分隔",
-      "PK / FK / UQ 标记清晰（颜色 + 文字）",
-      "关系线用 crow's foot 或 UML 多重性表达 1:1 / 1:N / N:M",
-      "FK 字段在表内必须标 FK→target_table.field",
-      "暗色 grid 背景 + 等宽字体",
-      "legend 必画"
+      "unified entity box shape (rounded rectangle + header strip)",
+      "field rows in monospace, type right-aligned or colon-separated",
+      "clear PK / FK / UQ markers (color + text)",
+      "relationship lines use crow's foot or UML multiplicity to express 1:1 / 1:N / N:M",
+      "FK fields inside the table must be marked FK→target_table.field",
+      "dark grid background + monospace font",
+      "legend mandatory"
     ],
     "avoid": [
-      "用菱形当实体（语义错误）",
-      "字段行使用比例字体（破坏对齐）",
-      "FK 没标 target → 关系丢失上下文",
-      "关系线没有 cardinality endpoint",
-      "实体 > 12 个（拥挤；按子领域拆分）",
-      "join 表与普通表用同色（应该用 'join' 灰色区分）",
-      "用 emoji 当字段标记",
-      "声称这是可编辑 SVG"
+      "using diamonds as entities (semantic error)",
+      "using proportional fonts for field rows (breaks alignment)",
+      "FK without target → relation loses context",
+      "relationship line without cardinality endpoint",
+      "more than 12 entities (crowded; split by sub-domain)",
+      "join table same color as ordinary tables (should be distinguished with the 'join' gray)",
+      "using emoji as field markers",
+      "claiming it is an editable SVG"
     ]
   }
 }
 ```
 
-### 参数策略
+### Parameter Strategy
 
-- **必问**：`title`、实体列表（含字段 + PK/FK 标记）、关系列表（含 cardinality）
-- **可默认**：`background`（暗色 grid）、`category_color_map`、`indices_enabled`（false）
-- **可随机**：实体摆放位置（自动布局减少边交叉）
+- **Must ask**: `title`, entity list (with fields + PK/FK markers), relation list (with cardinality)
+- **Can default**: `background` (dark grid), `category_color_map`, `indices_enabled` (false)
+- **Can randomize**: entity placement (auto-layout to reduce edge crossings)
 
-### 自动补全策略
+### Auto-fill Strategy
 
-- 用户给"e-commerce schema" → 用 default 6 实体
-- 用户没指定 cardinality → 反问（关系语义不能瞎猜）
-- 用户没分类 category → 自动按表名归类（users → user, orders → transaction, products → catalog, *_join → join）
-- 用户说要 light 模式 → 用变体 1
-- 用户说"含索引" → 启用 `indices_enabled`
+- Given "e-commerce schema", use the default 6 entities
+- Cardinality unspecified → ask back (relation semantics cannot be guessed)
+- Category unspecified → auto-classify by table name (users → user, orders → transaction, products → catalog, *_join → join)
+- User asks for light mode → use Variant 1
+- User says "include indexes" → enable `indices_enabled`
 
-## 变体 1：浅色 Light ER 图
+## Variant 1: Light ER Diagram
 
 ```json
 {
@@ -231,49 +231,49 @@
     "entity_fill": "category color × 8% opacity",
     "entity_border": "1.5px solid (deeper shade for white bg)",
     "label_color": "deep slate #0F172A",
-    "vibe": "白底文档站友好"
+    "vibe": "friendly for white-background documentation sites"
   }
 }
 ```
 
-## 变体 2：DDD 领域模型图（含方法 / 行为）
+## Variant 2: DDD Domain Model Diagram (with methods / behaviors)
 
 ```json
 {
   "modify": {
-    "entity_label_format": "<<entity / value object / aggregate root>> 在表名上方加 stereotype 标签",
-    "field_section_split": "实体内部分两部分：上面字段，下面方法（用 '——' 分隔线分开），方法格式 'methodName(args): returnType'",
+    "entity_label_format": "add a stereotype tag above the table name: <<entity / value object / aggregate root>>",
+    "field_section_split": "entity split into two parts: fields on top, methods below (separated by a '——' divider), method format 'methodName(args): returnType'",
     "category_color_map_extra": "aggregate root = amber, entity = emerald, value object = violet, domain service = cyan",
-    "use_case": "DDD 战术设计 review、领域建模 workshop"
+    "use_case": "DDD tactical design review, domain modeling workshop"
   }
 }
 ```
 
-适用：DDD 项目领域建模、UML 类图、业务建模。
+Applicable: DDD project domain modeling, UML class diagrams, business modeling.
 
-## 变体 3：微服务数据所有权图（bounded context）
+## Variant 3: Microservice Data Ownership Diagram (bounded context)
 
 ```json
 {
   "modify": {
-    "extras": "用大虚线框（bounded context）包围属于同一服务的实体，框上标 'User Service' / 'Order Service' 等",
-    "cross_service_relations": "跨服务的关系用红色虚线（暗示 anti-pattern 或显式服务边界跨越）",
-    "use_case": "微服务拆分、bounded context 设计、康威定律对齐"
+    "extras": "use large dashed boxes (bounded context) to enclose entities belonging to the same service, labeled 'User Service' / 'Order Service', etc.",
+    "cross_service_relations": "cross-service relations in red dashed lines (hinting at anti-pattern or explicit service-boundary crossing)",
+    "use_case": "microservice decomposition, bounded context design, Conway's Law alignment"
   }
 }
 ```
 
-适用：微服务设计、bounded context 划分、数据所有权 review。
+Applicable: microservice design, bounded context partitioning, data ownership review.
 
-## 避免事项
+## Pitfalls to Avoid
 
-- 字段行用比例字体 → 类型 / 标记不对齐
-- FK 不标 target → 关系上下文丢失
-- 关系线没 cardinality → 完全失去 ER 语义
-- 实体 > 12 → 视觉爆炸，必须拆分
-- 用菱形当 entity → 语义错误
-- 用 emoji 当字段标记
-- join 表与普通表混色
-- 声称这是可编辑 SVG
-- 把"系统架构"塞进 ER 图（应该用对应模板）
-- 把字段类型省略 → 失去工程价值
+- Field rows in proportional font → type / markers misaligned
+- FK without target → relation context lost
+- Relation line without cardinality → ER semantics lost entirely
+- More than 12 entities → visual overload, must split
+- Diamond as entity → semantic error
+- Using emoji as field markers
+- Join table mixed color with ordinary tables
+- Claiming it is an editable SVG
+- Stuffing "system architecture" into an ER diagram (use the matching template)
+- Omitting field types → losing engineering value

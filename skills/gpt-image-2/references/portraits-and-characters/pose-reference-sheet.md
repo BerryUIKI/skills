@@ -1,68 +1,68 @@
-# 姿势 / 动作参考表 N×N 模板
+# Pose / Action Reference Sheet N×N Template
 
-本文件用于生成"同一个人物 / 角色，在 N×N 网格中以不同姿势 / 动作 / 战斗 / 舞蹈 pose 出现"的纯参考表 / 动作字典。
+This file is used to generate a pure reference sheet / action dictionary of "the same person / character appearing in different poses / actions / combat / dance poses within an N×N grid".
 
-典型用途：
+Typical uses:
 
-- 舞蹈 / hip-hop / 战斗 pose 编舞参考
-- 角色动画师 / 漫画家 pose 速查表
-- 健身 / 瑜伽 / 武术姿势字典
-- 时尚拍照 pose 灵感库
-- 游戏角色动作参考表
-- AI 视频 / 后续生成的 pose 控制参考集
+- Dance / hip-hop / combat pose choreography reference
+- Quick pose lookup for character animators / comic artists
+- Fitness / yoga / martial arts pose dictionary
+- Fashion photoshoot pose inspiration library
+- Game character action reference sheet
+- Pose control reference set for AI video / downstream generation
 
-特征（与现有 portraits 模板的区别）：
+Characteristics (how this differs from existing portraits templates):
 
-| 模板 | 重点 |
+| Template | Focus |
 |---|---|
-| `character-sheet.md`（已有） | 一个角色的"完整设定"（三视图 + 表情 + 服装 + 配饰）|
-| `avatars-and-profile/character-grid-portrait.md`（已有） | n×n 角色网格（多职业 / 多朝代肖像）|
-| **本模板**（新增） | **同角色 N 个不同姿势 / 动作 / 舞蹈 pose 的纯动作字典** |
+| `character-sheet.md` (existing) | The "complete design" of one character (three-view + expressions + costumes + accessories) |
+| `avatars-and-profile/character-grid-portrait.md` (existing) | n×n character grid (multiple professions / multiple dynasties) |
+| **This template** (new) | **Pure action dictionary of N different poses / actions / dance poses for the same character** |
 
-**核心区别**：本模板不变服装、不换角色、不换风格，只变姿势——每格的差异完全在 body language 上。
+**Core distinction**: this template keeps the costume, character, and style unchanged; only the pose changes — every cell's difference lies entirely in body language.
 
-## 适用范围
+## Applicable Scenarios
 
-- 4×4 / 4×5 / 5×5 姿势速查表
-- 舞蹈 / 战斗 / 健身 / 时尚 pose 字典
-- 动画师 / 漫画家 / 教练参考
-- AI pose control 数据集源图
+- 4×4 / 4×5 / 5×5 pose lookup sheets
+- Dance / combat / fitness / fashion pose dictionaries
+- Animator / comic artist / coach reference
+- AI pose control dataset source images
 
-## 何时使用
+## When to Use
 
-- 用户提到"姿势参考 / pose sheet / 动作参考表 / 编舞 / 健身 / 战斗动作"
-- 想要 N 个不同姿势的同一角色
-- 用作教学 / 参考 / 后续生成的输入
+- The user mentions "pose reference / pose sheet / action reference sheet / choreography / fitness / combat moves"
+- Wants N different poses of the same character
+- Used as teaching / reference / input for downstream generation
 
-不要使用：
+Do not use:
 
-- 角色完整设定（三视图 + 表情 + 服装）→ 用 `character-sheet.md`
-- 多职业 / 多朝代肖像 → 用 `avatars-and-profile/character-grid-portrait.md`
-- 漫画分镜 / 故事 → 用 `storyboards-and-sequences/four-panel-comic.md`
-- 真实摄影分镜（带产品 / 商业广告）→ 用 `storyboards-and-sequences/product-tvc-storyboard.md`
+- Complete character design (three-view + expressions + costumes) → use `character-sheet.md`
+- Multiple professions / dynasties portraits → use `avatars-and-profile/character-grid-portrait.md`
+- Comic storyboard / story → use `storyboards-and-sequences/four-panel-comic.md`
+- Live-action storyboard (with product / commercial ad) → use `storyboards-and-sequences/product-tvc-storyboard.md`
 
-## 缺失信息优先提问顺序
+## Priority Order for Asking for Missing Information
 
-1. 姿势数量（默认 16，常见 9 / 12 / 16 / 20 / 25）
-2. 角色性别 + 体型 + 发型 + 服装（**必须固定，所有 panel 共用**）
-3. 渲染风格（**写实摄影 / 灰度 3D 雕塑 / 动漫线稿 / 极简扁平**）
-4. 姿势主题（**hip-hop / 战斗 / 时尚 / 瑜伽 / 健身 / 通用动作**）
-5. 是否需要每格编号 / 标注 / 方向箭头
-6. 背景（默认 seamless 白）+ 灯光（默认柔和影棚）
-7. 比例（默认 1:1 contact sheet / 16:9 横版）
+1. Number of poses (16 by default; common 9 / 12 / 16 / 20 / 25)
+2. Character gender + body type + hairstyle + costume (**must be fixed and shared across all panels**)
+3. Render style (**photorealistic / grayscale 3D sculpture / anime line art / minimal flat**)
+4. Pose theme (**hip-hop / combat / fashion / yoga / fitness / generic actions**)
+5. Whether each cell needs numbering / annotations / direction arrows
+6. Background (seamless white by default) + lighting (soft studio by default)
+7. Aspect ratio (1:1 contact sheet / 16:9 landscape by default)
 
-## 主模板：4×4 = 16 格姿势参考表（写实摄影风）
+## Main Template: 4×4 = 16-Cell Pose Reference Sheet (Photorealistic Style)
 
-📖 描述
+📖 Description
 
-清洁影棚 contact sheet，无背景，全身入框，每格姿势独立但角色 / 服装 / 镜头距离严格一致。
+A clean studio contact sheet, no background, full body in frame, each pose independent but character / costume / camera distance strictly consistent.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
   "type": "pose reference sheet",
-  "goal": "生成一张同一角色 N 个不同姿势的纯动作参考表，可用于编舞 / 动画 / 健身 / AI pose 控制参考",
+  "goal": "Generate a pure action reference sheet with N different poses of the same character, usable for choreography / animation / fitness / AI pose control reference",
   "subject": {
     "theme": "{argument name=\"pose theme\" default=\"hip-hop dance and combat-ready movement chart\"}",
     "character": {
@@ -133,40 +133,40 @@
   "composition": "show the same person in all 16 panels with consistent outfit and scale, centered within each frame, designed like a movement library or choreography reference chart",
   "constraints": {
     "must_keep": [
-      "16 panel 中的角色完全一致（脸 / 体型 / 发型 / 服装 / 鞋）",
-      "每格全身入框，镜头距离一致",
-      "每格姿势必须可识别且差异明显",
-      "每格左上角编号 1-16 清晰",
-      "身体比例正确（无肢体扭曲）"
+      "Character identical across the 16 panels (face / body type / hairstyle / costume / shoes)",
+      "Full body in frame in every cell, consistent camera distance",
+      "Each pose recognizable and clearly distinct",
+      "Number 1-16 clear in the top-left of each cell",
+      "Correct body proportions (no limb distortion)"
     ],
     "avoid": [
-      "16 个姿势都是站立 → 必须混合 squat / lunge / floor / jump / arabesque",
-      "服装 / 配饰在不同 panel 改变",
-      "全身入框被裁掉头或脚",
-      "肢体扭曲 / 多手 / 多脚",
-      "脸部表情过度抢戏（应该看姿势而不是表情）"
+      "All 16 poses standing → must mix squat / lunge / floor / jump / arabesque",
+      "Costume / accessories changing across panels",
+      "Full-body framing cropped at head or feet",
+      "Limb distortion / extra hands / extra feet",
+      "Facial expressions overpowering the sheet (the pose should be the focus, not the expression)"
     ]
   }
 }
 ```
 
-### 参数策略
+### Parameter Strategy
 
-- **必问**：pose count、character description（性别 + 体型 + 发型 + 服装）、render style
-- **可默认**：pose 1-16 具体描述（按 theme 自动生成多样化姿势）
-- **可随机**：face treatment、shadow direction
+- **Must ask**: pose count, character description (gender + body type + hairstyle + costume), render style
+- **Can default**: concrete descriptions of poses 1-16 (diverse poses generated automatically by theme)
+- **Can randomize**: face treatment, shadow direction
 
-### 自动补全策略
+### Auto-Completion Strategy
 
-- 用户只说"舞蹈 pose 16 格" → 用模板默认 16 姿势组合（已混合 squat / lunge / floor / balance / jump / backbend）
-- 用户给出 theme（hip-hop / 战斗 / 时尚） → 自动调整 pose 描述风格
-- 用户给参考人物 → 把 character 字段全部用参考图细节填充
+- User only says "16-cell dance pose" → use the template's default 16-pose combination (already mixed squat / lunge / floor / balance / jump / backbend)
+- User gives a theme (hip-hop / combat / fashion) → adjust the pose description style automatically
+- User gives a reference person → fill all character fields with details from the reference image
 
-## 变体 1：4×4 灰度 3D 雕塑风（带方向箭头）
+## Variant 1: 4×4 Grayscale 3D Sculpture Style (with Direction Arrows)
 
-适合 Korean 舞蹈编舞 / 战斗动作教学，源自 Case 130 风格。
+Suitable for Korean dance choreography / combat movement teaching, derived from the Case 130 style.
 
-📝 提示词
+📝 Prompt
 
 ```text
 [STYLE]
@@ -199,58 +199,58 @@ no background scenery, no color tones, no extra characters,
 no cluttered backgrounds
 ```
 
-### 何时选这个变体
+### When to Choose This Variant
 
-- 想要"教学手册感"
-- 需要明确的方向箭头
-- 灰度 3D 雕塑感（不是写实摄影）
+- Want a "teaching manual" feel
+- Need clear direction arrows
+- Grayscale 3D sculpture feel (not photorealistic)
 
-## 变体 2：5×5 = 25 格大型动作字典
+## Variant 2: 5×5 = 25-Cell Large Action Dictionary
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
   "type": "expanded pose reference sheet 25-panel",
   "layout": { "rows": 5, "columns": 5, "count": 25 },
-  "must_keep": ["每格的细节会变小，但姿势仍可识别", "适合 contact sheet / 16:10 横屏"],
-  "use_case": "动画师 / 编舞 / pose AI 数据集"
+  "must_keep": ["Cell details shrink, but poses remain recognizable", "Suitable for contact sheet / 16:10 landscape"],
+  "use_case": "Animator / choreography / pose AI dataset"
 }
 ```
 
-### 何时选这个变体
+### When to Choose This Variant
 
-- 需要更多 pose 样本
-- 接受单格细节降低
-- 适合作为 dataset / library
+- Need more pose samples
+- Accept lower per-cell detail
+- Suited as a dataset / library
 
-## 变体 3：3×3 = 9 格精修 hero pose 集（每格细节更高）
+## Variant 3: 3×3 = 9-Cell Refined Hero Pose Collection (Higher Detail Per Cell)
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
   "type": "hero pose collection 9-panel",
   "layout": { "rows": 3, "columns": 3, "count": 9 },
   "rendering_quality_per_panel": "increase detail since fewer panels",
-  "use_case": "时尚拍照 pose 灵感 / 模特参考 / 海报 hero pose 库"
+  "use_case": "Fashion photoshoot pose inspiration / model reference / poster hero pose library"
 }
 ```
 
-### 何时选这个变体
+### When to Choose This Variant
 
-- 用作时尚 / 模特拍摄 pose 灵感
-- 每格需要更高完成度
-- 不追求姿势数量
+- Used as fashion / model shoot pose inspiration
+- Each cell needs a higher finish level
+- Quantity of poses not the priority
 
-## 避免事项
+## Pitfalls to Avoid
 
-- ❌ 16 panel 中角色服装漂移 → 致命错误
-- ❌ 16 个姿势全是站立或全是 squat → 缺乏动作多样性
-- ❌ 编号丢失或乱序
-- ❌ 全身入框被裁（头 / 脚）
-- ❌ 多手 / 多脚 / 关节扭曲
-- ❌ 给写实姿势加抽象背景（应保持 seamless 纯色）
-- ❌ 脸部表情过度抢戏（应使用 blurred face / neutral 处理）
-- ❌ 把模板里默认的"hip-hop"姿势组合直接用在"瑜伽"主题（应替换 pose 1-16 描述）
-- ❌ 让模型自由生成 N 个 pose（必须显式列出每格姿势描述）
+- ❌ Costume drift across the 16 panels → fatal error
+- ❌ All 16 poses standing or all squatting → lack of action variety
+- ❌ Missing or out-of-order numbering
+- ❌ Full-body framing cropped (head / feet)
+- ❌ Extra hands / feet / twisted joints
+- ❌ Abstract backgrounds for realistic poses (keep a seamless solid color)
+- ❌ Facial expressions overpowering the sheet (use blurred / neutral face treatment)
+- ❌ Reusing the default "hip-hop" pose combination for a "yoga" theme directly (replace pose 1-16 descriptions)
+- ❌ Letting the model generate N poses freely (each cell's pose description must be listed explicitly)

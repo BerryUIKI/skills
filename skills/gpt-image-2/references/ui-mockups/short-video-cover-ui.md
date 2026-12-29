@@ -1,219 +1,219 @@
-# 短视频封面 / Stream 缩略图 UI 模板
+# Short-Video Cover / Stream Thumbnail UI Template
 
-本文件用于生成“短视频封面 + UI 元素”样机，例如：
+This file is used to generate "short-video cover + UI element" mockups, for example:
 
-- 抖音 / 快手 / B 站 / 小红书 视频封面
-- YouTube / Twitch 缩略图
-- VTuber / 主播 stream 封面
-- 自媒体节目封面
-- 社交平台短视频封面
+- Douyin / Kuaishou / Bilibili / Xiaohongshu video covers
+- YouTube / Twitch thumbnails
+- VTuber / host stream cover
+- Creator show cover
+- Social platform short-video cover
 
-特点：
+Characteristics:
 
-- 主体大、文字大、信息层级高
-- 必须有可视化“点击诱因”
-- 文字与人物 / 主体画面强叠加
+- Large subject, large text, high information hierarchy
+- Must have a visible "click incentive"
+- Strong overlay of text on person / subject frame
 
-它跟 `live-commerce-ui.md` 的区别：
+Difference from `live-commerce-ui.md`:
 
-- 直播 UI：仿真整个直播间界面（聊天 / 礼物 / 商品）
-- 本模板：只是封面图层，重点在抓眼球的标题 + 主视觉
+- Live UI: simulates the whole livestream room interface (chat / gifts / products)
+- This template: cover layer only, focus on eye-catching title + main visual
 
-## 适用范围
+## Applicable Scope
 
-- 短视频平台封面图
-- YouTube / Bilibili / Twitch 缩略图
-- 节目主视觉
-- 直播预告图
-- 课程 / 知识类视频封面
+- Short-video platform cover
+- YouTube / Bilibili / Twitch thumbnail
+- Show key visual
+- Livestream teaser image
+- Course / knowledge video cover
 
-## 何时使用
+## When to Use
 
-- 用户提到“封面 / 缩略图 / 短视频封面 / 视频首图”
-- 用户希望生成一张点击率高的视觉
-- 用户给出节目名 / 标题 / 主播 / 主题
+- The user mentions "cover / thumbnail / short-video cover / video first image"
+- The user wants a high-CTR visual
+- The user gives show name / title / host / topic
 
-不要使用：
+Do not use:
 
-- 用户要的是真实直播间截图（用 `live-commerce-ui.md`）
-- 用户要的是社交动态详情页（用 `social-interface-mockup.md`）
+- Real livestream room screenshot (use `live-commerce-ui.md`)
+- Social post detail page (use `social-interface-mockup.md`)
 
-## 缺失信息优先提问顺序
+## Priority Order for Missing Information
 
-1. 平台：抖音 / 快手 / 小红书 / B 站 / YouTube / Twitch
-2. 内容类型：知识科普 / 生活 vlog / 游戏 / 直播预告 / 商业广告 / 萌系内容
-3. 主标题文案
-4. 主体（真人 / 卡通 / 物品 / 抽象主视觉）
-5. 风格：高对比醒目 / 软萌少女 / 冷静极简 / 暗黑神秘
-6. 是否需要副标题、bullet、徽章
+1. Platform: Douyin / Kuaishou / Xiaohongshu / Bilibili / YouTube / Twitch
+2. Content type: knowledge explainer / lifestyle vlog / gaming / livestream teaser / commercial ad / cute content
+3. Main title copy
+4. Subject (real person / cartoon / object / abstract key visual)
+5. Style: high-contrast eye-catching / soft cute girl / calm minimal / dark mysterious
+6. Whether subtitle, bullets, badges are needed
 
-## 主模板：知识类高对比短视频封面
+## Main Template: High-Contrast Knowledge Short-Video Cover
 
-📖 描述
+📖 Description
 
-仿真“讲清楚一件事的科普 / 解读类视频封面”，主体偏右，左侧为大字标题，附副标题与点状要点。
+Simulates an "explainer / analysis video cover that explains one thing"; subject to the right, large title on the left, with subtitle and bullet points.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "短视频科普类封面样机",
-  "goal": "生成一张高点击率的视频封面图，包含主标题、副标题、主视觉、平台风格小标识",
-  "platform": "{argument name=\"platform\" default=\"通用短视频封面\"}",
+  "type": "short-video explainer cover mockup",
+  "goal": "Generate a high-CTR video cover with main title, subtitle, main visual, platform-style small marks",
+  "platform": "{argument name=\"platform\" default=\"generic short-video cover\"}",
   "aspect_ratio": "{argument name=\"aspect ratio\" default=\"16:9\"}",
   "background": {
-    "color_palette": "{argument name=\"color palette\" default=\"深蓝渐变 + 高亮黄\"}",
-    "texture": "{argument name=\"texture\" default=\"细微噪点 + 柔光\"}"
+    "color_palette": "{argument name=\"color palette\" default=\"deep blue gradient + highlight yellow\"}",
+    "texture": "{argument name=\"texture\" default=\"fine grain + soft light\"}"
   },
   "main_visual": {
-    "subject": "{argument name=\"main subject\" default=\"一位看向镜头并指向左侧标题的中年男性\"}",
-    "position": "{argument name=\"subject position\" default=\"画面右侧 1/3\"}",
-    "expression": "{argument name=\"expression\" default=\"有信服感、略带惊讶\"}"
+    "subject": "{argument name=\"main subject\" default=\"a middle-aged man looking at the camera and pointing to the title on the left\"}",
+    "position": "{argument name=\"subject position\" default=\"right 1/3 of frame\"}",
+    "expression": "{argument name=\"expression\" default=\"convincing, slightly surprised\"}"
   },
   "title_block": {
-    "main_title": "{argument name=\"main title\" default=\"99% 的人都不知道的 ChatGPT 用法\"}",
-    "title_style": "{argument name=\"title style\" default=\"白底黑字粗黑体 + 局部高亮黄色描边\"}",
-    "sub_title": "{argument name=\"sub title\" default=\"一招提升 10 倍效率\"}",
+    "main_title": "{argument name=\"main title\" default=\"99% of People Don't Know These ChatGPT Tricks\"}",
+    "title_style": "{argument name=\"title style\" default=\"white background black bold sans + partial highlight yellow outline\"}",
+    "sub_title": "{argument name=\"sub title\" default=\"One trick for 10x efficiency\"}",
     "bullet_points": {
       "count": "{argument name=\"bullet count\" default=\"3\"}",
       "items": [
-        "{argument name=\"bullet 1\" default=\"自动整理会议纪要\"}",
-        "{argument name=\"bullet 2\" default=\"批量生成 PPT 大纲\"}",
-        "{argument name=\"bullet 3\" default=\"一键写邮件模板\"}"
+        "{argument name=\"bullet 1\" default=\"auto-organize meeting minutes\"}",
+        "{argument name=\"bullet 2\" default=\"batch-generate PPT outlines\"}",
+        "{argument name=\"bullet 3\" default=\"one-click email templates\"}"
       ]
     }
   },
   "platform_marks": {
-    "logo_or_handle": "{argument name=\"creator handle\" default=\"@效率怪人\"}",
+    "logo_or_handle": "{argument name=\"creator handle\" default=\"@EfficiencyNerd\"}",
     "duration_label": "{argument name=\"duration\" default=\"06:24\"}"
   },
   "style": {
-    "rendering": "封面图必须像真实视频封面，而不是普通海报",
-    "contrast": "标题必须在 1 米外都能看清",
-    "consistency": "整体风格一致，不出现风格冲突"
+    "rendering": "cover must look like a real video cover, not an ordinary poster",
+    "contrast": "title must be readable from 1 meter away",
+    "consistency": "consistent overall style, no style clash"
   },
   "constraints": {
     "must_keep": [
-      "主标题视觉权重最高",
-      "主视觉与标题不相互遮挡",
-      "颜色对比度足够高"
+      "main title highest visual weight",
+      "main visual and title do not occlude each other",
+      "sufficiently high color contrast"
     ],
     "avoid": [
-      "标题过长导致换行混乱",
-      "主体表情夸张到掉档次",
-      "边角小字过多"
+      "title too long causing messy wrapping",
+      "subject expression over-exaggerated to a tacky degree",
+      "too much small text at corners"
     ]
   }
 }
 ```
 
-### 参数策略
+### Parameter Strategy
 
-- 必问：主标题、主体、平台、风格
-- 可默认：副标题、徽章、小字标签
-- 可随机：bullet points 的次序与具体措辞，但与主题强相关
+- Must ask: main title, subject, platform, style
+- Can default: subtitle, badges, small labels
+- Can randomize: bullet order and wording, but strongly tied to topic
 
-### 自动补全策略
+### Auto-fill Strategy
 
-- 主标题为空时不要自动编造，必须问
-- 副标题缺失可自动补一个“数字 + 动词”句式
-- bullet points 必须 ≤ 4 条
-- 主体表情默认“信服 + 略带惊讶”
+- Do not fabricate an empty main title; must ask
+- If subtitle missing, auto-fill a "number + verb" sentence
+- Bullet points must be ≤ 4
+- Subject expression defaults to "convincing + slightly surprised"
 
-## 变体 1：可爱风 VTuber / 主播预告封面
+## Variant 1: Cute VTuber / Host Teaser Cover
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "VTuber / 主播预告封面",
-  "style": "anime, 高对比可爱粉系，闪光、爱心、星星装饰",
+  "type": "VTuber / host teaser cover",
+  "style": "anime, high-contrast cute pink palette, sparkle, heart, star decorations",
   "character": {
-    "description": "{argument name=\"character description\" default=\"棕发双丸子头动漫女孩，琥珀色眼眸，温柔微笑\"}",
-    "outfit": "{argument name=\"outfit\" default=\"粉色和服 + 白色女仆围裙，樱花发饰\"}",
-    "pose": "{argument name=\"pose\" default=\"手持装饰花朵的粉色麦克风\"}"
+    "description": "{argument name=\"character description\" default=\"anime girl with brown hair in double buns, amber eyes, gentle smile\"}",
+    "outfit": "{argument name=\"outfit\" default=\"pink kimono + white maid apron, cherry blossom hair accessory\"}",
+    "pose": "{argument name=\"pose\" default=\"holding a pink microphone decorated with flowers\"}"
   },
   "layout": {
-    "background": "{argument name=\"background\" default=\"粉色渐变 + 闪光 + 心形 + 蝴蝶结\"}",
+    "background": "{argument name=\"background\" default=\"pink gradient + sparkle + hearts + bows\"}",
     "text_sections": [
       {
-        "type": "顶部丝带",
-        "text": "{argument name=\"top ribbon\" default=\"今晚开播一起聊聊吧～\"}"
+        "type": "top ribbon",
+        "text": "{argument name=\"top ribbon\" default=\"Going live tonight, let's chat~\"}"
       },
       {
-        "type": "主标题",
-        "text": "{argument name=\"main title\" default=\"杂谈直播\"}",
-        "decorations": "周围 3 个大桃子插画"
+        "type": "main title",
+        "text": "{argument name=\"main title\" default=\"Talk Stream\"}",
+        "decorations": "three large peach illustrations around"
       },
       {
-        "type": "中间丝带",
-        "text": "{argument name=\"middle ribbon\" default=\"想和大家度过开心的时光♡\"}"
+        "type": "middle ribbon",
+        "text": "{argument name=\"middle ribbon\" default=\"Want to spend a fun time with everyone♡\"}"
       },
       {
-        "type": "底部要点",
+        "type": "bottom bullets",
         "items": [
-          "新人友好",
-          "礼物回收",
+          "newcomer-friendly",
+          "gift return",
           "ROMO"
         ]
       },
       {
-        "type": "底部说话框",
-        "text": "评论大欢迎♪ 一起多聊聊吧"
+        "type": "bottom speech bubble",
+        "text": "Comments very welcome♪ let's chat more"
       }
     ]
   },
   "constraints": {
-    "must_feel": "像真实主播预告封面，不是同人插画"
+    "must_feel": "like a real host teaser cover, not fan art"
   }
 }
 ```
 
-## 变体 2：开箱 / 评测视频封面
+## Variant 2: Unboxing / Review Video Cover
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "开箱评测视频封面",
+  "type": "unboxing review video cover",
   "platform": "{argument name=\"platform\" default=\"YouTube\"}",
   "aspect_ratio": "16:9",
   "main_visual": {
-    "subject": "{argument name=\"main product\" default=\"一台尚未拆封的科技产品包装盒\"}",
-    "host": "{argument name=\"host description\" default=\"画面左侧主播半身，表情夸张惊喜\"}",
-    "extras": ["盒子周围环绕的发光线条", "局部撕开包装的悬念感"]
+    "subject": "{argument name=\"main product\" default=\"an unopened tech product box\"}",
+    "host": "{argument name=\"host description\" default=\"host half-body on the left, exaggerated surprised expression\"}",
+    "extras": ["glowing lines around the box", "suspense of partially torn packaging"]
   },
   "title_block": {
-    "main_title": "{argument name=\"main title\" default=\"全网首发！我把它拆了\"}",
-    "sub_title": "{argument name=\"sub title\" default=\"真的值这个价吗？\"}",
-    "label_badge": "{argument name=\"badge\" default=\"独家\"}"
+    "main_title": "{argument name=\"main title\" default=\"First on the web! I unboxed it\"}",
+    "sub_title": "{argument name=\"sub title\" default=\"Is it really worth the price?\"}",
+    "label_badge": "{argument name=\"badge\" default=\"Exclusive\"}"
   },
   "constraints": {
-    "must_feel": "强诱因 + 强好奇感"
+    "must_feel": "strong incentive + strong curiosity"
   }
 }
 ```
 
-## 变体 3：自动补全模式
+## Variant 3: Auto-fill Mode
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "短视频封面自动补全模板",
+  "type": "Short-video cover auto-fill template",
   "mode": "auto-fill",
-  "rule": "用户只给出主题时，自动补主标题、副标题、主体、风格、配色，但必须保持封面三要素：主标题、主视觉、强对比",
+  "rule": "when the user gives only a topic, auto-fill main title, subtitle, subject, style, palette, while keeping the three cover elements: main title, main visual, strong contrast",
   "constraints": {
-    "must_feel": "像真实视频平台上抓人封面"
+    "must_feel": "like a gripping cover on a real video platform"
   }
 }
 ```
 
-## 避免事项
+## Pitfalls to Avoid
 
-- 不要让标题占满整个画面（必须留出主视觉）
-- 不要让标题颜色与背景过于接近，必须高对比
-- 不要在一张封面塞超过 2 行的副标题
-- 不要让主体面部被标题文字大块遮挡
-- 不要混合多个平台的 UI 元素（比如 YouTube 红色播放按钮 + 抖音水印）
-- 不要在“知识科普”封面里出现 emoji 表情堆叠
+- Do not let the title fill the whole frame (must leave room for the main visual)
+- Title color must not be too close to background; must be high contrast
+- Do not cram more than 2 lines of subtitle into one cover
+- Do not let title text largely occlude the subject's face
+- Do not mix UI elements from multiple platforms (e.g., YouTube red play button + Douyin watermark)
+- Do not stack emoji in "knowledge explainer" covers

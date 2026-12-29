@@ -1,246 +1,246 @@
-# 商品卡叠加样机模板
+# Product Card Overlay Mockup Template
 
-本文件用于生成“以人物 / 场景图为底，叠加商品卡 / 营销 UI 元素”的电商样机。
+This file is used to generate e-commerce mockups "built on a person / scene photo with product cards / marketing UI elements overlaid".
 
-它跟 `live-commerce-ui.md` 的区别是：
+Difference from `live-commerce-ui.md`:
 
-- `live-commerce-ui.md`：仿真直播平台界面，强调聊天区 / 礼物区 / 平台 UI
-- 本模板：偏向“商品 + 模特 / 商品 + 场景 + 卖点卡”的产品营销视觉，更接近落地页 hero 区或电商详情页主图
+- `live-commerce-ui.md`: Simulates a livestream platform interface, emphasizing chat area / gift area / platform UI
+- This template: leans toward "product + model / product + scene + selling-point card" product marketing visuals, closer to a landing page hero or e-commerce detail page main image
 
-## 适用范围
+## Applicable Scope
 
-- 电商详情页主图样机
-- 落地页 hero section
-- 朋友圈 / 公众号配图带商品卡
-- 单图广告：人物 + 商品卡 + 卖点徽章
-- 模特拿着商品 + 信息卡叠加
+- E-commerce detail page main image mockup
+- Landing page hero section
+- Moments / official account illustration with product card
+- Single-image ad: person + product card + selling-point badge
+- Model holding product + info card overlay
 
-## 何时使用
+## When to Use
 
-- 用户要的是“一张图能讲清楚商品是什么 / 卖点是什么 / 价格是多少”
-- 用户提到“详情页主图 / 投放图 / hero 图 / 落地页样机”
-- 用户希望既有真实人物视觉，又有电商信息层
+- The user wants "one image that explains what the product is / its selling points / its price"
+- The user mentions "detail page main image / ad creative / hero image / landing page mockup"
+- The user wants both a real-person visual and an e-commerce information layer
 
-不要使用：
+Do not use:
 
-- 用户要的是真实直播间截图（用 `live-commerce-ui.md`）
-- 用户要的是纯白底产品图（用 `product-visuals/white-background-product.md`）
+- Real livestream room screenshot (use `live-commerce-ui.md`)
+- Pure white-background product photo (use `product-visuals/white-background-product.md`)
 
-## 缺失信息优先提问顺序
+## Priority Order for Missing Information
 
-1. 商品是什么（名称 + 类目）
-2. 主体来源：真人模特照片、模特描述、抽象“无人”场景
-3. 是否要展示价格 / 卖点 / 徽章
-4. 风格：日式简洁 / 极客科技 / 暖色生活方式 / 高级影棚 / 街头时尚
-5. 配色主调
-6. 文案语种：中文 / 英文 / 日文 / 双语
+1. What the product is (name + category)
+2. Subject source: real model photo, model description, abstract "no-person" scene
+3. Whether to show price / selling points / badges
+4. Style: Japanese minimal / geek tech / warm lifestyle / premium studio / street fashion
+5. Main color palette
+6. Copy language: Chinese / English / Japanese / bilingual
 
-## 主模板：人物 + 商品卡 + 卖点叠加
+## Main Template: Person + Product Card + Selling-Point Overlay
 
-📖 描述
+📖 Description
 
-生成一张电商落地页 hero 区视觉，结构稳定为：左侧文案 + 中间产品 + 右侧模特 / 场景。
+Generate an e-commerce landing page hero visual with a stable structure: copy on the left + product in the center + model / scene on the right.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "电商落地页 hero 商品卡叠加样机",
-  "goal": "生成一张能直接当作电商详情页主视觉或营销落地页 hero 区使用的图，包含人物、产品、卖点、价格信息四要素",
+  "type": "e-commerce landing page hero product card overlay mockup",
+  "goal": "Generate an image ready to use as an e-commerce detail page main visual or marketing landing page hero, covering the four elements: person, product, selling points, price info",
   "brand": {
     "name": "{argument name=\"brand name\" default=\"DERMA CALM\"}",
-    "subtext": "{argument name=\"brand subtext\" default=\"敏感肌专研\"}"
+    "subtext": "{argument name=\"brand subtext\" default=\"Formulated for sensitive skin\"}"
   },
   "color_palette": {
-    "base": "{argument name=\"base color\" default=\"白\"}",
-    "primary": "{argument name=\"primary color\" default=\"深蓝\"}",
-    "accent": "{argument name=\"accent color\" default=\"浅蓝\"}"
+    "base": "{argument name=\"base color\" default=\"white\"}",
+    "primary": "{argument name=\"primary color\" default=\"deep blue\"}",
+    "accent": "{argument name=\"accent color\" default=\"light blue\"}"
   },
   "layout": {
     "header": {
-      "logo": "左侧品牌名 + 副标题",
+      "logo": "brand name on the left + subtitle",
       "navigation_links": "{argument name=\"nav links\" default=\"ABOUT, PRODUCT, FEATURE, INGREDIENT, VOICE, Q&A\"}",
-      "cta_buttons": "{argument name=\"cta buttons\" default=\"我的页面, 立即购买\"}"
+      "cta_buttons": "{argument name=\"cta buttons\" default=\"My Page, Buy Now\"}"
     },
     "hero": {
       "left_column": {
-        "headline": "{argument name=\"main headline\" default=\"敏感肌也能每天安心使用的温和护理\"}",
-        "subtext": "{argument name=\"sub headline\" default=\"低刺激 · 持久保湿 · 无香料 · 无酒精\"}",
-        "buttons": ["立即购买", "了解详情"]
+        "headline": "{argument name=\"main headline\" default=\"Gentle care safe for daily use even on sensitive skin\"}",
+        "subtext": "{argument name=\"sub headline\" default=\"low irritation · long-lasting moisture · fragrance-free · alcohol-free\"}",
+        "buttons": ["Buy Now", "Learn More"]
       },
       "center_column": {
-        "product": "{argument name=\"product description\" default=\"白色按压瓶，瓶身印 'Moisture Barrier Serum'\"}",
+        "product": "{argument name=\"product description\" default=\"white pump bottle, bottle printed with 'Moisture Barrier Serum'\"}",
         "props": [
-          "白色乳液质感液滴特写",
-          "圆形 '皮肤科医生监修' 徽章"
+          "close-up of white lotion-textured droplet",
+          "round 'dermatologist-supervised' badge"
         ]
       },
       "right_column": {
-        "subject": "{argument name=\"model description\" default=\"东亚年轻女性，皮肤通透，手指轻触脸颊\"}",
-        "background": "{argument name=\"background\" default=\"虚化的实验室玻璃器皿背景，明亮干净\"}"
+        "subject": "{argument name=\"model description\" default=\"young East Asian woman, translucent skin, fingers lightly touching cheek\"}",
+        "background": "{argument name=\"background\" default=\"blurred lab glassware background, bright and clean\"}"
       }
     },
     "bottom_features_panel": {
       "left_cards": {
         "count": "{argument name=\"left feature count\" default=\"3\"}",
         "items": [
-          "{argument name=\"feature 1\" default=\"95% 用户给出 5 星好评\"}",
-          "{argument name=\"feature 2\" default=\"低刺激配方，盾牌图标\"}",
-          "{argument name=\"feature 3\" default=\"水滴图标 + 屏障修护\"}"
+          "{argument name=\"feature 1\" default=\"95% of users give 5-star reviews\"}",
+          "{argument name=\"feature 2\" default=\"low-irritation formula, shield icon\"}",
+          "{argument name=\"feature 3\" default=\"water-drop icon + barrier repair\"}"
         ]
       },
       "right_badges": {
         "count": 3,
-        "items": ["无香料", "无酒精", "敏感肌测试通过"]
+        "items": ["fragrance-free", "alcohol-free", "sensitive-skin tested"]
       },
-      "footer": "底部小字免责声明"
+      "footer": "small disclaimer at the bottom"
     }
   },
   "style": {
-    "rendering": "干净、临床感、商业级渲染，看起来像真实落地页截图",
-    "consistency": "色板严格按照 base / primary / accent 三色"
+    "rendering": "clean, clinical, commercial-grade rendering, looks like a real landing page screenshot",
+    "consistency": "palette strictly follows base / primary / accent three colors"
   },
   "constraints": {
     "must_keep": [
-      "三栏结构清晰",
-      "产品作为视觉中心",
-      "文案与产品一致",
-      "徽章不能比 logo 还大"
+      "three-column structure clear",
+      "product at visual center",
+      "copy consistent with product",
+      "badges must not be larger than the logo"
     ],
     "avoid": [
-      "排版极度拥挤",
-      "模特动作显得违和",
-      "色板出现额外鲜艳颜色"
+      "extremely crowded layout",
+      "model pose looking unnatural",
+      "extra vivid colors in the palette"
     ]
   }
 }
 ```
 
-### 参数策略
+### Parameter Strategy
 
-- 必问：商品名、品牌名、模特方向、主色
-- 可默认：导航文案、按钮文案、徽章文案
-- 可随机：底部小字免责声明、卖点措辞具体表述
+- Must ask: product name, brand name, model direction, primary color
+- Can default: nav copy, button copy, badge copy
+- Can randomize: small disclaimer, specific selling-point wording
 
-### 自动补全策略
+### Auto-fill Strategy
 
-- 没有给品牌就生成一个简洁的英文品牌名 + 中文副标题
-- 没有给模特方向，默认目标用户画像（护肤 -> 年轻女性 / 男士护肤 -> 年轻男性 / 数码 -> 都市年轻人）
-- 卖点必须 3 条，互不重复，不空洞
+- If no brand given, generate a concise English brand name + Chinese subtitle
+- If model direction unspecified, default to target user persona (skincare -> young women / men's skincare -> young men / digital -> urban youth)
+- Selling points must be 3, non-repeating, non-empty
 
-## 变体 1：暗色科技产品落地页
+## Variant 1: Dark Tech Product Landing Page
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "暗色科技品牌落地页 hero 样机",
-  "theme": "{argument name=\"theme\" default=\"男士护肤 / 数码硬件\"}",
-  "color_palette": ["深海军蓝", "白", "蓝色渐变"],
+  "type": "dark tech brand landing page hero mockup",
+  "theme": "{argument name=\"theme\" default=\"men's skincare / digital hardware\"}",
+  "color_palette": ["deep navy", "white", "blue gradient"],
   "header": {
     "logo": "{argument name=\"brand name\" default=\"NEX SKIN\"}",
     "navigation": ["HOME", "PRODUCT", "ABOUT", "FEATURE", "FAQ"],
-    "cta_button": "立即开始 >"
+    "cta_button": "Start Now >"
   },
   "hero": {
     "left_column": {
-      "headline": "{argument name=\"main headline\" default=\"清爽感，从每日护理开始\"}",
-      "sub_headline": "男士肌肤，更需要简单",
+      "headline": "{argument name=\"main headline\" default=\"Freshness starts with daily care\"}",
+      "sub_headline": "Men's skin needs simplicity most",
       "feature_highlights": [
-        "去油控亮：调节皮脂",
-        "保湿：长时间润泽",
-        "一瓶搞定：化妆水 + 精华 + 乳液"
+        "Oil control: regulates sebum",
+        "Moisture: long-lasting hydration",
+        "One bottle: toner + serum + lotion"
       ]
     },
     "center_image": {
-      "subject": "{argument name=\"model\" default=\"清爽干练的亚洲年轻男性\"}",
-      "pose": "手部托腮思考"
+      "subject": "{argument name=\"model\" default=\"fresh, capable young Asian man\"}",
+      "pose": "hand resting on chin, thinking"
     },
     "right_column": {
-      "product_shot": "{argument name=\"product\" default=\"高瘦的深蓝色瓶身，瓶身带水珠\"}"
+      "product_shot": "{argument name=\"product\" default=\"tall slim deep-blue bottle with water droplets\"}"
     }
   },
   "bottom_stats_bar": {
     "items": [
-      "累计销量 120 万瓶",
-      "满意度 92.1%",
-      "复购率 85.3%"
+      "1.2M bottles sold",
+      "Satisfaction 92.1%",
+      "Repurchase rate 85.3%"
     ]
   },
   "constraints": {
-    "must_feel": "硬朗、专业、可信赖"
+    "must_feel": "solid, professional, trustworthy"
   }
 }
 ```
 
-## 变体 2：四格人物 + 商品卡集合
+## Variant 2: Four-Grid Person + Product Card Collection
 
-适合一张图覆盖多个人群 / 场景。
+Suitable for one image covering multiple audiences / scenes.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "四格人物-商品卡集合样机",
-  "layout": "2x2 网格，每格独立人物 + 独立商品卡",
+  "type": "four-grid person-product card collection mockup",
+  "layout": "2x2 grid, each cell independent person + independent product card",
   "quadrants": [
     {
-      "position": "左上",
-      "industry": "护肤",
-      "subject": "亚洲女性轻触脸颊",
-      "product": "白色按压瓶",
-      "headline": "{argument name=\"q1 headline\" default=\"素肌觉醒\"}"
+      "position": "top-left",
+      "industry": "skincare",
+      "subject": "Asian woman lightly touching cheek",
+      "product": "white pump bottle",
+      "headline": "{argument name=\"q1 headline\" default=\"Bare Skin Awakens\"}"
     },
     {
-      "position": "右上",
-      "industry": "餐饮",
-      "subject": "意大利肉酱面特写",
-      "product": "餐厅 logo + 限定上市标识",
-      "headline": "{argument name=\"q2 headline\" default=\"这碗面，事件级\"}"
+      "position": "top-right",
+      "industry": "F&B",
+      "subject": "close-up of spaghetti bolognese",
+      "product": "restaurant logo + limited launch mark",
+      "headline": "{argument name=\"q2 headline\" default=\"This Bowl, Event-Level\"}"
     },
     {
-      "position": "左下",
-      "industry": "旅行",
-      "subject": "背包女性面对高山湖泊",
-      "product": "旅行品牌 + 折扣 banner",
-      "headline": "{argument name=\"q3 headline\" default=\"出发，让自己自由\"}"
+      "position": "bottom-left",
+      "industry": "travel",
+      "subject": "backpacking woman facing a mountain lake",
+      "product": "travel brand + discount banner",
+      "headline": "{argument name=\"q3 headline\" default=\"Set Off, Set Yourself Free\"}"
     },
     {
-      "position": "右下",
-      "industry": "SaaS 应用",
-      "subject": "手机展示任务管理 App 界面",
-      "product": "应用品牌 + 7 天免费试用",
-      "headline": "{argument name=\"q4 headline\" default=\"让任务管理更简单\"}"
+      "position": "bottom-right",
+      "industry": "SaaS app",
+      "subject": "phone showing task management app interface",
+      "product": "app brand + 7-day free trial",
+      "headline": "{argument name=\"q4 headline\" default=\"Make Task Management Simpler\"}"
     }
   ],
   "constraints": {
-    "must_feel": "像同一品牌矩阵或同一广告 campaign 出品"
+    "must_feel": "looks like output from one brand matrix or one ad campaign"
   }
 }
 ```
 
-## 变体 3：自动补全模式
+## Variant 3: Auto-fill Mode
 
-适合用户只说“做一张电商落地页主图”。
+For when the user only says "make an e-commerce landing page main image".
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "落地页商品卡叠加自动补全模板",
+  "type": "Landing page product card overlay auto-fill template",
   "mode": "auto-fill",
-  "rule": "在主模板基础上，自动补齐品牌名、文案、模特方向，但保持四要素：品牌、人物、商品、卖点都齐",
+  "rule": "based on the main template, auto-fill brand name, copy, model direction, while keeping all four elements: brand, person, product, selling points",
   "constraints": {
-    "must_feel": "真实电商投放图",
-    "avoid": "看起来像 PPT"
+    "must_feel": "real e-commerce ad creative",
+    "avoid": "looks like a PPT"
   }
 }
 ```
 
-## 避免事项
+## Pitfalls to Avoid
 
-- 不要让人物表情过于夸张或假笑（会立刻破坏可信度）
-- 卖点徽章 ≤ 3-4 个，多了会变成广告噪音
-- 文案颜色不能与底图过于接近，否则不可读
-- 商品在画面中必须有清晰主光，不能跟模特一起虚化
-- 不要让中文 + 英文 + 日文同时占据同等大小，必须有主导语种
+- Do not over-exaggerate expressions or fake smiles (immediately breaks credibility)
+- Selling-point badges ≤ 3-4; more becomes ad noise
+- Copy color must not be too close to the base image, otherwise unreadable
+- The product must have clear key light in frame, must not be blurred along with the model
+- Do not let Chinese + English + Japanese occupy equal size at once; there must be a dominant language

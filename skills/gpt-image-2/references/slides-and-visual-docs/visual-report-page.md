@@ -1,85 +1,85 @@
-# 商业视觉报告页模板
+# Business Visual Report Page Template
 
-本文件用于生成“商业报告 / 投资分析 / 增长复盘 / OKR 概览” 风格的视觉单页：
+This file is used to generate visual single pages in the style of business reports / investment analysis / growth reviews / OKR overviews:
 
-- 商业咨询公司风格
-- 投行 / 研究报告
-- 公司年报概览
-- 投资人简报
-- OKR 季度总结
+- Business consulting firm style
+- Investment bank / research reports
+- Company annual report overviews
+- Investor briefings
+- Quarterly OKR summaries
 
-特征：
+Characteristics:
 
-- 数据驱动
-- 表格 + 图表 + 插图混合
-- 排版严谨
-- 一页能讲清楚一个商业判断
+- Data-driven
+- Mix of tables + charts + illustrations
+- Rigorous layout
+- One page conveying one business judgment
 
-## 适用范围
+## Applicable Scope
 
-- 单页 KPI 概览
-- 投资人简报封面
-- 报告执行摘要页
-- 季度业务复盘页
+- Single-page KPI overviews
+- Investor briefing covers
+- Report executive summary pages
+- Quarterly business review pages
 
-## 何时使用
+## When to Use
 
-- 用户提到“报告 / 复盘 / 投资人简报 / KPI / OKR / executive summary”
-- 用户需要数据可视化 + 商业判断风格
+- The user mentions "report / review / investor briefing / KPI / OKR / executive summary"
+- The user needs data visualization + business-judgment style
 
-不要使用：
+Do not use:
 
-- 用户要的是政府公告（用 `policy-style-slide.md`）
-- 用户要的是讲解课件（用 `dense-explainer-slides.md`）
-- 用户要的是科普图（用 `educational-diagram-slide.md`）
+- Government announcement (use `policy-style-slide.md`)
+- Explainer courseware (use `dense-explainer-slides.md`)
+- Educational diagram (use `educational-diagram-slide.md`)
 
-## 缺失信息优先提问顺序
+## Priority Order for Missing Information
 
-1. 报告主题（业务 / 季度 / 项目 / 公司）
-2. 关键数据（3-5 个）
-3. 关键判断（1 句话结论）
-4. 是否需要时间线 / 趋势图
-5. 配色：商业蓝 / 黑金 / 暖灰
-6. 是否英文 / 中英双语
+1. Report topic (business / quarter / project / company)
+2. Key figures (3-5)
+3. Key judgment (one-sentence conclusion)
+4. Whether a timeline / trend chart is needed
+5. Palette: business blue / black-gold / warm gray
+6. Whether English / Chinese-English bilingual
 
-## 主模板：商业报告执行摘要页
+## Main Template: Business Report Executive Summary Page
 
-📖 描述
+📖 Description
 
-顶部为标题 + 报告期 + logo；中间为关键数据卡 + 趋势小图 + 一句判断；底部为来源 / 备注。
+Top: title + report period + logo; middle: KPI cards + small trend chart + one judgment; bottom: source / notes.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "商业报告执行摘要页",
-  "goal": "生成一张可作为投资人简报、季度报告封面、内部 OKR 复盘的执行摘要视觉单页",
+  "type": "Business report executive summary page",
+  "goal": "Generate an executive summary visual single page usable for investor briefings, quarterly report covers, or internal OKR reviews",
   "style": {
-    "color_palette": "{argument name=\"color palette\" default=\"商业蓝 + 灰 + 白\"}",
-    "tone": "{argument name=\"visual tone\" default=\"理性、克制、可信赖\"}",
-    "typography": "{argument name=\"typography\" default=\"无衬线现代字体 + 数字粗体\"}"
+    "color_palette": "{argument name=\"color palette\" default=\"business blue + gray + white\"}",
+    "tone": "{argument name=\"visual tone\" default=\"rational, restrained, trustworthy\"}",
+    "typography": "{argument name=\"typography\" default=\"modern sans-serif + bold numerals\"}"
   },
   "header": {
     "company_or_team": "{argument name=\"team name\" default=\"NEX Inc.\"}",
     "report_period": "{argument name=\"period\" default=\"2026 Q1\"}",
-    "main_title": "{argument name=\"main title\" default=\"季度业务复盘 · 执行摘要\"}",
-    "subtitle": "{argument name=\"subtitle\" default=\"3 项关键数据 + 1 句核心判断\"}"
+    "main_title": "{argument name=\"main title\" default=\"Quarterly Business Review · Executive Summary\"}",
+    "subtitle": "{argument name=\"subtitle\" default=\"3 key figures + 1 core judgment\"}"
   },
   "kpi_cards": {
     "count": "{argument name=\"kpi count\" default=\"4\"}",
     "items": [
       {
-        "label": "{argument name=\"kpi 1 label\" default=\"营收\"}",
-        "value": "{argument name=\"kpi 1 value\" default=\"¥ 12.4 亿\"}",
+        "label": "{argument name=\"kpi 1 label\" default=\"Revenue\"}",
+        "value": "{argument name=\"kpi 1 value\" default=\"¥1.24B\"}",
         "change": "{argument name=\"kpi 1 change\" default=\"+18% YoY\"}"
       },
       {
-        "label": "{argument name=\"kpi 2 label\" default=\"活跃用户\"}",
-        "value": "{argument name=\"kpi 2 value\" default=\"3,820 万\"}",
+        "label": "{argument name=\"kpi 2 label\" default=\"Active users\"}",
+        "value": "{argument name=\"kpi 2 value\" default=\"38.2M\"}",
         "change": "{argument name=\"kpi 2 change\" default=\"+22% YoY\"}"
       },
       {
-        "label": "{argument name=\"kpi 3 label\" default=\"毛利率\"}",
+        "label": "{argument name=\"kpi 3 label\" default=\"Gross margin\"}",
         "value": "{argument name=\"kpi 3 value\" default=\"62.1%\"}",
         "change": "{argument name=\"kpi 3 change\" default=\"+3.4 pp\"}"
       },
@@ -92,113 +92,113 @@
   },
   "trend_chart": {
     "enabled": "{argument name=\"trend chart enabled\" default=\"true\"}",
-    "type": "{argument name=\"chart type\" default=\"折线 + 面积\"}",
-    "metric": "{argument name=\"chart metric\" default=\"季度营收\"}",
+    "type": "{argument name=\"chart type\" default=\"line + area\"}",
+    "metric": "{argument name=\"chart metric\" default=\"quarterly revenue\"}",
     "x_axis": "Q1-Q4",
-    "y_axis": "亿元"
+    "y_axis": "¥100M"
   },
   "core_judgment": {
-    "headline": "{argument name=\"core judgment\" default=\"核心增长来自 AI 产品线，需在 Q2 投入更多研发资源\"}"
+    "headline": "{argument name=\"core judgment\" default=\"Core growth comes from the AI product line; more R&D resources should be invested in Q2\"}"
   },
   "footer": {
-    "source": "{argument name=\"source\" default=\"数据来源：内部财务系统\"}",
-    "confidentiality": "{argument name=\"confidentiality\" default=\"内部资料 · 仅供讨论\"}"
+    "source": "{argument name=\"source\" default=\"Data source: internal finance system\"}",
+    "confidentiality": "{argument name=\"confidentiality\" default=\"Internal material · For discussion only\"}"
   },
   "constraints": {
     "must_keep": [
-      "数字必须最大、最显眼",
-      "趋势图与 KPI 数据一致",
-      "核心判断只有一句",
-      "色板极简 ≤ 3 色"
+      "numbers must be the largest and most prominent",
+      "trend chart consistent with KPI data",
+      "core judgment is a single sentence",
+      "minimal palette ≤ 3 colors"
     ],
     "avoid": [
-      "数据过于堆叠",
-      "出现装饰性插画",
-      "字体多种类",
-      "底色过亮影响数字识别"
+      "overstacked data",
+      "decorative illustrations appearing",
+      "multiple font families",
+      "background too light to read the numbers"
     ]
   }
 }
 ```
 
-### 参数策略
+### Parameter Strategy
 
-- 必问：报告期、主题、关键数据
-- 可默认：色板、字体、保密标识
-- 可随机：装饰小元素
+- Must ask: report period, topic, key figures
+- Can default: palette, fonts, confidentiality marking
+- Can randomize: small decorative elements
 
-### 自动补全策略
+### Auto-fill Strategy
 
-- 用户只给主题时：自动生成 4 个常见 KPI（营收 / 用户 / 毛利率 / NPS）
-- 默认色板商业蓝
-- 默认 1 句核心判断使用“因 X，所以 Y”句式
+- Given only a topic, auto-generate 4 common KPIs (revenue / users / gross margin / NPS)
+- Default palette: business blue
+- Default core judgment uses the "because X, therefore Y" sentence pattern
 
-## 变体 1：投资人 pitch 封面
+## Variant 1: Investor Pitch Cover
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "投资人 pitch 封面单页",
+  "type": "Investor pitch cover single page",
   "header": {
     "main_title": "{argument name=\"company\" default=\"NEX Inc.\"}",
-    "subtitle": "{argument name=\"tagline\" default=\"重新定义 AI 工作流\"}"
+    "subtitle": "{argument name=\"tagline\" default=\"Redefining the AI Workflow\"}"
   },
   "kpi_cards": {
     "items": [
-      "ARR ¥ 1.2 亿",
-      "增长 240% YoY",
-      "客户 4500+"
+      "ARR ¥120M",
+      "240% YoY growth",
+      "4500+ customers"
     ]
   },
   "core_judgment": {
-    "headline": "现在是融资的最佳窗口"
+    "headline": "Now is the best window to raise funding"
   },
   "constraints": {
-    "must_feel": "锐利、自信、未来感"
+    "must_feel": "sharp, confident, futuristic"
   }
 }
 ```
 
-## 变体 2：年报概览页
+## Variant 2: Annual Report Overview Page
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "公司年报概览页",
+  "type": "Company annual report overview page",
   "header": {
-    "main_title": "{argument name=\"year\" default=\"2025 年度报告\"}",
-    "subtitle": "全年关键成就 + 来年展望"
+    "main_title": "{argument name=\"year\" default=\"2025 Annual Report\"}",
+    "subtitle": "Key achievements of the year + outlook for next year"
   },
   "sections": {
-    "items": ["全年 KPI", "重要里程碑", "团队成长", "来年规划"]
+    "items": ["Full-year KPIs", "Key milestones", "Team growth", "Next year's plans"]
   },
   "constraints": {
-    "must_feel": "克制、有沉淀感"
+    "must_feel": "restrained, seasoned"
   }
 }
 ```
 
-## 变体 3：自动补全模式
+## Variant 3: Auto-fill Mode
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "商业报告页自动补全模板",
+  "type": "Business report page auto-fill template",
   "mode": "auto-fill",
-  "rule": "用户给业务方向 + 报告期，自动生成 KPI / 趋势 / 核心判断",
+  "rule": "Given a business direction + report period, auto-generate KPIs / trend / core judgment",
   "constraints": {
-    "must_feel": "可发给投资人 / 高管"
+    "must_feel": "ready to send to investors / executives"
   }
 }
 ```
 
-## 避免事项
+## Pitfalls to Avoid
 
-- 不要在执行摘要页里塞 > 6 个 KPI
-- 不要让趋势图与 KPI 矛盾
-- 不要使用花哨字体
-- 不要让核心判断超过 2 句
-- 不要让背景色过深，会让数字读不清
+- Do not cram more than 6 KPIs onto an executive summary page
+- Do not let the trend chart contradict the KPIs
+- Do not use fancy fonts
+- Do not let the core judgment exceed 2 sentences
+- Do not make the background color too dark, or the numbers become hard to read

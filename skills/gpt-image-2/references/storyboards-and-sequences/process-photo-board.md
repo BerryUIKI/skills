@@ -1,71 +1,71 @@
-# 真人摄影流程图 / 装备穿戴 / 操作流程板模板
+# Live-Action Process Flow / Equipment Wear / Operation Process Board Template
 
-本文件用于生成"真人 / 角色级 cinematic 实拍质感的多步骤操作流程板"。常见场景：
+This file is used to generate multi-step operation process boards with live-action / character-level cinematic photo texture. Common scenarios:
 
-- 装备穿戴 / 战甲组装 / 制服换装流程
-- 工艺操作 / 化妆 / 实验 / 工坊步骤
-- 训练 / 武术 / 健身一组动作分解
-- 器械维修 / 装机 / 设备启动流程
-- 角色 cosplay / 道具佩戴流程
-- 任何「步骤 1 → 步骤 N，每步一张实拍 cinematic 图 + 编号 + 描述」的视觉手册
+- Equipment wear / armor assembly / uniform change process
+- Craft operations / makeup / experiments / workshop steps
+- Training / martial arts / fitness action breakdown
+- Equipment repair / assembly / startup process
+- Character cosplay / prop wear process
+- Any visual manual where "step 1 → step N, each step one live-action cinematic image + number + description"
 
-特征（与现有/新增模板的区别）：
+Characteristics (differences from existing/new templates):
 
-| 模板 | 性质 |
+| Template | Nature |
 |---|---|
-| `recipe-process-flowchart.md`（已有） | 食谱流程（手绘 / illustration 风） |
-| `pose-reference-sheet.md`（新增） | 姿势字典（同一角色 N 个孤立动作，无叙事顺序） |
-| `cinematic-storyboard-grid.md`（新增） | 电影分镜（连续叙事，事件/情绪） |
-| `product-tvc-storyboard.md`（新增） | 商业 TVC 分镜（产品中心） |
-| **本模板**（新增） | **真人/角色实拍 cinematic 流程板**（步骤中心 + 顺序 + 装备状态变化） |
+| `recipe-process-flowchart.md` (existing) | Recipe process (hand-drawn / illustration style) |
+| `pose-reference-sheet.md` (new) | Pose dictionary (N isolated poses of the same character, no narrative order) |
+| `cinematic-storyboard-grid.md` (new) | Film storyboard (continuous narrative, event/emotion) |
+| `product-tvc-storyboard.md` (new) | Commercial TVC storyboard (product-centered) |
+| **This template** (new) | **Live-action / character cinematic process board** (step-centered + sequence + equipment state change) |
 
-**核心区别**：本模板每张子图都是「同一角色不同步骤的真人/cinematic 实拍 still」，强调**装备状态 / 操作姿态从步骤 1 到 N 的变化**，并配步骤编号 + 步骤标题 + 步骤说明。
+**Key difference**: every sub-image in this template is a "live-action / cinematic still of the same character at a different step", emphasizing the **change in equipment state / operating posture from step 1 to N**, with a step number + step title + step description.
 
-## 适用范围
+## Applicable Scope
 
-- 装备穿戴流程（战甲 / 战术装备 / cosplay）
-- 工艺操作流程（咖啡冲泡 / 化妆 / 实验）
-- 训练分解（武术 / 健身 / 舞蹈技术分解）
-- 设备启动 / 维修 / 装机流程
-- 仪式 / 着装礼仪流程
+- Equipment wear process (armor / tactical gear / cosplay)
+- Craft operation process (coffee brewing / makeup / experiment)
+- Training breakdown (martial arts / fitness / dance technique)
+- Equipment startup / repair / assembly process
+- Ceremony / dress code process
 
-## 何时使用
+## When to Use
 
-- 用户提到"装备 / 穿戴 / 流程图 / 步骤板 / 操作分解 / process board"
-- 主体是**同一真人角色**或**同一物体**经历**有序的状态变化**
-- 想要**实拍 / cinematic 写实质感**（不是手绘/线稿）
-- 每步都需要图像 + 步骤编号 + 步骤说明文本
+- The user mentions "equipment / wear / process flow / step board / operation breakdown / process board"
+- The subject is the **same live-action character** or **same object** undergoing an **ordered state change**
+- Wants **live-action / cinematic realistic texture** (not hand-drawn / line art)
+- Every step needs an image + step number + step description text
 
-不要使用：
+Do not use:
 
-- 食谱 / 教程线稿流程 → 用 `recipe-process-flowchart.md`
-- 姿势字典 / 动作字典（无顺序） → 用 `pose-reference-sheet.md`
-- 电影叙事分镜（叙事重于步骤） → 用 `cinematic-storyboard-grid.md`
-- 商业广告 TVC（产品中心） → 用 `product-tvc-storyboard.md`
+- Recipe / tutorial line-art flow → use `recipe-process-flowchart.md`
+- Pose / action dictionary (no order) → use `pose-reference-sheet.md`
+- Film narrative storyboard (narrative over steps) → use `cinematic-storyboard-grid.md`
+- Commercial TVC (product-centered) → use `product-tvc-storyboard.md`
 
-## 缺失信息优先提问顺序
+## Priority Order for Missing Information
 
-1. 流程主题（什么的流程？装备 / 化妆 / 操作 / 训练）
-2. 角色描述（性别 / 年龄 / 发型 / 服装 / 关键识别特征）
-3. 步骤数量（推荐 4 / 6 / 8 / 9）+ 网格（2×3 / 3×2 / 3×3 / 2×4）
-4. 每步标题 + 简述（装备状态 / 动作描述）
-5. 风格（**cinematic 实拍 / tokusatsu 特摄 / 时尚大片 / 工坊纪实 / 教程截图**）
-6. 语言（标题 / 说明文字使用语言：日文 / 中文 / 英文）
-7. 环境（工坊 / 化妆间 / 健身房 / 实验室 / 户外）
-8. 比例（横版 16:9 看板 / 竖版 4:5 手册 / 1:1 社交媒体）
+1. Process theme (what process? equipment / makeup / operation / training)
+2. Character description (gender / age / hairstyle / outfit / key identifying features)
+3. Step count (recommend 4 / 6 / 8 / 9) + grid (2×3 / 3×2 / 3×3 / 2×4)
+4. Per-step title + brief description (equipment state / action description)
+5. Style (**cinematic live-action / tokusatsu / fashion editorial / workshop documentary / tutorial screenshot**)
+6. Language (language for titles / captions: Japanese / Chinese / English)
+7. Environment (workshop / makeup room / gym / lab / outdoors)
+8. Aspect ratio (landscape 16:9 board / portrait 4:5 manual / 1:1 social media)
 
-## 主模板：3×2 = 6 步真人 cinematic 装备穿戴流程板（特摄风案例）
+## Main Template: 3×2 = 6-Step Live-Action Cinematic Equipment Wear Board (tokusatsu-style example)
 
-📖 描述
+📖 Description
 
-横版 16:9 大图，2 行 3 列共 6 格。顶部标题横幅 + 6 格步骤图（每图带红色数字编号方块 + 步骤日文标题 + 步骤说明）+ 底部口号横幅。每格都是同一角色实拍 cinematic still，装备状态按步骤递进。
+Landscape 16:9 large image, 2 rows × 3 columns, 6 panels total. Top title banner + 6 step panels (each with a red numbered square + step title + step caption) + bottom slogan banner. Every panel is a live-action cinematic still of the same character; equipment state progresses by step.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
   "type": "{argument name=\"theme type\" default=\"Japanese sci-fi armor dressing-process infographic\"}",
-  "goal": "生成一张以同一角色为主角、按步骤递进展示装备/操作变化的 cinematic 实拍流程板",
+  "goal": "Generate a cinematic live-action process board starring the same character, showing equipment/operation changes progressing step by step",
   "style": "{argument name=\"overall style\" default=\"cinematic live-action tokusatsu-inspired promotional board, realistic industrial lighting, polished metal surfaces, sharp photographic detail\"}",
   "theme": "{argument name=\"process theme\" default=\"manual pre-battle suit-up sequence for a female hero in a red, silver, black, and blue protector suit\"}",
   "subject": {
@@ -87,58 +87,58 @@
     "header": {
       "count": 2,
       "labels": [
-        "{argument name=\"header title\" default=\"ソルジャンヌ・スーツ 手動装着プロセス\"}",
-        "{argument name=\"header subtitle\" default=\"専用プロテクタースーツ『ソルジャンヌ』を、戦闘前に手動で装着する様子。各ユニットを確実に装着し、システムを起動する。\"}"
+        "{argument name=\"header title\" default=\"Soljanne Suit Manual Dressing Process\"}",
+        "{argument name=\"header subtitle\" default=\"Manually putting on the dedicated protector suit 'Soljanne' before battle. Securely attach every unit and boot the system.\"}"
       ],
       "design": "wide black-to-red gradient banner across top, large bold white headline text, diagonal red accent stripe"
     },
     "sections": [
       {
         "step_id": 1,
-        "title": "{argument name=\"step 1 title\" default=\"1 インナースーツの確認\"}",
+        "title": "{argument name=\"step 1 title\" default=\"1 Inner Suit Check\"}",
         "position": "top-left",
-        "labels": ["{argument name=\"step 1 caption\" default=\"各部のセンサーとコネクタをチェック。戦闘に備え、身体の状態を最終確認する。\"}"],
+        "labels": ["{argument name=\"step 1 caption\" default=\"Check the sensors and connectors on each part. Final check of physical condition before battle.\"}"],
         "image": "{argument name=\"step 1 image\" default=\"three-quarter view of the heroine in only the black glossy inner suit, looking down while checking or tightening a wrist connector\"}"
       },
       {
         "step_id": 2,
-        "title": "{argument name=\"step 2 title\" default=\"2 胸部・肩部アーマーの装着\"}",
+        "title": "{argument name=\"step 2 title\" default=\"2 Chest and Shoulder Armor Attachment\"}",
         "position": "top-center",
-        "labels": ["{argument name=\"step 2 caption\" default=\"胸部ユニットと肩部プロテクターを装着。コネクタを接続し、ロックを固定する。\"}"],
+        "labels": ["{argument name=\"step 2 caption\" default=\"Attach the chest unit and shoulder protectors. Connect the connectors and lock them in place.\"}"],
         "image": "{argument name=\"step 2 image\" default=\"mid shot with chest armor and red shoulder plates installed, heroine fastening the front torso area with both hands\"}"
       },
       {
         "step_id": 3,
-        "title": "{argument name=\"step 3 title\" default=\"3 腰部ユニット・ベルトの固定\"}",
+        "title": "{argument name=\"step 3 title\" default=\"3 Waist Unit and Belt Securing\"}",
         "position": "top-right",
-        "labels": ["{argument name=\"step 3 caption\" default=\"ウエストユニットを装着し、各部のロックを確認。可動部の動作チェックを行う。\"}"],
+        "labels": ["{argument name=\"step 3 caption\" default=\"Attach the waist unit, check the locks on each part, and verify movement of the articulation points.\"}"],
         "image": "{argument name=\"step 3 image\" default=\"mid shot with torso armor completed, heroine tightening or checking the waist belt and side locks\"}"
       },
       {
         "step_id": 4,
-        "title": "{argument name=\"step 4 title\" default=\"4 ヘルメットの準備\"}",
+        "title": "{argument name=\"step 4 title\" default=\"4 Helmet Preparation\"}",
         "position": "bottom-left",
-        "labels": ["{argument name=\"step 4 caption\" default=\"ヘルメットのバイザーと内部システムをチェック。ヘッドセットとの同期を確認する。\"}"],
+        "labels": ["{argument name=\"step 4 caption\" default=\"Check the helmet visor and internal system. Confirm sync with the headset.\"}"],
         "image": "{argument name=\"step 4 image\" default=\"heroine holding the red helmet in both hands at chest height, showing the glossy black visor\"}"
       },
       {
         "step_id": 5,
-        "title": "{argument name=\"step 5 title\" default=\"5 ヘルメットの装着・システム起動\"}",
+        "title": "{argument name=\"step 5 title\" default=\"5 Helmet Attachment and System Boot\"}",
         "position": "bottom-center",
-        "labels": ["{argument name=\"step 5 caption\" default=\"ヘルメットを装着し、直上のコネクタをロック。全身のシステムが起動し、胸部コアが発光する。\"}"],
+        "labels": ["{argument name=\"step 5 caption\" default=\"Put on the helmet and lock the connector directly above. The full-body system boots and the chest core lights up.\"}"],
         "image": "{argument name=\"step 5 image\" default=\"heroine placing the helmet onto her head with both hands; blue chest core glowing brightly\"}"
       },
       {
         "step_id": 6,
-        "title": "{argument name=\"step 6 title\" default=\"6 装着完了\"}",
+        "title": "{argument name=\"step 6 title\" default=\"6 Suiting Complete\"}",
         "position": "bottom-right",
-        "labels": ["{argument name=\"step 6 caption\" default=\"全システムの最終チェックを行い、戦闘モードへ。ソルジャンヌ、出撃準備完了!\"}"],
+        "labels": ["{argument name=\"step 6 caption\" default=\"Final check of all systems, then into battle mode. Soljanne, ready for deployment!\"}"],
         "image": "{argument name=\"step 6 image\" default=\"full-body frontal hero pose in a futuristic corridor, fully suited with helmet on, arms relaxed at sides\"}"
       }
     ],
     "footer": {
       "count": 1,
-      "labels": ["{argument name=\"footer slogan\" default=\"一つ一つの装着が、命を守り、力を引き出す。ソルジャンヌの戦いは、ここから始まる。\"}"],
+      "labels": ["{argument name=\"footer slogan\" default=\"Each attachment protects life and unlocks power. Soljanne's battle begins here.\"}"],
       "design": "dark red cinematic footer strip with centered white slogan"
     },
     "grid": {
@@ -158,95 +158,95 @@
   "lighting": "{argument name=\"lighting\" default=\"moody workshop lighting with metallic reflections and red accent lights, realistic shadows, cinematic sci-fi atmosphere\"}",
   "constraints": {
     "must_keep": [
-      "同一角色（外貌 / 体型 / 内衬）在所有 panel 中一致",
-      "装备状态在每一步显式递进（穿了什么 → 又穿了什么）",
-      "每格带清晰编号 + 步骤标题 + 简要说明",
-      "标题语言、字体、配色保持统一",
-      "整体 16:9 看板布局工整对齐",
-      "光线 / color grading / 环境质感统一"
+      "same character (appearance / build / undersuit) consistent across all panels",
+      "equipment state explicitly progresses each step (what was worn → what is added)",
+      "each panel has a clear number + step title + brief caption",
+      "title language, font, and palette kept unified",
+      "overall 16:9 board layout neatly aligned",
+      "unified lighting / color grading / environment texture"
     ],
     "avoid": [
-      "角色长相 / 发型 / 体型在不同 panel 漂移",
-      "装备状态非递进（步骤 4 比步骤 5 更全副武装）",
-      "缺少编号 / 标题 / 说明",
-      "把流程板做成姿势字典（每格无叙事联系）",
-      "把流程板做成漫画 / 加对话气泡",
-      "环境 / 灯光 / 滤镜在不同 panel 风格不一致"
+      "character face / hairstyle / build drifting across panels",
+      "non-progressive equipment state (step 4 more fully armored than step 5)",
+      "missing number / title / caption",
+      "turning the board into a pose dictionary (no narrative link between panels)",
+      "turning the board into a comic / adding speech bubbles",
+      "environment / lighting / filter style inconsistent across panels"
     ]
   }
 }
 ```
 
-### 参数策略
+### Parameter Strategy
 
-- **必问**：theme（什么流程）、character（角色描述）、6 个 step title + caption + image（按顺序递进）、language
-- **可默认**：style、environment、composition、lighting、grid
-- **可随机**：footer slogan、background detail（除非用户指定）
+- **Must ask**: theme (what process), character (description), 6 step titles + captions + images (progressive in order), language
+- **Can default**: style, environment, composition, lighting, grid
+- **Can randomize**: footer slogan, background detail (unless user specifies)
 
-### 自动补全策略
+### Auto-fill Strategy
 
-- 用户给一句"想要 6 步装备穿戴流程" → 按「内层 → 上身 → 下身 → 头部准备 → 头部装上 → 全身完成」自动拆 6 步
-- 用户给一句"咖啡冲泡 6 步" → 按「研磨 → 称重 → 烧水 → 闷蒸 → 注水 → 出杯」自动拆
-- 用户给"化妆 6 步" → 按「打底 → 遮瑕 → 眼妆 → 腮红 → 唇妆 → 定妆」自动拆
-- 不指定语言 → 默认与用户对话语言一致
+- Given a one-liner "want a 6-step equipment wear process", auto-split into 6 steps following "undersuit → upper body → lower body → head preparation → headgear on → full body complete"
+- Given "6-step coffee brewing", auto-split into "grind → weigh → boil water → bloom → pour → serve"
+- Given "6-step makeup", auto-split into "base → concealer → eye makeup → blush → lip color → setting"
+- Language unspecified → default to the user's conversation language
 
-## 变体 1：3×3 = 9 步竖版手册（4:5 / 9:16）
+## Variant 1: 3×3 = 9-Step Vertical Manual (4:5 / 9:16)
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
   "type": "9-step process manual board, vertical poster",
   "layout": { "rows": 3, "columns": 3, "panel_count": 9, "aspect_ratio": "4:5 or 9:16 vertical" },
-  "use_case": "更细致的步骤手册 / 小红书 / 公众号竖版图文 / 教程封面"
+  "use_case": "more detailed step manual / Xiaohongshu / official account vertical post / tutorial cover"
 }
 ```
 
-### 何时选这个变体
+### When to Choose This Variant
 
-- 步骤多于 6（例如详细 9 步教程）
-- 需要竖版（社交媒体 / 手机端阅读）
-- 教程类内容
+- More than 6 steps (e.g., detailed 9-step tutorial)
+- Portrait needed (social media / mobile reading)
+- Tutorial content
 
-## 变体 2：2×4 = 8 步横版（适合训练分解 / 武术拆招）
+## Variant 2: 2×4 = 8-Step Horizontal (for training breakdown / martial arts moves)
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
   "type": "8-step technical breakdown board, horizontal banner",
   "layout": { "rows": 2, "columns": 4, "panel_count": 8, "aspect_ratio": "16:9 ultra-wide" },
-  "use_case": "武术拆招 / 健身动作分解 / 舞蹈技术 / 体操"
+  "use_case": "martial arts moves / fitness action breakdown / dance technique / gymnastics"
 }
 ```
 
-### 何时选这个变体
+### When to Choose This Variant
 
-- 横向叙事更自然（左 → 右一招一式）
-- 步骤数量为 8
-- 需要更大显示宽度
+- Horizontal narrative more natural (move left → right, move by move)
+- Step count 8
+- Wider display width needed
 
-## 变体 3：4 步极简流程（适合简单装备 / 入门教程）
+## Variant 3: 4-Step Minimal Process (for simple equipment / beginner tutorial)
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
   "type": "4-step minimal process board",
   "layout": { "rows": 2, "columns": 2, "panel_count": 4, "aspect_ratio": "1:1" },
-  "use_case": "极简入门教程 / 简单装备 / 4 步完成的简短流程"
+  "use_case": "minimal beginner tutorial / simple equipment / short 4-step process"
 }
 ```
 
-### 何时选这个变体
+### When to Choose This Variant
 
-- 流程只有 4 步
-- 1:1 适合 Instagram / 小红书封面
-- 想要简洁干净
+- Process has only 4 steps
+- 1:1 suits Instagram / Xiaohongshu covers
+- Wants clean and simple
 
-## 变体 4：摄影时尚大片质感（非特摄风）
+## Variant 4: Fashion Editorial Texture (non-tokusatsu)
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
@@ -256,23 +256,23 @@
     "lighting": "softbox key light + rim light, clean shadow",
     "background": "seamless studio backdrop or minimal location"
   },
-  "use_case": "服装搭配步骤 / 化妆教程 / 时尚 lookbook"
+  "use_case": "outfit styling steps / makeup tutorial / fashion lookbook"
 }
 ```
 
-### 何时选这个变体
+### When to Choose This Variant
 
-- 需要时尚大片美感
-- 主题是服装 / 化妆 / 美容
-- 不需要 sci-fi / 工业感
+- Fashion editorial aesthetic needed
+- Theme is clothing / makeup / beauty
+- No sci-fi / industrial feel needed
 
-## 避免事项
+## Pitfalls to Avoid
 
-- ❌ 角色外观在不同 panel 漂移（**必须强调 character consistency**）
-- ❌ 装备状态非递进（必须按步骤显式叠加）
-- ❌ 缺少编号 / 标题 / 说明
-- ❌ 把流程板做成姿势字典（用 `pose-reference-sheet.md`）
-- ❌ 把流程板做成漫画 / 加对话气泡
-- ❌ 环境 / 灯光 / 滤镜在不同 panel 风格不一致
-- ❌ 让模型自由生成步骤（必须显式列出每步标题 + 说明 + 镜头描述）
-- ❌ 在面部不打码 / 不模糊的情况下生成真人 lookalike 照片（**遵守身份隐私约束**）
+- ❌ Character appearance drifts across panels (**must emphasize character consistency**)
+- ❌ Non-progressive equipment state (must explicitly layer by step)
+- ❌ Missing number / title / caption
+- ❌ Turning the board into a pose dictionary (use `pose-reference-sheet.md`)
+- ❌ Turning the board into a comic / adding speech bubbles
+- ❌ Environment / lighting / filter style inconsistent across panels
+- ❌ Letting the model freely generate steps (each step's title + caption + shot description must be explicitly listed)
+- ❌ Generating real-person lookalike photos without face masking / blurring (**follow identity privacy constraints**)

@@ -1,150 +1,150 @@
-# 大字主张 / Title-Safe 海报模板
+# Headline Slogan / Title-Safe Poster Template
 
-本文件用于"以巨大文字本身作为主视觉"的海报：
+This file is used for posters "where the huge type itself is the main visual":
 
-- 大字主张（Hyper-Energetic Japanese Promo）
-- 字面优先海报（type-first poster）
-- 标语 / 主张型 banner
-- 极致排版练习
-- 文字电影海报感
+- Headline slogan (hyper-energetic Japanese promo)
+- Type-first poster
+- Slogan / claim-type banner
+- Extreme typography exercise
+- Text-driven movie poster feel
 
-特征：
+Characteristics:
 
-- 字本身就是主体（字号超大占画面 50%+）
-- 通常 3-7 个字 + 1-2 行小字
-- 字体设计性强（手写 / 复古印刷 / 噪点 / 涂鸦）
-- 背景克制
-- 强调"信息一眼能读"
+- Type itself is the subject (huge size, 50%+ of canvas)
+- Usually 3-7 characters + 1-2 lines of small text
+- Strongly designed type (handwritten / retro print / grain / graffiti)
+- Restrained background
+- Emphasis on "readable at a glance"
 
-## 适用范围
+## Applicable Scope
 
-- 标语 / 主张海报
-- 活动 / 大促主视觉
-- 字面优先 banner
+- Slogan / claim poster
+- Event / big-sale key visual
+- Type-first banner
 
-## 何时使用
+## When to Use
 
-- 用户提到"大字 / 主张 / hero text / type-first / 文字海报"
-- 用户希望"一句话就是主图"
-- 用户希望日式 / 极致排版风
+- The user mentions "headline / slogan / hero text / type-first / text poster"
+- The user wants "one sentence as the main image"
+- The user wants Japanese / extreme typography style
 
-不要使用：
+Do not use:
 
-- 带产品的海报（用 `poster-and-campaigns/brand-poster.md`）
-- editorial 杂志封面（用 `poster-and-campaigns/editorial-cover.md`）
-- 复杂叙事（用 `scenes-and-illustrations/concept-scene.md`）
+- Poster with product (use `poster-and-campaigns/brand-poster.md`)
+- Editorial magazine cover (use `poster-and-campaigns/editorial-cover.md`)
+- Complex narrative (use `scenes-and-illustrations/concept-scene.md`)
 
-## 缺失信息优先提问顺序
+## Priority Order for Missing Information
 
-1. 主标语（3-7 个字）
-2. 副标 / tagline
-3. 风格定位（日式昭和 / 现代极简 / 复古印刷 / 涂鸦 / 噪点）
-4. 主色 1-2 个
-5. 是否含小字标注 / logo
-6. 比例
+1. Main slogan (3-7 characters)
+2. Subtitle / tagline
+3. Style positioning (Japanese Showa / modern minimal / retro print / graffiti / grain)
+4. 1-2 primary colors
+5. Whether it includes small-text annotation / logo
+6. Aspect ratio
 
-## 主模板：日式高能量大字海报
+## Main Template: Japanese High-Energy Headline Poster
 
-📖 描述
+📖 Description
 
-整体一张图，主体为大号标语字本身 + 副标 + 小字 + 极少的图形辅助。
+One overall image, subject is the large slogan type itself + subtitle + small text + minimal graphic aids.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "日式高能量大字海报",
-  "goal": "生成一张以巨大文字本身为主视觉的高能量海报",
+  "type": "Japanese high-energy headline poster",
+  "goal": "Generate a high-energy poster where the huge type itself is the main visual",
   "headline": {
-    "text": "{argument name=\"headline\" default=\"全力疾走\"}",
-    "language": "{argument name=\"language\" default=\"中文 / 日文混合\"}",
-    "size": "占画面 60% 以上",
-    "alignment": "{argument name=\"alignment\" default=\"居中\"}",
-    "treatment": "{argument name=\"treatment\" default=\"叠加噪点 + 半色调网点 + 错位描边\"}"
+    "text": "{argument name=\"headline\" default=\"Run Full Speed\"}",
+    "language": "{argument name=\"language\" default=\"mixed Chinese / Japanese\"}",
+    "size": "60%+ of canvas",
+    "alignment": "{argument name=\"alignment\" default=\"centered\"}",
+    "treatment": "{argument name=\"treatment\" default=\"overlaid grain + halftone dots + offset outline\"}"
   },
   "subheadline": {
     "text": "{argument name=\"subheadline\" default=\"GO ALL OUT 2026\"}",
     "size": "headline 1/4",
-    "position": "{argument name=\"sub position\" default=\"headline 下方居中\"}"
+    "position": "{argument name=\"sub position\" default=\"centered below headline\"}"
   },
   "small_text": {
     "items": [
       "{argument name=\"small text 1\" default=\"4.24-5.24 SPECIAL CAMPAIGN\"}",
       "{argument name=\"small text 2\" default=\"X COLLECTIVE\"}"
     ],
-    "position": "底部边角"
+    "position": "bottom corner"
   },
   "design": {
-    "primary_color": "{argument name=\"primary color\" default=\"#FF2C2C 朱红\"}",
-    "background_color": "{argument name=\"background\" default=\"#F4EEDC 米黄\"}",
-    "decoration": "{argument name=\"decoration\" default=\"4-5 个简单几何图形（圆 / 三角 / 短粗箭头），刻意留白\"}",
-    "typography_family": "{argument name=\"font family\" default=\"现代日式 sans + 一个手写 accent\"}"
+    "primary_color": "{argument name=\"primary color\" default=\"#FF2C2C vermilion red\"}",
+    "background_color": "{argument name=\"background\" default=\"#F4EEDC beige\"}",
+    "decoration": "{argument name=\"decoration\" default=\"4-5 simple geometric shapes (circle / triangle / short bold arrow), deliberate whitespace\"}",
+    "typography_family": "{argument name=\"font family\" default=\"modern Japanese sans + one handwritten accent\"}"
   },
   "aspect_ratio": "{argument name=\"aspect ratio\" default=\"3:4\"}",
   "constraints": {
     "must_keep": [
-      "标语字必须能一眼读出",
-      "字面占画面绝对主体",
-      "颜色 ≤ 3",
-      "字体 ≤ 2 家族"
+      "slogan type must be readable at a glance",
+      "type is the absolute main subject of the canvas",
+      "colors ≤ 3",
+      "font families ≤ 2"
     ],
     "avoid": [
-      "标语字过小被装饰淹没",
-      "装饰图形 > 6 个",
-      "字体超过 3 种",
-      "出现错别字"
+      "slogan type too small, drowned by decoration",
+      "more than 6 decorative shapes",
+      "more than 3 typefaces",
+      "typos"
     ]
   }
 }
 ```
 
-### 参数策略
+### Parameter Strategy
 
-- 必问：标语、副标、风格、主色
-- 可默认：layout、装饰、字体
-- 可随机：装饰具体形状
+- Must ask: slogan, subtitle, style, primary color
+- Can default: layout, decoration, fonts
+- Can randomize: specific decorative shapes
 
-### 自动补全策略
+### Auto-fill Strategy
 
-- 用户给标语 + 风格关键词时：自动决定字处理 + 配色 + 装饰
-- 默认日式高能量 = 噪点 + 半色调 + 错位
-- 默认 3:4
+- When the user gives a slogan + style keywords, auto-decide type treatment + colors + decoration
+- Default Japanese high-energy = grain + halftone + offset
+- Default 3:4
 
-## 变体 1：极简瑞士排版大字海报
+## Variant 1: Minimal Swiss-Typography Headline Poster
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "极简瑞士排版大字海报",
+  "type": "Minimal Swiss-typography headline poster",
   "headline": {
-    "treatment": "无装饰 + 无衬线 + 严格栅格"
+    "treatment": "no decoration + sans-serif + strict grid"
   },
   "design": {
-    "primary_color": "纯黑",
-    "background_color": "纯白",
-    "decoration": "无 / 仅一条细横线"
+    "primary_color": "pure black",
+    "background_color": "pure white",
+    "decoration": "none / one thin horizontal rule only"
   },
   "constraints": {
-    "must_feel": "瑞士平面 / Minimal"
+    "must_feel": "Swiss graphic / Minimal"
   }
 }
 ```
 
-## 变体 2：复古印刷大字海报
+## Variant 2: Retro Print Headline Poster
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "复古印刷大字海报",
+  "type": "Retro print headline poster",
   "headline": {
-    "treatment": "套印偏移 + 油墨晕染 + 微微脏感"
+    "treatment": "misregistration offset + ink bleed + slight grime"
   },
   "design": {
-    "primary_color": "复古红",
-    "background_color": "做旧米纸",
-    "decoration": "复古印刷符号"
+    "primary_color": "retro red",
+    "background_color": "aged cream paper",
+    "decoration": "retro print symbols"
   },
   "constraints": {
     "must_feel": "1960s letterpress"
@@ -152,26 +152,26 @@
 }
 ```
 
-## 变体 3：自动补全模式
+## Variant 3: Auto-fill Mode
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "大字海报自动补全",
+  "type": "Headline poster auto-fill",
   "mode": "auto-fill",
-  "rule": "用户给一句标语，自动决定风格 + 配色 + 字处理 + 装饰",
+  "rule": "user gives one slogan; auto-decide style + colors + type treatment + decoration",
   "constraints": {
-    "must_feel": "可印刷 + 一眼能读"
+    "must_feel": "printable + readable at a glance"
   }
 }
 ```
 
-## 避免事项
+## Pitfalls to Avoid
 
-- 不要让标语字小于画面 40%
-- 不要让装饰多到喧宾夺主
-- 不要让标语出现错别字（最严重）
-- 不要让字体 > 2 家族
-- 不要让背景饱和度 > 主标语
-- 不要让小字塞超过 3 行
+- Do not make slogan type smaller than 40% of canvas
+- Do not let decoration overpower the subject
+- Do not introduce typos in the slogan (most severe)
+- Do not use more than 2 font families
+- Do not let background saturation exceed the main slogan
+- Do not cram small text over 3 lines

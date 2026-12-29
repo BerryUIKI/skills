@@ -1,213 +1,213 @@
-# 角色 n×n 网格肖像模板
+# Character n×n Grid Portrait Template
 
-本文件用于"一张图里包含同一角色的多个版本（不同表情 / 不同职业 / 不同朝代 / 不同表情）"：
+This file generates "one image containing multiple versions of the same character (different expressions / professions / dynasties / outfits)":
 
-- 2×2 / 3×3 / 4×4 同一人物多职业 / 多场景
-- 表情九宫格（喜怒哀乐 + 等等）
-- 朝代 / 神话角色系列肖像
-- 多种风格统一展示
-- 多角色 group portrait grid
+- 2×2 / 3×3 / 4×4 same person, multiple professions / scenes
+- Expression nine-grid (joy, anger, sorrow, happiness, etc.)
+- Dynasty / mythology character series portraits
+- Multiple styles displayed together
+- Multi-character group portrait grid
 
-特征：
+Characteristics:
 
-- 一张图分多格
-- 每格是同一身份的不同呈现
-- 网格线 / 透明分隔
-- 强调"同一人 / 同一角色"的一致性
+- One image split into multiple cells
+- Each cell a different rendering of the same identity
+- Grid lines / transparent separators
+- Emphasizes the consistency of "same person / same character"
 
-## 适用范围
+## Applicable scope
 
-- 一人多职业网格
-- 表情九宫格
-- 同一角色不同朝代 / 文化
-- 同一角色不同造型集合
+- One person, multiple professions grid
+- Expression nine-grid
+- Same character across different dynasties / cultures
+- Collection of different outfits for the same character
 
-## 何时使用
+## When to use
 
-- 用户希望一张图展示一个人的多个面
-- 用户希望直接得到"网格图"而不是单图
-- 用户希望同一身份的多版本对比
+- The user wants one image to show multiple facets of one person
+- The user wants a "grid image" directly rather than a single image
+- The user wants multi-version comparison of the same identity
 
-不要使用：
+Do not use:
 
-- 表情 / 服装设定稿（用 `portraits-and-characters/character-sheet.md`）
-- 单张风格转换（用 `style-transfer-selfie.md`）
-- 多个不同角色拼贴（用 `grids-and-collages/mixed-style-multi-panel.md`）
+- Expression / costume design sheet (use `portraits-and-characters/character-sheet.md`)
+- Single style transfer (use `style-transfer-selfie.md`)
+- Collage of multiple different characters (use `grids-and-collages/mixed-style-multi-panel.md`)
 
-## 缺失信息优先提问顺序
+## Priority order for asking about missing information
 
-1. 主体身份（参考图 / 文字描述）
-2. 网格规格（2×2 / 3×3 / 4×4）
-3. 每格的差异维度（职业 / 表情 / 朝代 / 风格）
-4. 每格的具体内容（用户列 or 我帮列）
-5. 风格基底（写实 / 3D 卡通 / anime）
-6. 比例
+1. Subject identity (reference photo / text description)
+2. Grid spec (2×2 / 3×3 / 4×4)
+3. Differentiation dimension per cell (profession / expression / dynasty / style)
+4. Specific content per cell (listed by the user or by me)
+5. Style base (realistic / 3D cartoon / anime)
+6. Aspect ratio
 
-## 主模板：2×2 同一人多职业网格
+## Main template: 2×2 same-person multi-profession grid
 
-📖 描述
+📖 Description
 
-2×2 四格，主体为同一人，分别身处不同职业 / 场景。
+A 2×2 four-cell grid; the subject is the same person, in a different profession / scene in each cell.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "2x2 同一人物多职业网格",
-  "goal": "生成一张 2×2 网格图，主体为同一人物，每格呈现不同职业身份与场景，可作为 LinkedIn / 自我介绍 / 创意头像使用",
+  "type": "2x2 same-person multi-profession grid",
+  "goal": "Generate a 2×2 grid image with the same person as subject, each cell presenting a different professional identity and scene; usable as a LinkedIn / self-introduction / creative avatar",
   "subject": {
-    "description": "{argument name=\"subject description\" default=\"东亚年轻男性，短黑发，自然微笑\"}",
-    "consistency": "四格中脸型、肤色、五官比例必须严格一致"
+    "description": "{argument name=\"subject description\" default=\"young East Asian man, short black hair, natural smile\"}",
+    "consistency": "face shape, skin tone, and facial proportions must be strictly identical across the four cells"
   },
-  "style": "{argument name=\"art style\" default=\"高分辨率写实人像摄影 + 自然光\"}",
+  "style": "{argument name=\"art style\" default=\"high-resolution realistic portrait photography + natural light\"}",
   "layout": {
     "format": "2x2 grid",
     "panel_count": 4,
-    "gap": "细白色分隔线",
+    "gap": "thin white separator line",
     "panels": [
       {
         "position": "top-left",
-        "scenario": "{argument name=\"panel 1\" default=\"职场商务：深蓝西装 + 白衬衫 + 蓝色领带，背景为灰色纹理\"}"
+        "scenario": "{argument name=\"panel 1\" default=\"business professional: dark navy suit + white shirt + blue tie, gray textured background\"}"
       },
       {
         "position": "top-right",
-        "scenario": "{argument name=\"panel 2\" default=\"户外休闲：深蓝 T 恤，背景为虚化公园\"}"
+        "scenario": "{argument name=\"panel 2\" default=\"outdoor casual: dark navy T-shirt, blurred park background\"}"
       },
       {
         "position": "bottom-left",
-        "scenario": "{argument name=\"panel 3\" default=\"建筑工人：黄色安全帽 + 橙色反光背心，背景为虚化车间\"}"
+        "scenario": "{argument name=\"panel 3\" default=\"construction worker: yellow hard hat + orange reflective vest, blurred workshop background\"}"
       },
       {
         "position": "bottom-right",
-        "scenario": "{argument name=\"panel 4\" default=\"医务人员：白色实验服 + 浅蓝衬衫，背景为虚化实验室\"}"
+        "scenario": "{argument name=\"panel 4\" default=\"medical worker: white lab coat + light blue shirt, blurred laboratory background\"}"
       }
     ]
   },
   "constraints": {
     "must_keep": [
-      "四格中是同一个人",
-      "每格灯光自然且统一风格",
-      "服装与场景高度匹配",
-      "细分隔线清晰"
+      "the same person in all four cells",
+      "natural lighting and unified style in each cell",
+      "clothing and scene closely matched",
+      "clear thin separators"
     ],
     "avoid": [
-      "四格像四个不同人",
-      "服装与场景明显错配",
-      "网格线过粗破坏视觉",
-      "每格风格漂移"
+      "the four cells looking like four different people",
+      "obvious mismatch between clothing and scene",
+      "grid lines too thick, breaking the visual",
+      "style drift between cells"
     ]
   }
 }
 ```
 
-### 参数策略
+### Parameter strategy
 
-- 必问：主体描述、4 个差异维度
-- 可默认：风格基底、网格分隔线
-- 可随机：每格背景细节
+- Ask-first: subject description, the 4 differentiation dimensions
+- Defaultable: style base, grid separators
+- Randomizable: background details per cell
 
-### 自动补全策略
+### Auto-fill strategy
 
-- 用户只给主体时：自动选 4 个反差大的职业 / 场景（商务 + 户外 + 蓝领 + 医疗 是经典组合）
-- 默认 2×2 网格
-- 默认写实摄影
+- When the user gives only the subject: automatically choose 4 contrasting professions / scenes (business + outdoor + blue-collar + medical is the classic combination)
+- Default 2×2 grid
+- Default realistic photography
 
-## 变体 1：3×3 表情九宫格（同一角色）
+## Variant 1: 3×3 expression nine-grid (same character)
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "3x3 同一角色表情九宫格",
+  "type": "3x3 same-character expression nine-grid",
   "subject": {
-    "description": "{argument name=\"character\" default=\"3D 动画风格，戴圆框眼镜，自然短发\"}",
-    "common_theme": "{argument name=\"framing concept\" default=\"从撕开的白纸洞里探头\"}"
+    "description": "{argument name=\"character\" default=\"3D animation style, round glasses, natural short hair\"}",
+    "common_theme": "{argument name=\"framing concept\" default=\"peeking out through a torn hole in white paper\"}"
   },
-  "style": "{argument name=\"art style\" default=\"3D Pixar 动画风\"}",
+  "style": "{argument name=\"art style\" default=\"3D Pixar animation style\"}",
   "layout": {
     "format": "3x3 grid",
     "panel_count": 9,
     "panels": [
-      {"expression": "眨眼", "action": "扶眼镜", "outfit": "绿色毛衣"},
-      {"expression": "坏笑", "action": "拉低墨镜", "outfit": "红皮衣"},
-      {"expression": "思考", "action": "手指点下巴", "outfit": "黄色卫衣"},
-      {"expression": "大笑", "action": "趴在洞边", "outfit": "黑白条纹衫"},
-      {"expression": "微笑", "action": "竖大拇指", "outfit": "橘色衬衫"},
-      {"expression": "淡定", "action": "喝珍奶", "outfit": "蓝色毛衣"},
-      {"expression": "开心", "action": "挥手", "outfit": "紫色马甲 + 白衬衫"},
-      {"expression": "笑到闭眼", "action": "抱臂", "outfit": "粉色开衫"},
-      {"expression": "搞怪", "action": "戳脸颊", "outfit": "蓝绿色毛衣"}
+      {"expression": "blink", "action": "adjusting glasses", "outfit": "green sweater"},
+      {"expression": "mischievous grin", "action": "pulling down sunglasses", "outfit": "red leather jacket"},
+      {"expression": "thinking", "action": "finger on chin", "outfit": "yellow hoodie"},
+      {"expression": "hearty laugh", "action": "lying on the edge of the hole", "outfit": "black-and-white striped shirt"},
+      {"expression": "smile", "action": "thumbs up", "outfit": "orange shirt"},
+      {"expression": "calm", "action": "drinking bubble tea", "outfit": "blue sweater"},
+      {"expression": "happy", "action": "waving", "outfit": "purple vest + white shirt"},
+      {"expression": "laughing with eyes closed", "action": "arms crossed", "outfit": "pink cardigan"},
+      {"expression": "goofy", "action": "poking cheek", "outfit": "teal sweater"}
     ]
   },
   "constraints": {
-    "must_feel": "九格是同一角色，仅表情 / 动作 / 服装变化"
+    "must_feel": "the nine cells are the same character; only expression / action / outfit change"
   }
 }
 ```
 
-## 变体 2：3×3 历史朝代肖像系列
+## Variant 2: 3×3 historical dynasty portrait series
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "3x3 朝代肖像系列",
+  "type": "3x3 dynasty portrait series",
   "subject": {
-    "description": "{argument name=\"subject\" default=\"东亚男性，30 岁，气质沉稳\"}",
-    "common_theme": "同一人物在不同朝代的形象"
+    "description": "{argument name=\"subject\" default=\"East Asian man, 30s, composed bearing\"}",
+    "common_theme": "the same person's image in different dynasties"
   },
-  "style": "高分辨率水墨写实",
+  "style": "high-resolution ink-wash realism",
   "layout": {
     "format": "3x3 grid",
     "panel_count": 9,
     "items": [
-      "汉朝 / 唐朝 / 宋朝 / 元朝 / 明朝 / 清朝 / 民国 / 建国初 / 现代"
+      "Han dynasty / Tang dynasty / Song dynasty / Yuan dynasty / Ming dynasty / Qing dynasty / Republican era / early PRC / modern day"
     ]
   },
   "constraints": {
-    "must_feel": "九格是同一人，仅服饰、配饰、背景与时代相符"
+    "must_feel": "the nine cells are the same person; only attire, accessories, and background match the era"
   }
 }
 ```
 
-## 变体 3：4×4 同一角色风格集合
+## Variant 3: 4×4 same-character style collection
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "4x4 同一角色风格集合",
-  "subject": "{argument name=\"subject\" default=\"基于参考图的本人\"}",
+  "type": "4x4 same-character style collection",
+  "subject": "{argument name=\"subject\" default=\"the person in the reference photo\"}",
   "layout": {
     "format": "4x4 grid",
     "panel_count": 16,
-    "common_theme": "同一身份的 16 种不同风格（赛博朋克 / 街头 / 古风 / Y2K / 极简 / 油画 / 哥特 / ...）"
+    "common_theme": "16 different styles of the same identity (cyberpunk / street / classical Chinese / Y2K / minimalist / oil painting / gothic / ...)"
   },
   "constraints": {
-    "must_feel": "16 格风格反差大但身份保持一致"
+    "must_feel": "the 16 cells have strong style contrast but keep the identity consistent"
   }
 }
 ```
 
-## 变体 4：自动补全模式
+## Variant 4: auto-fill mode
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "角色网格肖像自动补全",
+  "type": "Character grid portrait auto-fill",
   "mode": "auto-fill",
-  "rule": "用户给主体 + 网格规格，自动决定每格内容、风格、构图",
+  "rule": "Given subject + grid spec, decide per-cell content, style, and composition automatically",
   "constraints": {
-    "must_feel": "可直接当头像合集 / 表情包 / 自我介绍图"
+    "must_feel": "directly usable as an avatar collection / emoji pack / self-introduction image"
   }
 }
 ```
 
-## 避免事项
+## Things to avoid
 
-- 不要让不同格子里的人物像不同人（一致性是核心）
-- 不要让网格分隔线过粗
-- 不要让每格风格漂移（总体风格应统一）
-- 不要超过 4×4（再多会让每格太小）
-- 不要把网格题材分散到完全无关的主题（保留一致性维度）
+- People in different cells looking like different people (consistency is the core)
+- Grid separators too thick
+- Style drift between cells (the overall style should be unified)
+- More than 4×4 (any more and each cell gets too small)
+- Spreading the grid subject across totally unrelated themes (keep the consistency dimension)

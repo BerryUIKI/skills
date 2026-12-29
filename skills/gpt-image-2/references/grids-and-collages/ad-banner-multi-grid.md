@@ -1,66 +1,66 @@
-# 跨行业混合广告 Banner 网格模板
+# Cross-Industry Mixed Ad Banner Grid Template
 
-本文件用于生成"一张图里 N 个独立广告 banner、彼此行业 / 主题 / 风格完全不同"的拼合视觉。
+This file generates a collage visual of "N independent ad banners in one image, completely different in industry / theme / style."
 
-典型用途：
+Typical uses:
 
-- 广告 / 设计 agency 能力 demo 板（一次秀 4 个不同业务方向的成品）
-- 公众号 / 投流素材集合预览
-- 「AI 能做哪些 banner」自我演示
-- 海外日式 / 韩式 SNS banner 拼图（旅游 / 美妆 / 餐饮 / 教育混合）
-- 模板库 / 素材集主图
+- Ad / design agency capability demo board (showing finished work from 4 different business directions at once)
+- Official account / paid-traffic asset collection preview
+- Self-demo of "what kinds of banners AI can make"
+- Overseas Japanese / Korean SNS banner collage (mixed travel / beauty / dining / education)
+- Template library / asset pack main image
 
-特征（与现有 `banner-grid-2x2.md` 的区别）：
+Characteristics (how it differs from the existing `banner-grid-2x2.md`):
 
-| 维度 | `banner-grid-2x2.md`（已有） | 本模板（新增） |
+| Dimension | `banner-grid-2x2.md` (existing) | This template (new) |
 |---|---|---|
-| 主题统一性 | 同品牌系列、风格统一 | **每格行业 / 主题 / 配色完全不同** |
-| 视觉一致性 | 共享品牌色与 logo | 仅共享网格 + 留白节奏 |
-| 用途 | 课程 / SNS 投放四件套 | agency demo / 拼图素材集 / 多场景示意 |
+| Theme unity | Same brand series, unified style | **Each cell has a completely different industry / theme / palette** |
+| Visual consistency | Shared brand colors and logo | Only shared grid + whitespace rhythm |
+| Use | Course / SNS four-piece placement set | Agency demo / collage asset pack / multi-scene illustration |
 
-## 适用范围
+## Applicable scope
 
-- 4 / 6 / 9 格独立广告 banner 拼图
-- 多行业演示板（旅游 / 美妆 / 餐饮 / 教育 / 金融 / 数码…）
-- 多平台投流素材一图预览
-- 设计师能力作品集主图
+- 4 / 6 / 9-cell independent ad banner collage
+- Multi-industry demo board (travel / beauty / dining / education / finance / digital ...)
+- One-image preview of multi-platform paid-traffic assets
+- Designer capability portfolio main image
 
-## 何时使用
+## When to use
 
-- 用户提到"四种不同行业 banner / 多主题广告组 / 各做一张"
-- 用户希望"一张图涵盖 N 个完全不同主题的 banner"
-- 用户在做 agency 提案 / 模板示例图
+- The user mentions "four banners from different industries / multi-theme ad group / one per theme"
+- The user wants "one image covering N banners with completely different themes"
+- The user is preparing an agency proposal / template sample image
 
-不要使用：
+Do not use:
 
-- 同品牌 4 张延展 banner → 用 `grids-and-collages/banner-grid-2x2.md`
-- 一张完整大 banner → 用 `poster-and-campaigns/banner-hero.md`
-- 风格混合的同主体演绎 → 用 `grids-and-collages/mixed-style-multi-panel.md`
-- 同一业务多日内容（lookbook / 时间表）→ 用 `grids-and-collages/lookbook-grid.md`
+- 4 extension banners of the same brand -> use `grids-and-collages/banner-grid-2x2.md`
+- One complete large banner -> use `poster-and-campaigns/banner-hero.md`
+- Mixed-style renderings of the same subject -> use `grids-and-collages/mixed-style-multi-panel.md`
+- Multi-day content for one business (lookbook / schedule) -> use `grids-and-collages/lookbook-grid.md`
 
-## 缺失信息优先提问顺序
+## Priority order for asking about missing information
 
-1. 网格规格（2×2 / 2×3 / 3×3）
-2. 每格分别什么主题 / 行业（用户给清单还是让你随机）
-3. 语言（日 / 中 / 英 / 多语混合）
-4. 是否需要可读的真实价格 / 折扣 / 文案
-5. 是否需要每格出现"主体人物"或仅产品 / 文字
-6. 主体来源：随机生成 / 模特库一致 / 用户给参考
+1. Grid spec (2×2 / 2×3 / 3×3)
+2. Theme / industry per cell (does the user give a list or let you randomize)
+3. Language (Japanese / Chinese / English / mixed)
+4. Whether readable real prices / discounts / copy are needed
+5. Whether each cell needs a "main character" or only product / text
+6. Subject source: random generation / consistent model library / user-provided reference
 
-如用户说"你随便写"：保留语言提问，其余主题自动生成 4 个差异度高的行业。
+If the user says "just write whatever": keep the language question; automatically generate 4 highly differentiated industries for the rest.
 
-## 主模板：N×M 跨行业广告 banner 演示板
+## Main template: N×M cross-industry ad banner demo board
 
-📖 描述
+📖 Description
 
-把画布等分为 N×M 格，每格独立构图、主题、字号 hierarchy 都完整，像把 4 张成品 banner 拼到一张图里。
+Divide the canvas equally into N×M cells; each cell has a complete standalone composition, theme, and type hierarchy, like assembling 4 finished banners into one image.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
   "type": "{argument name=\"grid spec\" default=\"2x2\"} grid of independent advertisement banners",
-  "goal": "生成一张高密度广告 demo 板，每格都是一个独立可裁切的成品 banner，用于展示不同行业的视觉处理能力",
+  "goal": "Generate a high-density ad demo board where each cell is a standalone crop-ready finished banner, used to showcase visual treatment capability across industries",
   "language": "{argument name=\"language\" default=\"Japanese\"}",
   "layout": {
     "structure": "{argument name=\"panel count\" default=\"4\"} equal quadrants",
@@ -74,12 +74,12 @@
         "subject": "{argument name=\"subject 1\" default=\"A couple holding hands on a white sand beach with turquoise ocean and bright blue sky\"}",
         "elements": ["{argument name=\"deco 1\" default=\"red hibiscus flower in bottom-left corner\"}"],
         "text_labels": [
-          "{argument name=\"text 1a\" default=\"今年こそ、解き放て。\"}",
-          "{argument name=\"text 1b\" default=\"沖縄旅行\"}",
-          "{argument name=\"text 1c\" default=\"3日間の癒やし旅\"}",
-          "{argument name=\"text 1d\" default=\"航空券+ホテル\"}",
-          "{argument name=\"price 1\" default=\"39,800円〜\"}",
-          "{argument name=\"text 1e\" default=\"絶景、グルメ、体験 ぜんぶ叶う!\"}"
+          "{argument name=\"text 1a\" default=\"This year, break free.\"}",
+          "{argument name=\"text 1b\" default=\"Okinawa Trip\"}",
+          "{argument name=\"text 1c\" default=\"3-day healing getaway\"}",
+          "{argument name=\"text 1d\" default=\"Flight + Hotel\"}",
+          "{argument name=\"price 1\" default=\"from JPY 39,800\"}",
+          "{argument name=\"text 1e\" default=\"Scenery, gourmet, experiences - all come true!\"}"
         ],
         "icons": { "count": 3, "descriptions": ["airplane", "hotel building", "car"] },
         "color_palette": "{argument name=\"palette 1\" default=\"sky blue, turquoise, sand cream, accent red\"}"
@@ -94,14 +94,14 @@
           "{argument name=\"product 2\" default=\"pink cosmetic jar labeled 'LUMIÈRE Brightening Gel'\"}"
         ],
         "text_labels": [
-          "毛穴・くすみ卒業!",
-          "透明感あふれる",
-          "水光肌へ",
-          "新感覚スキンケア",
-          "{argument name=\"discount 2\" default=\"初回限定 78%OFF\"}",
-          "{argument name=\"price 2\" default=\"1,980円\"}"
+          "Pores and dullness, graduated!",
+          "Full of translucency",
+          "Toward dewy skin",
+          "A new sensation in skincare",
+          "{argument name=\"discount 2\" default=\"First-time only 78% OFF\"}",
+          "{argument name=\"price 2\" default=\"JPY 1,980\"}"
         ],
-        "badges": { "count": 3, "style": "gold circular", "labels": ["毛穴ケア", "高保湿", "ハリ・ツヤ"] },
+        "badges": { "count": 3, "style": "gold circular", "labels": ["Pore care", "Deep moisturizing", "Firmness and glow"] },
         "color_palette": "blush pink, ivory, soft gold accent"
       },
       {
@@ -110,14 +110,14 @@
         "subject": "{argument name=\"subject 3\" default=\"Thick medium-rare steak sizzling on a dark grill plate\"}",
         "elements": ["garlic chips", "rosemary sprig", "dark background with smoke and glowing embers"],
         "text_labels": [
-          "とろける旨さ!",
-          "{argument name=\"food 3\" default=\"黒毛和牛\"}",
-          "贅沢ステーキ",
-          "期間限定 / 特別価格",
-          "{argument name=\"original price 3\" default=\"通常価格 8,980円\"}",
-          "{argument name=\"sale price 3\" default=\"4,980円\"}"
+          "Melt-in-your-mouth flavor!",
+          "{argument name=\"food 3\" default=\"Kuroge Wagyu\"}",
+          "Luxury steak",
+          "Limited time / special price",
+          "{argument name=\"original price 3\" default=\"Regular price JPY 8,980\"}",
+          "{argument name=\"sale price 3\" default=\"JPY 4,980\"}"
         ],
-        "badges": { "count": 1, "style": "red circular", "labels": ["A4 A5等級"] },
+        "badges": { "count": 1, "style": "red circular", "labels": ["A4/A5 grade"] },
         "color_palette": "deep brown, charcoal black, amber, accent crimson"
       },
       {
@@ -126,14 +126,14 @@
         "subject": "{argument name=\"subject 4\" default=\"Young man in blue shirt studying at desk, writing in notebook beside open laptop\"}",
         "elements": ["bright indoor lighting", "minimal desk environment"],
         "text_labels": [
-          "スキマ時間で",
-          "{argument name=\"goal 4\" default=\"最短合格!\"}",
-          "オンライン資格講座",
-          "スマホで完結",
-          "効率学習で差がつく!",
-          "{argument name=\"discount 4\" default=\"今だけ! 受講料 20%OFF\"}"
+          "In your spare time",
+          "{argument name=\"goal 4\" default=\"Pass in the shortest time!\"}",
+          "Online certification course",
+          "Complete on your smartphone",
+          "Efficient learning sets you apart!",
+          "{argument name=\"discount 4\" default=\"Only now! 20% off tuition\"}"
         ],
-        "badges": { "count": 1, "style": "blue circular", "labels": ["受講者数 10万人 突破!"] },
+        "badges": { "count": 1, "style": "blue circular", "labels": ["Over 100,000 enrolled!"] },
         "icons": { "count": 2, "descriptions": ["smartphone", "open book"] },
         "color_palette": "sky blue, white, energetic yellow accent"
       }
@@ -147,35 +147,35 @@
   },
   "constraints": {
     "must_keep": [
-      "每格都像独立一张可裁切的成品 banner（不是简单拼贴）",
-      "字号 hierarchy 在每格内清晰（headline ≫ subhead ≫ price/CTA）",
-      "格与格之间不要互相溢出"
+      "Each cell looks like an independent crop-ready finished banner (not a simple paste-up)",
+      "Type hierarchy clear within each cell (headline ≫ subhead ≫ price/CTA)",
+      "No overflow between cells"
     ],
     "avoid": [
-      "所有格子复用同一种配色 / 同一个模特",
-      "文字模糊不可读",
-      "每格留白比例失衡",
-      "把所有 logo / brand 强行写成同一品牌"
+      "Reusing the same palette / same model across all cells",
+      "Blurry, unreadable text",
+      "Unbalanced whitespace ratio per cell",
+      "Force-writing all logos / brands as the same brand"
     ]
   }
 }
 ```
 
-### 参数策略
+### Parameter strategy
 
-- **必问**：grid spec、language、各 theme（或确认随机）
-- **可默认**：text_labels（按 theme 自动套话术）、color_palette（按 theme 推荐）
-- **可随机**：subject 描述、price 数字、badges 文案
+- **Ask-first**: grid spec, language, each theme (or confirm random)
+- **Defaultable**: text_labels (auto-apply copy by theme), color_palette (recommended by theme)
+- **Randomizable**: subject description, price numbers, badge copy
 
-### 自动补全策略
+### Auto-fill strategy
 
-- 用户只说"做 4 张不同行业广告"→ 默认旅游 / 美妆 / 餐饮 / 教育组合（已被 Case 90 验证好用）
-- 用户给行业清单但不给文案 → 根据行业语义自动写 headline / price / badge
-- 用户指定语言 → 全部 panels 必须统一语言（除非显式说"混合语言"）
+- When the user only says "make 4 ads from different industries" -> default to the travel / beauty / dining / education combination (validated as effective in Case 90)
+- The user gives an industry list but no copy -> write headline / price / badge automatically by industry semantics
+- The user specifies a language -> all panels must use that language uniformly (unless "mixed language" is explicitly stated)
 
-## 变体 1：3×3 九格行业全景演示板
+## Variant 1: 3×3 nine-cell cross-industry panorama demo board
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
@@ -204,22 +204,22 @@
 }
 ```
 
-### 何时选这个变体
+### When to choose this variant
 
-- 用户说"出 9 张完全不同行业 banner"
-- 设计师在做万能模板演示页
-- 想直接搬到 Behance / Dribbble 作品集封面
+- The user says "produce 9 banners from completely different industries"
+- Designer building a universal template demo page
+- Want something directly usable as a Behance / Dribbble portfolio cover
 
-## 变体 2：手机端竖向 2×4 投流素材集
+## Variant 2: vertical 2×4 mobile paid-traffic asset set
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
   "type": "2x4 vertical mobile ad placement preview",
   "panel_aspect_ratio": "9:16",
   "overall_aspect_ratio": "9:16 collage of 8 mini portrait banners",
-  "use_case": "Pinterest / TikTok / Reels / 朋友圈 信息流广告效果预览",
+  "use_case": "Pinterest / TikTok / Reels / Moments feed ad effect preview",
   "per_cell_required_elements": [
     "vertical hero photo or illustration",
     "top-aligned headline",
@@ -228,24 +228,24 @@
   ],
   "constraints": {
     "must_keep": [
-      "竖版构图安全区（顶部 / 底部各留 12% 给平台 UI）",
-      "8 个 panel 行业差异明显"
+      "portrait composition safe zone (leave 12% at top and bottom for platform UI)",
+      "clear industry differentiation across the 8 panels"
     ]
   }
 }
 ```
 
-### 何时选这个变体
+### When to choose this variant
 
-- 用户做投流素材 demo
-- 做手机端广告效果预览图
-- 给客户展示「同一活动多种行业切角」
+- The user is making a paid-traffic asset demo
+- Making a mobile ad effect preview image
+- Showing the client "multiple industry angles for the same campaign"
 
-## 避免事项
+## Things to avoid
 
-- ❌ 把 4 格强行画成同一个模特（变成 lookbook 而非多行业演示）
-- ❌ 全部 panels 共享同一种配色 → 失去"跨行业"的视觉张力
-- ❌ 文案过长导致 panel 内 hierarchy 崩塌（headline 应在画面 1/3-1/2 高度内可读）
-- ❌ 把模板里的"argument"写到最终 prompt（要先做参数替换或保留 default）
-- ❌ 多语混合时不指定哪个 panel 用哪种语言 → 模型会全部混乱
-- ❌ panel 数量超过 9 个 → 单张图里每格细节会塌陷，不如分两张
+- ❌ Force-drawing all 4 cells with the same model (turning it into a lookbook rather than a multi-industry demo)
+- ❌ All panels sharing one palette -> losing the cross-industry visual tension
+- ❌ Copy too long, collapsing the hierarchy inside the panel (headline should be readable within the top 1/3-1/2 of the frame)
+- ❌ Writing the template's "argument" into the final prompt (do parameter substitution first or keep the default)
+- ❌ In mixed-language mode, not specifying which panel uses which language -> the model will confuse everything
+- ❌ More than 9 panels -> per-cell details collapse in one image; better to split into two

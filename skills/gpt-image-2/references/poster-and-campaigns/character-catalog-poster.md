@@ -1,75 +1,75 @@
-# 角色清单 / 系列卡片信息图海报模板
+# Character Catalog / Series Card Infographic Poster Template
 
-本文件用于生成"同一基础角色 / 同一系列基础物，分裂出 N 个变体（星座 / 元素 / 朝代 / 性格 / 季节），每个变体配独立 panel + 个性化文案 + 装饰主题"的信息图海报。
+This file is used to generate an infographic poster where "one base character / a base series of objects splits into N variants (zodiac signs / elements / dynasties / personalities / seasons), each with an independent panel + personalized copy + decorative theme".
 
-典型用途：
+Typical uses:
 
-- 12 星座系列卡片海报（每次 3 个，共 4 个元素海报）
-- MBTI 16 人格视觉海报
-- 朝代 / 神话 / 民族 系列肖像
-- 「同模特不同造型」的系列写真宣传图
-- 节气 / 月份 / 季节 系列海报
-- 角色多视角性格档案
+- 12 zodiac series card posters (3 per poster, 4 element posters in total)
+- MBTI 16-personality visual poster
+- Dynasty / mythology / ethnicity series portraits
+- "Same model, different looks" series portrait promotional graphics
+- Solar term / month / season series posters
+- Character multi-perspective personality profile
 
-特征：
+Characteristics:
 
-- **同一基础角色**在所有 panel 中复用（外貌特征统一）
-- **N 个 panel** 共享统一边框 / 排版 / 字体系统
-- **每个 panel** 有独立 theme color、装饰 motif、文案 6-8 条
-- 整体像「角色 / 概念字典的一页」
+- **One base character** reused across all panels (unified appearance features)
+- **N panels** share a unified border / layout / typeface system
+- **Each panel** has an independent theme color, decorative motif, and 6-8 copy lines
+- Overall looks like "one page of a character / concept dictionary"
 
-与其它模板的区别：
+How this differs from other templates:
 
-| 模板 | 重点 |
+| Template | Focus |
 |---|---|
-| `portraits-and-characters/character-sheet.md`（已有） | 单角色三视图 + 表情 + 服装 |
-| `avatars-and-profile/cultural-portrait-series.md`（已有） | 朝代 / 民族 / 文学系列肖像（侧重肖像本身） |
-| `avatars-and-profile/character-grid-portrait.md`（已有） | n×n 网格肖像（多职业 / 表情 / 朝代） |
-| **本模板**（新增） | **同角色多版本卡片，每卡有独立 theme + 6-8 条性格文案 + 装饰 motif** |
+| `portraits-and-characters/character-sheet.md` (existing) | Single character three-view + expressions + costumes |
+| `avatars-and-profile/cultural-portrait-series.md` (existing) | Dynasty / ethnicity / literature series portraits (focus on the portrait itself) |
+| `avatars-and-profile/character-grid-portrait.md` (existing) | n×n grid portraits (multiple professions / expressions / dynasties) |
+| **This template** (new) | **Multi-version cards for the same character, each with an independent theme + 6-8 personality lines + decorative motif** |
 
-## 适用范围
+## Applicable Scenarios
 
-- 12 星座 / 4 元素 / MBTI / 节气 / 朝代 / 神话 系列海报
-- 「同模特不同造型 + 性格档案」的 SNS 分享图
-- IP 角色分支档案
-- 心理测试 / 性格分类 视觉化海报
+- 12 zodiac / 4 elements / MBTI / solar term / dynasty / mythology series posters
+- SNS sharing graphics of "same model, different looks + personality profile"
+- IP character branch profiles
+- Personality test / personality classification visual posters
 
-## 何时使用
+## When to Use
 
-- 用户提到"星座 / MBTI / 节气 / 朝代 / 性格分类 海报"
-- 同一角色要拆成 N 个版本展示
-- 每个版本需要独立文案 + 装饰主题
-- 输出像「图鉴的一页」/「档案册的一章」
+- The user mentions "zodiac / MBTI / solar term / dynasty / personality classification poster"
+- One character needs to be split into N versions for display
+- Each version needs independent copy + decorative theme
+- Output looks like "one page of a catalog" / "one chapter of a profile book"
 
-不要使用：
+Do not use:
 
-- 单角色多表情 → 用 `portraits-and-characters/character-sheet.md`
-- 朝代 / 神话肖像但不带性格档案 → 用 `avatars-and-profile/cultural-portrait-series.md`
-- n×n 拼图肖像（不带文案）→ 用 `avatars-and-profile/character-grid-portrait.md`
+- Single character multiple expressions → use `portraits-and-characters/character-sheet.md`
+- Dynasty / mythology portraits without personality profiles → use `avatars-and-profile/cultural-portrait-series.md`
+- n×n portrait collage (no copy) → use `avatars-and-profile/character-grid-portrait.md`
 
-## 缺失信息优先提问顺序
+## Priority Order for Asking for Missing Information
 
-1. 系列主题（12 星座 / MBTI / 朝代 / 季节 / 自定义）
-2. 本张要画几个 panel（3 / 4 / 9 / 12 / 16）
-3. 主体角色描述（**真人风 / anime 风 / 写实 / 偶像风**）+ 是否同一个人物
-4. 主语言（中 / 英 / 日 / 双语）
-5. 整体审美（**柔粉萌系 / 复古档案 / 极简朋克 / 古典工笔 / pastel editorial**）
-6. 是否需要每 panel 独立 theme color
-7. 比例（默认 3:4 竖版）
+1. Series theme (12 zodiac / MBTI / dynasty / season / custom)
+2. Number of panels for this poster (3 / 4 / 9 / 12 / 16)
+3. Base character description (**live-action / anime / realistic / idol style**) + whether it is the same person
+4. Main language (Chinese / English / Japanese / bilingual)
+5. Overall aesthetic (**soft cute / vintage archive / minimalist punk / classical gongbi / pastel editorial**)
+6. Whether each panel needs an independent theme color
+7. Ratio (3:4 portrait by default)
 
-## 主模板：3-panel 同角色变体卡片海报（适合 12 星座按元素拆 / MBTI 4 维度拆）
+## Main Template: 3-Panel Same-Character Variant Card Poster (Suited to Splitting 12 Zodiac by Element / MBTI by 4 Dimensions)
 
-📖 描述
+📖 Description
 
-竖版海报，header（主标 + 副标）+ 3 个上下堆叠的 panel，每 panel 内部分左角色 / 右文案，含独立 theme color、symbol、constellation / motif。
+Portrait poster: header (main title + subtitle) + 3 panels stacked vertically. Each panel splits into character on the left / copy on the right, with an independent theme color, symbol, constellation / motif.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
-  "type": "{argument name=\"theme type\" default=\"Chinese zodiac-style character infographic poster\"}",
+  "type": "{argument name=\"theme type\" default=\"Zodiac-style character infographic poster\"}",
   "subject_overview": "{argument name=\"subject overview\" default=\"twelve zodiac character list, water signs edition\"}",
-  "language": "{argument name=\"language\" default=\"Traditional Chinese\"}",
+  "language": "{argument name=\"language\" default=\"English\"}",
   "format": "vertical poster",
   "style": {
     "overall": "{argument name=\"style overall\" default=\"elegant anime-inspired character catalog with editorial infographic layout\"}",
@@ -81,27 +81,27 @@
     "background": "{argument name=\"background\" default=\"very light pearl white with pale blue-lavender tint, subtle texture, thin decorative frame with filigree corners and tiny stars\"}"
   },
   "header": {
-    "title": "{argument name=\"headline text\" default=\"十二星座角色清單|水象星座\"}",
-    "subtitle": "{argument name=\"subtitle text\" default=\"感受・直覺・共鳴\"}",
+    "title": "{argument name=\"headline text\" default=\"Twelve Zodiac Character Catalog | Water Signs\"}",
+    "subtitle": "{argument name=\"subtitle text\" default=\"Feelings · Intuition · Resonance\"}",
     "icons": ["small stars", "{argument name=\"top right motif\" default=\"water droplet emblem in top right\"}", "curled cloud-like line art in top left"]
   },
   "layout": {
     "sections_count": 3,
     "sections": [
       {
-        "title": "{argument name=\"section 1 title\" default=\"巨蟹座 Cancer\"}",
+        "title": "{argument name=\"section 1 title\" default=\"Cancer\"}",
         "position": "top panel",
         "theme_color": "{argument name=\"section 1 color\" default=\"powder blue\"}",
         "symbol": "{argument name=\"section 1 symbol\" default=\"Cancer glyph inside circle at left\"}",
         "constellation": "{argument name=\"section 1 constellation\" default=\"Cancer constellation at upper right\"}",
         "count": 6,
         "labels": [
-          "{argument name=\"section 1 line 1\" default=\"元素:水\"}",
-          "{argument name=\"section 1 line 2\" default=\"概念:情感守護者,把人放在心上\"}",
-          "{argument name=\"section 1 line 3\" default=\"性格:溫柔、敏感、顧家\"}",
-          "{argument name=\"section 1 line 4\" default=\"行動原則:先確認感受,再保護重要的人\"}",
-          "{argument name=\"section 1 line 5\" default=\"戀愛傾向:慢慢靠近,越熟越黏\"}",
-          "{argument name=\"section 1 line 6\" default=\"人際怪癖:嘴上說沒事,實際會記很久\"}"
+          "{argument name=\"section 1 line 1\" default=\"Element: Water\"}",
+          "{argument name=\"section 1 line 2\" default=\"Concept: emotional guardian, holds people close to heart\"}",
+          "{argument name=\"section 1 line 3\" default=\"Personality: gentle, sensitive, family-oriented\"}",
+          "{argument name=\"section 1 line 4\" default=\"Action principle: check feelings first, then protect those who matter\"}",
+          "{argument name=\"section 1 line 5\" default=\"Love tendency: approaches slowly, clings closer as they get familiar\"}",
+          "{argument name=\"section 1 line 6\" default=\"Social quirk: says it's fine, but actually remembers for a long time\"}"
         ],
         "character": {
           "identity": "{argument name=\"base character\" default=\"young woman model reimagined as zodiac character\"}",
@@ -111,19 +111,19 @@
         }
       },
       {
-        "title": "{argument name=\"section 2 title\" default=\"天蠍座 Scorpio\"}",
+        "title": "{argument name=\"section 2 title\" default=\"Scorpio\"}",
         "position": "middle panel",
         "theme_color": "{argument name=\"section 2 color\" default=\"deep violet\"}",
         "symbol": "Scorpio glyph inside circle at left",
         "constellation": "Scorpio constellation at upper right",
         "count": 6,
         "labels": [
-          "元素:水",
-          "{argument name=\"section 2 line 2\" default=\"概念:深海偵察者,情緒有深度\"}",
-          "{argument name=\"section 2 line 3\" default=\"性格:專注、神秘、意志強\"}",
-          "{argument name=\"section 2 line 4\" default=\"行動原則:先觀察,再一擊到位\"}",
-          "{argument name=\"section 2 line 5\" default=\"戀愛傾向:愛得深,重忠誠與獨占感\"}",
-          "{argument name=\"section 2 line 6\" default=\"人際怪癖:越在乎越不說,會偷偷試探\"}"
+          "Element: Water",
+          "{argument name=\"section 2 line 2\" default=\"Concept: deep-sea scout, emotions run deep\"}",
+          "{argument name=\"section 2 line 3\" default=\"Personality: focused, mysterious, strong-willed\"}",
+          "{argument name=\"section 2 line 4\" default=\"Action principle: observe first, then strike with precision\"}",
+          "{argument name=\"section 2 line 5\" default=\"Love tendency: loves deeply, values loyalty and possessiveness\"}",
+          "{argument name=\"section 2 line 6\" default=\"Social quirk: the more it matters, the less they say; secretly probes\"}"
         ],
         "character": {
           "identity": "{argument name=\"base character\" default=\"young woman model reimagined as zodiac character\"}",
@@ -133,19 +133,19 @@
         }
       },
       {
-        "title": "{argument name=\"section 3 title\" default=\"雙魚座 Pisces\"}",
+        "title": "{argument name=\"section 3 title\" default=\"Pisces\"}",
         "position": "bottom panel",
         "theme_color": "{argument name=\"section 3 color\" default=\"lavender\"}",
         "symbol": "Pisces glyph inside circle at left",
         "constellation": "Pisces constellation at upper right",
         "count": 6,
         "labels": [
-          "元素:水",
-          "{argument name=\"section 3 line 2\" default=\"概念:夢境共感者,靠直覺導航\"}",
-          "{argument name=\"section 3 line 3\" default=\"性格:浪漫、柔軟、有想像力\"}",
-          "{argument name=\"section 3 line 4\" default=\"行動原則:先感受,再順流找答案\"}",
-          "{argument name=\"section 3 line 5\" default=\"戀愛傾向:容易心動,渴望靈魂陪伴\"}",
-          "{argument name=\"section 3 line 6\" default=\"人際怪癖:常把別人的情緒也一起感受\"}"
+          "Element: Water",
+          "{argument name=\"section 3 line 2\" default=\"Concept: dream empath, navigated by intuition\"}",
+          "{argument name=\"section 3 line 3\" default=\"Personality: romantic, soft, imaginative\"}",
+          "{argument name=\"section 3 line 4\" default=\"Action principle: feel first, then drift downstream for answers\"}",
+          "{argument name=\"section 3 line 5\" default=\"Love tendency: easily smitten, longs for soul companionship\"}",
+          "{argument name=\"section 3 line 6\" default=\"Social quirk: often absorbs other people's emotions too\"}"
         ],
         "character": {
           "identity": "{argument name=\"base character\" default=\"young woman model reimagined as zodiac character\"}",
@@ -163,38 +163,38 @@
   },
   "constraints": {
     "must_keep": [
-      "3 个 panel 必须使用同一个 base character（脸 / 体型 / 发型 base 一致）",
-      "每 panel 通过服装 / 道具 / 背景 motif 区分",
-      "文字内容清晰且对齐（每 panel 6 行性格档案）",
-      "整体色彩主题统一（如水象都用蓝紫系）",
-      "分隔 panel 的边框样式一致"
+      "The 3 panels must use the same base character (unified face / body type / hairstyle base)",
+      "Each panel distinguished through costume / props / background motif",
+      "Text content clear and aligned (6 personality-profile lines per panel)",
+      "Unified overall color theme (e.g., blue-violet palette for all water signs)",
+      "Consistent border style dividing panels"
     ],
     "avoid": [
-      "把基础角色画成 3 个完全不同的人",
-      "panel 间装饰 motif 风格漂移（一个写实一个卡通）",
-      "性格档案文字超过 panel 一半面积",
-      "将其它 9 个星座 / 不在主题内的内容也画进来",
-      "使用过多字体（建议主标 + 性格列表 + 英文星座 三种字体即可）"
+      "Drawing the base character as 3 completely different people",
+      "Decorative motifs drifting in style between panels (one realistic, one cartoon)",
+      "Personality-profile text taking up more than half the panel area",
+      "Drawing in the other 9 zodiac signs / content outside the theme",
+      "Too many typefaces (main title + personality list + English zodiac names are enough)"
     ]
   }
 }
 ```
 
-### 参数策略
+### Parameter Strategy
 
-- **必问**：theme type（系列主题）、3 个 section title、base character description
-- **可默认**：language（按 theme 推荐）、aspect ratio、装饰 motif
-- **可随机**：性格档案 6 行的具体文案（按角色性格自动生成）
+- **Must ask**: theme type (series theme), 3 section titles, base character description
+- **Can default**: language (recommended by theme), aspect ratio, decorative motif
+- **Can randomize**: concrete copy of the 6 personality-profile lines (generated automatically by character personality)
 
-### 自动补全策略
+### Auto-Completion Strategy
 
-- 用户给出"水象星座" → 自动 fill 巨蟹 / 天蠍 / 雙魚 + 蓝紫色调 + 海洋 motif
-- 用户给出"火象" → 自动 fill 牡羊 / 獅子 / 射手 + 红橙金色 + 火焰 motif
-- 用户给出"MBTI 分析家组" → 自动 fill INTJ / INTP / ENTJ / ENTP + 紫色 + 几何 motif
+- User gives "water signs" → automatically fill Cancer / Scorpio / Pisces + blue-violet tones + ocean motif
+- User gives "fire signs" → automatically fill Aries / Leo / Sagittarius + red-orange-gold + flame motif
+- User gives "MBTI analyst group" → automatically fill INTJ / INTP / ENTJ / ENTP + purple + geometric motif
 
-## 变体 1：4 panel 横版便当格（适合 16 panel 一组拆 4 张）
+## Variant 1: 4-Panel Horizontal Bento Layout (Suited to Splitting a 16-Panel Set Into 4)
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
@@ -202,22 +202,22 @@
   "format_override": "horizontal poster, 16:9 or 4:3",
   "layout_override": {
     "structure": "2x2 grid, 4 equal panels",
-    "use_case": "MBTI 4 维度（NT / NF / SJ / SP）一张图各 1 个代表角色"
+    "use_case": "MBTI 4 dimensions (NT / NF / SJ / SP), one representative character per panel in one image"
   },
   "section_count": 4,
-  "must_keep": ["4 panel 共享同一个 base character", "对角线/网格平衡"]
+  "must_keep": ["4 panels share the same base character", "diagonal / grid balance"]
 }
 ```
 
-### 何时选这个变体
+### When to Choose This Variant
 
-- 想做 MBTI 16 类拆 4 维度
-- 12 星座拆 4 元素，每张 3 个 → 不如 1 张 4 元素代表
-- 横屏分享渠道（Twitter / 朋友圈）
+- Splitting MBTI 16 types into 4 dimensions
+- 12 zodiac signs split into 4 elements; rather than 3 per poster, one poster with 4 element representatives
+- Landscape sharing channel (Twitter / Moments)
 
-## 变体 2：12 panel 全集（不推荐单图，但若必须）
+## Variant 2: 12-Panel Full Collection (Not Recommended for a Single Image, If Required)
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
@@ -228,48 +228,48 @@
     "structure": "3 columns x 4 rows OR 4 columns x 3 rows",
     "panel_internal_layout": "much smaller per-panel: 1 character thumb + 3 short labels (not 6)"
   },
-  "warning": "panel 越多每格细节越塌；建议拆成 4 张元素海报而不是 1 张 12 panel"
+  "warning": "The more panels, the more per-cell detail collapses; split into 4 element posters rather than one 12-panel poster"
 }
 ```
 
-### 何时选这个变体
+### When to Choose This Variant
 
-- 必须出 1 张 = 全 12 星座 / 12 节气
-- 客户接受牺牲单 panel 细节
-- 用作系列总览图（不是细读图）
+- One image must cover all 12 zodiac signs / 12 solar terms
+- The client accepts sacrificing per-panel detail
+- Used as a series overview (not a detail-read graphic)
 
-## 变体 3：朝代 / 神话 系列肖像（无星座符号，加文化 motif）
+## Variant 3: Dynasty / Mythology Series Portraits (No Zodiac Symbols, Cultural Motifs Added)
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
   "type": "dynastic / mythological character catalog poster",
   "section_count": 3,
-  "section_examples": ["唐 / 宋 / 明 / 清 / 民国"],
+  "section_examples": ["Tang / Song / Ming / Qing / Republican era"],
   "style_override": {
     "overall": "elegant editorial portrait series with classical Chinese motifs",
     "palette": "warm beige, antique gold, ink black, vermilion red",
-    "decoration_per_panel": "对应朝代的纹样 / 服饰 / 建筑 / 器皿"
+    "decoration_per_panel": "patterns / attire / architecture / vessels corresponding to the dynasty"
   },
   "labels_per_panel_count": 5,
-  "labels_examples": ["年代", "服饰特色", "代表器物", "性格 keyword", "印章 / 落款"]
+  "labels_examples": ["Era", "Costume features", "Representative vessels", "Personality keyword", "Seal / signature"]
 }
 ```
 
-### 何时选这个变体
+### When to Choose This Variant
 
-- 文创 / 出版 / 教育历史类
-- 想做「同一模特穿不同朝代」的写真系列
-- 不需要星座 / MBTI 这种现代分类
+- Cultural-creative / publishing / education history categories
+- A "same model in different dynasties" portrait series
+- No need for modern classifications like zodiac / MBTI
 
-## 避免事项
+## Pitfalls to Avoid
 
-- ❌ 把 base character 画成多个不同的人 → 致命，立即破坏「同一角色多版本」核心
-- ❌ panel 间装饰 motif 风格漂移（一个写实一个 chibi）
-- ❌ 在 3-panel 海报中硬塞 12 个星座 → 不可读
-- ❌ 性格档案文字遮住人物脸 / 占据 > 50% 面积
-- ❌ panel 边框 / 字体不统一 → 看起来像 3 张不同海报拼贴
-- ❌ 在主题外硬塞额外元素（"水象星座" 海报里出现火焰）
-- ❌ 配色 ≥ 5 主色 → 失去系列感
-- ❌ 一个 panel 6 行文字、另一个 8 行 / 另一个 4 行 → 必须等量
+- ❌ Drawing the base character as multiple different people → fatal; immediately breaks the core of "multiple versions of the same character"
+- ❌ Decorative motifs drifting in style between panels (one realistic, one chibi)
+- ❌ Forcing 12 zodiac signs into a 3-panel poster → illegible
+- ❌ Personality-profile text covering the face / taking up > 50% of the area
+- ❌ Panel borders / typefaces inconsistent → looks like a collage of 3 different posters
+- ❌ Forcing extra elements outside the theme (flames in a "water signs" poster)
+- ❌ 5+ main colors → loses the series feel
+- ❌ One panel 6 lines, another 8 lines, another 4 lines → counts must be equal

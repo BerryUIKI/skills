@@ -1,70 +1,70 @@
-# 电影感叙事分镜 contact sheet 模板
+# Cinematic Narrative Storyboard Contact Sheet Template
 
-本文件用于生成"以一段连续叙事 / 情绪 / 事件序列为主线，按 N×M 网格输出 9-15 个 cinematic still"的电影分镜板。
+This file is used to generate film storyboards where a continuous narrative / emotional / event sequence drives 9-15 cinematic stills laid out in an N×M grid.
 
-典型用途：
+Typical uses:
 
-- 短片 / 概念片 / pitch trailer 的视觉提案
-- AI 视频生成（Sora / Runway / Pika）的镜头列表参考
-- 漫画 / 动画 / 游戏 cinematic cut scene 提案
-- 影视投资 deck 的概念视觉
-- 「这段故事拍出来会长什么样」一图答案
-- sci-fi / 战斗 / 灾难 / 浪漫 / 悬疑 任意题材
+- Visual proposals for shorts / concept films / pitch trailers
+- Shot list reference for AI video generation (Sora / Runway / Pika)
+- Comic / animation / game cinematic cutscene proposals
+- Concept visuals for film investment decks
+- A one-image answer to "what would this story look like filmed?"
+- Any genre: sci-fi / battle / disaster / romance / mystery
 
-特征（与现有 storyboards 模板的区别）：
+Characteristics (differences from existing storyboard templates):
 
-| 模板 | 性质 |
+| Template | Nature |
 |---|---|
-| `four-panel-comic.md`（已有） | 漫画 4 格 / 段子 / 反转 |
-| `manga-spread-page.md`（已有） | 漫画跨页（不规则格） |
-| `recipe-process-flowchart.md`（已有） | 流程示意（食谱 / 教程） |
-| `product-tvc-storyboard.md`（新增） | **商业广告 TVC 分镜（产品中心）** |
-| **本模板**（新增） | **电影 / 短片 / 概念片 叙事分镜**（事件 / 情绪 / 故事中心） |
+| `four-panel-comic.md` (existing) | Comic 4-panel / gag / twist |
+| `manga-spread-page.md` (existing) | Manga spread (irregular panels) |
+| `recipe-process-flowchart.md` (existing) | Process diagram (recipe / tutorial) |
+| `product-tvc-storyboard.md` (new) | **Commercial ad TVC storyboard (product-centered)** |
+| **This template** (new) | **Film / short / concept film narrative storyboard** (event / emotion / story-centered) |
 
-**核心区别**：本模板每个 panel 都是「电影级 cinematic still」，不强调产品 / 商业，而强调「这一秒发生了什么 + 镜头如何拍 + 情绪是什么」。
+**Key difference**: every panel in this template is a "cinematic still of film quality"; it does not emphasize product / commerce, but rather "what happens this second + how the shot is framed + what the emotion is".
 
-## 适用范围
+## Applicable Scope
 
-- 电影 / 短片 / 动画 cinematic 分镜板
-- AI 视频镜头列表
-- pitch trailer 视觉提案
-- 概念片 storyboard（sci-fi / 战斗 / 灾难 / 浪漫 / 悬疑）
+- Film / short / animation cinematic storyboards
+- AI video shot lists
+- Pitch trailer visual proposals
+- Concept film storyboards (sci-fi / battle / disaster / romance / mystery)
 
-## 何时使用
+## When to Use
 
-- 用户提到"电影分镜 / cinematic storyboard / 短片镜头表 / 概念片镜头列表"
-- 主体是事件 / 情绪 / 故事，不是产品 / 商业广告
-- 想要「电影感」而非「漫画感」/「广告感」
+- The user mentions "film storyboard / cinematic storyboard / short film shot list / concept film shot list"
+- The subject is event / emotion / story, not a product / commercial ad
+- Wants a "cinematic" feel rather than a "comic" / "advertising" feel
 
-不要使用：
+Do not use:
 
-- 商业广告 TVC 分镜（带产品） → 用 `product-tvc-storyboard.md`
-- 漫画分镜（带对话气泡 / 心声） → 用 `four-panel-comic.md` / `manga-spread-page.md`
-- 食谱 / 教程流程 → 用 `recipe-process-flowchart.md`
-- 真人摄影流程图 / 装备穿戴 → 用 `process-photo-board.md`
+- Commercial TVC storyboard (with product) → use `product-tvc-storyboard.md`
+- Comic storyboard (with speech bubbles / inner monologue) → use `four-panel-comic.md` / `manga-spread-page.md`
+- Recipe / tutorial process → use `recipe-process-flowchart.md`
+- Live-action process flow / equipment wear → use `process-photo-board.md`
 
-## 缺失信息优先提问顺序
+## Priority Order for Missing Information
 
-1. 故事 / 主线（一段话描述：谁 + 在哪 + 发生什么 + 结局）
-2. 题材（**sci-fi / 灾难 / 战斗 / 浪漫 / 悬疑 / 西部 / 黑色电影**）
-3. 镜头数量（9 / 12 / 15）+ 网格（3×3 / 3×4 / 3×5 / 4×4）
-4. 情绪曲线（**起 → 升 → 高潮 → 落 / 一直紧张 / 一直平静爆发**）
-5. 风格（**photoreal / 油画质感 / 动漫电影感 / 黑白电影 / 复古 70s**）
-6. 配色基调（决定整组镜头的 color grading）
-7. 比例（每格 16:9 / 21:9 电影宽屏；整图 1:1 contact sheet 或 4:5 / 16:9）
+1. Story / main line (one-paragraph: who + where + what happens + ending)
+2. Genre (**sci-fi / disaster / battle / romance / mystery / western / film noir**)
+3. Shot count (9 / 12 / 15) + grid (3×3 / 3×4 / 3×5 / 4×4)
+4. Emotion curve (**rise → build → climax → fall / sustained tension / calm that bursts**)
+5. Style (**photoreal / oil-paint texture / anime film feel / black-and-white film / retro 70s**)
+6. Color tone (determines the color grading of the whole shot set)
+7. Aspect ratio (per panel 16:9 / 21:9 cinematic widescreen; whole sheet 1:1 contact sheet or 4:5 / 16:9)
 
-## 主模板：3×4 = 12 镜电影感分镜 contact sheet（sci-fi 案例）
+## Main Template: 3×4 = 12-Shot Cinematic Storyboard Contact Sheet (sci-fi example)
 
-📖 描述
+📖 Description
 
-12 个独立 cinematic still，连续叙事一个事件（如飞船降落气巨星），每格自成一幅 cinematic 概念图，整体保持 mood / 灯光 / 配色一致。
+12 independent cinematic stills narrating one continuous event (e.g., a spacecraft descending into a gas giant); each panel stands alone as a cinematic concept image, with consistent mood / lighting / palette across the whole set.
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
   "type": "cinematic storyboard contact sheet",
-  "goal": "生成一张 12 镜分镜板，每镜都是一幅完整的电影 cinematic still，整组讲述一个连续叙事",
+  "goal": "Generate a 12-shot storyboard where every shot is a complete cinematic still, the whole set telling one continuous narrative",
   "subject": {
     "primary": "{argument name=\"primary subject\" default=\"a small futuristic spacecraft descending into a massive gas giant storm system\"}",
     "secondary": "{argument name=\"secondary subject\" default=\"an enormous leviathan-like silhouette hidden within the clouds\"}",
@@ -112,57 +112,57 @@
   },
   "constraints": {
     "must_keep": [
-      "12 panel 必须呈现一段连续叙事（不是 12 张随机图）",
-      "hero（飞船 / 角色）外观在所有 panel 中一致",
-      "整体 color grading / mood 统一",
-      "镜头节奏混合（远景 / 中景 / 特写 / POV / 仰拍 / 俯拍）",
-      "至少 1 个 reveal / climax 镜头（如最后一格）"
+      "the 12 panels must present one continuous narrative (not 12 random images)",
+      "hero (craft / character) appearance consistent across all panels",
+      "unified overall color grading / mood",
+      "mixed shot rhythm (wide / medium / close-up / POV / low angle / high angle)",
+      "at least 1 reveal / climax shot (e.g., the last panel)"
     ],
     "avoid": [
-      "12 panel 全是同一类型镜头（如全特写）",
-      "hero 外观漂移",
-      "整体 color grading 不一致（一格暖光一格冷光毫无理由）",
-      "镜头描述与故事主线脱节",
-      "把分镜画成漫画 / 加对话气泡（这是电影 still 不是漫画）"
+      "all 12 panels the same shot type (e.g., all close-ups)",
+      "hero appearance drift",
+      "inconsistent color grading (one panel warm-lit, one cold-lit with no reason)",
+      "shot descriptions disconnected from the main story",
+      "drawing the storyboard as a comic / adding speech bubbles (these are film stills, not comics)"
     ]
   }
 }
 ```
 
-### 参数策略
+### Parameter Strategy
 
-- **必问**：primary subject、mood、cinematic style、12 个 shot 简述
-- **可默认**：lighting、environment、aspect ratio
-- **可随机**：每镜的具体角度（按主线自动生成 wide/POV/CU 混搭）
+- **Must ask**: primary subject, mood, cinematic style, brief descriptions of the 12 shots
+- **Can default**: lighting, environment, aspect ratio
+- **Can randomize**: specific angle per shot (auto-generate a mix of wide/POV/CU by main line)
 
-### 自动补全策略
+### Auto-fill Strategy
 
-- 用户给一句故事大纲 → 自动拆 12 镜（按 「entry → mid → escalation → climax → reveal」结构）
-- 不指定 mood → 按题材自动（sci-fi=oppressive；浪漫=warm；战斗=tense；悬疑=cold）
-- 不指定每镜镜头类型 → 自动混搭 4 wide / 4 medium / 2 CU / 2 POV
+- Given a one-line story outline, auto-split into 12 shots (following the "entry → mid → escalation → climax → reveal" structure)
+- Mood unspecified → auto by genre (sci-fi = oppressive; romance = warm; battle = tense; mystery = cold)
+- Shot type unspecified → auto-mix 4 wide / 4 medium / 2 CU / 2 POV
 
-## 变体 1：3×3 = 9 镜短片节奏（适合 1-2 分钟短片）
+## Variant 1: 3×3 = 9-Shot Short Film Rhythm (for 1-2 min shorts)
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
   "type": "9-shot short film storyboard",
   "layout": { "rows": 3, "columns": 3, "count": 9 },
   "narrative_arc": ["1 establish", "2-3 inciting", "4-5 escalation", "6 turn", "7-8 climax", "9 resolve / cliffhanger"],
-  "use_case": "1-2 分钟短片 / 概念片 / TikTok 长视频"
+  "use_case": "1-2 min short / concept film / long TikTok video"
 }
 ```
 
-### 何时选这个变体
+### When to Choose This Variant
 
-- 故事更短 / 节奏更紧凑
-- 不需要 12 镜
-- 适合短片 / 短视频提案
+- Shorter story / tighter pace
+- 12 shots not needed
+- Suitable for short / short-video proposals
 
-## 变体 2：4×4 = 16 镜大型场面（适合战斗 / 灾难 / 长 sequence）
+## Variant 2: 4×4 = 16-Shot Epic Set Piece (for battle / disaster / long sequence)
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
@@ -177,19 +177,19 @@
     "13-14 final climax",
     "15-16 aftermath"
   ],
-  "use_case": "战斗大场面 / 灾难片 / 史诗 sequence"
+  "use_case": "large battle set piece / disaster film / epic sequence"
 }
 ```
 
-### 何时选这个变体
+### When to Choose This Variant
 
-- 需要更多镜头表现复杂叙事
-- 史诗 / 战斗 / 灾难题材
-- 接受单格细节降低
+- More shots needed for complex narrative
+- Epic / battle / disaster genre
+- Accept lower per-panel detail
 
-## 变体 3：黑白电影 / 复古胶片质感
+## Variant 3: Black-and-White Film / Vintage Film Texture
 
-📝 提示词
+📝 Prompt
 
 ```json
 {
@@ -199,23 +199,23 @@
     "lighting": "venetian blind shadows, hard side light, smoke",
     "framing": "tight closeups, dutch angles, low POV"
   },
-  "use_case": "悬疑 / 黑色电影 / 复古犯罪题材"
+  "use_case": "mystery / film noir / retro crime genre"
 }
 ```
 
-### 何时选这个变体
+### When to Choose This Variant
 
-- 黑白 / noir 题材
-- 想要复古胶片质感
-- 强调光影 / 几何构图
+- Black-and-white / noir genre
+- Wants vintage film texture
+- Emphasizes light-shadow / geometric composition
 
-## 避免事项
+## Pitfalls to Avoid
 
-- ❌ 12 panel 之间故事断裂（必须连续叙事）
-- ❌ hero 外观漂移
-- ❌ color grading 不一致（一格暖光一格冷光）
-- ❌ 全是同类型镜头（必须混合远 / 中 / 近 / POV / 俯仰）
-- ❌ 把分镜画成漫画 / 加对话气泡
-- ❌ 把广告产品塞进电影分镜（应使用 `product-tvc-storyboard.md`）
-- ❌ 最后一格不是 reveal / climax / cliffhanger（电影分镜需要明确的尾镜）
-- ❌ 让模型自由生成 12 镜（必须显式列出每镜描述以保证叙事连贯）
+- ❌ Story broken between panels (must be continuous narrative)
+- ❌ Hero appearance drift
+- ❌ Inconsistent color grading (one panel warm, one cold)
+- ❌ All same shot type (must mix wide / medium / close / POV / high-low angle)
+- ❌ Drawing as comic / adding speech bubbles
+- ❌ Stuffing ad products into a film storyboard (use `product-tvc-storyboard.md` instead)
+- ❌ Last panel not a reveal / climax / cliffhanger (film storyboards need a clear closing shot)
+- ❌ Letting the model freely generate 12 shots (each shot's description must be explicitly listed to keep narrative coherence)
