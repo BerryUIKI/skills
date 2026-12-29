@@ -1,0 +1,15 @@
+{
+  "name": "web-artifacts-builder",
+  "version": "0.1.0",
+  "category": "Web / Artifacts",
+  "description": "Build elaborate multi-component claude.ai HTML artifacts with React, Tailwind CSS, and shadcn/ui: state, routing, and component workflows.",
+  "homepage": "https://github.com/anthropics/skills/tree/main/skills/web-artifacts-builder",
+  "compat": [
+    "claude-code",
+    "claude-ai",
+    "cursor",
+    "codex-cli",
+    "gemini-cli",
+    "opencode"
+  ]
+}
