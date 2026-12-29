@@ -1,57 +1,77 @@
-# Theme Profile · freddie（Mailchimp 暖黄 / 友善）
+# Theme Profile · freddie (Mailchimp Warm Yellow / Friendly)
 
-> 这是给 **AI 写作时读** 的 authoring profile，不是 CSS。CSS token 由组件库
-> 运行时主题持有（`data-theme="freddie"`）。本文件是"如何选择和使用这个主题"。
-> 详尽版本见组件库 canonical md：`src/theme/themes/freddie/freddie.md`（写代码 /
-> 公式 / 媒体 / Raw 前请读它）。
+> This is an authoring profile to be read **while writing with AI**, not CSS. The CSS
+> tokens are held by the component library's runtime theme (`data-theme="freddie"`). This
+> file describes "how to choose and use this theme". The detailed version is in the
+> component library canonical md: `src/theme/themes/freddie/freddie.md` (read it before
+> writing code / formulas / media / Raw).
 
-- **runtime theme id**：`freddie`（`<ThemeProvider theme="freddie">`）
-- **气质**：温暖人文派（Mailchimp）。纯白纸、近黑 Peppercorn 墨、Cavendish 明黄
-  只作**荧光笔 / 色块**（绝不作文字色）。俏皮柔和的衬线标题（Fraunces）压在干净
-  grotesque 正文（Hanken）之上。机灵、亲切、有人味，但仍专业。完整继承结构纪律。
+- **runtime theme id**: `freddie` (`<ThemeProvider theme="freddie">`)
+- **character**: Warm humanist (Mailchimp). Pure white paper, near-black Peppercorn ink,
+  Cavendish bright yellow used only as **highlighter / color block** (never as text color).
+  Playful soft serif headings (Fraunces) sit above a clean grotesque body (Hanken). Witty,
+  approachable, human, yet still professional. Fully inherits structural discipline.
 
-## 适合 / 不适合的文章类型
+## Suitable / unsuitable article types
 
-- **适合**：产品介绍、`tutorial` / 上手指南、changelog 叙事、功能 `explainer`、FAQ、
-  亲和力强的营销味长文。面向普通用户、需要温度与幽默的内容。
-- **不适合**：学术论文（`knuth`）；冷调系统规格（`vignelli`）；暗底工程现场（`shannon`）；
-  极密集数据报告（`tufte`）；柔软治愈向（`andy`）；幻灯片。
+- **Suitable**: product introductions, `tutorial` / getting-started guides, changelog
+  narrative, feature `explainer`s, FAQs, approachable marketing-flavored longform. Content
+  for ordinary users that needs warmth and humor.
+- **Unsuitable**: academic papers (`knuth`); cool system specs (`vignelli`); dark
+  engineering site (`shannon`); extremely dense data reports (`tufte`); soft and soothing
+  (`andy`); slides.
 
-## 排版气质
+## Typographic character
 
-- 标题用 Fraunces（仿 Cooper / Means 的柔软俏皮），正文 / 标签用 Hanken Grotesk（仿 Graphik）。
-- 正文 ~17px，行距 1.65；标题靠 `display: 600` + 柔轴，不靠超粗。强调不用斜体（协议级禁用）。
-- **黄是荧光不是墨**：链接 = 黑字 + 黄 highlight（hover 填满）；章节号 = 黑字 + 黄贴纸（略旋转）。
+- Headings use Fraunces (soft playful, echoing Cooper / Means), body text / labels use
+  Hanken Grotesk (echoing Graphik).
+- Body ~17px, line-height 1.65; headings rely on `display: 600` + soft axis, not
+  ultra-bold. Emphasis without italics (forbidden at the protocol level).
+- **Yellow is highlighter, not ink**: links = black text + yellow highlight (fills on
+  hover); chapter numbers = black text + yellow sticker (slightly rotated).
 
-## Raw 风格
+## Raw style
 
-像一页友好、带手作感的产品说明插图。
+Like a friendly, handcrafted product-illustration page.
 
-- 约束的是**气质**（黑 / 白 / 黄、适度圆角、舒展留白、一点人情味），不是**媒介**。
-- 典型：步骤 / 流程图、对比示意、带黄色 highlight 的标注、友好小数据图、可点开 FAQ。
-- 构图：留白舒展、黄只作强调、适度圆角；颜色只用 `--ra-*`（黄用 `--mc-yellow`）。
-- 动效：允许短促、带一丝回弹的过渡；避免无限循环装饰。
+- What is constrained is the **character** (black / white / yellow, moderate rounded
+  corners, relaxed whitespace, a touch of humanity), not the **medium**.
+- Typical: step / flowcharts, comparison schematics, annotations with yellow highlight,
+  friendly small data charts, clickable FAQ.
+- Composition: relaxed whitespace, yellow only for emphasis, moderate rounded corners;
+  colors only from `--ra-*` (yellow uses `--mc-yellow`).
+- Motion: short transitions with a touch of bounce allowed; avoid infinite looping
+  decoration.
 
-## 媒体（图片 / 视频 / 音频）风格
+## Media (image / video / audio) style
 
-- 适合：精修产品截图、温暖摄影、scruffy / 手绘风插画、流程示意、带人物的友好配图。
-- 构图留白舒展、主体清楚、可有一点不规整的人味；caption 简洁；必须配 alt。
-- 色彩贴近黑 / 白 / 黄，强调用黄色块承载，不引入紫粉冷渐变。
+- Suitable: polished product screenshots, warm photography, scruffy / hand-drawn
+  illustrations, flow schematics, friendly imagery with people.
+- Composition with relaxed whitespace, clear subject, a touch of irregular humanity
+  allowed; concise captions; alt must be provided.
+- Colors close to black / white / yellow, emphasis carried by yellow blocks; no
+  purple-pink cool gradients introduced.
 
-## 代码 / 公式风格
+## Code / formula style
 
-- `CodeBlock` 像友好的代码片段：暖浅 surface + 发丝线 + 适度圆角，不用暗色编辑器窗口。
-- Prism token：标签 / 函数走墨色或暖红，关键字用 risk 红，字符串用绿；**黄不作语法色**。
-- `Formula` 像正文里的友好标注：克制、对齐，可有极淡圆角 surface。
+- `CodeBlock` looks like a friendly code snippet: warm light surface + hairline rules +
+  moderate rounded corners, no dark editor window.
+- Prism tokens: tags / functions use ink or warm red, keywords use risk red, strings use
+  green; **yellow is not used as a syntax color**.
+- `Formula` looks like a friendly annotation in the body: restrained, aligned, with a very
+  faint rounded surface allowed.
 
-## 禁止项
+## Prohibitions
 
-- 把 Cavendish 黄当文字 / 链接 / 语法色（不可读，破坏识别）。
-- 紫粉渐变、霓虹、Tailwind 默认味、把 emoji / 图标当装饰。
-- 大圆角 + 大投影的卡片堆叠（那是 `andy` 的柔软领域）；用斜体强调。
+- Using Cavendish yellow as text / link / syntax color (unreadable, breaks recognition).
+- Purple-pink gradients, neon, Tailwind default look, using emoji / icons as decoration.
+- Stacked cards with large rounded corners + large drop shadows (that is `andy`'s soft
+  domain); using italics for emphasis.
 
-## 不同信息密度下的表现建议（建议，非限制）
+## Performance guidance at different information densities (suggestions, not constraints)
 
-- `100% explainer / tutorial`：友好长文 + 步骤图 + 黄色 callout，正文为主体。
-- `60-80% 产品介绍`：保留关键步骤 + 截图，黄色强调点睛。
-- `40% briefing`：Raw 偏友好图解，文字更短，仍是亲切产品形态。
+- `100% explainer / tutorial`: friendly longform + step diagrams + yellow callouts, body
+  as the main mass.
+- `60-80% product intro`: keep key steps + screenshots, yellow emphasis as highlight.
+- `40% briefing`: Raw leans toward friendly diagrams, shorter text, still an approachable
+  product form.

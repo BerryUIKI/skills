@@ -22,7 +22,7 @@ from urllib.parse import urlparse
 
 
 def _hint(pkg: str) -> str:
-    return f"  (缺少 {pkg}，可安装：pip install {pkg})"
+    return f"  (missing {pkg}; install: pip install {pkg})"
 
 
 def from_pdf(path: str) -> str:
@@ -34,7 +34,7 @@ def from_pdf(path: str) -> str:
 
             return extract_text(path)
         except Exception:
-            print(_hint("pdfplumber 或 pdfminer.six"), file=sys.stderr)
+            print(_hint("pdfplumber or pdfminer.six"), file=sys.stderr)
             raise SystemExit(2)
     out = []
     with pdfplumber.open(path) as pdf:
@@ -114,8 +114,8 @@ def from_url(url: str) -> str:
         with urllib.request.urlopen(req, timeout=30) as resp:  # noqa: S310
             html = resp.read().decode("utf-8", "replace")
     except Exception as e:  # pragma: no cover
-        print(f"✗ 抓取失败：{e}", file=sys.stderr)
-        print("  也可以用 agent 的网页抓取能力获取正文后再清理。", file=sys.stderr)
+        print(f"✗ Fetch failed: {e}", file=sys.stderr)
+        print("  Alternatively, fetch the body with the agent's web-crawling capability and clean it up.", file=sys.stderr)
         raise SystemExit(2)
     return from_html(html)
 
@@ -145,7 +145,7 @@ def main() -> None:
     else:
         p = Path(src)
         if not p.exists():
-            print(f"✗ 文件不存在：{src}", file=sys.stderr)
+            print(f"✗ File not found: {src}", file=sys.stderr)
             raise SystemExit(1)
         ext = p.suffix.lower()
         if ext == ".pdf":
@@ -157,7 +157,7 @@ def main() -> None:
         elif ext in (".md", ".markdown", ".txt"):
             md = p.read_text("utf-8", "replace")
         else:
-            print(f"✗ 不支持的输入类型：{ext}", file=sys.stderr)
+            print(f"✗ Unsupported input type: {ext}", file=sys.stderr)
             raise SystemExit(1)
 
     md = (md or "").strip() + "\n"
@@ -165,7 +165,7 @@ def main() -> None:
         out = Path(args.output)
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(md, "utf-8")
-        print(f"✓ 写入 {out}（{len(md)} 字符）。请人工清理噪音并补 extraction-notes.md。", file=sys.stderr)
+        print(f"✓ Wrote {out} ({len(md)} chars). Manually clean noise and supplement extraction-notes.md.", file=sys.stderr)
     else:
         sys.stdout.write(md)
 

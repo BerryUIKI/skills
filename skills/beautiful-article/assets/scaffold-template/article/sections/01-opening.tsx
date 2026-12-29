@@ -9,13 +9,13 @@ import { Section, Aside, Raw } from "reacticle";
 //   - Raw is freely used but hand-authored for THIS section, token-driven.
 export function SectionOpening() {
   return (
-    <Section index="01" title="第一节">
-      <p>正文段落用 children —— 这应是文章主体，尽量多写正文，把背景、推理、结论讲清楚。</p>
-      <p>再写一段，保持阅读节奏。语义组件只在内容确实"是"那个结构时才用。</p>
+    <Section index="01" title="Section 1">
+      <p>Body paragraphs go in children — this should be the main body of the article; write as much prose as possible, explaining the background, reasoning, and conclusion clearly.</p>
+      <p>Write another paragraph to keep the reading rhythm. Semantic components are used only when the content genuinely matches that structure.</p>
 
-      <Aside tone="principle" label="核心判断">一句话的核心判断，给本节点睛。</Aside>
+      <Aside tone="principle" label="Key judgment">A one-sentence core judgment that serves as the highlight for this section.</Aside>
 
-      <Raw title="为本段现写的内联 SVG（用主题 token 取色）">
+      <Raw title="Inline SVG hand-authored for this section (colors taken from theme tokens)">
         <svg viewBox="0 0 240 60" width="100%">
           <polyline
             points="0,50 40,42 80,46 120,20 160,28 200,8 240,14"

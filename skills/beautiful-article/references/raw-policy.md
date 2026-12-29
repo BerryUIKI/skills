@@ -1,58 +1,45 @@
-# Raw 政策
+# Raw policy
 
-Raw 是 Beautiful Article 的关键表现力，但必须受**主题**和**文章性**约束。写 Raw 前先读
-选定主题的 `theme-profiles/<id>.md` 的 Raw 风格。
+Raw is Beautiful Article's key expressiveness, but it must be constrained by **theme** and **article quality**. Before writing Raw, read the Raw style in the selected theme's `theme-profiles/<id>.md`.
 
-## Raw 是完整的 Web 平台，不是"画 SVG"
+## Raw is a complete Web platform, not "drawing an SVG"
 
-**Raw 里可以写任意 HTML / CSS / JS / React 组件 —— 整个 Web 平台都在你手里。** SVG 只是
-**其中一种**手段，绝不是默认或唯一。别把 Raw 想成"内联画图"，那会严重限制网页的想象力。
-按"哪种媒介最能讲清这一段"自由选择，例如：
+**Any HTML / CSS / JS / React component may be written in Raw — the whole Web platform is in your hands.** SVG is only **one** means among them, never the default or the only one. Don't think of Raw as "inline drawing"; that severely limits the imagination of the page. Choose freely by "which medium can explain this passage best", for example:
 
-- **交互**：拖动条 / 切换 / 折叠 / 步进器 / 计算器 / 小型可调模型 / 假设演算。
-- **布局排版**：并排对比、时间线、卡片网格、分栏、引文大字、特殊标题节奏（用 HTML + CSS）。
-- **动效**：CSS transition / `@keyframes` / 滚动揭示 / 状态切换的动画。
-- **数据可视**：HTML/CSS 条形与热度、`<canvas>`、需要时才用 `<svg>` 折线 / slopegraph。
-- **嵌入与组合**：表格 + 控件 + 文本拼成的一次性小工具、可复制片段、对照面板。
+- **Interaction**: sliders / switches / collapses / steppers / calculators / small adjustable models / what-if simulations.
+- **Layout and typography**: side-by-side comparisons, timelines, card grids, columns, large pull quotes, special heading rhythm (HTML + CSS).
+- **Animation**: CSS transition / `@keyframes` / scroll reveal / state-switch animation.
+- **Data visualization**: HTML/CSS bars and heat, `<canvas>`; `<svg>` lines / slopegraph only when needed.
+- **Embedding and combining**: one-off small tools assembled from tables + controls + text, copyable snippets, comparison panels.
 
-判断只问一句：**哪种实现最能服务这一段的理解 / 论证 / 节奏？** 用那个，而不是反射性地画 SVG。
+The judgment asks one question only: **which implementation best serves this passage's understanding / argument / rhythm?** Use that, rather than reflexively drawing an SVG.
 
-## 核心心法
+## Core mindset
 
-- **为 THIS 篇文章手写，不是 widget 库。** 每块 Raw 都应为它旁边的段落即时发明：写 token
-  成本？现写一个小拖动条；写两套方案？拼一个并排对照面板；写体积趋势？才考虑一条内联折线。
-  **绝不**把 Raw 做成一套固定小组件在文章间复用（同一条 pipeline / 同一套配色到处出现）——
-  那等于把自由层退化成又一组受限组件。
-- **自由但一致：用 token。** Raw 内部随便写 —— 任意 HTML / React 组件、`<style>` 与
-  `@keyframes`、行内样式、`<canvas>`、按需的 `<svg>`、一次性小交互 —— 但颜色 / 字体 / 间距
-  必须取自主题变量（`var(--ra-color-accent)`、`var(--ra-font-body)`、`var(--ra-space-4)` …），
-  这样每块都独一无二却又随主题切换。
+- **Hand-written for THIS article, not a widget library.** Each Raw block should be invented on the spot for the passage beside it: writing a token cost? Write a small slider on the spot; two competing options? Assemble a side-by-side comparison panel; writing volume trends? Only then consider an inline line chart. **Never** turn Raw into a set of fixed small components reused across articles (the same pipeline / the same palette appearing everywhere) — that degenerates the free layer back into another restricted component set.
+- **Free but consistent: use tokens.** Inside Raw anything goes — arbitrary HTML / React components, `<style>` and `@keyframes`, inline styles, `<canvas>`, `<svg>` on demand, one-off small interactions — but color / font / spacing must come from theme variables (`var(--ra-color-accent)`, `var(--ra-font-body)`, `var(--ra-space-4)` …), so each block is unique yet follows theme switching.
 
-## 允许
+## Allowed
 
-- 任意服务段落的 HTML / CSS / JS / React：轻量交互解释、可调小工具、自定义布局与排版、
-  并排对比、概念动效、阅读节奏中的视觉停顿，以及按需的 SVG / canvas 图解 —— 都是
-  为当前段落定制的一次性实现。
+- Any HTML / CSS / JS / React serving the passage: light interactive explanations, adjustable small tools, custom layout and typography, side-by-side comparisons, concept animations, visual pauses in the reading rhythm, and SVG / canvas diagrams on demand — all one-off implementations customized for the current passage.
 
-## 禁止
+## Forbidden
 
-- 复杂表单、拖拽工作台、完整 dashboard、产品原型、和文章无关的动画、独立于主题的配色、
-  复用固定小组件冒充自由表达。
+- Complex forms, drag-and-drop workbenches, full dashboards, product prototypes, animation unrelated to the article, colors independent of the theme, reused fixed small components masquerading as free expression.
 
-## Raw by example（每次现写，别复用固定 widget）
+## Raw by example (write each time; don't reuse a fixed widget)
 
-> 下面只是几种常见手段（SVG / CSS 动画 / React 交互），**不是穷举也不是优先级**。布局、
-> 排版、对照面板、`<canvas>`、嵌入式小工具同样都行 —— 按"最能讲清这一段"来选。
+> The following are just a few common means (SVG / CSS animation / React interaction), **not an exhaustive list or a priority order**. Layout, typography, comparison panels, `<canvas>`, embedded small tools all work the same — choose by "what explains this passage best".
 
 ```tsx
-// 1) 需要曲线时，才为这个数据点手画一条内联 SVG（不是默认手段）
-<Raw title="构建体积走势">
+// 1) Draw an inline SVG for this data point only when a curve is needed (not the default means)
+<Raw title="Build volume trend">
   <svg viewBox="0 0 300 80" width="100%">
     <polyline points={pts} fill="none" stroke="var(--ra-color-accent)" strokeWidth="2" />
   </svg>
 </Raw>
 
-// 2) 带一次性 CSS / @keyframes 的 HTML 字符串（内联进产物）
+// 2) HTML string with one-off CSS / @keyframes (inlined into the deliverable)
 <Raw html={`
   <style>@keyframes ra-rise{from{height:0}to{height:var(--h)}}</style>
   <div style="display:flex;gap:8px;align-items:flex-end;height:80px">
@@ -61,7 +48,7 @@ Raw 是 Beautiful Article 的关键表现力，但必须受**主题**和**文章
   </div>
 `} />
 
-// 3) 只为这篇文章定义的一个小交互组件
+// 3) A small interactive component defined only for this article
 function TokenScale() {
   const [n, setN] = useState(50);
   return (
@@ -71,16 +58,14 @@ function TokenScale() {
     </div>
   );
 }
-<Raw title="拖动感受差距"><TokenScale /></Raw>
+<Raw title="Drag to feel the gap"><TokenScale /></Raw>
 ```
 
-整篇文章里变化这些 —— 不同媒介、不同布局、不同交互 —— 让没有两块 Raw 看起来一样。变化是好的，违反
-主题气质不行：`tufte` 的 Raw 不该变成发亮营销 dashboard，`press` 的 Raw 不该变成冷霓虹终端
-（除非主题 md 明确允许）。
+Vary these across the whole article — different media, layouts, interactions — so no two Raw blocks look the same. Variety is good; violating the theme character is not: a `tufte` Raw should not become a glowing marketing dashboard, and a `press` Raw should not become a cold neon terminal (unless the theme md explicitly allows it).
 
-## Raw 自检
+## Raw self-checks
 
-- 这块 Raw 删掉后，文章理解是否会变差？
-- 它服务哪一个段落 / 论点？
-- 它是否使用 `--ra-*` token？是否符合主题 md？
-- 它是否让文章更像应用？（如果是，砍掉或收敛成服务阅读的解释性视觉 / 排版）
+- If this Raw block were cut, would understanding of the article worsen?
+- Which passage / argument does it serve?
+- Does it use `--ra-*` tokens? Does it match the theme md?
+- Does it make the article feel more like an app? (If so, cut it or rein it in to an explanatory visual / layout serving reading.)

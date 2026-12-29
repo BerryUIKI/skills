@@ -2,7 +2,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { ThemeProvider } from "reacticle";
 import "reacticle/styles.css";
-// __COVER_IMPORT_BEGIN__  (scaffold.sh 在 --no-cover 时剥掉这一段，连同标记)
+// __COVER_IMPORT_BEGIN__  (scaffold.sh strips this block along with the marker when --no-cover)
 import { Cover } from "./Cover";
 // __COVER_IMPORT_END__
 import { ArticleDoc } from "./Article";
@@ -11,13 +11,14 @@ import { ArticleDoc } from "./Article";
 // Theme is fixed here — change `theme` (must be a registered reacticle theme id:
 // "tufte" | "press" | …) to switch the whole look.
 //
-// 渲染顺序：Cover（封面，可选）→ ArticleDoc（含 TOC + 正文 + colophon）。
-// Cover 故意**不**塞进 <Article> 内部（那样会被挤到正文栏旁边），而是和 <ArticleDoc/>
-// 在 ThemeProvider 下做兄弟，DOM 顺序天然就是「封面 → TOC → 正文 → colophon」。
+// Render order: Cover (optional cover) → ArticleDoc (containing TOC + body + colophon).
+// The Cover is deliberately **not** stuffed inside <Article> (that would squeeze it next
+// to the body column); instead it sits as a sibling of <ArticleDoc/> under ThemeProvider,
+// so the DOM order is naturally "cover → TOC → body → colophon".
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <ThemeProvider theme="__THEME__">
-      {/* __COVER_RENDER_BEGIN__  (scaffold.sh 在 --no-cover 时剥掉这一段，连同标记) */}
+      {/* __COVER_RENDER_BEGIN__  (scaffold.sh strips this block along with the marker when --no-cover) */}
       <Cover />
       {/* __COVER_RENDER_END__ */}
       <ArticleDoc />

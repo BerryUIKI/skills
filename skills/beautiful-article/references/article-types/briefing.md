@@ -1,32 +1,26 @@
 # Article Type · briefing
 
-给忙人（决策者 / 同事 / 投资人）**快速判断**用。读者**不会读完全文**，所以每段都得帮决策。
+For fast judgment by busy readers (decision makers / colleagues / investors). Readers **will not read the whole article**, so every paragraph must serve the decision.
 
-- **推荐信息保留**：40-60%（只留重点结论、关键证据、关键取舍、下一步；删一切铺垫 / 推导 /
-  背景 / 历史）。
-- **典型结构**：`Hero`（标题 = 一句话结论）→ `Summary`（**结论先行 + 3-5 个关键事实**，最重要
-  的一块）→ `Section`：关键证据 → 取舍 / 风险 → 下一步 / 行动项。**短而紧凑，整体阅读时间
-  控制在 3-5 分钟**。不必有 `Conclusion`（`Summary` 已经把结论说了）。
-- **组件选择**：仍 **prose-first**，正文短句直给（每段最好不超过 3 句）。`Summary` 是核心 ——
-  这是 briefing 的灵魂。其余按需：
-  - `Table`：确需 N 项并排对比时。
-  - `Decision` / `Tradeoff`：确有"X vs Y"取舍要展示时。
-  - `ActionList`：确有下一步要列时（谁做 / 何时做）。
-  - **不要因为是 briefing 就堆组件** —— briefing 贵在精简，组件多了反而显冗。
-- **Raw 边界**：少量但有力 —— 一个**关键对比图** / 趋势 / 选项矩阵 / 决策树；不堆视觉。
-  一篇 briefing 通常 0-2 块 Raw。
-- **配图倾向**：`none` 或**单张关键图**（数据图 / 关键截图）；偏 `tufte` 证据感或 `press`
-  简洁编辑感。
-- **主题倾向**：`tufte`（数据型 briefing）、`vignelli`（中性规格）、`press`（编辑节奏）。
-- **自检**：
-  - 30 秒内（只读 Hero + Summary）能抓到结论吗？
-  - 每段是否都在**帮决策**（这段删掉决策会受影响吗）？
-  - 有没有冗余展开 / 解释来由 / 历史背景 / "之所以这样"段落？
-  - 行动项是否可执行（谁做 / 何时做 / 怎么验收）？
-  - 整体阅读时间是否真的在 3-5 分钟？超过就不是 briefing 了。
+- **Recommended retention**: 40-60% (keep only key conclusions, key evidence, key tradeoffs, next steps; cut all setup / derivation / background / history).
+- **Typical structure**: `Hero` (title = one-sentence conclusion) → `Summary` (**conclusion first + 3-5 key facts**, the most important block) → `Section`: key evidence → tradeoffs / risks → next steps / action items. **Short and tight; total reading time kept to 3-5 minutes**. No `Conclusion` needed (the `Summary` already states the conclusion).
+- **Component choice**: still **prose-first**, short direct sentences in the body (ideally no more than 3 sentences per paragraph). The `Summary` is the core — the soul of a briefing. The rest on demand:
+  - `Table`: when N items genuinely need side-by-side comparison.
+  - `Decision` / `Tradeoff`: when there is a real "X vs Y" tradeoff to show.
+  - `ActionList`: when next steps genuinely need listing (who does / when).
+  - **Do not pile on components just because it is a briefing** — brevity is the value of a briefing; too many components read as bloated.
+- **Raw boundary**: sparse but forceful — one **key comparison chart** / trend / option matrix / decision tree; no visual pile-up. A briefing usually has 0-2 Raw blocks.
+- **Image tendency**: `none` or **one key image** (data chart / key screenshot); leans toward the evidence feel of `tufte` or the clean editorial feel of `press`.
+- **Theme tendency**: `tufte` (data briefing), `vignelli` (neutral spec), `press` (editorial rhythm).
+- **Self-checks**:
+  - Can the conclusion be grasped in 30 seconds (reading only Hero + Summary)?
+  - Does every paragraph **help the decision** (would the decision suffer if this paragraph were cut)?
+  - Any redundant expansion / explanation of origins / historical background / "the reason why" paragraphs?
+  - Are action items executable (who does / when / how to verify)?
+  - Is the total reading time really within 3-5 minutes? Longer than that and it is no longer a briefing.
 
-> **何时不要用 briefing**：
+> **When not to use briefing**:
 >
-> - 要让读者**完整理解**而非快速判断 → `longform` / `full-report` / `explainer`。
-> - 评审某个具体产物 → `review`。
-> - 给读者**学懂**一个概念 → `explainer` / `interactive-explainer`。
+> - Readers need **full understanding** rather than a fast judgment → `longform` / `full-report` / `explainer`.
+> - Reviewing a specific artifact → `review`.
+> - Readers need to **learn** a concept → `explainer` / `interactive-explainer`.

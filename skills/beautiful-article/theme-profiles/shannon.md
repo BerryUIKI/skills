@@ -1,64 +1,86 @@
-# Theme Profile · shannon（暗色工程证据）
+# Theme Profile · shannon (Dark Engineering Evidence)
 
-> 这是给 **AI 写作时读** 的 authoring profile，不是 CSS。CSS token 由组件库
-> 运行时主题持有（`data-theme="shannon"`）。本文件是"如何选择和使用这个主题"。
-> 详尽版本见组件库 canonical md：`src/theme/themes/shannon/shannon.md`（写代码 /
-> 公式 / 媒体 / Raw 前请读它）。
+> This is an authoring profile to be read **while writing with AI**, not CSS. The CSS
+> tokens are held by the component library's runtime theme (`data-theme="shannon"`). This
+> file describes "how to choose and use this theme". The detailed version is in the
+> component library canonical md: `src/theme/themes/shannon/shannon.md` (read it before
+> writing code / formulas / media / Raw).
 
-- **runtime theme id**：`shannon`（`<ThemeProvider theme="shannon">`）
-- **气质**：`tufte` 的"夜间工程版"。温暖石墨暗底、暖白墨、唯一一束琥珀信号色。
-  完整继承 data-ink 纪律（以线代框、内联注、去垃圾表格、色彩承载含义），只是把
-  场景搬到暗底的工程现场。**非纯黑、非 #0D1117 赛博暗、无霓虹、无发光。**
+- **runtime theme id**: `shannon` (`<ThemeProvider theme="shannon">`)
+- **character**: The "nighttime engineering edition" of `tufte`. Warm graphite dark base,
+  warm-white ink, a single beam of amber signal color. Fully inherits data-ink discipline
+  (lines instead of boxes, inline notes, junk tables removed, color carries meaning), only
+  moving the scene to a dark-based engineering site. **Not pure black, not a `#0D1117`
+  cyber dark, no neon, no glow.**
 
-## 适合 / 不适合的文章类型
+## Suitable / unsuitable article types
 
-- **适合**：`postmortem` / 故障复盘、`system-design` / 架构决策、`benchmark` / 性能分析、
-  技术 / AI / 算法 `explainer`、`review`、`tutorial`。`CodeBlock` `DiffReview`
-  `Incident` `RiskList` `Decision` 密集的内容尤其契合。
-- **不适合**：需打印的正式文档（暗底费墨，打印会被强制白底）；温暖叙事 / 出版随笔
-  （`press` / `knuth`）；10 米外观看的幻灯片。
+- **Suitable**: `postmortem` / incident review, `system-design` / architecture decisions,
+  `benchmark` / performance analysis, technical / AI / algorithm `explainer`, `review`,
+  `tutorial`. Content dense with `CodeBlock` `DiffReview` `Incident` `RiskList` `Decision` is
+  an especially good fit.
+- **Unsuitable**: formal documents that need printing (dark backgrounds waste ink;
+  printing is forced onto a white background); warm narrative / publishing essays
+  (`press` / `knuth`); slides viewed from ten meters away.
 
-## 排版气质
+## Typographic character
 
-- 正文与标题用技术人文 sans（IBM Plex Sans → Söhne → system-ui），字重 400，靠字号取分量。
-- **等宽体被刻意抬升**（IBM Plex Mono / Berkeley Mono）：章节号、时间戳、指标、键值
-  一律 mono，营造工程日志感。
-- 正文 ~16px，行距 1.6；强调靠字重 / 颜色 / 间距，不用斜体（协议级禁用），不用厚黑体。
+- Body text and headings use a technical humanist sans (IBM Plex Sans → Söhne →
+  system-ui), weight 400, weight achieved by size.
+- **The monospace is deliberately elevated** (IBM Plex Mono / Berkeley Mono): chapter
+  numbers, timestamps, metrics, key-value pairs all mono, creating an engineering log feel.
+- Body ~16px, line-height 1.6; emphasis via weight / color / spacing, no italics
+  (forbidden at the protocol level), no thick grotesque bold.
 
-## Raw 风格
+## Raw style
 
-像作者在暗底为当前段落手绘的一张仪表小图。
+Like a small instrument chart hand-drawn by the author for the current paragraph on a dark
+base.
 
-- 约束的是**气质**（暗底、线条化、信号克制、工程证据），不是**媒介**。
-- 典型：暗底内联 SVG、细线折线 / 散点 / 火焰图 / 时序图、可拖动阈值线、mono 标注、
-  微型 sparkline、终端式状态条。
-- 构图：少填充、多线条；每条线都有含义。颜色只用 `--ra-*`，强调用琥珀 accent 或警示红。
-- 动效：默认无；必须交互只用即时响应或极轻过渡（≤120ms），不用循环装饰。
+- What is constrained is the **character** (dark base, line-based, restrained signal,
+  engineering evidence), not the **medium**.
+- Typical: dark-base inline SVG, thin-line line / scatter / flame / timeline charts,
+  draggable threshold lines, mono annotations, tiny sparklines, terminal-style status bars.
+- Composition: little fill, many lines; every line has a meaning. Colors only from
+  `--ra-*`, emphasis via amber accent or warning red.
+- Motion: none by default; when interaction is required, only immediate response or very
+  light transitions (≤120ms), no looping decoration.
 
-## 媒体（图片 / 视频 / 音频）风格
+## Media (image / video / audio) style
 
-- 适合：真实监控图 / 火焰图 / trace、终端截图、架构 / 时序 / 拓扑细线图、暗底数据可视化、
-  低饱和产品界面局部。
-- 构图暗底留白充足、主体清楚；必须配清晰 caption / source / alt；截图裁掉无关 chrome。
-- 色彩贴近暗纸，强调只用琥珀或警示红承载信息。
+- Suitable: real monitoring charts / flame graphs / traces, terminal screenshots,
+  architecture / timeline / topology thin-line diagrams, dark-based data visualizations,
+  low-saturation product UI close-ups.
+- Composition on dark base with ample whitespace, clear subject; clear caption / source /
+  alt required; screenshots crop out irrelevant chrome.
+- Colors close to dark paper; emphasis carried only by amber or warning red.
 
-## 代码 / 公式风格
+## Code / formula style
 
-- `CodeBlock` 是暗底第一公民但仍是工程证据：暗纸轻 surface + 暗发丝线，不用发光边框 /
-  彩色标题栏 / 玻璃拟态。行号可见但退后。
-- Prism token 从主题派生：结构 / 标签 / 函数用琥珀 accent，关键字 / 风险用 risk 红橙，
-  字符串 / 成功路径用低饱和绿。
-- `Formula` 像仪表标注，块级只用发丝线与留白承载。
+- `CodeBlock` is a first-class citizen on dark but still engineering evidence: light surface
+  on dark paper + dark hairlines, no glowing border / colored title bar / glassmorphism.
+  Line numbers visible but receding.
+- Prism tokens derive from the theme: structure / tags / functions use amber accent,
+  keywords / risk use risk red-orange, strings / success paths use low-saturation green.
+- `Formula` like an instrument annotation; block-level carried only by hairlines and
+  whitespace.
 
-## 禁止项
+## Prohibitions
 
-- 卡片、面板、填色块、投影、圆角、发光边框；比 `#45423A` 更亮的网格线。
-- 纯黑 / `#0D1117` 赛博暗、霓虹高亮、彩虹语法、过饱和科技蓝紫。
-- 把琥珀信号色当装饰；第二个红色用于"警示"以外；emoji / 图标当装饰。
-- 媒体 / Raw 变成赛博朋克氛围视觉而非工程证据（仪表盘大屏拟物、粒子背景、玻璃拟态）。
+- Cards, panels, filled color blocks, drop shadows, rounded corners, glowing borders; grid
+  lines brighter than `#45423A`.
+- Pure black / `#0D1117` cyber dark, neon highlights, rainbow syntax, over-saturated tech
+  blue-purple.
+- Using the amber signal color as decoration; a second red used for anything other than
+  "warning"; emoji / icons as decoration.
+- Media / Raw turned into cyberpunk atmosphere visuals rather than engineering evidence
+  (dashboard big-screen skeuomorphism, particle backgrounds, glassmorphism).
 
-## 不同信息密度下的表现建议（建议，非限制）
+## Performance guidance at different information densities (suggestions, not constraints)
 
-- `100% longform / postmortem`：克制长文 + 工程证据，Raw 点亮关键信号 / 时序。
-- `60-80% system-design / explainer`：保留核心架构图 + 代码证据，正文仍是主体。
-- `40% briefing`：Raw 偏暗底图解 / 指标，文字更短，仍是文章形态。
+- `100% longform / postmortem`: restrained longform + engineering evidence, Raw highlights
+  key signals / timelines.
+- `60-80% system-design / explainer`: keep the core architecture diagram + code evidence,
+  body still the main mass.
+- `40% briefing`: Raw leans toward dark-base diagrams / metrics, shorter text, still an
+  article form.

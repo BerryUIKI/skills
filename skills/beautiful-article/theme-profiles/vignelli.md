@@ -1,63 +1,81 @@
-# Theme Profile · vignelli（瑞士国际主义文档）
+# Theme Profile · vignelli (Swiss International Style Document)
 
-> 这是给 **AI 写作时读** 的 authoring profile，不是 CSS。CSS token 由组件库
-> 运行时主题持有（`data-theme="vignelli"`）。本文件是"如何选择和使用这个主题"。
-> 详尽版本见组件库 canonical md：`src/theme/themes/vignelli/vignelli.md`（写代码 /
-> 公式 / 媒体 / Raw 前请读它）。
+> This is an authoring profile to be read **while writing with AI**, not CSS. The CSS
+> tokens are held by the component library's runtime theme (`data-theme="vignelli"`). This
+> file describes "how to choose and use this theme". The detailed version is in the
+> component library canonical md: `src/theme/themes/vignelli/vignelli.md` (read it before
+> writing code / formulas / media / Raw).
 
-- **runtime theme id**：`vignelli`（`<ThemeProvider theme="vignelli">`）
-- **气质**：瑞士国际主义排版。ReActicle **唯一的 sans 正文 + 冷中性**主题。冷中性纸、
-  一个 grotesque 字族在不同字号上建立层级、发丝网格线、一抹瑞士红、等宽体承载元数据。
-  完整继承结构纪律（以线代框、去垃圾表格、色彩承载含义）。
+- **runtime theme id**: `vignelli` (`<ThemeProvider theme="vignelli">`)
+- **character**: Swiss International Style typography. ReActicle's **only sans body + cool
+  neutral** theme. Cool neutral paper, one grotesque family building hierarchy across sizes,
+  hairline grid rules, a touch of Swiss red, monospace carries metadata. Fully inherits
+  structural discipline (lines instead of boxes, junk tables removed, color carries
+  meaning).
 
-## 适合 / 不适合的文章类型
+## Suitable / unsuitable article types
 
-- **适合**：`docs` / 产品文档、`spec` / 技术规格、`changelog` / release notes、
-  `reference` / SDK·API 参考、AI 工具 / 平台文档、`explainer`、`tutorial`。
-  需要强结构、可扫读的中性内容。
-- **不适合**：温暖叙事（`press`）；正式学术论文（`knuth`）；暗底工程现场（`shannon`）；幻灯片。
+- **Suitable**: `docs` / product documentation, `spec` / technical specs, `changelog` /
+  release notes, `reference` / SDK·API reference, AI tool / platform docs, `explainer`,
+  `tutorial`. Strongly structured, scannable neutral content.
+- **Unsuitable**: warm narrative (`press`); formal academic papers (`knuth`); dark
+  engineering site (`shannon`); slides.
 
-## 排版气质
+## Typographic character
 
-- 正文与标题用单一 grotesque 字族（Söhne → Aktiv Grotesk → Helvetica Neue → Arial），
-  **靠字号与留白、而非堆字重**建立层级。
-- 标签 / 表头用同一字族小字号；元数据 / 代码用等宽体作 metadata "chip"（以线与字重呈现，
-  绝不做成彩色胶囊或卡片）。
-- 正文 ~17px，行距 1.6；大标题带负字距保持紧致。强调不用斜体（协议级禁用）。
+- Body text and headings use a single grotesque family (Söhne → Aktiv Grotesk → Helvetica
+  Neue → Arial), **building hierarchy through size and whitespace rather than piling on
+  weight**.
+- Labels / table headers use the same family at small size; metadata / code use monospace as
+  metadata "chips" (rendered by lines and weight, never as colored pills or cards).
+- Body ~17px, line-height 1.6; large headings carry negative letterspacing to stay tight.
+  Emphasis without italics (forbidden at the protocol level).
 
-## Raw 风格
+## Raw style
 
-像一页严格按网格设计的系统文档插图。
+Like a system document illustration designed strictly on a grid.
 
-- 约束的是**气质**（冷中性、强网格、系统化、可扫读），不是**媒介**。
-- 典型：网格示意、流程 / 状态图、规格对照表、键盘 / 快捷键图、可切换参数说明、
-  带 mono 标注的 SVG。
-- 构图：强网格对齐、清晰层级、瑞士红作识别线索；填色克制、服务理解。颜色只用 `--ra-*`。
-- 动效：允许短促干脆的一次性过渡（~120ms）；避免无限循环装饰。
+- What is constrained is the **character** (cool neutral, strong grid, systematic,
+  scannable), not the **medium**.
+- Typical: grid schematics, flow / state diagrams, spec comparison tables, keyboard /
+  shortcut diagrams, toggleable parameter descriptions, SVGs with mono annotations.
+- Composition: strong grid alignment, clear hierarchy, Swiss red as recognition cue; fill
+  restrained, serving comprehension. Colors only from `--ra-*`.
+- Motion: short, crisp one-time transitions allowed (~120ms); avoid infinite looping
+  decoration.
 
-## 媒体（图片 / 视频 / 音频）风格
+## Media (image / video / audio) style
 
-- 适合：界面截图（裁净 chrome）、信息图 / 流程图 / 网格示意、图标系统说明、线框 / 规格图、
-  低饱和中性摄影。
-- 构图强网格对齐、留白克制、主体清楚；caption 简洁说明来源；必须配 alt。
-- 色彩贴近冷中性体系，强调只用瑞士红承载信息。
+- Suitable: interface screenshots (chrome cropped clean), infographics / flowcharts / grid
+  schematics, icon-system explanations, wireframes / spec diagrams, low-saturation neutral
+  photography.
+- Composition with strong grid alignment, restrained whitespace, clear subject; captions
+  concisely explain source; alt required.
+- Colors close to the cool neutral system; emphasis carried only by Swiss red.
 
-## 代码 / 公式风格
+## Code / formula style
 
-- `CodeBlock` 像排版严谨的技术规格：冷纸浅 surface + 发丝线，不用暗色编辑器窗口。行号克制。
-- Prism token 从主题派生：标签 / 函数用瑞士红 accent（克制），关键字 / 风险用 risk 深红，
-  字符串用绿，其余走墨色 / muted。
-- `Formula` 像规格里的公式：克制、对齐、发丝线与留白承载。
+- `CodeBlock` like a rigorously typeset technical spec: cool-paper light surface + hairline
+  rules, no dark editor window. Line numbers restrained.
+- Prism tokens derive from the theme: tags / functions use Swiss red accent (restrained),
+  keywords / risk use risk dark red, strings use green, the rest fall back to ink / muted.
+- `Formula` like a formula in a spec: restrained, aligned, carried by hairlines and
+  whitespace.
 
-## 禁止项
+## Prohibitions
 
-- 卡片、面板、填色块、投影、圆角、**彩色左边框强调卡**（被点名的 slop）。
-- 把瑞士红当装饰；第二个红色用于"警示"以外；用堆字重代替字号层级。
-- 紫粉渐变 SaaS hero、霓虹、Tailwind 默认味、emoji / 图标当装饰、3D 渲染图标。
-- Raw / 媒体变成营销落地页或仪表盘大屏。
+- Cards, panels, filled color blocks, drop shadows, rounded corners, **colored left-border
+  emphasis cards** (the named slop).
+- Using Swiss red as decoration; a second red used for anything other than "warning";
+  replacing size hierarchy with piled weight.
+- Purple-pink SaaS hero, neon, Tailwind default look, emoji / icons as decoration, 3D
+  rendered icons.
+- Raw / media turned into marketing landing pages or dashboard big screens.
 
-## 不同信息密度下的表现建议（建议，非限制）
+## Performance guidance at different information densities (suggestions, not constraints)
 
-- `100% docs / reference`：系统化长文 + 规格表 + 网格图，正文为主体。
-- `60-80% spec / changelog`：保留关键规格 + 流程图，mono 元数据带扫读友好。
-- `40% briefing`：Raw 偏网格图解，文字更短，仍是文档形态。
+- `100% docs / reference`: systematic longform + spec tables + grid diagrams, body as the
+  main mass.
+- `60-80% spec / changelog`: keep key specs + flowcharts, mono metadata chips
+  scannable-friendly.
+- `40% briefing`: Raw leans toward grid diagrams, shorter text, still a document form.

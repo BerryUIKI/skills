@@ -1,48 +1,45 @@
-# 主题选择
+# Theme selection
 
-主题负责**审美气质、排版语言、图片风格、Raw 风格、代码 / 公式风格**。它不是 CSS 皮肤，
-也不是信息密度规则。
+The theme handles **aesthetic character, typographic language, image style, Raw style, code / formula style**. It is neither a CSS skin nor an information-density rule.
 
-> CSS 给浏览器读，theme profile 给 AI 读。
+> CSS is for the browser to read; the theme profile is for the AI to read.
 
-- **组件库拥有运行时主题**：CSS token、`ThemeProvider` 注册、实际渲染。
-  注册的 runtime theme id 见 `src/theme/ThemeProvider.tsx`（当前：`tufte`、`press`）。
-- **Skill 拥有主题 authoring profile**：`theme-profiles/index.json` + `<id>.md`，
-  指导 AI 如何选择和使用主题。
+- **The component library owns the runtime theme**: CSS tokens, `ThemeProvider` registration, actual rendering. Registered runtime theme ids are in `src/theme/ThemeProvider.tsx` (currently: `tufte`, `press`).
+- **The skill owns the theme authoring profile**: `theme-profiles/index.json` + `<id>.md`, guiding the AI on how to choose and use themes.
 
-## 选择流程
+## Selection flow
 
-1. 读 `theme-profiles/index.json`，拿每个主题的 `bestFor` / `mood`。
-2. 按 `source.md` 的内容类型 / 语气，从 `bestFor` 命中里挑 1-2 个推荐：
-   - 技术 / 证据 / 数据型 → `tufte`。
-   - 叙事 / 评论 / 出版 / 产品手记 → `press`。
-3. 读选定主题的 `theme-profiles/<id>.md`（写作 / 配图 / Raw / 代码前的权威）。
-4. 把选择 + 理由写进 `plan/plan.md` 的 **Theme** 段（见 `plan-template.md`）。
+1. Read `theme-profiles/index.json` for each theme's `bestFor` / `mood`.
+2. Per the content type / tone of `source.md`, pick 1-2 recommendations from the `bestFor` matches:
+   - Technical / evidence / data-led → `tufte`.
+   - Narrative / commentary / publishing / product notes → `press`.
+3. Read the selected theme's `theme-profiles/<id>.md` (authority before writing / images / Raw / code).
+4. Record the choice + reason in the **Theme** section of `plan/plan.md` (see `plan-template.md`).
 
-## Density 与 Theme 解耦
+## Density and Theme are decoupled
 
-theme profile 里可以写"不同信息密度下的表现建议"，但**不能写成限制**。例：
+A theme profile may give "performance suggestions for different information densities", but **must not write them as constraints**. Example:
 
-- `tufte + 100% longform`：克制长文、数据证据、Raw 点亮关键概念。
-- `tufte + 40% visual-essay`：仍成立，Raw 偏图解 / 证据、低装饰。
-- `press + 100% longform`：可做深度出版文章。
-- `press + 40% briefing`：更强编辑节奏与图文留白。
+- `tufte + 100% longform`: restrained longform, data evidence, Raw illuminating key concepts.
+- `tufte + 40% visual-essay`: still valid; Raw leans toward diagram / evidence, low decoration.
+- `press + 100% longform`: a deep publishing article works.
+- `press + 40% briefing`: stronger editorial rhythm and image-text whitespace.
 
-## 主题选择自检
+## Theme selection self-checks
 
-- 主题是否匹配文章类型？
-- 当前信息密度下，正文 / Raw / 图片比例该如何调整？
-- Raw 是否能在该主题下自然发生？配图策略是否符合主题？
-- 是否存在主题与源材料冲突？（冲突要在 `plan/plan.md` 的 Theme 段解释）
-- runtime theme id 是否真实存在于组件库？Skill profile 是否存在？
+- Does the theme match the article type?
+- Under the current information density, how should the body / Raw / image ratio be adjusted?
+- Can Raw arise naturally under this theme? Does the image strategy fit the theme?
+- Is there a conflict between the theme and the source material? (Conflicts must be explained in the Theme section of `plan/plan.md`.)
+- Does the runtime theme id actually exist in the component library? Does the Skill profile exist?
 
-## 新增主题的约束
+## Constraints on adding a theme
 
-新增主题必须**同时**满足：
+A new theme must satisfy **all** of:
 
-1. 组件库有 runtime theme CSS 与 `ThemeProvider` 注册（`src/theme/themes/<id>/`）。
-2. Skill 有对应 `theme-profiles/<id>.md`。
-3. `theme-profiles/index.json` 绑定到正确 runtime theme id。
+1. The component library has the runtime theme CSS and `ThemeProvider` registration (`src/theme/themes/<id>/`).
+2. The skill has the corresponding `theme-profiles/<id>.md`.
+3. `theme-profiles/index.json` is bound to the correct runtime theme id.
 
-- 只有 Skill profile、没有组件库 runtime theme → 只能作候选，不能用于正式生成。
-- 只有组件库 runtime theme、没有 Skill profile → Agent 不能主动推荐。
+- Skill profile only, no component-library runtime theme → candidate only, not usable for formal generation.
+- Component-library runtime theme only, no Skill profile → the Agent may not proactively recommend it.

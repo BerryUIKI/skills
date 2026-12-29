@@ -1,31 +1,23 @@
 # Article Type · essay
 
-观点、评论、叙事、评测（产品 / 书 / 论文 / 电影）、随笔、专栏、宣言。**观点驱动**的非
-虚构写作。
+Opinion, commentary, narrative, review (product / book / paper / film), personal essay, column, manifesto. **Opinion-driven** nonfiction writing.
 
-- **推荐信息保留**：60-80%（保留论证链与最有力的例证；删旁枝、删冗长引用、删重复的换句话）。
-- **典型结构**：`Hero`（标题气质强）→ `Lead`（**抛出张力 / 矛盾 / 反直觉问题**，钩住读者）
-  → `Section`：开场 → 论点 → 例证 → 转折 → 收束。结构**服务叙事节奏，不必规整对称** ——
-  一篇好 essay 可以是 3 节也可以是 7 节，看节奏。
-- **组件选择**：正文是**绝对主体**；`Quote` 引名言 / 原话 / 反方观点；`Aside tone="aside"`
-  放旁注 / 个人评论 / 反方立场；**少用** `Table` / `RiskList` 等数据组件（会破坏叙事感）；
-  `Summary` 仅在长 essay 时用。
-- **Raw 边界**：偶尔一个有表现力的视觉停顿（节奏图 / 概念对比 / 情绪曲线），服务叙事而非
-  解释机制；密度低 —— 一篇 essay 通常 1-3 块 Raw 就够了。
-- **配图倾向**：`press` 暖色编辑摄影 / 插图 / 手稿；服务气氛但**不喧宾夺主**。评测型 essay
-  可用 `user-assets`（产品 / 书 / 电影截图）。
-- **主题倾向**：`press`（出版编辑型）、`bodoni`（专栏 / feature）、`andy`（柔软叙事）、
-  `sottsass`（活泼文化评论）。
-- **自检**：
-  - 是否有**一条清晰的论证 / 叙事线**？读者能否一句话复述这篇的核心观点？
-  - 例证是否有力？是否最少 2 个具体例子（而不是空泛论断）？
-  - 语气是否一致、像**人写的**（不是 AI 味、不是套路化展开）？
-  - Lead 是否真的"抛出张力"，而不是温吞地铺垫背景？
-  - 收束是否给读者留下点什么（不一定结论，可以是新问题 / 新视角）？
+- **Recommended retention**: 60-80% (keep the argument chain and the strongest examples; cut tangents, lengthy quotations, and repeated rephrasing).
+- **Typical structure**: `Hero` (strong title character) → `Lead` (**raise a tension / contradiction / counterintuitive question** to hook the reader) → `Section`: opening → thesis → examples → turn → close. The structure **serves narrative rhythm and need not be regular or symmetric** — a good essay may be 3 sections or 7, depending on the rhythm.
+- **Component choice**: the body is the **absolute main body**; `Quote` cites maxims / verbatim remarks / opposing views; `Aside tone="aside"` holds side notes / personal commentary / opposing stance; **use sparingly** data components such as `Table` / `RiskList` (they break the narrative feel); `Summary` only in long essays.
+- **Raw boundary**: occasionally one expressive visual pause (rhythm chart / concept contrast / emotion curve), serving the narrative rather than explaining a mechanism; low density — an essay usually needs just 1-3 Raw blocks.
+- **Image tendency**: `press`-style warm editorial photography / illustration / manuscript; serves the atmosphere but **does not steal the show**. Review-type essays may use `user-assets` (product / book / film screenshots).
+- **Theme tendency**: `press` (publisher-editorial), `bodoni` (column / feature), `andy` (soft narrative), `sottsass` (lively cultural commentary).
+- **Self-checks**:
+  - Is there **one clear argument / narrative line**? Can the reader restate the core viewpoint in one sentence?
+  - Are the examples strong? Are there at least 2 concrete examples (rather than vague claims)?
+  - Is the tone consistent and reads as **human-written** (not AI-flavored, not formulaic)?
+  - Does the Lead truly "raise a tension" rather than tepidly setting up background?
+  - Does the close leave the reader with something (not necessarily a conclusion; it may be a new question / new perspective)?
 
-> **何时不要用 essay**：
+> **When not to use essay**:
 >
-> - 评审**工程产物**（PR / 方案 / 事故）→ `review`。
-> - 给读者做决策 → `briefing`。
-> - 要把一个机制讲清楚 → `explainer`。
-> - 是对话 / 访谈整理 → `dialogue`。
+> - Reviewing an **engineering artifact** (PR / proposal / incident) → `review`.
+> - Helping the reader make a decision → `briefing`.
+> - Making a mechanism clear → `explainer`.
+> - Compiled dialogue / interview → `dialogue`.

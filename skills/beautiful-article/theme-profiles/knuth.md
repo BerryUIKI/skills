@@ -1,60 +1,83 @@
-# Theme Profile · knuth（学术预印本）
+# Theme Profile · knuth (Academic Preprint)
 
-> 这是给 **AI 写作时读** 的 authoring profile，不是 CSS。CSS token 由组件库
-> 运行时主题持有（`data-theme="knuth"`）。本文件是"如何选择和使用这个主题"。
-> 详尽版本见组件库 canonical md：`src/theme/themes/knuth/knuth.md`（写代码 /
-> 公式 / 媒体 / Raw 前请读它）。
+> This is an authoring profile to be read **while writing with AI**, not CSS. The CSS
+> tokens are held by the component library's runtime theme (`data-theme="knuth"`). This
+> file describes "how to choose and use this theme". The detailed version is in the
+> component library canonical md: `src/theme/themes/knuth/knuth.md` (read it before
+> writing code / formulas / media / Raw).
 
-- **runtime theme id**：`knuth`（`<ThemeProvider theme="knuth">`）
-- **气质**：学术 / 科学排版。给报告穿上期刊 / arXiv 预印本的外衣：Computer Modern
-  衬线、编号小节、图 / 表 / 公式编号、两端对齐正文、引用密集、公式优先。完整继承
-  data-ink 纪律。与 `tufte` 的随笔式边注分明：`knuth` 是"读一篇正式论文"。
+- **runtime theme id**: `knuth` (`<ThemeProvider theme="knuth">`)
+- **character**: Academic / scientific typography. Dresses a report in the garb of a
+  journal / arXiv preprint: Computer Modern serif, numbered sections, figure / table /
+  formula numbering, justified body, citation-dense, formulas first. Fully inherits data-ink
+  discipline. Clearly distinct from `tufte`'s essay-style margin notes: `knuth` is
+  "reading a formal paper".
 
-## 适合 / 不适合的文章类型
+## Suitable / unsuitable article types
 
-- **适合**：`paper` / `preprint`、`research` / 科研调研、`literature-review` / 文献综述、
-  技术白皮书、形式化分析、公式 / 定理 / 引用密集的 `explainer` / `full-report`。
-- **不适合**：温暖叙事（`press`）；中性产品文档（`vignelli`）；暗底工程现场（`shannon`）；幻灯片。
+- **Suitable**: `paper` / `preprint`, `research` / scientific investigation,
+  `literature-review` / literature review, technical whitepapers, formal analysis,
+  formula / theorem / citation-dense `explainer` / `full-report`.
+- **Unsuitable**: warm narrative (`press`); neutral product documentation (`vignelli`);
+  dark engineering site (`shannon`); slides.
 
-## 排版气质
+## Typographic character
 
-- 正文与标题用 Computer Modern / Latin Modern 衬线（→ Source Serif 4 / Georgia / 宋体回退）。
-- 标签 / 图注 / 表头用 CMU Sans 一脉小字号；数学用 KaTeX（`Formula`）。
-- 正文 ~16.5px，行距 1.58；标题用粗衬线（weight 700）取论文标题分量。强调不用斜体（协议级禁用）。
-- **倾向两端对齐**（justify），营造印刷论文的整齐块面。
+- Body text and headings use Computer Modern / Latin Modern serif (falling back to Source
+  Serif 4 / Georgia / SimSun).
+- Labels / captions / table headers use a small CMU Sans-family size; math uses KaTeX
+  (`Formula`).
+- Body ~16.5px, line-height 1.58; headings use bold serif (weight 700) to carry the weight
+  of a paper title. Emphasis without italics (forbidden at the protocol level).
+- **Tends toward justification**, producing the even block shapes of a printed paper.
 
-## Raw 风格
+## Raw style
 
-像论文中作者亲手排的一张 Figure。
+Like a Figure hand-set by the author in a paper.
 
-- 约束的是**气质**（正式、克制、公式 / 编号优先、可核查），不是**媒介**。
-- 典型：内联 SVG 图表、坐标轴 / 函数曲线 / 推导示意、可交互参数演示、定理 / 证明结构图、
-  带 "Figure N." 题注的图版。
-- 构图：克制留白、清晰坐标与标注、学术蓝作结构线索；每条线有含义。颜色只用 `--ra-*`。
-- 动效：默认无；必须交互只用即时响应轻过渡，不用循环装饰。
+- What is constrained is the **character** (formal, restrained, formulas / numbering
+  first, verifiable), not the **medium**.
+- Typical: inline SVG charts, axes / function curves / derivation schematics, interactive
+  parameter demos, theorem / proof structure diagrams, plates with "Figure N." captions.
+- Composition: restrained whitespace, clear axes and annotations, academic blue as
+  structural cue; every line has a meaning. Colors only from `--ra-*`.
+- Motion: none by default; when interaction is required, only immediate-response light
+  transitions, no looping decoration.
 
-## 媒体（图片 / 视频 / 音频）风格
+## Media (image / video / audio) style
 
-- 适合：数据图 / 实验结果图、示意图 / 流程图 / 架构图、论文截图、表格、低饱和摄影、手稿 / 推导。
-- 每张图配 "Figure N." 式 caption / source / alt；构图留白充足、主体清楚。
-- 色彩低饱和贴近纸墨，强调只用学术蓝或警示红承载信息。
+- Suitable: data charts / experimental result figures, schematics / flowcharts /
+  architecture diagrams, paper screenshots, tables, low-saturation photography, manuscripts
+  / derivations.
+- Each figure gets a "Figure N."-style caption / source / alt; ample whitespace, clear
+  subject.
+- Colors low-saturation, close to paper and ink; emphasis carried only by academic blue or
+  warning red.
 
-## 代码 / 公式风格
+## Code / formula style
 
-- `CodeBlock` 像专著里的代码清单：浅纸 surface + 发丝线，不用暗色编辑器窗口。行号退后、从容。
-- Prism token 从主题派生：标签 / 函数用学术蓝 accent，关键字 / 风险用 risk 红，字符串用绿，
-  注释用 muted。
-- `Formula` 是本主题主角：块级公式从容上下留白、编号靠右（(1)(2)(3)），行内与正文无缝。
+- `CodeBlock` like a code listing in a monograph: light-paper surface + hairline rules, no
+  dark editor window. Line numbers recede, calm.
+- Prism tokens derive from the theme: tags / functions use academic blue accent, keywords /
+  risk use risk red, strings use green, comments use muted.
+- `Formula` is the protagonist of this theme: block-level formulas with generous vertical
+  whitespace, numbers on the right ((1)(2)(3)), inline flowing seamlessly with the body.
 
-## 禁止项
+## Prohibitions
 
-- 卡片、面板、填色块、投影、圆角；比 `#C7C6BB` 更深的网格线。
-- 把学术蓝当装饰；第二个红色用于"警示"以外；emoji / 图标当装饰。
-- 库存 hero 图、3D 插画、渐变背景、装饰光斑、霓虹、高对比终端黑底代码。
-- Raw / 媒体变成营销素材或 SaaS 首页，而非论文图版。
+- Cards, panels, filled color blocks, drop shadows, rounded corners; grid lines darker than
+  `#C7C6BB`.
+- Using academic blue as decoration; a second red used for anything other than "warning";
+  emoji / icons as decoration.
+- Stock hero images, 3D illustrations, gradient backgrounds, decorative light spots, neon,
+  high-contrast terminal black-background code.
+- Raw / media turned into marketing material or SaaS homepage rather than a paper plate.
 
-## 不同信息密度下的表现建议（建议，非限制）
+## Performance guidance at different information densities (suggestions, not constraints)
 
-- `100% paper / full-report`：正式长文 + 编号小节 + 公式 / 图表编号，引用密集。
-- `60-80% research / review`：保留核心推导 + 关键图表，正文为主体。
-- `40% explainer`：Raw 偏公式 / 函数图解，文字更短，仍保持论文气质。
+- `100% paper / full-report`: formal longform + numbered sections + formula / figure
+  numbering, citation-dense.
+- `60-80% research / review`: keep the core derivation + key figures, body as the main
+  mass.
+- `40% explainer`: Raw leans toward formulas / function diagrams, shorter text, still
+  keeping the paper character.

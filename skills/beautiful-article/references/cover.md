@@ -1,208 +1,173 @@
-# 文章封面（Cover）—— 设计指南
+# Article Cover — design guide
 
-## 这是什么
+## What this is
 
-每篇 Beautiful Article 在 TOC + 正文之上有一块**像书的封面**的题图，独占顶部。
-它是 HTML 文章"出版物感"的开篇 —— 类似书封 / 杂志封面 / 唱片封套：
-一眼传达 "**这篇讲什么 + 长什么气质**"，决定读者会不会往下看。
+Above the TOC + body, every Beautiful Article has a book-cover-like cover image occupying the top. It is the opening of the HTML article's "publication feel" — akin to a book jacket / magazine cover / record sleeve: it conveys at a glance "**what this piece is about + what character it has**", deciding whether the reader keeps scrolling.
 
-封面**不**是 Hero：
+The cover is **not** the Hero:
 
-| 角色 | Hero | Cover |
+| Role | Hero | Cover |
 |---|---|---|
-| 位置 | `<Article>` 内、TOC 旁 | `<Article>` **之外**、TOC **之上** |
-| 形态 | 标题 + 副题 + meta（文字栏） | 3:4 图文构图（图 + 字） |
-| 职责 | 框定主题 + 读者收获 | 视觉钩子 + 风格定调 |
-| 信息 | 文字为主 | **图主字辅** |
+| Position | Inside `<Article>`, beside the TOC | **Outside** `<Article>`, **above** the TOC |
+| Form | Title + subtitle + meta (text column) | 3:4 image-and-text composition (image + type) |
+| Responsibility | Frame the topic + reader takeaway | Visual hook + style setting |
+| Information | Text led | **Image led, text secondary** |
 
-两者**互补**：封面引人，Hero 锚定。**不要把它们做成同一件事**。
+The two are **complementary**: the cover attracts, the Hero anchors. **Do not make them the same thing.**
 
 ---
 
-## 尺寸 · 屏幕 3:4 一屏看全 / PDF 独占首页
+## Dimensions · screen 3:4 fully visible in one viewport / occupies the first PDF page
 
-- **屏幕**：`aspect-ratio: 3 / 4`，宽度同时受**两条上限**约束（取较小者），保证
-  3:4 完整封面**一屏看全、不用下拉**：
-    1. `48rem`（768px）—— 硬上限，再大就像广告牌而不是书封；
-    2. `calc((100vh - 8rem) * 3 / 4)` —— 从视口高度反推的宽度，给顶栏 / 容器
-       边距 / 上下呼吸留 8rem (128px)。
+- **Screen**: `aspect-ratio: 3 / 4`, with width constrained by **two upper limits** (take the smaller), so the complete 3:4 cover is **visible in one viewport, no scrolling**:
+  1. `48rem` (768px) — hard upper limit; any larger looks like a billboard rather than a book cover;
+  2. `calc((100vh - 8rem) * 3 / 4)` — width derived back from viewport height, leaving 8rem (128px) for top bar / container margins / top-bottom breathing room.
 
-  也就是 `max-width: min(100%, 48rem, calc((100vh - 8rem) * 3 / 4))`。在矮屏幕上
-  封面自动缩小（仍是 3:4），在 1024px 以上的高屏幕上保持 768×1024。
-- **PDF**：`@media print` 默认保持屏幕版 3:4 构图，并在封面之后分页，让封面独占
-  PDF 首页。不要依赖通用 `height: 100vh` 把封面强行拉成整页；Chromium print 对
-  复杂封面内部布局的裁切行为不够稳定。
+  i.e. `max-width: min(100%, 48rem, calc((100vh - 8rem) * 3 / 4))`. On short screens the cover shrinks automatically (still 3:4); on tall screens above 1024px it stays 768×1024.
+- **PDF**: `@media print` keeps the screen 3:4 composition by default and paginates after the cover, so the cover occupies the first PDF page. Do not rely on a generic `height: 100vh` to stretch the cover to a full page; Chromium print's cropping behavior for complex internal cover layouts is not stable enough.
 
-为什么是 3:4 而不是 A4 比例（1:√2 ≈ 0.707）：
+Why 3:4 rather than the A4 ratio (1:√2 ≈ 0.707):
 
-| 比例 | 数值 | 感觉 |
+| Ratio | Value | Feel |
 |---|---|---|
-| 16:9 | 1.78 | 太宽，像横幅 / banner |
-| A4 (1:√2) | 0.707 | 偏瘦，像报告内页 |
-| **3:4** | **0.75** | **像书封 · A4 和 Letter 的中间值** |
-| 2:3 | 0.667 | 像小说封面 · 偏窄 |
+| 16:9 | 1.78 | Too wide, like a banner / billboard |
+| A4 (1:√2) | 0.707 | Too slim, like a report inner page |
+| **3:4** | **0.75** | **Like a book cover · midway between A4 and Letter** |
+| 2:3 | 0.667 | Like a novel cover · too narrow |
 
-3:4 在 A4 PDF 上下方有约 4% 白边；在 Letter PDF 上下方约 3% 白边。默认保留这
-些比例差异，换取 PDF 输出稳定。
+3:4 leaves about 4% white margin above and below in an A4 PDF, and about 3% in a Letter PDF. These ratio differences are kept by default in exchange for stable PDF output.
 
-**给设计者的影响**：默认 PDF 不会改变封面比例，但内部布局仍应自适应：用百分比 /
-`aspect-ratio` / `inset: 0` / `grid` / `flex` 撑起元素，**不要把任何元素的位置写死
-成绝对像素**，否则不同视口和打印缩放下仍可能错位。
+**Implication for the designer**: the default PDF does not change the cover ratio, but the internal layout should still adapt: use percentages / `aspect-ratio` / `inset: 0` / `grid` / `flex` to support elements; **do not write any element's position in absolute pixels**, otherwise it may still misplace across viewports and print scaling.
 
 ---
 
-## 硬约束（5 条 · 不可妥协）
+## Hard constraints (5 · non-negotiable)
 
-1. **3:4 屏幕 + PDF 独占首页（外壳不要动）**。`Cover.tsx` 的 `aspectRatio: "3 / 4"` 和
-   max-width / margin / border 不要改 —— `pdf-print-overrides.css` C 段只负责让封面
-   之后分页。**内部元素一律用百分比 / 相对单位**，不要写绝对 px 高度。
-2. **图文并茂**。**禁止纯文字封面**。必须同时具备：
-   - **视觉主体**（什么技术都行，见下）；
-   - **文字层**：至少一个标题，可加一行副题、一个小标签（type / date / kicker）。
-3. **主题忠实 · 只能用 `--ra-*` token**。颜色 / 字号 / 字重 / 边框 / 圆角 / 间距全部通过
-   `var(--ra-color-fg)` `var(--ra-color-accent)` `var(--ra-text-3xl)` 等取值。
-   **禁止**：写死 hex 颜色、写死字体名、写死像素字号 —— 切主题封面就废。
-4. **内容忠实**。封面的视觉主体要呼应**正文主旨**（不是泛泛装饰）。读完封面，
-   读者要能猜出文章在讲哪个领域 / 哪种判断。比如：
-   - 文章讲"提示词缓存就是一切" → 封面可以是**缓存命中率曲线 / 重复 token 的高亮带**；
-   - 文章讲"Codex 智能体循环" → 封面可以是**带箭头的循环图（USER → MODEL → TOOL）**；
-   - 文章讲"色彩冲撞" → 封面可以是**两个互补色块的几何拼贴**。
-5. **offline-first**。**唯一被硬禁的事**：远程图片（`<img src="https://...">`、
-   Google Fonts 动态加载、跨域 CSS background-url 等）—— 离线打不开。
-   **base64 raster** 仅当 Plan Checkpoint "配图模式" 是 `user-assets` / `ai-generated`
-   才允许，且必须内联。
+1. **3:4 on screen + first PDF page (do not touch the shell).** Do not change `Cover.tsx`'s `aspectRatio: "3 / 4"` or max-width / margin / border — the C section of `pdf-print-overrides.css` only handles pagination after the cover. **Internal elements all use percentages / relative units**, no absolute px height.
+2. **Combines text and image.** A pure-text cover is **forbidden**. It must have both:
+   - **Visual subject** (any technique works, see below);
+   - **Text layer**: at least one title, optionally a subtitle line and a small label (type / date / kicker).
+3. **Faithful to theme · only `--ra-*` tokens.** Color / font size / weight / border / corner radius / spacing all take values via `var(--ra-color-fg)`, `var(--ra-color-accent)`, `var(--ra-text-3xl)`, etc. **Forbidden**: hardcoded hex colors, hardcoded font names, hardcoded pixel sizes — the cover breaks on theme switch.
+4. **Faithful to content.** The cover's visual subject echoes the **body gist** (not generic decoration). After reading the cover, the reader should guess the field / kind of judgment the article covers. Examples:
+   - Article on "prompt caching is everything" → cover may be a **cache-hit-rate curve / highlighted band of repeated tokens**;
+   - Article on "the Codex agent loop" → cover may be a **cycle diagram with arrows (USER → MODEL → TOOL)**;
+   - Article on "color clash" → cover may be a **geometric collage of two complementary color blocks**.
+5. **Offline-first.** The **one hard-forbidden thing**: remote images (`<img src="https://...">`, Google Fonts dynamic loading, cross-origin CSS background-url, etc.) — they do not open offline. **base64 raster** is allowed only when the Plan Checkpoint "image mode" is `user-assets` / `ai-generated`, and must be inlined.
 
 ---
 
-## 视觉技术 · 模型自己选，效果好就行
+## Visual techniques · the model chooses, whatever works well
 
-封面的视觉主体**用什么技术由你（模型）决定** —— SVG / CSS / Canvas / WebGL / 字体 / 表情符号
-/ 复杂 React 组件 / mask / clip-path / filter / 多层合成 / 任意混搭。**没有"首选"**，只
-有"对这篇文章 + 这个主题，哪种最对味"。
+**Which technique the cover's visual subject uses is up to you (the model)** — SVG / CSS / Canvas / WebGL / type / emoji / complex React component / mask / clip-path / filter / multi-layer composition / any mix. There is no "preferred"; only "what suits this article + this theme best".
 
-可选技术（不全，能想到的都可用）：
+Optional techniques (not exhaustive; anything you can think of works):
 
-- **内联 SVG**：网格 / 曲线 / 节点-边图 / 流程箭头 / 矢量插画 / pattern fill / mask；
-  优势是任意尺寸清晰、`currentColor` 自动跟主题。
-- **CSS 几何 / gradient / clip-path / backdrop-filter**：分屏色块、玻璃感、光感、
-  抽象排版；适合海报感 / 平面设计感的封面。
-- **`<canvas>` + JS**：粒子 / 流体 / 噪声 / 程序化纹理 / 字符 ASCII art；
-  适合数据 / 科技 / 生成艺术气质。注意：Canvas 在 PDF 里只会渲染**初始帧**，所以
-  动画类要保证"第一帧本身就是好看的最终态"。
-- **复杂 React 组件**：完全自定义的布局，比如用 grid + 条件渲染做一面"目录式封面"、
-  用 React 重排标题字符做字体艺术。
-- **字体 / 排版本身就是图**：超大字号、字距 / 行距实验、字符叠加、emoji 拼贴、
-  Unicode 几何字符 (`◐ ▲ ◆ ╳`)、引号 / 章节号放大到布满整页。
-- **多层合成**：背景层（gradient） + 中层（SVG） + 前景层（文字） + 装饰层（图标 / 标签）。
-- **混搭**：上面任意几种叠在一起。封面是单次创作，没必要拘泥单一技术栈。
+- **Inline SVG**: grid / curve / node-edge graph / flow arrows / vector illustration / pattern fill / mask; advantage: sharp at any size, `currentColor` follows the theme automatically.
+- **CSS geometry / gradient / clip-path / backdrop-filter**: split color blocks, glass feel, light feel, abstract typography; suits poster / graphic-design-feel covers.
+- **`<canvas>` + JS**: particles / fluid / noise / procedural texture / character ASCII art; suits data / tech / generative-art character. Note: Canvas renders only its **initial frame** in the PDF, so animation pieces must ensure "the first frame itself is the good-looking final state".
+- **Complex React component**: fully custom layout, e.g., a grid + conditional rendering making a "table-of-contents cover", or React rearranging title characters for typographic art.
+- **Type / typography itself as the image**: oversized type, letter-spacing / line-height experiments, overlapping characters, emoji collage, Unicode geometric characters (`◐ ▲ ◆ ╳`), quotes / chapter numbers enlarged to fill the page.
+- **Multi-layer composition**: background layer (gradient) + middle layer (SVG) + foreground layer (text) + decorative layer (icons / labels).
+- **Mix**: any of the above stacked together. A cover is a one-off creation; no need to stick to a single tech stack.
 
-**唯一不允许**：远程图片（见硬约束 5）。其它**全开放**。
+**The only thing not allowed**: remote images (see hard constraint 5). Everything else **is open**.
 
-**判定标准**：眯眼看 3 秒（图 OK 吗？气质对吗？切主题不会废吗？打印不会错位吗？）。
-通过这 4 关，技术怎么实现都行。
+**Judgment standard**: squint for 3 seconds (is the image OK? Is the character right? Will it break on theme switch? Will it misplace in print?). Pass these 4 gates, and any implementation works.
 
 ---
 
-## 构图模板（按主题感选一个起手）
+## Composition templates (pick one as a starting point)
 
-| 模板 | 视觉布局 | 适合主题感 |
+| Template | Visual layout | Suited theme character |
 |---|---|---|
-| **A · 上字下图** | 标题区在上 1/3，视觉主体占下 2/3（书封最经典的"片名 + 主画面"） | 教学 / 报告 / 多数场景 |
-| **B · 大字盖图** | 视觉铺满整个 3:4，超大字标题压在中段或下段 | bodoni / press · 印刷 / 叙事 |
-| **C · 上下分屏** | 上半色块（含标题） + 下半视觉主体；中间一条分割 | tufte / shannon · 数据 / 严谨 |
-| **D · 满屏拼贴** | 视觉是若干色块 / 形状 / 图层拼接铺满整页，文字嵌在某个块里 | sottsass / bayer · 当代 / 视觉感 |
-| **E · 极简框** | 大留白、细线框、标题居中、一个极小的视觉锚点（一个圆 / 一个图标 / 一段曲线） | 极简主题 / 严肃报告 / 哲思 |
+| **A · Text top, image bottom** | Title area in the top 1/3, visual subject in the bottom 2/3 (the classic book cover "title + main image") | Teaching / report / most scenarios |
+| **B · Large type over image** | Visual fills the whole 3:4; oversized title pressed over the middle or lower section | bodoni / press · print / narrative |
+| **C · Top-bottom split** | Upper color block (with title) + lower visual subject; one divider in the middle | tufte / shannon · data / rigorous |
+| **D · Full-bleed collage** | Visual is several color blocks / shapes / layers joined to fill the page, text embedded in one block | sottsass / bayer · contemporary / visual |
+| **E · Minimal frame** | Large whitespace, thin-line frame, centered title, one tiny visual anchor (a circle / an icon / a curve) | Minimal themes / serious report / contemplative |
 
-**不要混搭** —— 一篇文章一个模板。模板只是"起手"，具体怎么实现（用 SVG / CSS /
-Canvas / React 还是别的）由你定。
+**Do not mix** — one template per article. The template is just a "starting point"; how it is actually implemented (SVG / CSS / Canvas / React or otherwise) is up to you.
 
 ---
 
-## 主题倾向（速查）
+## Theme tendencies (quick reference)
 
-读 `theme-profiles/<id>.md` 获得权威风格指南；下面是"封面起手"提示（**视觉手法只是
-启发，不是规定** —— 你可以用任何技术做出对的气质）：
+Read `theme-profiles/<id>.md` for the authoritative style guide; below are "cover starting point" hints (**the visual techniques are inspiration only, not rules** — you may use any technique to achieve the right character):
 
-| 主题 | 封面感觉 | 推荐模板 | 视觉手法举例 |
+| Theme | Cover feel | Recommended template | Example visual technique |
 |---|---|---|---|
-| tufte | 学术 / 克制 / 数据 | C 或 E | 极细线网格 + 一个小型 sparkline / 数据点；颜色低饱和 |
-| press | 报刊 / 叙事 / 凝重 | B 或 E | 大字标题 + 横分割线 + 印章式 kicker；可加铜版画感纹理 |
-| shannon | 信息论 / 工程 / 蓝调 | A 或 C | 节点-边图 / 香农式信道图 / 概率分布 |
-| bodoni | 古典 / 优雅 / 印刷 | B | 高对比 serif 大标题 + 极细 hairline 装饰 + 留白 |
-| bayer | 包豪斯 / 几何 / 排版 | D | 三原色块拼贴 + 圆 / 方 / 三角组合 |
-| sottsass | 后现代 / 玩味 / 明亮 | D | 撞色色块 + 装饰图案 + 大胆字体 |
-| fuller | 测地 / 科技 / 结构 | A 或 D | 三角网格 / 等距投影 / 工程图样 |
+| tufte | Academic / restrained / data | C or E | Hairline-thin grid + one small sparkline / data point; low-saturation color |
+| press | Newspaper / narrative / weighty | B or E | Large title + horizontal divider + seal-style kicker; copper-engraving texture optional |
+| shannon | Information theory / engineering / blues | A or C | Node-edge graph / Shannon-style channel diagram / probability distribution |
+| bodoni | Classical / elegant / print | B | High-contrast serif large title + hairline decoration + whitespace |
+| bayer | Bauhaus / geometric / typographic | D | Three-primary-color block collage + circle / square / triangle combination |
+| sottsass | Postmodern / playful / bright | D | Clashing color blocks + decorative patterns + bold type |
+| fuller | Geodesic / tech / structural | A or D | Triangle grid / isometric projection / engineering drawing |
 
-没列到的主题 → 读它的 `theme-profiles/*.md` 决定模板。
-
----
-
-## 反面案例（**禁止**）
-
-- **纯文字封面**（只有标题居中，没有视觉主体）。
-- **使用远程图片**（`<img src="https://...">`、`background-image: url(https://…)`）—— 离线打不开。
-- **写死颜色 / 字体 / 像素值**（`color: #ff0066` / `font: 24px Helvetica`）—— 切主题废。
-- **位置写死成 3:4 时的绝对像素**（`top: 384px`）—— 换视口或打印缩放就错位。
-- **复制 Hero 内容到封面**（标题、副题、日期、作者全堆封面里）—— 与 Hero 重复。
-- **塞过多元素**（封面里同时塞下：标题 + 副题 + 三个小标签 + meta + Lead + TOC 预览 +
-  大插画 + 二维码）—— 信息密度爆炸，不像封面像 dashboard。
-- **内部元素溢出容器**（让 absolute 子元素跑出 3:4 边界）—— PDF 会被裁切。
-- **封面承担正文**（把第一段干货塞封面里）—— 封面是钩子不是内容。
-- **Canvas 动画依赖时间才出现内容**（PDF 只截第一帧，黑屏）—— 保证第一帧自身就好看。
+Themes not listed → read their `theme-profiles/*.md` to decide the template.
 
 ---
 
-## 自检（**必过 5 条**）
+## Anti-patterns (**forbidden**)
 
-写完封面，对照下面 5 项；任何一项 fail → 改完再交付：
-
-1. **图文并茂**：截掉文字层后还剩视觉主体？截掉视觉层后还剩文字？两者都要有。
-2. **主题忠实**：切到 `theme-profiles/index.json` 里另一个主题（改 `main.tsx` 一行），
-   封面**自动跟随**变色 / 变字、不破相？如果有写死值就不算过。
-3. **内容忠实**：盯着封面看 5 秒钟，能不能猜出文章在讲什么？如果只能看到"一个漂亮
-   图形"但跟正文关系不大，不算过。
-4. **比例自适应**：把容器从 3:4（屏幕）拉成 ~3:4.2（A4）/ ~3:3.9（Letter），内部元素
-   没溢出 / 没错位 / 没出现大块空白？（用 `position:absolute; inset:0` + `grid`
-   / `flex` 撑起元素，而不是写死像素位置，就自动通过）。
-5. **不与 Hero 重复**：封面文字 ≠ Hero 文字（一个是钩子，一个是锚点）。
+- **Pure-text cover** (only a centered title, no visual subject).
+- **Using remote images** (`<img src="https://...">`, `background-image: url(https://…)`) — does not open offline.
+- **Hardcoding color / font / pixel values** (`color: #ff0066` / `font: 24px Helvetica`) — breaks on theme switch.
+- **Position hardcoded in absolute pixels for the 3:4** (`top: 384px`) — misplaces on another viewport or print scaling.
+- **Copying Hero content onto the cover** (title, subtitle, date, author all piled onto the cover) — duplicates the Hero.
+- **Piling too many elements** (title + subtitle + three small labels + meta + Lead + TOC preview + big illustration + QR code all in the cover) — information density explosion; looks like a dashboard, not a cover.
+- **Internal elements overflowing the container** (letting absolute children run past the 3:4 boundary) — cropped in the PDF.
+- **Cover carrying body content** (stuffing the first paragraph of substance into the cover) — the cover is a hook, not content.
+- **Canvas animation whose content appears only over time** (PDF captures only the first frame, black screen) — ensure the first frame looks good on its own.
 
 ---
 
-## PDF 表现
+## Self-check (**must pass 5 items**)
 
-`scripts/pdf-print-overrides.css` 的 C 段会把封面：
+After writing the cover, check against these 5; any fail → fix before delivery:
 
-- **保持封面的 3:4 外壳不变** —— 避免 Chromium print 在强拉伸时裁切内部布局；
-- **`break-after: always`** —— TOC 从第二页开始。
-
-效果：PDF 第一页 = 3:4 封面独占首页；第二页起 = TOC + 正文。
-
-> **想做满页封面**：可以在单篇文章里为 `.ra-cover` 加专门的 print 适配，但必须导出
-> PDF 目检。不要把满页拉伸作为通用默认值。
+1. **Text and image combined**: remove the text layer, is a visual subject still left? Remove the visual layer, is text still left? Both must exist.
+2. **Faithful to theme**: switch to another theme in `theme-profiles/index.json` (change one line in `main.tsx`); does the cover **automatically follow** with color / type changes without breaking? Hardcoded values do not count as passing.
+3. **Faithful to content**: stare at the cover for 5 seconds — can you guess what the article is about? If only "a pretty graphic" shows with little relation to the body, it does not pass.
+4. **Proportions adapt**: stretch the container from 3:4 (screen) to ~3:4.2 (A4) / ~3:3.9 (Letter); internal elements have no overflow / misplacement / large blank? (Use `position:absolute; inset:0` + `grid` / `flex` to support elements rather than hardcoded pixel positions, and this passes automatically.)
+5. **Not duplicated with Hero**: cover text ≠ Hero text (one is the hook, one is the anchor).
 
 ---
 
-## 何时关闭封面（`--no-cover`）
+## PDF behavior
 
-99% 的场景都该开。少数关闭的情况：
+The C section of `scripts/pdf-print-overrides.css` will:
 
-- **briefing**（决策摘要 / 给忙人看）：用户希望"打开就是干货"，封面反而是阻力。
-- **dialogue**（对话 / 访谈）：内容是对话流，封面价值不大；可关。
-- **用户明确要关**：尊重用户。
+- **Keep the cover's 3:4 shell unchanged** — avoiding Chromium print cropping the internal layout under strong stretching;
+- **`break-after: always`** — the TOC starts on the second page.
 
-关闭方法：
-- 脚手架阶段：`bash scripts/scaffold.sh <dir> --theme=<id> --no-cover`。
-- 已脚手架：删 `article/main.tsx` 里 `<Cover />` 引入和渲染，可顺手删 `Cover.tsx`。
+Effect: PDF page 1 = 3:4 cover occupying the first page; from page 2 = TOC + body.
+
+> **Want a full-page cover**: you may add a dedicated print adaptation for `.ra-cover` within a single article, but the PDF must be visually inspected after export. Do not make full-page stretching a generic default.
 
 ---
 
-## 写作流程（在 Skill 里的位置）
+## When to turn off the cover (`--no-cover`)
 
-| 阶段 | 跟封面相关的事 |
+It should be on in 99% of scenarios. Rare cases to turn off:
+
+- **briefing** (decision summary / for busy readers): the user wants "substance on open"; the cover is friction instead.
+- **dialogue** (conversation / interview): the content is a dialogue flow; the cover has little value; may be off.
+- **User explicitly asks to turn it off**: respect the user.
+
+How to turn off:
+- Scaffold stage: `bash scripts/scaffold.sh <dir> --theme=<id> --no-cover`.
+- Already scaffolded: remove the `<Cover />` import and render in `article/main.tsx`; you may delete `Cover.tsx` as well.
+
+---
+
+## Writing flow (position in the Skill)
+
+| Phase | Cover-related work |
 |---|---|
-| Phase 2 Plan | `plan/plan.md` Brief 段里加一行"封面：开/关 + 一句构图想法 + 主题模板（A/B/C/D/E）" |
-| Phase 3 Checkpoint 1 | 第 5 项独立确认"封面 · 开 / 关"，AI 推荐通常是"开" |
-| Phase 4 First Spread | **替换 `article/Cover.tsx` 里的 `<CoverPlaceholder />`** 为本文专属设计；首屏验收必看封面 |
-| Phase 4 First Spread Review | Reviewer 用本文档自检 5 条核对 |
-| Phase 6 Final Review | Visual Reviewer 复查封面与主题一致性 |
-| Phase 8 Delivery | PDF 导出时封面自动独占首页（不需要额外操作） |
+| Phase 2 Plan | Add a line in the Brief section of `plan/plan.md`: "Cover: on/off + one composition idea + theme template (A/B/C/D/E)" |
+| Phase 3 Checkpoint 1 | Item 5 independently confirms "Cover · On / Off"; the AI recommendation is usually "On" |
+| Phase 4 First Spread | **Replace `<CoverPlaceholder />` in `article/Cover.tsx`** with this article's own design; the cover must be reviewed at hero acceptance |
+| Phase 4 First Spread Review | Reviewer checks against this document's 5 self-checks |
+| Phase 6 Final Review | Visual Reviewer re-checks cover-theme consistency |
+| Phase 8 Delivery | On PDF export the cover automatically occupies the first page (no extra operation) |

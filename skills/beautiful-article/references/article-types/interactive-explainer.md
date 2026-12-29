@@ -1,66 +1,50 @@
 # Article Type · interactive-explainer
 
-把一篇长技术文章 / 论文 / 系统设计稿，**重构为以交互动画为主载体的"会用了再走"式学习页**。
-参考路径：3blue1brown 视觉化、distill.pub 的可调参数式机器学习解释、Bartosz Ciechanowski
-（ciechanow.ski）的"硬件原理可玩页"。
+Rebuilds a long technical article / paper / system design doc into a "learn it by playing" learning page whose main carrier is **interactive animation**. Reference paths: 3blue1brown's visualizations, distill.pub's adjustable-parameter machine learning explanations, Bartosz Ciechanowski's (ciechanow.ski) "playable hardware principles" pages.
 
-> **与 explainer 的关键区别**：
+> **Key difference from explainer**:
 >
-> - `explainer`：**正文是主体**，Raw 是辅助插图。读者读完"知道了"。
-> - `interactive-explainer`：**Raw 是主体**，正文是简短引导和定义。读者**操作完**"会用了"。
+> - `explainer`: **body is the main body**, Raw is an auxiliary illustration. The reader finishes reading and "knows it".
+> - `interactive-explainer`: **Raw is the main body**, body text is short guidance and definitions. The reader finishes interacting and "can use it".
 
-- **推荐信息保留**：~25%（**注意：这里的百分比不是"原文删了 75%"，而是"成品里直接来自
-  原文的句子 / 段落只占约 25%"**。本类型的本质是**内容重构** —— 从原文里**只摘**核心知识
-  点的关键定义、公式、数据、约束、易错点；其余 75% 由 AI 围绕这些知识点**全新创作**：引导
-  文字、直觉解释、交互演示、自己试、验证理解。原文的叙事铺垫、历史背景、案例展开、扩展
-  讨论**全部舍弃**，由交互替代。**不要把它当"删 50% 的 explainer"做**，那样既学不透也失去
-  本类型存在的意义。
-- **典型结构**：
-  - `Hero`（一句话定位：这页让你学懂什么 / 玩什么）
-  - `Lead`（前置：1-2 句话提示你需要哪些基础，玩完能做到什么）
-  - 可选 `Summary`（列出 N 个核心知识点作为路线图）
-  - 多个 **Concept Section**，每个一个核心知识点，节内三段式：
-    1. **定义 / 直觉**：1-3 段正文 + 一个 `Aside tone="principle"` 抬出一句话直觉。
-    2. **交互演示**（Raw 主体）：动画 / 滑块 / 拖拽 / 状态切换 / 参数变化的实时可视化。
-    3. **自己试 / 验证理解**（Raw 交互）：让读者动手试一个边界 / 反例 / 应用场景；可选一个
-       "答案揭晓"的折叠。
-  - `Conclusion`（知识点串联回顾 + 何时用 / 不用 + 延伸阅读）。
-- **组件选择**：
-  - 正文**短**：每节正文加起来通常不超过 200-400 字；
-  - `Aside tone="principle"` 标定义、关键直觉、易错点；
-  - `Detail` / `Tabs` 折叠次要细节、答案、推导；
-  - `Quote` 引原文 / 论文金句；
-  - 少用 `Table` / `CodeBlock`（如有，必须服务一个具体交互演示，不放整页代码）；
-  - `Raw` 是主角。
-- **Raw 边界（核心 · 必读）**：
-  - **每个 Raw 必须服务一个具体知识点**，不允许装饰性炫技。
-  - **操作性优先**：滑块 / 拖拽 / 切换 / 输入框 / 步进按钮；让用户**改变某个量**并**实时看到
-    结果**。比"看一段动画"更深。
-  - **状态可见**：当前参数、当前数值、当前阶段都要显式可见，不要藏在动画里。
-  - **可重置**：每个交互配"reset"或"恢复初值"，鼓励反复试。
-  - **样式走 token**：颜色 / 字体 / 间距用 `--ra-*`，不写野生 CSS。
-  - **错误示例同样有价值**：让用户拖到"会出错"的位置，配一行说明"为什么这里崩"。
-- **配图倾向**：`none` 优先（交互比图片更有信息量）；少量 `placeholders`（理论图 / 截图）；
-  避免 `ai-generated`（氛围图打断学习节奏）。
-- **主题倾向**：`tufte`（克制 + 数据感，适合 ML / 算法可视化）、`shannon`（暗底工程感，
-  适合系统 / 硬件交互演示）、`knuth`（学术克制，适合论文重构）；避免 `freddie` / `sottsass`
-  这类活泼配色（会让交互显得像游戏而非学习）。
-- **自检**：
-  - 读者玩完是否**真正会用**这个概念，而不只是"听过 / 看过"？
-  - 每个交互是否服务一个具体知识点？有没有炫技但学不到东西的 Raw？
-  - 没有交互的章节，是真的不需要交互，还是偷懒了？（这是判断本类型是否走样的关键问题）
-  - 移动端能不能操作？很多滑块 / 拖拽 / 复杂 SVG 在 mobile 上不能用 —— 必须在 Plan 阶段就
-    决定"是否放弃 mobile 交互" 还是"提供 mobile 替代展示"。
-  - 删掉所有 Raw 后，剩下的正文是不是太薄？太薄说明 Raw 没把信息装进去 —— 应该在 Raw 内或
-    紧邻位置补足。
-  - 成品里"直接来自原文的句子 / 段落"比例**确实在 ~25% 这个量级**吗？太高（>40%）说明你
-    在"删 explainer"而不是重构；太低（<10%）说明核心知识点没说清。
-  - **核心知识点筛选有据**：能否一句话说出"这页保留的 N 个知识点为什么是这 N 个"？随便挑
-    几个是这个类型走样的开端。
+- **Recommended retention**: ~25% (**note: this percentage does not mean "75% cut from the source", but "sentences / paragraphs taken directly from the source make up only about 25% of the finished piece"**. The essence of this type is a **content rebuild** — from the source, **excerpt only** the key definitions, formulas, data, constraints, and pitfalls of the core knowledge points; the remaining 75% is **newly created** by the AI around those points: guidance text, intuitive explanations, interactive demos, try-it-yourself, understanding verification. The source's narrative setup, historical background, case expansion, and extended discussion are **all discarded**, replaced by interaction. **Do not treat this as "an explainer with 50% cut"** — that neither teaches thoroughly nor serves the reason this type exists.
+- **Typical structure**:
+  - `Hero` (one-sentence positioning: what this page lets you learn / play with)
+  - `Lead` (prerequisites: 1-2 sentences noting what background you need and what you can do after playing)
+  - Optional `Summary` (lists N core knowledge points as a roadmap)
+  - Multiple **Concept Sections**, one core knowledge point each, in a three-part internal structure:
+    1. **Definition / intuition**: 1-3 body paragraphs + one `Aside tone="principle"` lifting out a one-sentence intuition.
+    2. **Interactive demo** (Raw main body): real-time visualization of animation / sliders / drag / state switching / parameter changes.
+    3. **Try it yourself / verify understanding** (Raw interaction): let the reader try a boundary / counterexample / application scenario; optionally a folded "answer reveal".
+  - `Conclusion` (connected review of knowledge points + when to use / avoid + further reading).
+- **Component choice**:
+  - Body text **short**: the body per section usually totals no more than 200-400 words;
+  - `Aside tone="principle"` marks definitions, key intuitions, pitfalls;
+  - `Detail` / `Tabs` fold secondary details, answers, derivation;
+  - `Quote` cites source / paper punchlines;
+  - Use `Table` / `CodeBlock` sparingly (if present, it must serve one specific interactive demo; no full-page code);
+  - `Raw` is the protagonist.
+- **Raw boundary (core · required reading)**:
+  - **Each Raw must serve one specific knowledge point**; decorative showing-off is not allowed.
+  - **Interactivity first**: sliders / drag / switch / input box / step button; let the user **change a quantity** and **see the result in real time**. Deeper than "watching an animation".
+  - **State visible**: current parameters, current values, current stage must be explicitly visible; do not hide them inside the animation.
+  - **Resettable**: each interaction has a "reset" or "restore initial values", encouraging repeated tries.
+  - **Style follows tokens**: color / font / spacing use `--ra-*`, no wild CSS.
+  - **Error examples are equally valuable**: let the user drag to a position "where it breaks", with one line explaining "why it breaks here".
+- **Image tendency**: `none` first (interaction carries more information than images); a few `placeholders` (theory diagram / screenshot); avoid `ai-generated` (mood images interrupt the learning rhythm).
+- **Theme tendency**: `tufte` (restrained + data feel, suited to ML / algorithm visualization), `shannon` (dark engineering feel, suited to system / hardware interaction demos), `knuth` (academic restraint, suited to paper rebuild); avoid lively palettes like `freddie` / `sottsass` (they make the interaction look like a game rather than learning).
+- **Self-checks**:
+  - After playing, can the reader **truly use** this concept, rather than only "heard of it / seen it"?
+  - Does each interaction serve one specific knowledge point? Any Raw that shows off but teaches nothing?
+  - For sections without interaction: is interaction genuinely not needed, or was it lazily skipped? (This is the key question for judging whether this type has gone off track.)
+  - Can it be operated on mobile? Many sliders / drags / complex SVGs do not work on mobile — the Plan stage must already decide "drop mobile interaction" vs. "provide a mobile alternative display".
+  - After deleting all Raw, is the remaining body too thin? If too thin, the Raw has not carried the information — supplement it inside the Raw or right next to it.
+  - Is the share of "sentences / paragraphs directly from the source" really at the ~25% order of magnitude? Too high (>40%) means you are "cutting an explainer" rather than rebuilding; too low (<10%) means the core knowledge points are not explained clearly.
+  - **Core knowledge point selection is justified**: can you say in one sentence why the N points kept on this page are these N? Picking a few at random is the beginning of this type going off track.
 
-> **何时不要用 interactive-explainer**：
+> **When not to use interactive-explainer**:
 >
-> - 源材料是叙事 / 观点 / 评论（→ essay）。
-> - 源材料是步骤型操作（→ tutorial，步骤之间有先后依赖，不是知识点的并列）。
-> - 源材料是数据报告（→ full-report，结论比交互重要）。
-> - 你不打算写真正可操作的 Raw（→ explainer 即可，别假装 interactive）。
+> - Source material is narrative / opinion / commentary (→ essay).
+> - Source material is step-based operations (→ tutorial; steps have sequential dependencies, not parallel knowledge points).
+> - Source material is a data report (→ full-report; conclusion matters more than interaction).
+> - You do not plan to write genuinely operable Raw (→ explainer is enough; don't fake interactive).

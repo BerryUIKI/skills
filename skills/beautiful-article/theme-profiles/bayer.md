@@ -1,57 +1,76 @@
-# Theme Profile · bayer（包豪斯 / 三原色几何）
+# Theme Profile · bayer (Bauhaus / Primary-Color Geometry)
 
-> 这是给 **AI 写作时读** 的 authoring profile，不是 CSS。CSS token 由组件库
-> 运行时主题持有（`data-theme="bayer"`）。本文件是"如何选择和使用这个主题"。
-> 详尽版本见组件库 canonical md：`src/theme/themes/bayer/bayer.md`（写代码 /
-> 公式 / 媒体 / Raw 前请读它）。
+> This is an authoring profile to be read **while writing with AI**, not CSS. The CSS
+> tokens are held by the component library's runtime theme (`data-theme="bayer"`). This
+> file describes "how to choose and use this theme". The detailed version is in the
+> component library canonical md: `src/theme/themes/bayer/bayer.md` (read it before writing
+> code / formulas / media / Raw).
 
-- **runtime theme id**：`bayer`（`<ThemeProvider theme="bayer">`）
-- **气质**：包豪斯 / 构成主义。暖纸、近黑墨，三原色（红 / 蓝 / 黄）当**结构色**而非装饰。
-  识别度来自几何：蓝色实心圆里的章节数字、红黄蓝三色刊头条、小写无衬线导语、硬边方块。
-  几何无衬线（Josefin / Poppins）。响亮但有纪律。
+- **runtime theme id**: `bayer` (`<ThemeProvider theme="bayer">`)
+- **character**: Bauhaus / Constructivism. Warm paper, near-black ink, the three primary
+  colors (red / blue / yellow) as **structural colors** rather than decoration.
+  Recognizability comes from geometry: chapter numerals in a solid blue circle, a
+  red-yellow-blue three-color masthead bar, lowercase sans lead, hard-edged squares.
+  Geometric sans (Josefin / Poppins). Loud but disciplined.
 
-## 适合 / 不适合的文章类型
+## Suitable / unsuitable article types
 
-- **适合**：教学 / 科普解释、产品介绍、宣言、品牌叙事；"专业但有性格、彩色但不浮夸"，
-  适合配几何信息图 / 流程图 / 构成式插画。
-- **不适合**：学术论文（`knuth`）、黑白大刊（`bodoni`）、暗底工程（`shannon` / `fuller`）、
-  柔软治愈（`andy`）、极致中性规格（`vignelli`）、幻灯片。
+- **Suitable**: teaching / popular-science explanation, product introductions, manifestos,
+  brand narrative; "professional yet characterful, colorful but not gaudy", suited to
+  geometric infographics / flowcharts / Constructivist illustrations.
+- **Unsuitable**: academic papers (`knuth`), black-and-white broadsheet (`bodoni`), dark
+  engineering (`shannon` / `fuller`), soft and soothing (`andy`), ultra-neutral specs
+  (`vignelli`), slides.
 
-## 排版气质
+## Typographic character
 
-- 标题 / 标签用 Josefin Sans（几何），正文用 Poppins（几何人文）。
-- 正文 ~17px，行距 1.65；display 字重 700；强调不用斜体（协议级禁用）。
-- **蓝是结构、红是风险、黄是填充**：链接 / 章节圆用蓝，警示用红，黄只作色块（绝不作文字色）。
-- 导语 / kicker 走小写（Bauhaus 单一字母表；仅作用于拉丁字母）。
+- Headings / labels use Josefin Sans (geometric), body text uses Poppins (geometric
+  humanist).
+- Body ~17px, line-height 1.65; display weight 700; emphasis without italics (forbidden at
+  the protocol level).
+- **Blue is structure, red is risk, yellow is fill**: links / chapter circles use blue,
+  warnings use red, yellow only as color blocks (never as text color).
+- Lead / kicker goes lowercase (Bauhaus single alphabet; applies to Latin letters only).
 
-## Raw 风格
+## Raw style
 
-像一页构成主义信息图。
+Like a Constructivist infographic page.
 
-- 约束的是**气质**（红蓝黄三色、强网格、硬边、圆形点睛），不是**媒介**。
-- 典型：几何流程图、圆 / 方 / 三角构成、原色柱状 / 比例图、网格示意、带蓝圆编号的步骤。
-- 构图：强网格、硬边、三色 + 黑白；无圆角矩形卡。
-- 动效：干脆位移 / 显隐，无回弹、无循环装饰。
+- What is constrained is the **character** (red-blue-yellow palette, strong grid, hard
+  edges, circular highlights), not the **medium**.
+- Typical: geometric flowcharts, circle / square / triangle compositions, primary-color bar
+  / proportion charts, grid schematics, steps with blue circular numbers.
+- Composition: strong grid, hard edges, three colors + black and white; no rounded-rectangle
+  cards.
+- Motion: crisp displacement / show-hide, no bounce, no looping decoration.
 
-## 媒体（图片 / 视频 / 音频）风格
+## Media (image / video / audio) style
 
-- 适合：几何构成插画、原色海报、强对比黑白 / 原色摄影、网格 / 圆方三角示意。
-- 构图强网格、果断留白、原色块面；caption 简洁；必配 alt。
-- 色彩红 / 蓝 / 黄 + 黑白；不引入紫粉冷渐变。
+- Suitable: geometric composition illustrations, primary-color posters, strong-contrast
+  black-and-white / primary-color photography, grid / circle-square-triangle schematics.
+- Composition with strong grid, decisive whitespace, primary-color blocks; concise
+  captions; alt required.
+- Colors red / blue / yellow + black and white; no purple-pink cool gradients introduced.
 
-## 代码 / 公式风格
+## Code / formula style
 
-- `CodeBlock` 像构成主义文档的代码块：暖浅 surface + 发丝线，无圆角、无暗窗。
-- Prism token：标签 / 函数走蓝 accent，关键字走红 risk，字符串走绿；**黄不作语法色**。
-- `Formula` 居中克制，可有极淡 surface。
+- `CodeBlock` looks like a Constructivist document's code block: warm light surface +
+  hairline rules, no rounded corners, no dark window.
+- Prism tokens: tags / functions use blue accent, keywords use red risk, strings use green;
+  **yellow is not used as a syntax color**.
+- `Formula` centered and restrained, with a very faint surface allowed.
 
-## 禁止项
+## Prohibitions
 
-- 把包豪斯黄当文字 / 链接 / 语法色（对比不足）。
-- 圆角矩形卡 + 投影堆叠；紫粉渐变、霓虹、Tailwind 默认味、emoji 当装饰。用斜体强调（协议级禁用）。
+- Using Bauhaus yellow as text / link / syntax color (insufficient contrast).
+- Rounded-rectangle cards + stacked drop shadows; purple-pink gradients, neon, Tailwind
+  default look, emoji as decoration. Using italics for emphasis (forbidden at the protocol
+  level).
 
-## 不同信息密度下的表现建议（建议，非限制）
+## Performance guidance at different information densities (suggestions, not constraints)
 
-- `100% explainer / 教学`：长文 + 蓝圆编号 + 几何信息图 + 黄底原则块，正文为主体。
-- `60-80% 内容`：保留关键步骤 + 构成示意，三色条点睛。
-- `40% briefing`：Raw 偏几何图解 / 比例图，文字更短，仍是构成形态。
+- `100% explainer / teaching`: longform + blue circular numbers + geometric infographics +
+  yellow-background principle blocks, body as the main mass.
+- `60-80% content`: keep key steps + composition schematics, three-color bar as highlight.
+- `40% briefing`: Raw leans toward geometric diagrams / proportion charts, shorter text,
+  still a Constructivist form.

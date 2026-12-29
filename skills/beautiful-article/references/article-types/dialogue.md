@@ -1,30 +1,24 @@
 # Article Type · dialogue
 
-对话 / Q&A / 访谈 / 播客转录 / AMA / 圆桌。任何"多个声音轮流说话"的内容形式。
+Dialogue / Q&A / interview / podcast transcript / AMA / panel. Any content form where "multiple speakers take turns".
 
-- **推荐信息保留**：80%（删冗余口语 / 重复 / 寒暄，保留实质内容；不删观点也不改语气）。
-- **典型结构**：`Hero`（话题 + 嘉宾 + 主持 + 日期 / 来源）→ `Lead`（背景 / 为什么聊这个）→
-  多个 `Section`，每节一个话题或问题，正文用 **发言者明示 + 大量 `Quote`** 体现对话节奏 →
-  可选 `Summary` 放"关键观点摘要"在文章开头或结尾 → `Conclusion`（要点 / 延伸阅读）。
-- **组件选择**：
-  - 正文中**每段开头明示发言者**（如 `**A**：…` / `**主持**：…`），避免读者搞混；
-  - `Quote` 大量使用 —— 嘉宾的金句、原话、关键定义都用 Quote 抬出来；
-  - `Aside tone="principle"` 标定义 / 数据 / 概念解释；
-  - `Summary` 在开头放"3-5 个关键观点"，让快速读者也能拿到精华；
-  - 少用 `Table` / `CodeBlock`（对话很少有结构化技术内容；有时一律按嘉宾原话放代码段）；
-  - `Detail` 折叠可选的延伸 / 注释。
-- **Raw 边界**：可用 Raw 做**话题地图**（章节导航 / 时间线）、**关键概念可视化**（嘉宾解释了
-  什么机制就配一张 Raw 图解）、**金句卡片**；不要装饰性弹幕 / 动画头像。
-- **配图倾向**：`user-assets`（嘉宾头像 / 现场照片 / 提到的截图）或 `none`（纯文本对话）；
-  少用 `ai-generated` 氛围图。
-- **主题倾向**：`press`（出版编辑感，适合长对话 / 访谈）、`bodoni`（杂志感专访）、`freddie`
-  （活泼播客感）。
-- **自检**：
-  - 发言者归属清晰，不会让读者搞错"是谁说的"？
-  - 对话节奏保留？没有把它压成"单声音综述"？
-  - 关键观点能在 30 秒内从 Summary 抓到？
-  - 删减后嘉宾原意没有被改写 / 误传？
-  - 移动端发言者标记仍然清晰？
+- **Recommended retention**: 80% (cut redundant filler / repetition / pleasantries; keep the substance; do not delete viewpoints or alter tone).
+- **Typical structure**: `Hero` (topic + guests + host + date / source) → `Lead` (background / why this conversation) → multiple `Section`s, one topic or question each, with speaker attribution in the body and abundant `Quote`s to carry the conversational rhythm → optional `Summary` with a "key-points digest" at the start or end → `Conclusion` (takeaways / further reading).
+- **Component choice**:
+  - **Attribute the speaker at the start of each paragraph** in the body (e.g., `**A**: …` / `**Host**: …`) so readers do not get confused;
+  - Use `Quote` abundantly — lift out the guest's punchlines, verbatim remarks, key definitions;
+  - `Aside tone="principle"` marks definitions / data / concept explanations;
+  - `Summary` puts "3-5 key viewpoints" at the start so quick readers also get the essence;
+  - Use `Table` / `CodeBlock` sparingly (dialogue rarely has structured technical content; when code appears, place it verbatim per the guest's original words);
+  - `Detail` folds optional extensions / notes.
+- **Raw boundary**: Raw may be used for a **topic map** (section navigation / timeline), **key concept visualization** (a Raw diagram wherever the guest explains a mechanism), or **punchline cards**; no decorative bullet-curtain / animated avatars.
+- **Image tendency**: `user-assets` (guest headshots / on-site photos / screenshots mentioned) or `none` (plain-text dialogue); few `ai-generated` mood images.
+- **Theme tendency**: `press` (publisher-editorial feel, suits long conversations / interviews), `bodoni` (magazine-style profile), `freddie` (lively podcast feel).
+- **Self-checks**:
+  - Is speaker attribution clear, so readers never wonder "who said that"?
+  - Is the conversational rhythm preserved? Has it been compressed into a "single-voice summary"?
+  - Can key viewpoints be grasped from the Summary within 30 seconds?
+  - After cutting, has the guest's original meaning been rewritten / misrepresented?
+  - Do speaker labels stay clear on mobile?
 
-> **未来扩展**：若 reacticle 组件库新增 `Dialogue` / `Speaker` 等专用对话组件，本类型应优先使用。
-> 当前实现用 `Quote` + 正文显式标注即可。
+> **Future extension**: if the reacticle component library adds dedicated dialogue components such as `Dialogue` / `Speaker`, this type should prefer them. The current implementation works with `Quote` + explicit in-body labels.

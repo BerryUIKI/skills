@@ -1,35 +1,35 @@
-# 修复政策（最小切片）
+# Repair policy (minimal slices)
 
-按最小单位修复。**有修复才写** `review/repair-log.md`（一次过 / 无修复则不写）。
+Fix in the smallest units. **Write** `review/repair-log.md` **only if there are repairs** (not written for one-pass / no repairs).
 
-## 禁止
+## Forbidden
 
-- 用户只反馈一处问题就**重写整篇**。
-- 为了修视觉而改动**已确认的文章结构**。
-- 为了压缩信息而删除用户**指定必须保留**的内容。
+- **Rewriting the whole article** after the user reports a single issue.
+- Changing the **confirmed article structure** to fix a visual issue.
+- Deleting content the user **specified as must-keep** to compress information.
 
-## 最小切片对照
+## Minimal-slice table
 
-| 问题 | 最小修复单位 |
+| Problem | Minimal fix unit |
 |---|---|
-| 信息缺失 | 对应 Section / Table / CodeBlock |
-| 信息太密 | 对应 Section 的段落和局部 Raw |
-| 主题不对 | `plan/plan.md` 的 Theme 段 + 局部 token / Raw |
-| 图片不对 | 对应图片和 `plan/plan.md` 的 Assets 段 |
-| 首屏不对 | Hero / Lead / Summary |
-| Raw 跑偏 | 单个 Raw block |
-| 移动端问题 | 对应 CSS / 组件布局 |
-| 构建错误 | 具体文件和行 |
+| Missing information | Corresponding Section / Table / CodeBlock |
+| Information too dense | Paragraphs and local Raw of the corresponding Section |
+| Wrong theme | Theme section of `plan/plan.md` + local token / Raw |
+| Wrong image | Corresponding image + Assets section of `plan/plan.md` |
+| Wrong hero | Hero / Lead / Summary |
+| Raw gone off track | Single Raw block |
+| Mobile issue | Corresponding CSS / component layout |
+| Build error | Specific file and line |
 
-## repair-log.md 格式
+## repair-log.md format
 
 ```markdown
-## <日期> <谁反馈 / 哪个 Reviewer>
-- 问题：<一句话>
-- 定位层：<节奏 / 视觉 / 内容 / 构建>
-- 最小修复单位：<Section 03 / raw-blocks/02 / main.tsx 主题 ...>
-- 改动：<改了什么>
-- 验证：<dev 预览 / npm run html 通过 / 控制台无错>
+## <date> <who reported / which Reviewer>
+- Problem: <one sentence>
+- Layer: <rhythm / visual / content / build>
+- Minimal fix unit: <Section 03 / raw-blocks/02 / main.tsx theme ...>
+- Change: <what was changed>
+- Verification: <dev preview / npm run html passes / console clean>
 ```
 
-先定位是哪一层（内容 / 结构 / 视觉 / 构建），再改最小切片，**不要重做整篇**。
+First locate which layer it is (content / structure / visual / build), then change the minimal slice; **do not redo the whole article**.

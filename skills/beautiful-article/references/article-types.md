@@ -1,42 +1,35 @@
-# 文章类型路由
+# Article type routing
 
-文章类型是**结构决策**，主题是**审美决策**（见 `theme-selection.md`）—— 两者完全解耦。
+The article type is a **structural decision**; the theme is an **aesthetic decision** (see `theme-selection.md`) — the two are fully decoupled.
 
-**文章类型与信息保留比例的关系**（重要）：理论上"内容保留是独立决策"，**但实践中两者
-绑定很紧**。每个类型都自带一个标配保留比例（见下表"推荐信息保留"列）。`longform + 20%` /
-`tutorial + 20%` / `briefing + 100%` 这类组合是**伪选项**：要么类型变形（briefing+100%≈full-report），
-要么内容空洞（longform 写出 8 章每章 2 段）。所以 Plan Checkpoint 1 把"保留比例"打包进"文章
-类型"的语义化选项里（见 SKILL.md Phase 3），**只在用户明确想精修**（如"longform 但只要 60%"
-= 一篇被深度编辑的长文）才作为非标配组合记入 plan.md。
+**The relationship between article type and information retention ratio** (important): in theory "content retention is an independent decision", but **in practice the two are tightly bound**. Each type carries a standard retention ratio (see the "Recommended retention" column in the table below). Combos like `longform + 20%` / `tutorial + 20%` / `briefing + 100%` are **pseudo-options**: either the type deforms (briefing+100% ≈ full-report) or the content becomes hollow (a longform written as 8 chapters of 2 paragraphs each). So Plan Checkpoint 1 bundles the "retention ratio" into the semantic options of the "article type" (see SKILL.md Phase 3); it is recorded in plan.md as a non-standard combo **only when the user explicitly wants a refined result** (e.g., "longform but only 60%" = a deeply edited longform).
 
-Phase 2 选定类型后，读对应 `article-types/<type>.md` 拿结构 / 组件 / Raw 边界 / 配图倾向 /
-自检。**非标配组合**要在 `plan/plan.md` Brief 段同时记下"标配 X% → 用户覆盖 Y%"，并让主 Agent
-在写每节时手动调整正文/视觉比例（不能照搬 article-types/<type>.md 的默认建议）。
+After selecting the type in Phase 2, read the corresponding `article-types/<type>.md` for structure / components / Raw boundaries / image tendency / self-checks. For a **non-standard combo**, record in the Brief section of `plan/plan.md` both "standard X% → user overridden to Y%", and have the main agent manually adjust the body/visual ratio while writing each section (do not copy the default recommendations in article-types/<type>.md verbatim).
 
-| 类型 | 推荐信息保留 | 用途 | 典型结构 | 详情 |
+| Type | Recommended retention | Use case | Typical structure | Details |
 |---|---|---|---|---|
-| `longform` | 100% | 完整长文、归档、深度阅读 | Hero / Lead / Summary / 多 Section / Raw 增强 / Conclusion | `article-types/longform.md` |
-| `full-report` | 80% | 研究报告、正式分析 | 执行摘要 / 背景 / 证据 / 数据 / 风险 / 结论 | `article-types/full-report.md` |
-| `tutorial` | 80-100% | 教学、步骤、上手 | 目标 / 步骤 / 示例 / 练习 / 总结 | `article-types/tutorial.md` |
-| `explainer` | 80% | 解释技术、系统、概念 | 问题 / 机制 / 图解 / 示例 / 常见误区 | `article-types/explainer.md` |
-| `dialogue` | 80% | 对话 / Q&A / 访谈 / 播客 / AMA | Hero / 嘉宾 / 多话题 Section / 关键观点摘要 | `article-types/dialogue.md` |
-| `review` | 60-80% | PR / 方案 / 事故 / 设计审阅 | 背景 / 发现 / 影响 / 建议 / 行动 | `article-types/review.md` |
-| `essay` | 60-80% | 观点、评论、叙事 | 开场 / 论点 / 例证 / 转折 / 收束 | `article-types/essay.md` |
-| `briefing` | 40-60% | 给忙人快速判断 | 结论先行 / 关键证据 / 取舍 / 下一步 | `article-types/briefing.md` |
-| `interactive-explainer` | ~25%（原文摘录占比，**非删 75%**） | **Raw 交互为主载体的"会用了再走"式学习页**（参考 3blue1brown / distill.pub / ciechanow.ski）。本质是**内容重构**：只摘核心知识点，其余 AI 围绕它们全新创作 | 每知识点：定义 / 交互演示 / 自己试 / 验证理解 | `article-types/interactive-explainer.md` |
-| `visual-essay` | 20-60% | 展示、传播、图文主导 | 少文字 / 大视觉 / 强节奏 / 章节短 | `article-types/visual-essay.md` |
+| `longform` | 100% | Full longform, archival, deep reading | Hero / Lead / Summary / multiple Sections / Raw enhancement / Conclusion | `article-types/longform.md` |
+| `full-report` | 80% | Research report, formal analysis | Executive summary / background / evidence / data / risks / conclusions | `article-types/full-report.md` |
+| `tutorial` | 80-100% | Teaching, steps, onboarding | Goal / steps / examples / exercise / summary | `article-types/tutorial.md` |
+| `explainer` | 80% | Explaining a technology, system, concept | Problem / mechanism / diagrams / examples / common pitfalls | `article-types/explainer.md` |
+| `dialogue` | 80% | Dialogue / Q&A / interview / podcast / AMA | Hero / guests / multi-topic Sections / key-points summary | `article-types/dialogue.md` |
+| `review` | 60-80% | PR / proposal / incident / design review | Background / findings / impact / recommendations / actions | `article-types/review.md` |
+| `essay` | 60-80% | Opinion, commentary, narrative | Opening / thesis / examples / turn / close | `article-types/essay.md` |
+| `briefing` | 40-60% | Fast judgment for busy readers | Conclusion first / key evidence / tradeoffs / next steps | `article-types/briefing.md` |
+| `interactive-explainer` | ~25% (share taken directly from the source; **not "cut 75%"**) | A "learn it by playing" learning page centered on **interactive Raw as the main carrier** (cf. 3blue1brown / distill.pub / ciechanow.ski). Essentially a **content rebuild**: only core knowledge points are excerpted; the rest is newly created by the AI around them | Per knowledge point: definition / interactive demo / try it yourself / verify understanding | `article-types/interactive-explainer.md` |
+| `visual-essay` | 20-60% | Showcase, communication, image-and-text led | Little text / large visuals / strong rhythm / short chapters | `article-types/visual-essay.md` |
 
-## 选型提示
+## Selection tips
 
-- 源材料信息密度高、要完整归档 → `longform`。
-- 源材料是消化后的报告 / 正式分析（执行摘要 + 数据 + 风险 + 建议四件套）→ `full-report`。
-- 要把一个机制 / 概念讲清楚（正文为主）→ `explainer`。
-- **要让读者"玩明白"一个概念**（Raw 交互为主，正文为辅，每知识点配交互演示）→ `interactive-explainer`。
-- 对话 / Q&A / 访谈 / 播客转录 / AMA → `dialogue`。
-- 评审某个 **工程** PR / 方案 / 事故 / 设计 → `review`。
-- 给决策者快速判断 → `briefing`。
-- 观点输出 / 评论 / 产品 / 书 / 论文评测 → `essay`。
-- 教别人上手做事（步骤 + 跑通）→ `tutorial`。
-- 传播 / 展示、图文主导 → `visual-essay`。
+- Source material is information-dense and needs full archival → `longform`.
+- Source material is a digested report / formal analysis (executive summary + data + risks + recommendations quartet) → `full-report`.
+- Need to make a mechanism / concept clear (body text led) → `explainer`.
+- **Want readers to "get a concept by playing"** (Raw interaction led, body secondary, interactive demo per knowledge point) → `interactive-explainer`.
+- Dialogue / Q&A / interview / podcast transcript / AMA → `dialogue`.
+- Reviewing a specific **engineering** PR / proposal / incident / design → `review`.
+- Fast judgment for decision makers → `briefing`.
+- Opinion output / commentary / product / book / paper review → `essay`.
+- Teaching others to get things done (steps + working run-through) → `tutorial`.
+- Communication / showcase, image-and-text led → `visual-essay`.
 
-类型只定**结构倾向**，不锁死信息密度和主题；用户可在 Plan Checkpoint 覆盖。
+The type only sets the **structural tendency**; it does not lock information density or theme, and the user may override at the Plan Checkpoint.

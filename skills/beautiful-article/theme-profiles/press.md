@@ -1,61 +1,83 @@
-# Theme Profile · press(书卷 / 编辑)
+# Theme Profile · press (Bookish / Editorial)
 
-> 这是给 **AI 写作时读** 的 authoring profile，不是 CSS。CSS token 由组件库
-> 运行时主题持有（`data-theme="press"`）。详尽版本见组件库 canonical md：
-> `src/theme/themes/press/press.md`（写代码 / 公式 / 媒体 / Raw 前请读它）。
+> This is an authoring profile to be read **while writing with AI**, not CSS. The CSS
+> tokens are held by the component library's runtime theme (`data-theme="press"`). The
+> detailed version is in the component library canonical md:
+> `src/theme/themes/press/press.md` (read it before writing code / formulas / media / Raw).
 
-- **runtime theme id**：`press`（`<ThemeProvider theme="press">`）
-- **气质**：出版物级长读物（参照 Stripe Press）。与 tufte 同宗、共享 Data-Ink 的
-  结构纪律（以线代框、内联注、去垃圾表格，绝不用卡片与投影），但人格更外放：把报告
-  当成一本被认真设计过的书来排。tufte 让你"凑近读"，press 请你"从一臂之外读一本书"。
+- **runtime theme id**: `press` (`<ThemeProvider theme="press">`)
+- **character**: Publication-grade long read (referencing Stripe Press). Same lineage as
+  tufte, sharing Data-Ink's structural discipline (lines instead of boxes, inline notes,
+  junk tables removed, no cards or drop shadows ever), but with a more outgoing
+  personality: treating the report as a carefully designed book to typeset. tufte makes you
+  "lean in to read"; press invites you to "read a book held at arm's length".
 
-## 适合 / 不适合的文章类型
+## Suitable / unsuitable article types
 
-- **适合**：`essay`、`briefing`、`visual-essay`、`longform`（叙事 / 出版型）、
-  `explainer`（偏人文）。需要从容阅读的长文、随笔、白皮书、产品手记。
-- **不适合**：极度密集、需大量边注的数据型报告（那是 tufte 主场）；演示幻灯片。
+- **Suitable**: `essay`, `briefing`, `visual-essay`, `longform` (narrative / publishing
+  type), `explainer` (humanist leaning). Longform, essays, whitepapers, product notes meant
+  for calm reading.
+- **Unsuitable**: extremely dense data-driven reports needing many margin notes (that is
+  tufte's home ground); presentation slides.
 
-## 排版气质
+## Typographic character
 
-- 正文与标题用当代过渡式衬线（Newsreader → Source Serif 4 / Spectral / Georgia / 宋体），
-  气质比 tufte 更现代、更"成书"。
-- 正文偏大（~17px），行距 1.7；标题字号拉开（h1≈3rem），靠体量而非黑体取得分量。
-- 一个浓郁主色（氧化血红）串起全篇：章节号、强调线、Hero、目录高亮。禁用斜体。
+- Body text and headings use a contemporary transitional serif (Newsreader → Source Serif 4
+  / Spectral / Georgia / SimSun), more modern and more "book-like" in character than tufte.
+- Body larger (~17px), line-height 1.7; heading sizes spread out (h1≈3rem), weight achieved
+  by scale rather than grotesque bold.
+- One rich primary color (oxidized blood red) runs through the whole piece: chapter numbers,
+  emphasis rules, Hero, TOC highlight. Italics prohibited.
 
-## Raw 风格
+## Raw style
 
-可以比 tufte 更有版式感，但仍像为文章专门设计的一页内插图。
+May be more layout-driven than tufte, but still reads like a dedicated in-page illustration
+designed for the article.
 
-- 首选：出版物式分栏示意、暖色信息图、小型交互标尺、章节间节奏图、带精细 caption 的
-  SVG、可轻微展开 / 切换的解释控件。
-- 构图：更大留白、更强标题层级，氧化血红作识别线索；填色可比 tufte 多一点但克制。
-- 动效：允许短促、柔和、一次性过渡；避免无限循环装饰动画。
-- 自定义 CSS / SVG / React 仍必须用 `--ra-*` token，不引入新品牌色或冷色渐变。
+- First choice: publication-style column schematics, warm-toned infographics, small
+  interactive scales, rhythm diagrams between chapters, SVGs with refined captions,
+  controls that can expand / toggle slightly.
+- Composition: more whitespace, stronger heading hierarchy, oxidized blood red as
+  recognition cue; fill may be a bit more than tufte but restrained.
+- Motion: short, soft, one-time transitions allowed; avoid infinite looping decorative
+  animation.
+- Custom CSS / SVG / React must still use `--ra-*` tokens; no new brand colors or cool
+  gradients introduced.
 
-## 媒体（图片 / 视频 / 音频）风格
+## Media (image / video / audio) style
 
-- 适合：暖色真实摄影、书籍 / 纸张 / 工作台细节、产品界面截图、低饱和 editorial 插图、
-  精修信息图、手稿 / 笔记 / 版面草图。
-- 构图主体清楚、留白充足、色温偏暖；可比 tufte 更完整保留产品上下文，但要裁掉噪声。
-- 图注像出版物 caption，简洁说明来源与上下文，不写营销口号。
+- Suitable: warm-toned real photography, book / paper / workbench details, product
+  interface screenshots, low-saturation editorial illustrations, refined infographics,
+  manuscripts / notes / layout sketches.
+- Composition with clear subject, ample whitespace, warm color temperature; may preserve
+  more product context than tufte, but crop out noise.
+- Captions like publication captions: concise, explaining source and context, no marketing
+  slogans.
 
-## 代码 / 公式风格
+## Code / formula style
 
-- `CodeBlock` 像一本技术书里的代码页：温暖、清晰、有精修感，但不变成 IDE 截图。
-  奶油纸上的浅 code surface + 线边界，行号比 tufte 更从容。
-- Prism token 色从 press token 派生：标签 / 函数用氧化血红 accent，字符串用低饱和绿，
-  关键字 / 风险用更热的 risk。
-- `Formula` 像书页里的排版公式，块级公式允许更从容留白，caption 像出版物题注。
+- `CodeBlock` like a code page in a technical book: warm, clear, refined, but not turned
+  into an IDE screenshot. Light code surface on cream paper + line borders, line numbers
+  calmer than tufte.
+- Prism token colors derive from press tokens: tags / functions use oxidized blood red
+  accent, strings use low-saturation green, keywords / risk use a hotter risk red.
+- `Formula` like a typeset formula in a book page; block formulas may have more generous
+  whitespace, captions like publication captions.
 
-## 禁止项
+## Prohibitions
 
-- 卡片、面板、填色块、投影、圆角。
-- 把主色当装饰滥用（它只承载结构与品牌识别）；第二个红色用于"警示"以外的用途。
-- emoji / 图标当装饰。
-- 图片或 Raw 变成营销落地页 / SaaS 首页 / 仪表盘大屏，而非出版物里的图版。
-- 冷蓝紫 SaaS stock 图、3D 渲染图标、廉价渐变背景、无信息量 hero 氛围图。
+- Cards, panels, filled color blocks, drop shadows, rounded corners.
+- Abusing the primary color as decoration (it only carries structure and brand
+  recognition); a second red used for anything other than "warning".
+- Emoji / icons as decoration.
+- Images or Raw turned into marketing landing pages / SaaS homepages / dashboard big
+  screens rather than plates in a publication.
+- Cool blue-purple SaaS stock images, 3D rendered icons, cheap gradient backgrounds,
+  information-free hero atmosphere images.
 
-## 不同信息密度下的表现建议（建议，非限制）
+## Performance guidance at different information densities (suggestions, not constraints)
 
-- `100% longform`：深度出版文章，体量即层级，Raw 作精修插图。
-- `40-60% briefing / visual-essay`：更强编辑节奏与图文留白，视觉块占比更高，仍是文章。
+- `100% longform`: deep publishing article; scale is the hierarchy, Raw as refined
+  illustration.
+- `40-60% briefing / visual-essay`: stronger editorial rhythm and image-text whitespace,
+  higher visual-block proportion, still an article.

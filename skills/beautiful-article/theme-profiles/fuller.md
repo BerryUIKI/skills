@@ -1,56 +1,76 @@
-# Theme Profile · fuller(蓝图 / 工程制图)
+# Theme Profile · fuller (Blueprint / Engineering Drafting)
 
-> 这是给 **AI 写作时读** 的 authoring profile，不是 CSS。CSS token 由组件库
-> 运行时主题持有（`data-theme="fuller"`）。本文件是"如何选择和使用这个主题"。
-> 详尽版本见组件库 canonical md：`src/theme/themes/fuller/fuller.md`（写代码 /
-> 公式 / 媒体 / Raw 前请读它）。
+> This is an authoring profile to be read **while writing with AI**, not CSS. The CSS
+> tokens are held by the component library's runtime theme (`data-theme="fuller"`). This
+> file describes "how to choose and use this theme". The detailed version is in the
+> component library canonical md: `src/theme/themes/fuller/fuller.md` (read it before
+> writing code / formulas / media / Raw).
 
-- **runtime theme id**：`fuller`（`<ThemeProvider theme="fuller">`）
-- **气质**：工程制图 / 蓝图。深蓝图底 + 青白墨 + 一束制图青，外加淡方格网。识别度来自
-  绘图板：方格纸上的标题块 Hero、等宽尺寸标注、虚线标注分节、青色发丝线。是 `shannon`
-  （暖琥珀终端）的冷色对位——同为暗底，气质是制图桌而非命令行。
+- **runtime theme id**: `fuller` (`<ThemeProvider theme="fuller">`)
+- **character**: Engineering drafting / blueprint. Deep blueprint background + blue-white
+  ink + a beam of drafting cyan, plus a faint square grid. Recognizability comes from the
+  drawing board: a title-block Hero on grid paper, monospace dimension annotations,
+  dashed-line section labels, cyan hairlines. It is the cool-color counterpart of
+  `shannon` (warm amber terminal) — both dark-based, but its character is a drafting
+  table rather than a command line.
 
-## 适合 / 不适合的文章类型
+## Suitable / unsuitable article types
 
-- **适合**：技术规格、系统 / 架构设计、协议 / 接口文档、RFC、硬件 / 机械说明；需要精密、
-  冷静、工程质感的暗底长文，配示意 / 标注 / 拓扑图。
-- **不适合**：需打印的文档（暗底费墨）、温暖叙事（`press` / `freddie`）、柔软治愈（`andy`）、
-  彩色活泼（`bayer` / `sottsass`）、学术论文（`knuth`）、黑白大刊（`bodoni`）、幻灯片。
+- **Suitable**: technical specs, system / architecture design, protocol / interface docs,
+  RFCs, hardware / mechanical descriptions; dark-based longform needing precision, calm,
+  engineering texture, paired with schematics / annotations / topology diagrams.
+- **Unsuitable**: documents that need printing (dark backgrounds waste ink), warm narrative
+  (`press` / `freddie`), soft and soothing (`andy`), colorful and lively (`bayer` /
+  `sottsass`), academic papers (`knuth`), black-and-white broadsheet (`bodoni`), slides.
 
-## 排版气质
+## Typographic character
 
-- 正文 / 标题用 IBM Plex Sans，标签 / 尺寸 / 章节号 / 元数据用 IBM Plex Mono（等宽承载标注）。
-- 正文 ~17px，行距 1.62；display 字重 600（工程克制）；强调不用斜体（协议级禁用）。
-- **青是唯一结构色，风险用暖橙**以便在满屏青中辨识；暗底，所有 soft 是深色面板。
+- Body text / headings use IBM Plex Sans, labels / dimensions / chapter numbers / metadata
+  use IBM Plex Mono (monospace carries annotations).
+- Body ~17px, line-height 1.62; display weight 600 (engineering restraint); emphasis
+  without italics (forbidden at the protocol level).
+- **Cyan is the only structural color; risk uses warm orange** for recognizability against a
+  screen full of cyan; dark base, all soft surfaces are dark panels.
 
-## Raw 风格
+## Raw style
 
-像图纸上亲手画的标注示意。
+Like annotation schematics hand-drawn on a drawing.
 
-- 约束的是**气质**（青发丝线、等宽标注、方格网、暗面板、无发光），不是**媒介**。
-- 典型：线框 / 拓扑 / 时序图、带尺寸线的标注、方格纸坐标、等宽数据表、结构剖面。
-- 构图：青色发丝线 + 等宽标注 + 可叠方格；无圆角、无发光。
-- 动效：克制位移 / 描边动画；无霓虹循环。
+- What is constrained is the **character** (cyan hairlines, monospace annotations, square
+  grid, dark panels, no glow), not the **medium**.
+- Typical: wireframe / topology / sequence diagrams, annotated dimension lines, grid-paper
+  coordinates, monospace data tables, structural cross-sections.
+- Composition: cyan hairlines + monospace annotations + stackable grid; no rounded
+  corners, no glow.
+- Motion: restrained displacement / stroke animation; no neon loop.
 
-## 媒体（图片 / 视频 / 音频）风格
+## Media (image / video / audio) style
 
-- 适合：线框 / 结构 / 拓扑图、尺寸标注图、蓝晒图、CAD / 示意截图、暗底数据可视化。
-- 构图以线为主、青色描边、可叠网格；caption 等宽冷静；必配 alt。
-- 色彩蓝青为主，风险用暖橙点睛；低饱和。
+- Suitable: wireframe / structural / topology diagrams, dimension annotation charts,
+  blueprints, CAD / schematic screenshots, dark-based data visualizations.
+- Composition led by lines, cyan strokes, stackable grid; monospace, calm captions; alt
+  required.
+- Colors blue-cyan dominant, risk highlighted in warm orange; low saturation.
 
-## 代码 / 公式风格
+## Code / formula style
 
-- `CodeBlock` 是暗底第一公民但仍是工程文档：暗面板 + 暗青发丝线 + 退后 mono 行号，无圆角、无发光。
-- Prism token 从青 accent / 风险橙 / 薄荷绿派生；克制不彩虹。
-- `Formula` 像规格里的公式：等宽标注、对齐、克制。
+- `CodeBlock` is a first-class citizen on dark but still an engineering document: dark
+  panel + dark cyan hairlines + receding mono line numbers, no rounded corners, no glow.
+- Prism tokens derive from cyan accent / risk orange / mint green; restrained, not rainbow.
+- `Formula` like a formula in a spec: monospace annotations, aligned, restrained.
 
-## 禁止项
+## Prohibitions
 
-- 把暗底当"赛博朋克霓虹"——本主题是冷静蓝图，无发光、无故障风。
-- 圆角 / 阴影 / 亮底卡片 / 暖色生活化插画；风险用青色（风险固定暖橙）。用斜体强调（协议级禁用）。
+- Treating the dark base as "cyberpunk neon" — this theme is a calm blueprint, no glow, no
+  glitch style.
+- Rounded corners / shadows / light-background cards / warm life illustrations; using cyan
+  for risk (risk is fixed warm orange). Using italics for emphasis (forbidden at the
+  protocol level).
 
-## 不同信息密度下的表现建议（建议，非限制）
+## Performance guidance at different information densities (suggestions, not constraints)
 
-- `100% spec / 系统设计`：标题块 Hero + 虚线分节 + 规格表 + 拓扑示意，文字与图并重。
-- `60-80% 文档`：保留关键标注图，等宽元数据点睛。
-- `40% briefing`：Raw 偏线框 / 时序图，文字更短，仍是蓝图形态。
+- `100% spec / system design`: title-block Hero + dashed sections + spec tables + topology
+  schematics, text and visuals weighted equally.
+- `60-80% documentation`: keep key annotation diagrams, monospace metadata as highlights.
+- `40% briefing`: Raw leans toward wireframes / sequence diagrams, shorter text, still a
+  blueprint form.

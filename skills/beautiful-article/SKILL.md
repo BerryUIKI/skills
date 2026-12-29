@@ -1,466 +1,372 @@
 ---
 name: beautiful-article
-description: "把用户提供的素材（网页 URL / PDF / DOCX / Markdown / 纯文本 / 截图 / 粘贴材料）编辑、设计成一篇美丽的、可离线打开和分享的**单文件 HTML 网页文章**。基于 reacticle 组件协议：不手写裸 HTML/CSS，而用语义组件 + 受主题约束的 Raw 自由层；按 source→规划→双确认→生成→终审→修复的小型 harness 流程推进，默认 100% 信息保留的长文。触发场景：把 URL/PDF/DOCX/文章做成网页文章 / 长文 / briefing / 解释文 / 视觉文章 / 教程 / 审阅复盘 / 方案分析，'render this as a beautiful web article / 把这篇做成网页文章 / 生成一篇可分享的 HTML 长文 / reacticle 文章'。只生成文章，不生成后台、表单、dashboard、产品原型或通用 Web App。"
+description: "Edits and designs user-provided source material (web URL / PDF / DOCX / Markdown / plain text / screenshots / pasted notes) into a beautiful, offline-openable and shareable **single-file HTML web article**. Built on the reacticle component protocol: instead of hand-writing bare HTML/CSS, use semantic components plus a theme-constrained Raw free layer; proceeds through a small harness flow of source → plan → checkpoint confirmations → build → final review → repair, defaulting to a longform article with 100% information retention. Trigger scenarios: turn a URL/PDF/DOCX/article into a web article / longform / briefing / explainer / visual essay / tutorial / review post-mortem / proposal analysis, via phrases like 'render this as a beautiful web article / make this into a web article / produce a shareable HTML longform / reacticle article'. Produces articles only; no backends, forms, dashboards, product prototypes, or generic web apps."
 ---
 
 # Beautiful Article
 
-## 背景原则
+## Background principles
 
-AI 生成内容越复杂，输出媒介越重要。HTML 的价值在于同时提升信息密度、视觉清晰度、分享便利性和交互能力：表格、SVG、CSS、代码片段、可调控件、复制与导出按钮，可以让读者不只是“看完”，而是能比较、定位、调整、复查和继续使用。Beautiful Article 的目的，是把原本枯燥、线性、难以消化的文字材料，转换成视觉体验更漂亮、阅读节奏更清晰、也更容易审阅和分享的单文件网页文章。
+The more complex AI-generated content gets, the more the output medium matters. HTML's value is that it raises information density, visual clarity, shareability, and interactivity all at once: tables, SVG, CSS, code snippets, adjustable controls, and copy/export buttons let readers do more than just "finish reading" — they can compare, locate, adjust, re-check, and keep reusing the material. Beautiful Article turns dry, linear, hard-to-digest text material into a single-file web article with a more beautiful visual experience, a clearer reading rhythm, and easier review and sharing.
 
 
-## 边界（先判断要不要进这个 Skill）
+## Boundaries (decide first whether this skill applies)
 
-- 最终主产物是 **single HTML 文章**，不是网页应用。
-- 文章可以有 `Raw` 自由层（任意 HTML / CSS / JS / React：交互、布局排版、动效、小工具、
-  按需的 SVG / canvas 图解），但**必须服务阅读、解释、论证、节奏或审美**。
-- **不**生成：后台、表单、拖拽工作台、完整 dashboard、产品原型、通用 Web App。
-- 信息密度由用户确认；**默认保留 100% 信息**，生成长文式网页文章。
+- The final deliverable is a **single HTML article**, not a web app.
+- The article may have a `Raw` free layer (arbitrary HTML / CSS / JS / React: interaction, layout and typography, animation, small tools,
+  SVG / canvas diagrams as needed), but it **must serve reading, explanation, argument, pacing, or aesthetics**.
+- **Does not** generate: backends, forms, drag-and-drop workbenches, full dashboards, product prototypes, or generic web apps.
+- Information density is confirmed by the user; **100% information retention** by default, producing a longform-style web article.
 
-如果用户要的是应用而不是文章，停下来澄清，不要进入本 Skill。
+If the user wants an application rather than an article, stop and clarify; do not enter this skill.
 
 ---
 
-## 工作流总览
+## Workflow overview
 
 ```
-Phase 0  Intake            判断是否进入本 Skill + 初步文章类型
+Phase 0  Intake            Decide whether this skill applies + tentative article type
    ▼
-Phase 1  Source → Markdown URL/PDF/DOCX/MD/文本 → source.md + extraction-notes.md
-         └ 主 Agent 内联 5 条 checklist 自查（仅复杂/低置信源升级 SubAgent）
+Phase 1  Source → Markdown URL/PDF/DOCX/MD/text → source.md + extraction-notes.md
+         └ Main agent inline 5-item checklist self-check (escalate to a SubAgent only for complex/low-confidence sources)
    ▼
-Phase 2  Editorial Planning 一份 plan.md（Brief / Outline / Theme / Assets 四段）
-         └ 主 Agent 内联自查（无 SubAgent、无 review 文件）
+Phase 2  Editorial Planning one plan.md (four sections: Brief / Outline / Theme / Assets)
+         └ Main agent inline self-check (no SubAgent, no review file)
    ▼
-Phase 3  Plan Checkpoint   ★Checkpoint 1 必须停。逐项确认 5 件事：文章类型（含标配保留比例）/ 主题 / 版式 / 配图模式 / 封面
+Phase 3  Plan Checkpoint   ★Checkpoint 1, must stop. Confirm 5 items one by one: article type (with standard retention ratio) / theme / layout / image mode / cover
    ▼
-Phase 4  First Spread      首屏 + 第一节 + 一个代表性视觉块（脚手架在此创建）
-         └ First Spread Reviewer SubAgent（写 review/first-spread-review.md）
-         └ ★Checkpoint 2 必须停。逐项确认 2 件事：验收结论 / 开发模式 A/B
+Phase 4  First Spread      Hero + first section + one signature visual (scaffold created here)
+         └ First Spread Reviewer SubAgent (writes review/first-spread-review.md)
+         └ ★Checkpoint 2, must stop. Confirm 2 items one by one: acceptance verdict / dev mode A/B
    ▼
-Phase 5  Full Article Build 生成完整网页文章（默认单 Agent，超长可按 Section 隔离）
-         └ Section Reviewer SubAgent（以消息返回 pass/fail，无须写 review 文件）
+Phase 5  Full Article Build Build the full web article (single agent by default; split by Section if very long)
+         └ Section Reviewer SubAgent (returns pass/fail by message; no review file needed)
    ▼
-Phase 6  Final Review      Editorial / Visual / Technical 三视角终审（写 review/final-review.md）
+Phase 6  Final Review      Editorial / Visual / Technical three-perspective final review (writes review/final-review.md)
    ▼
-Phase 7  Repair            最小切片修复，有修复才写 repair-log.md
+Phase 7  Repair            Minimal-slice fixes; write repair-log.md only if there are repairs
    ▼
-Phase 8  Delivery          ★Checkpoint 3 必须停。逐项确认交付决策 → 交付 article.html + 简短编辑说明
+Phase 8  Delivery          ★Checkpoint 3, must stop. Confirm delivery decision one by one → deliver article.html + a short editorial note
 ```
 
-工作区结构（脚手架创建；这些文件是 Skill 的长期记忆，**不要只依赖聊天上下文记决策**）：
+Workspace layout (created by the scaffold; these files are the skill's long-term memory, **do not rely on chat context alone to remember decisions**):
 
 ```text
 <workspace>/
-  source/   original.*  source.md  source.<lang>.md(需翻译时)  extraction-notes.md
-  plan/     plan.md                                    # 单一规划文件：Brief / Outline / Theme / Assets 四段
-  article/  Cover.tsx(默认)  Article.tsx  sections/  raw-blocks/  assets/  article.html(产物)
-  review/   first-spread-review.md  final-review.md   # 仅这两份是常规产物
-            source-review.md(仅复杂源)  repair-log.md(仅有修复时)
-  index.html  package.json  vite.config.ts  tsconfig*.json   (构建工装)
+  source/   original.*  source.md  source.<lang>.md (when translation is needed)  extraction-notes.md
+  plan/     plan.md                                    # single planning file: four sections Brief / Outline / Theme / Assets
+  article/  Cover.tsx (default)  Article.tsx  sections/  raw-blocks/  assets/  article.html (deliverable)
+  review/   first-spread-review.md  final-review.md   # only these two are regular deliverables
+            source-review.md (complex sources only)  repair-log.md (only when there are repairs)
+  index.html  package.json  vite.config.ts  tsconfig*.json   (build harness)
 ```
 
 ---
 
-## 硬性质检协议（贯穿整个 Skill）
+## Hard quality-check protocol (applies throughout the skill)
 
-**质检方式按节点区分 —— 不是所有质检都要开 SubAgent，也不是所有质检都要写文件。**
-误开 SubAgent / 误写文件是首要性能问题，按下表严格执行：
+**The quality-check approach differs by node — not every check needs a SubAgent, and not every check needs a file.**
+Spawning SubAgents or writing files unnecessarily is the #1 performance trap; follow the table strictly:
 
-| 节点 | 质检方式 | 产物 | 为什么 |
+| Node | Check approach | Artifact | Why |
 |---|---|---|---|
-| **Phase 1 Source（默认）** | 主 Agent 内联 5 条 checklist | 无文件 | 主 Agent 反正要通读 source.md |
-| Phase 1 Source（仅复杂/低置信源） | Source Reviewer SubAgent（对照 `original.*` diff） | `review/source-review.md` | 静默丢失只能 diff 抓到 |
-| **Phase 2 Plan / Checkpoint 1 前** | **主 Agent 内联自查（禁止开 SubAgent）** | **无文件** | plan 是文字决策且 200-400 行，上下文是热的，SubAgent 冷启反而更慢 |
-| **Phase 4 First Spread / Checkpoint 2 前** | First Spread Reviewer SubAgent | `review/first-spread-review.md` | 首屏定调，多一道独立眼睛更稳 |
-| **Phase 5 每个 Section** | Section Reviewer SubAgent | **以消息返回 pass/fail + 修复点（不写文件）** | 一篇可能 5-15 节，N 份 review 文件无人再读 |
-| **Phase 6 终审 / Checkpoint 3 前** | Editorial + Visual + Technical Reviewer SubAgent | `review/final-review.md` | 交付物的一部分，留档有价值 |
+| **Phase 1 Source (default)** | Main agent inline 5-item checklist | No file | The main agent has to read through source.md anyway |
+| Phase 1 Source (complex/low-confidence only) | Source Reviewer SubAgent (diff against `original.*`) | `review/source-review.md` | Silent loss can only be caught by a diff |
+| **Phase 2 Plan / before Checkpoint 1** | **Main agent inline self-check (SubAgent forbidden)** | **No file** | The plan is a text decision 200–400 lines long; context is warm, so a cold-start SubAgent would be slower |
+| **Phase 4 First Spread / before Checkpoint 2** | First Spread Reviewer SubAgent | `review/first-spread-review.md` | The hero sets the tone; a second independent pair of eyes makes it safer |
+| **Phase 5 per Section** | Section Reviewer SubAgent | **Returns pass/fail + fix points by message (no file)** | An article may have 5–15 sections; nobody re-reads N review files |
+| **Phase 6 Final / before Checkpoint 3** | Editorial + Visual + Technical Reviewer SubAgents | `review/final-review.md` | Part of the deliverable; worth archiving |
 
-**铁律：**
+**Iron rules:**
 
-1. **Plan Checkpoint（Phase 2 → Checkpoint 1）严禁开 SubAgent 做质检**。主 Agent 写完 plan.md
-   后**就地**对照 5 条清单（见 `references/review-checklist.md` 的 Plan 自查段）核查、按结论
-   改完 `plan/plan.md`，**不要写任何 review 文件**，然后进入 Checkpoint 1。
-2. First Spread / Final 必须用 SubAgent（这两个节点 SubAgent 价值 > 开销）；只有探测不到
-   SubAgent 环境才由主 Agent 兜底，并在文件首注明"无 SubAgent 环境，主 Agent 兜底"。
-3. Section Reviewer 用 SubAgent，但**返回值是消息**（pass / fail + 修复点）；fail 项主 Agent
-   收到后直接修，**不要让 SubAgent 写 `review/section-NN-review.md` 文件**。
-4. 拿到任何质检结论 —— **先按 fail 项把产出改完，再汇报"做完了 + 自检结论 + 改了什么"**。
-   直接拿原始结论汇报但不修复 = 违规。
-5. **决策收集铁律 · 禁止静默替用户选择**：在每个 Checkpoint（1 / 2 / 3），所有需要用户确认的
-   决策项**必须每项独立列出 + 等用户答复**。Agent **可以推荐**（"我推荐 X，因为 …"），但
-   **不能"已经替你定了 X，如果不对再说"** —— 这等于剥夺选择机会。
-   - **优先**：如果环境有 `AskQuestion` 工具，每个决策项作为一个独立 question（一次调用可
-     传多个 question），用户能用选择卡逐项确认。
-   - **否则**：停下来在消息里把所有问题**编号列出**（每个问题独占一段、写清推荐项 + 理由 +
-     备选项），明确说"我等你逐项答复后再继续"，**不要继续做任何后续工作**。
-   - **绝不**：把多项决策打包成一个"全选我推荐的 / 全部 OK 吗？"yes/no 问题；也不要在
-     "推荐一句话"后默认直接进下一步。
+1. **Plan Checkpoint (Phase 2 → Checkpoint 1): SubAgent QC is forbidden.** After the main agent writes plan.md, it checks **in place** against the 5-item checklist (Plan self-check section in `references/review-checklist.md`), fixes `plan/plan.md` per the verdict, **must not write any review file**, then proceeds to Checkpoint 1.
+2. First Spread / Final must use SubAgents (at these nodes SubAgent value > overhead); only if no SubAgent environment is detected does the main agent backfill, noting "no SubAgent environment, main-agent fallback" at the top of the file.
+3. The Section Reviewer uses a SubAgent, but **the return value is a message** (pass / fail + fix points); on fail, the main agent fixes directly, **do not let the SubAgent write `review/section-NN-review.md` files**.
+4. After receiving any QC verdict: **fix the output according to the fail items first, then report "done + self-check verdict + what changed"**. Reporting raw conclusions without fixing = violation.
+5. **Decision-collection rule · no silent defaults on the user's behalf**: at every checkpoint (1 / 2 / 3), every decision needing user confirmation **must be listed independently and wait for the user's reply**. The agent **may recommend** ("I recommend X because …"), but **cannot say "I went ahead with X, tell me if it's wrong"** — that deprives the user of the choice.
+   - **Preferred**: if the environment has an `AskQuestion` tool, send each decision as a separate question (one call may carry multiple questions); the user confirms each via selection cards.
+   - **Otherwise**: stop and **list every question numbered** in the message (each question its own paragraph, stating the recommended option + reason + alternatives), clearly say "I'll wait for your item-by-item reply before continuing", and **do not continue any subsequent work**.
+   - **Never**: bundle multiple decisions into one "all approved by my recommendation / all OK?" yes/no question; do not default straight to the next step after a "one-line recommendation".
 
-各节点的 checklist 与 SubAgent prompt 模板见 `references/review-checklist.md`。
+Checklists and SubAgent prompt templates for each node are in `references/review-checklist.md`.
 
 ---
 
-## 各阶段文件读取指南（渐进加载，别一次全读）
+## Per-phase file reading guide (progressive loading; don't read everything at once)
 
-| 阶段 | 必读 | 按需查 |
+| Phase | Required reading | Consult on demand |
 |---|---|---|
 | Phase 0 Intake | `references/harness.md` | —— |
 | Phase 1 Source→MD | `references/source-to-markdown.md` | `scripts/source-to-markdown-markitdown.py` · `scripts/source-to-markdown.py` |
-| Phase 2 Planning | `references/article-types.md` · `references/information-density.md` · `references/plan-template.md` · `references/theme-selection.md` · `references/layout.md` · `references/asset-policy.md` · `references/cover.md`（封面构图想法） | `references/article-types/<type>.md` · `theme-profiles/*.md` |
-| Phase 4 First Spread / Phase 5 Build（每节回看） | `references/section-build.md` · `references/component-policy.md` · `references/raw-policy.md` · 选定主题 `theme-profiles/<id>.md` · **封面：`references/cover.md`** | `references/scaffold.md`（建项目时一次）· `references/html-output.md` |
+| Phase 2 Planning | `references/article-types.md` · `references/information-density.md` · `references/plan-template.md` · `references/theme-selection.md` · `references/layout.md` · `references/asset-policy.md` · `references/cover.md` (cover composition ideas) | `references/article-types/<type>.md` · `theme-profiles/*.md` |
+| Phase 4 First Spread / Phase 5 Build (revisit per section) | `references/section-build.md` · `references/component-policy.md` · `references/raw-policy.md` · selected theme `theme-profiles/<id>.md` · **cover: `references/cover.md`** | `references/scaffold.md` (once, when setting up the project) · `references/html-output.md` |
 | Phase 6/7 Review & Repair | `references/review-checklist.md` · `references/repair-policy.md` | —— |
-| Phase 8 Delivery | `references/html-output.md` | `references/pdf-output.md`（仅当用户选 PDF 导出） |
+| Phase 8 Delivery | `references/html-output.md` | `references/pdf-output.md` (only if the user chooses PDF export) |
 
-> **长会话里 agent 容易遗忘原则** —— Phase 5 会重复实现 N 个 Section，**每次开工
-> 前回看** `component-policy.md` + `raw-policy.md` + 当前主题 `theme-profiles/<id>.md`。
+> **In long sessions agents easily forget the principles** — Phase 5 repeatedly implements N sections; **revisit** `component-policy.md` + `raw-policy.md` + the current theme's `theme-profiles/<id>.md` **before starting each time**.
 
 ---
 
 ## Phase 0 —— Intake
 
-判断是否进入本 Skill，给出初步文章类型与输出模式（默认 single HTML）。
+Decide whether this skill applies, and give a tentative article type and output mode (single HTML by default).
 
-| 用户给的东西 | 该做的 |
+| What the user provides | What to do |
 |---|---|
-| 一个或多个素材（URL/PDF/DOCX/MD/文本/截图） | 进入 Phase 1 |
-| 只说"帮我做篇 X 文章"但没素材 | **反问**：先要素材或大纲。Skill 不替用户凭空构思内容 |
-| 明显要的是应用 / 工具 / dashboard | 停下来澄清，不进入本 Skill |
+| One or more source items (URL/PDF/DOCX/MD/text/screenshot) | Proceed to Phase 1 |
+| Only says "make me an X article" with no source | **Ask back**: request source material or an outline first. The skill does not invent content out of thin air for the user |
+| Clearly wants an app / tool / dashboard | Stop and clarify; do not enter this skill |
 
-**捕获目标语言**：开场就记录用户**期望的最终文章语言**（如用户提到"用中文/做成英文版"等）。
+**Capture the target language**: record the user's **desired final article language** at the outset (e.g., if they say "in Chinese" / "make an English version").
 
-- **用户指定了语言** → 记进 `plan/plan.md` Brief 段的"目标语言"。若与源材料语言不一致，Phase 1
-  需先产出一份**地道翻译版**源文，后续基于翻译版编写（见 Phase 1）。
-- **用户未指定** → 默认**最终文章语言跟随源材料语言**，不做翻译。
+- **Language specified** → record it under "target language" in the Brief section of `plan/plan.md`. If it differs from the source language, Phase 1 first produces an **idiomatic translated** source, and later writing is based on the translation (see Phase 1).
+- **Not specified** → by default the **final article language follows the source language**; no translation.
 
-自检：用户要的是**文章**还是**网页应用**？是否需要完整信息？是否要先索取更多素材？
-**用户有没有指定最终语言？与源语言是否一致？**
+Self-check: does the user want an **article** or a **web app**? Is full information needed? Should more material be requested first? **Has the user specified a final language? Does it match the source language?**
 
 ---
 
 ## Phase 1 —— Source → Markdown
 
-把任意输入统一成 `source/source.md`，把不确定项写进 `source/extraction-notes.md`。
-规则与各类输入处理见 `references/source-to-markdown.md`；可借助
-MarkItDown 主路径或轻量 fallback 脚本做 PDF/DOCX/HTML 抽取。
+Normalize any input into `source/source.md`, writing uncertain items into `source/extraction-notes.md`. Rules and per-input handling are in `references/source-to-markdown.md`; use the MarkItDown main path or the lightweight fallback script for PDF/DOCX/HTML extraction.
 
-落盘后由**主 Agent 内联自查**（`references/source-to-markdown.md` 的 5 条 checklist），按结论修复
-再进入 Phase 2；**仅当 `extraction-notes.md` 标记低置信 / 复杂源**时，才升级为独立 Source Reviewer
-SubAgent 并对照 `original.*` 做 diff 式核查（写 `review/source-review.md`）。
+After writing to disk, the **main agent inline self-checks** (the 5-item checklist in `references/source-to-markdown.md`), fixes per verdict before Phase 2; **only when `extraction-notes.md` marks a low-confidence / complex source** does it escalate to a standalone Source Reviewer SubAgent that does a diff check against `original.*` (writing `review/source-review.md`).
 
-**语言处理（紧接抽取之后）**：判断 `source.md` 的语言。
+**Language handling (right after extraction)**: determine the language of `source.md`.
 
-- 用户**未指定**目标语言，或目标语言**与源一致** → 不翻译，后续直接基于 `source.md` 编写，
-  最终文章语言 = 源语言。
-- 用户**指定**了目标语言且**与源不一致** → 先产出**地道翻译版** `source/source.<lang>.md`
-  （如 `source.zh.md` / `source.en.md`），作为后续 Phase 2+ 的**事实底座**；原文 `source.md` 保留
-  备查。翻译要求：**用地道的目标语言、去除翻译腔**（按目标语言的表达习惯重组句子，不逐字直译，
-  不留生硬的外语语序 / 被动堆叠 / 异国标点），术语 / 数字 / 代码 / 公式 / 引用保持准确，结构与
-  信息保留比例不变。翻译说明写进 `extraction-notes.md`。
+- **Target language not specified**, or **matches the source** → no translation; write later directly from `source.md`; final article language = source language.
+- **Target language specified and differs from the source** → first produce an **idiomatic translation** `source/source.<lang>.md` (e.g., `source.zh.md` / `source.en.md`) as the **factual base** for Phase 2 and onward; keep the original `source.md` for reference. Translation requirements: **use idiomatic target language, remove translationese** (restructure sentences per target-language conventions, no word-for-word rendering, no stiff foreign syntax / stacked passives / foreign punctuation); keep terms / numbers / code / formulas / quotations accurate; keep structure and information retention ratio unchanged. Note the translation in `extraction-notes.md`.
 
 ---
 
 ## Phase 2 —— Editorial Planning
 
-形成编辑方案，**不直接写 HTML**。**只产出一份 `plan/plan.md`**（四段：Brief / Outline /
-Theme / Assets），模板见 `references/plan-template.md`：
+Form an editorial plan; **do not write HTML directly**. **Produce only one `plan/plan.md`** (four sections: Brief / Outline / Theme / Assets); template in `references/plan-template.md`:
 
-- **Brief**：目标读者 / 文章类型 / 信息保留比例 / 必须保留 / 可删减 / 语气 / 主要观点 /
-  阅读目标 / 目标语言 / 版式宽度 / TOC / 配图策略。
-- **Outline**：Hero / Lead / Summary / Section 列表 / 每节保留哪些信息 / 每节是否需要
-  Raw·Table·CodeBlock·Formula·Image / 结尾方式。
-- **Theme**：选定主题 + 理由 + 冲突说明（见 `references/theme-selection.md`）。
-- **Assets**：配图策略与逐图计划（见 `references/asset-policy.md`；`none` 模式下本段
-  写一句话即可）。
+- **Brief**: target reader / article type / information retention ratio / must-keep / may-cut / tone / main points / reading goal / target language / layout width / TOC / image strategy.
+- **Outline**: Hero / Lead / Summary / Section list / which information each section keeps / whether each section needs Raw·Table·CodeBlock·Formula·Image / ending style.
+- **Theme**: chosen theme + reason + conflict notes (see `references/theme-selection.md`).
+- **Assets**: image strategy and per-image plan (see `references/asset-policy.md`; in `none` mode one sentence suffices for this section).
 
-文章类型路由见 `references/article-types.md`；信息密度与组件比例见
-`references/information-density.md`。
+Article type routing is in `references/article-types.md`; information density and component ratios in `references/information-density.md`.
 
-**自检方式 · 强约束**：写完 `plan/plan.md` 后由**主 Agent 内联**对照 5 条 Plan 自查清单核查
-（见 `references/review-checklist.md` 的 Plan 自查段），按结论改完 `plan/plan.md`，**直接进入
-Checkpoint 1，禁止开 SubAgent，禁止写 `review/plan-review.md`**。
+**Self-check method · strict constraint**: after writing `plan/plan.md`, the **main agent inline** checks against the 5-item Plan self-check list (Plan self-check section in `references/review-checklist.md`), fixes `plan/plan.md` per verdict, then **proceeds directly to Checkpoint 1; SubAgents forbidden, `review/plan-review.md` forbidden**.
 
 ---
 
-## Phase 3 —— Plan Checkpoint（★硬节点 · Checkpoint 1，必须停）
+## Phase 3 —— Plan Checkpoint (★hard node · Checkpoint 1, must stop)
 
-**铁律：禁止静默替用户选择。每个决策项必须独立列出、独立等用户答复。**
+**Iron rule: no silent defaults on the user's behalf. Every decision must be listed independently and wait for the user's reply.**
 
-可以推荐（"我推荐 X，因为 …"），**不能**说"已经替你定了 X，如果不对告诉我"——后者等于把
-默认值偷渡过去、剥夺选择机会。
+You may recommend ("I recommend X because …"), but **cannot** say "I've already picked X for you; tell me if it's wrong" — that smuggles the default past the user and deprives them of the choice.
 
-**收集方式（按环境二选一）：**
+**Collection method (pick one per environment):**
 
-- **优先 `AskQuestion` 工具**：每项作为一个独立 question 传入（一次调用可传多个 question），
-  用户用选择卡逐项确认。
-- **无 `AskQuestion` 工具**：停下来在消息里把每个问题**编号列出 + 独占一段 + 写清推荐项 + 理由
-  + 备选项**，明确说"我等你逐项答复后再继续"，**不要继续做任何后续工作**。
+- **Preferred, the `AskQuestion` tool**: send each item as a separate question (one call may carry multiple questions); the user confirms via selection cards.
+- **No `AskQuestion` tool**: stop and **list every question numbered + its own paragraph + recommendation + reason + alternatives** in the message, clearly say "I'll wait for your item-by-item reply before continuing", and **do not continue any subsequent work**.
 
-无论哪种方式：每个**独立决策**对应**一个独立问题**，**不要打包成"全部 OK 吗？" yes/no**。
+Either way: each **independent decision** maps to **one independent question**; **do not bundle into an "all OK?" yes/no**.
 
-**必须独立确认的 5 项**（缺一不可）：
+**The 5 items requiring independent confirmation** (all required):
 
-| # | 决策项 | 选项（语义化标签 · 含标配信息保留比例） | 备注 |
+| # | Decision | Options (semantic labels · with standard retention ratio) | Notes |
 |---|---|---|---|
-| 1 | **文章类型**（信息保留比例打包在内） | 完整长文 / 归档 `longform · ~100%` ／ 研究报告 / 正式分析 `full-report · ~80%` ／ 教学步骤 / 上手指南 `tutorial · ~90%` ／ 概念 / 系统解释 `explainer · ~80%` ／ 对话 / 访谈 / 播客 `dialogue · ~80%` ／ PR / 方案 / 事故审阅 `review · ~70%` ／ 观点 / 评论 / 叙事 `essay · ~70%` ／ 交互式学习 / 玩明白一个概念 `interactive-explainer · ~25% 原文摘录 + 75% AI 重构` ／ 决策摘要 / 给忙人看 `briefing · ~50%` ／ 图文为主 / 传播展示 `visual-essay · ~40%` | AI 推荐一个并写一句理由。**比例已绑进类型选项**，不再单独成题（否则会出现 `longform + 20%` 这种伪组合）。用户想偏离标配，用自由文本一句话覆盖（"我要 longform + 60%"），见下方"如何偏离标配" |
-| 2 | **主题** | tufte / press / 其它已注册主题（读 `theme-profiles/index.json`） | AI 推荐一个并写一句理由 |
-| 3 | **版式宽度** | narrow / regular / wide / full | AI 推荐一个；默认 `regular` |
-| 4 | **配图模式**（必选 · 不允许"默认通过"） | none / user-assets / placeholders / ai-generated | 一句话"只决定是否使用外部 `Image`；`Raw` 不受影响" |
-| 5 | **封面**（3:4 书封式题图，位于 TOC + 正文之上） | 开（默认） / 关 | AI 推荐"开"，并给一句构图想法（哪种主视觉 + 选哪个封面模板 A/B/C/D/E）。`briefing` / `dialogue` 可推荐"关"。详见 `references/cover.md` |
+| 1 | **Article type** (retention ratio bundled in) | Full longform / archival `longform · ~100%` / research report / formal analysis `full-report · ~80%` / how-to steps / onboarding guide `tutorial · ~90%` / concept / system explainer `explainer · ~80%` / dialogue / interview / podcast `dialogue · ~80%` / PR / proposal / post-mortem review `review · ~70%` / opinion / commentary / narrative `essay · ~70%` / interactive learning / getting a concept clear `interactive-explainer · ~25% excerpt + 75% AI rebuild` / decision summary / for busy readers `briefing · ~50%` / image-and-text / showcase `visual-essay · ~40%` | AI recommends one with a one-line reason. **The ratio is already bound to the type option**, so it is not a separate question (otherwise pseudo-combos like `longform + 20%` appear). To deviate from the standard, the user overrides with one free-text sentence ("I want longform + 60%"); see "How to deviate from the standard" below. |
+| 2 | **Theme** | tufte / press / other registered themes (read `theme-profiles/index.json`) | AI recommends one with a one-line reason |
+| 3 | **Layout width** | narrow / regular / wide / full | AI recommends one; default `regular` |
+| 4 | **Image mode** (required · no "pass by default") | none / user-assets / placeholders / ai-generated | One sentence: "decides only whether to use external `Image`; `Raw` is unaffected" |
+| 5 | **Cover** (3:4 book-style cover image above the TOC + body) | On (default) / Off | AI recommends "On" with one composition idea (which main visual + which cover template A/B/C/D/E). `briefing` / `dialogue` may recommend "Off". See `references/cover.md` for details. |
 
-**TOC 默认开**：因为它只有一个开关 + 几乎所有文章都该开，可以在 Plan Checkpoint 开场说明
-里以"默认 TOC 开，要关告诉我"一句话带过，**不必单独成题**。
+**TOC on by default**: since it is a single toggle and almost every article should have it, the opening message of the Plan Checkpoint can note it in one line: "TOC on by default; tell me if you want it off" — **no separate question needed**.
 
-**已经走默认值、不必单独问的事项**（仍然要在开场说明里明示"如要改请告诉我"，给用户机会
-反悔，不能完全藏起来）：
+**Items already on defaults that need no separate question** (still state in the opening note "tell me if you want to change it", giving the user a chance to back out; do not hide them entirely):
 
-- 最终文章语言：跟随源语言（除非用户已经在前文指定 / 已经翻译完成）。
-- 是否允许编辑删减、重组、改写语气：默认允许（按上面的信息保留比例执行）。
-- 是否要先看首屏样张：默认会先做（这就是 Phase 4）。
-- TOC：默认开。
+- Final article language: follows the source language (unless the user already specified it earlier / translation is already done).
+- Whether editing may cut, reorganize, or rewrite tone: allowed by default (executed per the retention ratio above).
+- Whether to review a first-spread sample first: it is produced first by default (this is Phase 4).
+- TOC: on by default.
 
-主题用户说"你定" → 取你推荐的第一个，**在选项里仍要把它和其它候选并列**，标"默认 · AI
-推荐"，留反悔余地，不能直接跳过主题问题。
+If the user says "you decide" on theme, take your first recommendation, but **still list it alongside other candidates** in the options, marked "default · AI recommended", leaving room to back out; do not skip the theme question.
 
-**如何偏离信息保留比例的"标配"**：每个文章类型都自带一个推荐保留比例（见上表）。绝大
-多数情况走标配即可。如果用户想精修（比如 "longform 但只要 60%" → 一篇被深度编辑过的长文），
-让用户**在开场说明后的自由文本里写一句**"我要 <类型> + <X%>" 覆盖。AI 收到覆盖后要在
-`plan/plan.md` 的 Brief 段同时记下"类型 / 标配保留 / 用户覆盖到 X%"，并提醒用户这是"非标配
-组合"——这类组合需要主 Agent 在写每节时手动调整正文/视觉比例。
+**How to deviate from the standard retention ratio**: every article type carries a recommended retention ratio (see table above). In most cases the standard suffices. If the user wants a refined result (e.g., "longform but only 60%" → a deeply edited longform), have the user write one free-text sentence after the opening note: "I want <type> + <X%>" as an override. After receiving it, record in the Brief section of `plan/plan.md`: "type / standard retention / user overridden to X%", and remind the user this is a "non-standard combo" — such combos require the main agent to manually adjust the body/visual ratio while writing each section.
 
-**Plan Checkpoint 开场消息模板（在收集决策之前先发一条简短说明）：**
+**Plan Checkpoint opening message template (send one short note before collecting decisions):**
 
 ```
-plan/plan.md 已经写好（自检通过）。我会逐项跟你确认 5 件事：文章类型 / 主题 / 版式宽度 /
-配图模式 / 封面。
+plan/plan.md is written (self-check passed). I will confirm 5 items with you one by one: article type / theme / layout width / image mode / cover.
 
-我的推荐先放在这里供参考（不会替你选）：
-- 类型：<X>（含标配信息保留 <Y%>。理由：…）
-- 主题：<theme>（理由：…）
-- 版式宽度：<width>（理由：…）
-- 配图模式：<策略>（理由：…）
-- 封面：开 / 关（理由：…；若开，构图想法：…）
+My recommendations are below for reference (I won't choose for you):
+- Type: <X> (with standard retention <Y%>. Reason: …)
+- Theme: <theme> (Reason: …)
+- Layout width: <width> (Reason: …)
+- Image mode: <strategy> (Reason: …)
+- Cover: On / Off (Reason: …; if On, composition idea: …)
 
-默认走但你可以推翻：语言跟随源语言；允许编辑删减重组；TOC 开；接下来会先做首屏样张。
-信息保留比例如要偏离类型标配，下面回答完直接告诉我具体百分比（如 "longform 但只要 60%"）。
+Defaults you can override: language follows the source; editing cuts/reorgs allowed; TOC on; a first-spread sample will follow next.
+If you want to deviate from the type's standard retention, tell me the exact percentage after answering below (e.g., "longform but only 60%").
 
-下面逐项请你确认。
+Please confirm each item below.
 ```
 
-发完上面这条说明后，**立刻**用 AskQuestion 传 5 个 question（或在无工具环境下编号列出 5
-个问题、停下等答复）。**5 项全部收齐答复才能进 Phase 4**；若用户在自由文本里给了"非标配保留
-比例"，先确认 AI 已经记进 `plan/plan.md` 再进 Phase 4。
+After sending this note, **immediately** send 5 questions via AskQuestion (or, in a no-tool environment, list the 5 questions numbered and stop for a reply). **Proceed to Phase 4 only after all 5 replies are in**; if the user gave a "non-standard retention ratio" in free text, confirm the AI has recorded it in `plan/plan.md` before Phase 4.
 
 ---
 
-## Phase 4 —— First Spread（文章版"第一章验收"）
+## Phase 4 —— First Spread (the article's "chapter one acceptance")
 
-先做"封面（若开） + 首屏 + 第一节 + 一个代表性视觉块"。**脚手架在这里创建工作区**：
+First produce "cover (if on) + hero + first section + one signature visual". **The scaffold creates the workspace here**:
 
 ```bash
-# 默认开封面
+# Cover on by default
 bash <path-to-beautiful-article>/scripts/scaffold.sh ./my-article --theme=<id>
-# Checkpoint 1 用户选了"封面 · 关"
+# Cover · Off chosen at Checkpoint 1
 bash <path-to-beautiful-article>/scripts/scaffold.sh ./my-article --theme=<id> --no-cover
 bash <path-to-beautiful-article>/scripts/scaffold.sh --list-themes
 ```
 
-它创建 Vite + React + TS 工作区（从 npm 安装 `reacticle` 最新发布版）+ `source/ plan/
-review/` 记忆目录 + assembler `article/Article.tsx` + 一个示例 section 组件
-（+ 默认 `article/Cover.tsx`，除非 `--no-cover`）。详见 `references/scaffold.md`。
+It creates a Vite + React + TS workspace (installing the latest published `reacticle` from npm) + `source/ plan/ review/` memory directories + the assembler `article/Article.tsx` + one sample section component (+ default `article/Cover.tsx`, unless `--no-cover`). See `references/scaffold.md` for details.
 
-首屏（Hero / Lead）写进 assembler `article/Article.tsx`；**第一个 Section 必须写成独立组件**
-`article/sections/01-*.tsx`（这是后续并行的代码锚点，见 `references/section-build.md`）。
-**封面**（若开）替换 `article/Cover.tsx` 里的 `<CoverPlaceholder />` 为按主题 + 文章主旨
-定制的图文构图，**外壳（3:4 容器 + 打印分页）不要动**。封面设计指南见 `references/cover.md`。
-`npm run dev` 预览。它决定标题气质 / 字号 / 内容密度 / Raw 风格 / 配图方式 / 主题是否合适。
+The hero (Hero / Lead) goes into the assembler `article/Article.tsx`; **the first Section must be a standalone component** `article/sections/01-*.tsx` (the code anchor for later parallel work; see `references/section-build.md`). The **cover** (if on) replaces the `<CoverPlaceholder />` in `article/Cover.tsx` with a text-and-image composition tailored to the theme + article gist; **do not touch the shell (3:4 container + print pagination)**. Cover design guide: `references/cover.md`. Preview with `npm run dev`. It determines title character / type size / content density / Raw style / image approach / whether the theme fits.
 
-**第一个 Section 完成后，按硬性质检协议创建 First Spread Reviewer SubAgent**，写
-`review/first-spread-review.md`（**含封面 5 条自检**，见 `references/cover.md`），改完
-再进 Checkpoint 2。
+**After the first Section is done, create the First Spread Reviewer SubAgent per the hard QC protocol**, writing `review/first-spread-review.md` (**including the 5 cover self-checks**, see `references/cover.md`); proceed to Checkpoint 2 only after fixes.
 
 ---
 
-## Checkpoint 2 · First Spread（★硬节点，必须停）
+## Checkpoint 2 · First Spread (★hard node, must stop)
 
-让用户验收首屏 + 第一个 Section，**并选定后续开发模式**。同样适用 Checkpoint 1 的决策收
-集铁律：**两项独立确认，禁止打包；优先 AskQuestion，无工具则编号列出、停下等答复**。
+Have the user accept the hero + first Section and **choose the later dev mode**. The Checkpoint 1 decision-collection iron rule applies equally: **two items confirmed independently, no bundling; prefer AskQuestion, otherwise list numbered and stop for a reply**.
 
-先发一条简短消息：
+First send a short message:
 
 ```
-首屏 + 第一个 Section 做好了，npm run dev 在 localhost 预览。
-质检结论见 review/first-spread-review.md（已按 fail 项改完，列出修了哪些）。
-下面两件事请你独立确认：1) 验收结论 2) 后续开发模式。
+The hero + first Section are done; preview on localhost via npm run dev.
+The QC verdict is in review/first-spread-review.md (fail items fixed; list what was changed).
+Please confirm two items independently: 1) acceptance verdict 2) later dev mode.
 ```
 
-然后用 AskQuestion 传**两个独立 question**（或编号列出两个问题，停下等答复）：
+Then send **two independent questions** via AskQuestion (or list two numbered questions and stop for a reply):
 
-1. **验收结论** —— 选项：`通过 · 进入完整生成` / `局部修改 · 我会另起一条说改哪里` /
-   `主题或版式不合适 · 回到 Checkpoint 1`。
-2. **后续开发模式** —— 选项：`A · 单 Agent 顺序（默认 · 最稳 · 风格最统一）` /
-   `B · 多 Agent 并行（最快 · 风格轻微差异）`。
+1. **Acceptance verdict** — options: `Pass · proceed to full build` / `Local fixes · I'll send another message saying what to change` / `Theme or layout unsuitable · return to Checkpoint 1`.
+2. **Later dev mode** — options: `A · single-agent sequential (default · most stable · most consistent style)` / `B · multi-agent parallel (fastest · slight style variation)`.
 
-**不要把这两件事打包成"通过 + A，OK 吗？"** —— 用户可能"通过验收但想用 B"或反之。
-两题都收齐答复后进入 Phase 5。
+**Do not bundle these into "pass + A, OK?"** — the user may "pass acceptance but want B", or vice versa. Proceed to Phase 5 after both replies are in.
 
 ---
 
 ## Phase 5 —— Full Article Build
 
-按 Checkpoint 2 选定的开发模式生成完整文章。详见 `references/section-build.md` +
-`references/component-policy.md` + `references/raw-policy.md`。
+Build the full article per the dev mode chosen at Checkpoint 2. Details: `references/section-build.md` + `references/component-policy.md` + `references/raw-policy.md`.
 
-**铁律 · 每个 Section 必须是独立组件文件**（`article/sections/NN-*.tsx`），**坚决不允许把
-多个 Section 直接写进一个组件**。`article/Article.tsx` 只是 **assembler**：import 并排序各
-Section，由**主 Agent 拥有**。大型 Raw 同样隔离到 `article/raw-blocks/NN-*.tsx`。文件级隔离
-是多 Agent 并行的前提。
+**Iron rule · every Section must be a standalone component file** (`article/sections/NN-*.tsx`); **writing multiple Sections directly into one component is strictly forbidden**. `article/Article.tsx` is only the **assembler**: it imports and orders the Sections, owned by the **main agent**. Large Raw blocks are likewise isolated into `article/raw-blocks/NN-*.tsx`. File-level isolation is the precondition for multi-agent parallelism.
 
-开发模式（Checkpoint 2 选定）：
+Dev mode (chosen at Checkpoint 2):
 
-- **A · 单 Agent 顺序（默认）**：主 Agent 顺序写每个 `sections/NN-*.tsx`，最稳、风格最统一。
-- **B · 多 Agent 并行**：subagent 各**拥有一个** `sections/NN-*.tsx` 文件并行开发；**主 Agent
-  负责合并与稳定性** —— 维护 `Article.tsx` 的 import 与顺序、跑 `npm run typecheck` / `build`、
-  兜底主题与风格一致、解决冲突。subagent prompt 模板见 `references/section-build.md`。
+- **A · single-agent sequential (default)**: the main agent writes each `sections/NN-*.tsx` in order; most stable, most consistent style.
+- **B · multi-agent parallel**: subagents **each own one** `sections/NN-*.tsx` file and develop in parallel; the **main agent owns merging and stability** — maintaining `Article.tsx` imports and order, running `npm run typecheck` / `build`, backing up theme/style consistency, resolving conflicts. Subagent prompt template: `references/section-build.md`.
 
-其余原则：正文是主体；所有 Raw 用 `--ra-*` 主题 token，禁止野生样式；100% 信息保留以长文
-结构为主、Raw / 配图做增强；低信息密度可提高视觉块比例，但仍必须是**文章形态**。
+Other principles: body text is the main body; all Raw uses `--ra-*` theme tokens, wild styles forbidden; 100% retention centers on a longform structure, with Raw / images as enhancement; low information density may raise the visual-block ratio, but it must still be an **article in form**.
 
-每个 Section 完成后**必须**按硬性质检协议走 **Section Reviewer SubAgent**：是否完成 outline
-任务 / 是否符合信息保留比例 / 是否与前后衔接 / 是否过度组件化 / 是否有足够正文 / Raw 与
-配图是否有明确目的 / 本节序号自洽。
+After each Section is completed, a **Section Reviewer SubAgent** **must** run per the hard QC protocol: whether the outline task is done / whether retention ratio matches / whether it connects with neighbors / whether it is over-componentized / whether there is enough body text / whether Raw and images have a clear purpose / whether section numbering is self-consistent.
 
-**SubAgent 以消息返回 pass/fail + 修复点**（pass 则一行 OK；fail 则列出修复点），**不要写
-`review/section-NN-review.md` 文件**。主 Agent 收到 fail 项后**直接修对应 section 文件**，
-然后再汇报本节交付。
+**The SubAgent returns pass/fail + fix points by message** (one-line OK on pass; list fix points on fail); **do not write `review/section-NN-review.md` files**. After receiving fail items, the main agent **fixes the corresponding section file directly**, then reports this section's delivery.
 
 ---
 
-## Phase 6 —— Final Review（三视角终审）
+## Phase 6 —— Final Review (three-perspective final review)
 
-从读者 / 主题 / 技术三个视角验收，产出 `review/final-review.md` + 修复列表。
-完整硬性清单见 `references/review-checklist.md`。推荐三个 Reviewer（无 Teams 时至少
-一个独立 SubAgent）：
+Accept from three perspectives — reader / theme / technical — producing `review/final-review.md` + a fix list. Full hard checklist in `references/review-checklist.md`. Recommended three reviewers (at least one independent SubAgent when Teams are unavailable):
 
-1. **Editorial Reviewer**：文章性、信息取舍、结构。
-2. **Visual Reviewer**：主题、Raw、配图、移动端。
-3. **Technical Reviewer**：构建、控制台、代码 / 公式、可访问性。
+1. **Editorial Reviewer**: article quality, information tradeoffs, structure.
+2. **Visual Reviewer**: theme, Raw, images, mobile.
+3. **Technical Reviewer**: build, console, code / formulas, accessibility.
 
-核心红线：它仍是一篇文章（不是应用）· 信息保留比例符合 Plan · 必须保留的信息没丢 ·
-主题气质统一 · Raw 无野生样式 · 没有明显 AI 味 · 桌面 + 移动端可读 · HTML 可构建可打开可分享。
+Core red lines: it is still an article (not an app) · retention ratio matches the Plan · must-keep information is not lost · theme character consistent · Raw has no wild styles · no obvious AI flavor · readable on desktop + mobile · HTML builds, opens, and shares.
 
 ---
 
-## Phase 7 —— Repair（最小切片）
+## Phase 7 —— Repair (minimal slices)
 
-按最小单位修复，规则见 `references/repair-policy.md`。**禁止**：只反馈一处就重写整篇 /
-为修视觉改动已确认的文章结构 / 为压缩信息删掉用户指定必须保留的内容。**有修复才写**
-`review/repair-log.md`（无修复 / 一次过则不写）。
+Fix in the smallest units; rules in `references/repair-policy.md`. **Forbidden**: rewriting the whole article after one feedback point / changing the confirmed article structure to fix visuals / deleting content the user specified as must-keep to compress information. **Write** `review/repair-log.md` **only if there are repairs** (not written if no repairs / one-pass).
 
 ---
 
-## Checkpoint 3 · Final（★交付确认）
+## Checkpoint 3 · Final (★delivery confirmation)
 
-终审改完后，**停下来**让用户独立确认交付决策（不要"我打算导出 HTML 了，没问题就这样"
-直接跳过）。优先 AskQuestion，无工具则在消息里编号列出问题、停下等答复。
+After final-review fixes, **stop** and let the user independently confirm the delivery decision (do not skip with "I'm going to export HTML now; this will be fine"). Prefer AskQuestion; otherwise list questions numbered in the message and stop for a reply.
 
-- **交付决策** —— 选项：`通过 · 导出 HTML 交付` / `通过 · 同时导出 HTML + PDF` /
-  `还有局部修复 · 我会列出具体修哪里` / `先停一停 · 我要再看看`。
+- **Delivery decision** — options: `Pass · export HTML for delivery` / `Pass · export HTML + PDF together` / `Still local fixes · I'll list exactly what to fix` / `Pause for now · I want to look again`.
 
-只有这一项决策，但**仍要主动停下来问**，不要静默走默认导出 HTML。
+There is only this one decision, but **still proactively stop and ask**; do not silently default to exporting HTML.
 
 ---
 
 ## Phase 8 —— Delivery
 
-构建并交付（命令见 `references/html-output.md`）：
+Build and deliver (commands in `references/html-output.md`):
 
-- `article/article.html`（自包含单页，CSS + JS 内联，断网可打开）—— **主交付物**。
-- **可选** `article/article.pdf`：仅当 Checkpoint 3 用户选了"通过 · 同时导出 HTML + PDF"
-  时才生成。命令：
+- `article/article.html` (self-contained single page, CSS + JS inlined, opens offline) — **main deliverable**.
+- **Optional** `article/article.pdf`: generated only if Checkpoint 3 chose `Pass · export HTML + PDF together`. Command:
   ```bash
   bash <path-to-beautiful-article>/scripts/html-to-pdf.sh
   ```
-  脚本探测系统已装的 chromium-family 浏览器，注入 `@media print` 覆盖（TOC 从左右栅格塌
-  成上下排布、TOC 独占首页），headless 打印。零 npm 依赖。详细原理 / 故障排除见
-  `references/pdf-output.md`。
-- 简短编辑说明：文章类型 / 信息保留比例 / 主题 / 配图策略 / 主要编辑取舍。
+  The script detects an installed chromium-family browser, injects `@media print` overrides (TOC collapses from a two-column grid to a vertical layout, TOC occupies the first page), and prints headless. Zero npm dependencies. Details / troubleshooting: `references/pdf-output.md`.
+- Short editorial note: article type / retention ratio / theme / image strategy / main editorial tradeoffs.
 
 ---
 
-## 默认策略
+## Default policies
 
-- 输出 single HTML；文章类型 `longform`；信息保留 100%。
-- 语言：用户**未指定**则**跟随源材料语言**；**指定且与源不一致**则先产出地道翻译版
-  `source/source.<lang>.md` 再据此编写（去翻译腔，见 Phase 1）。
-- 主题：技术 / 证据优先 `tufte`，叙事 / 评论优先 `press`（按源材料推荐）。
-- 版式：宽度默认 `regular`、**TOC 默认开**（与主题解耦，见 `references/layout.md`，均在 Checkpoint 确认）。
-- 配图：**配图模式是 Checkpoint 1 必选项**（`none` / `user-assets` / `placeholders` /
-  `ai-generated`），只决定是否使用外部 `Image`，**不主动生成 AI 图片**。
-- Raw：**与配图正交、始终默认存在**，鼓励多用，但必须服务具体段落、用主题 token。选 `none`
-  不影响 Raw。
-- 自检：**Plan 内联自查（无 SubAgent、无文件）**；**First Spread 与 Final 用 SubAgent + 写文件**；
-  **Section 用 SubAgent + 消息返回（不写文件）**。详见"硬性质检协议"段。
-- 决策收集：Checkpoint 1 / 2 / 3 **每项独立确认 · 禁止静默替用户选择**。可推荐，不能跳过。
-  优先 `AskQuestion` 工具（每项一个独立 question）；无工具则停下、编号列出问题等用户答复。
-- 修复：最小切片，有修复才写 `review/repair-log.md`。
-- **Colophon · 不可移除**：scaffold 在 `article/Article.tsx` 末尾自带 colophon Raw 块
-  （`Made with [beautiful-article](github 仓库) · <主题> theme`，低对比小字、theme token 自适应）。
-  **每篇文章必须保留**，禁止删除、禁止移到 Hero 旁边或浮动到角落。切换主题时同步更新 colophon
-  里的主题名 + `main.tsx` 的 `<ThemeProvider theme="...">` 两处。
-- **封面 · 默认开 · 必须图文并茂**：scaffold 默认在 `article/Cover.tsx` 创建**屏幕 3:4 +
-  PDF 独占首页**的书封式题图外壳 + 占位（`--no-cover` 关闭）。封面位于 TOC + Hero + 正文之上，
-  独立存在。Phase 4 First Spread 时主 Agent 把 `<CoverPlaceholder />` 替换为按 **主题 +
-  文章主旨** 定制的图 + 字构图。**硬约束**：外壳比例 / 打印分页不可动、必须有视觉元素
-  + 文字、只用 `--ra-*` token、不要远程图片、不要重复 Hero 内容。**视觉技术全开放**：
-  SVG / CSS / Canvas / 复杂 React 组件 / 任意混搭由 Agent 自选，效果好就行。详见
-  `references/cover.md`（含 5 条自检 + 5 个构图模板 + 各主题封面起手）。PDF 导出会自动让
-  封面独占首页、TOC 从第二页开始。
-- **PDF 导出 · 可选**：主交付物始终是 `article/article.html`。**仅当** Checkpoint 3 用户选了
-  "通过 · 同时导出 HTML + PDF"，才跑 `bash <skill>/scripts/html-to-pdf.sh` 生成
-  `article/article.pdf`；不选则不动。不要替用户默认导。详见 `references/pdf-output.md`。
+- Output single HTML; article type `longform`; retention 100%.
+- Language: if **unspecified**, **follows the source language**; if **specified and differs from source**, first produce an idiomatic translation `source/source.<lang>.md`, then write from it (de-translationese, see Phase 1).
+- Theme: `tufte` for technical / evidence-first, `press` for narrative / commentary (recommended per source material).
+- Layout: width default `regular`, **TOC on by default** (decoupled from theme; see `references/layout.md`; both confirmed at checkpoint).
+- Images: **image mode is a required Checkpoint 1 option** (`none` / `user-assets` / `placeholders` / `ai-generated`); it decides only whether external `Image` is used; **AI images are not generated proactively**.
+- Raw: **orthogonal to images, always on by default**; encouraged to use more, but must serve specific passages and use theme tokens. Choosing `none` does not affect Raw.
+- Self-check: **Plan inline self-check (no SubAgent, no file)**; **First Spread and Final use SubAgents + write files**; **Section uses SubAgent + message return (no file)**. See the "Hard quality-check protocol" section for details.
+- Decision collection: Checkpoints 1 / 2 / 3 — **each item confirmed independently, no silent defaults on the user's behalf**. Recommendations allowed, skipping forbidden. Prefer the `AskQuestion` tool (one independent question per item); without the tool, stop and list questions numbered for the user's reply.
+- Repair: minimal slices; write `review/repair-log.md` only if there are repairs.
+- **Colophon · cannot be removed**: the scaffold ships a colophon Raw block at the end of `article/Article.tsx` (`Made with [beautiful-article](github repo) · <theme> theme`, low-contrast small text, theme-token adaptive). **Every article must keep it**; deletion forbidden, moving it next to the Hero or floating it into a corner forbidden. When switching themes, update in sync both the theme name in the colophon and the `<ThemeProvider theme="...">` in `main.tsx`.
+- **Cover · on by default · must combine text and image**: the scaffold creates, by default in `article/Cover.tsx`, a book-style cover image shell that is **3:4 on screen + occupies the first PDF page**, plus a placeholder (`--no-cover` disables it). The cover sits above the TOC + Hero + body and stands alone. In Phase 4 First Spread, the main agent replaces `<CoverPlaceholder />` with an image + text composition tailored to the **theme + article gist**. **Hard constraints**: shell ratio / print pagination fixed; must have visual element + text; only `--ra-*` tokens; no remote images; do not repeat Hero content. **Visual techniques are fully open**: SVG / CSS / Canvas / complex React components / any mix, the Agent's choice; whatever works well. See `references/cover.md` (5 self-checks + 5 composition templates + per-theme cover starting points). PDF export automatically makes the cover occupy the first page and starts the TOC on page 2.
+- **PDF export · optional**: the main deliverable is always `article/article.html`. **Only if** Checkpoint 3 chose "Pass · export HTML + PDF together", run `bash <skill>/scripts/html-to-pdf.sh` to produce `article/article.pdf`; otherwise leave it alone. Do not default-export for the user. Details: `references/pdf-output.md`.
 
 ---
 
-## 成功标准
+## Success criteria
 
-- 它**首先是一篇文章**。
-- 最终文章语言符合用户意图（未指定=跟随源语言；指定=全文统一为目标语言，地道、无翻译腔、
-  无残留源语言片段）。
-- 用户确认的信息密度被尊重；源材料关键内容没有意外丢失。
-- 主题气质统一；配图和 Raw 都服务阅读。
-- 页面比 Markdown 更值得读；HTML 可直接打开和分享。
-- 40% 信息时读起来像被编辑过的文章，而非缩水摘要；100% 信息时像被精修过的长文，
-  而非原文搬运。
+- It is **first and foremost an article**.
+- Final article language matches the user's intent (unspecified = follows source; specified = unified target language throughout, idiomatic, no translationese, no residual source-language fragments).
+- The user-confirmed information density is respected; key source content is not accidentally lost.
+- Theme character consistent; images and Raw serve reading.
+- The page is more worth reading than Markdown; the HTML opens and shares directly.
+- At 40% information it reads like an edited article, not a watered-down summary; at 100% like a refined longform, not a raw source dump.
 
 ---
 
-## 相关资源（按"何时读"标注）
+## Related resources (annotated with "when to read")
 
-| 文件 | 何时读 | 内容 |
+| File | When to read | Content |
 |---|---|---|
-| `references/harness.md` | Phase 0 | Skill 的 harness 视角、六问、状态文件约定 |
-| `references/source-to-markdown.md` | Phase 1 | 各类输入 → source.md 规则、抽取自检、脚本用法 |
-| `references/article-types.md` | Phase 2 | 文章类型路由总览（含逐类型链接） |
-| `references/article-types/<type>.md` | Phase 2 选定类型后 | 单类型结构 / 组件 / Raw 边界 / 配图倾向 / 自检 |
-| `references/information-density.md` | Phase 2 | 信息密度等级、与组件 / 视觉比例的关系 |
-| `references/plan-template.md` | Phase 2 | 单一 `plan/plan.md` 模板（Brief / Outline / Theme / Assets 四段）与写法 |
-| `references/theme-selection.md` | Phase 2 | 主题选择、density 与 theme 解耦、新增主题约束 |
-| `references/layout.md` | Phase 2 / Checkpoint | 版式：宽度模式（与主题解耦）+ TOC，确认与用法 |
-| `references/asset-policy.md` | Phase 2 | 配图四种来源、AI 配图提示词原则、图片自检 |
-| `references/cover.md` | Phase 2 / Phase 4 写封面时 | 书封式封面设计指南（屏幕 3:4 / PDF 独占首页）：硬约束、视觉技术全开放、构图模板、各主题封面起手、5 条自检 |
-| `references/section-build.md` | Phase 4/5 | 一节一文件铁律、单/多 Agent 模式、并行 subagent prompt、主 Agent 合并 |
-| `references/component-policy.md` | Phase 4/5 每节 | reacticle 组件协议、prose-first、信息密度与组件比例 |
-| `references/raw-policy.md` | Phase 4/5 每节 | Raw 允许 / 禁止、token 驱动、Raw 自检 |
-| `references/html-output.md` | 构建 / 交付时 | dev / build / 单文件 HTML 命令与产物 |
-| `references/pdf-output.md` | Phase 8 Delivery 当用户选 PDF 导出时 | `html-to-pdf.sh` 用法、TOC 排版原理、Raw 在 PDF 的表现、故障排除 |
-| `references/review-checklist.md` | Phase 6 | 各阶段 Reviewer 清单与 prompt 模板 |
-| `references/repair-policy.md` | Phase 7 | 最小切片修复对照表 |
-| `references/scaffold.md` | Phase 4 建项目时 | 脚手架做什么、用法、工作区结构、切主题 |
-| `theme-profiles/index.json` + `*.md` | Phase 2 选主题 / Phase 5 写作 | 主题 authoring profile（给 AI 读，非 CSS） |
-| `scripts/scaffold.sh` | Phase 4 跑一次 | 一键创建文章工作区 |
-| `scripts/html-to-pdf.sh` | Phase 8 Delivery 仅当用户选 PDF | HTML → PDF（headless 浏览器 + 注入 print CSS，零 npm 依赖） |
-| `scripts/pdf-print-overrides.css` | 改 PDF 样式时 | `html-to-pdf.sh` 注入到 `<head>` 的 `@media print` 覆盖：A) TOC 塌成上下排布；B) 分页行为（撤销 `.ra-section` 原子化、标题不孤儿、寡行控制等）；C) 封面独占首页 |
-| `scripts/source-to-markdown-markitdown.py` | Phase 1 | MarkItDown 主路径，适合复杂 PDF / DOCX / HTML |
-| `scripts/source-to-markdown.py` | Phase 1 | 轻量 fallback，适合 Markdown / TXT / 简单 HTML 或 MarkItDown 不可用时 |
+| `references/harness.md` | Phase 0 | The skill's harness perspective, six questions, state-file conventions |
+| `references/source-to-markdown.md` | Phase 1 | Per-input rules for source.md, extraction self-check, script usage |
+| `references/article-types.md` | Phase 2 | Article type routing overview (with per-type links) |
+| `references/article-types/<type>.md` | Phase 2, after the type is selected | Single-type structure / components / Raw boundaries / image tendency / self-check |
+| `references/information-density.md` | Phase 2 | Information density levels, relationship to component / visual ratios |
+| `references/plan-template.md` | Phase 2 | Single `plan/plan.md` template (Brief / Outline / Theme / Assets four sections) and how to write it |
+| `references/theme-selection.md` | Phase 2 | Theme selection, density/theme decoupling, new-theme constraints |
+| `references/layout.md` | Phase 2 / Checkpoint | Layout: width modes (decoupled from theme) + TOC, confirmation and usage |
+| `references/asset-policy.md` | Phase 2 | Four image sources, AI image prompt principles, image self-checks |
+| `references/cover.md` | Phase 2 / Phase 4, when writing the cover | Book-style cover design guide (3:4 on screen / first PDF page): hard constraints, fully open visual techniques, composition templates, per-theme cover starting points, 5 self-checks |
+| `references/section-build.md` | Phase 4/5 | One-section-one-file rule, single/multi-agent modes, parallel subagent prompts, main-agent merge |
+| `references/component-policy.md` | Phase 4/5, per section | reacticle component protocol, prose-first, information density and component ratios |
+| `references/raw-policy.md` | Phase 4/5, per section | Raw allow / deny list, token-driven, Raw self-checks |
+| `references/html-output.md` | Build / delivery | dev / build / single-file HTML commands and artifacts |
+| `references/pdf-output.md` | Phase 8 Delivery, when the user chooses PDF export | `html-to-pdf.sh` usage, TOC pagination principles, Raw behavior in PDF, troubleshooting |
+| `references/review-checklist.md` | Phase 6 | Per-phase Reviewer checklists and prompt templates |
+| `references/repair-policy.md` | Phase 7 | Minimal-slice repair table |
+| `references/scaffold.md` | Phase 4, when setting up the project | What the scaffold does, usage, workspace layout, switching themes |
+| `theme-profiles/index.json` + `*.md` | Phase 2 theme selection / Phase 5 writing | Theme authoring profile (for the AI to read, not CSS) |
+| `scripts/scaffold.sh` | Phase 4, run once | One-click article workspace bootstrap |
+| `scripts/html-to-pdf.sh` | Phase 8 Delivery, only when the user chooses PDF | HTML → PDF (headless browser + injected print CSS, zero npm dependencies) |
+| `scripts/pdf-print-overrides.css` | When editing PDF styles | `@media print` overrides injected into `<head>` by `html-to-pdf.sh`: A) TOC collapses to vertical layout; B) pagination behavior (undo `.ra-section` atomization, no orphan headings, widow control, etc.); C) cover occupies the first page |
+| `scripts/source-to-markdown-markitdown.py` | Phase 1 | MarkItDown main path, suited to complex PDF / DOCX / HTML |
+| `scripts/source-to-markdown.py` | Phase 1 | Lightweight fallback, suited to Markdown / TXT / simple HTML or when MarkItDown is unavailable |

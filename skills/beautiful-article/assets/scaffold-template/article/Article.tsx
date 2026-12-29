@@ -4,36 +4,40 @@ import { SectionOpening } from "./sections/01-opening";
 // Article.tsx is the ASSEMBLER, owned by the main agent. It imports and orders
 // Section components — it must NOT contain Section bodies inline.
 //
-// 铁律：每个 Section 是独立组件文件（article/sections/NN-*.tsx），坚决不允许把
-// 多个 Section 直接写进这里。这样多个 Agent 才能并行各写一个 section 文件，主 Agent
-// 在这里负责合并与稳定性。详见 references/section-build.md。
+// Iron rule: each Section is an independent component file (article/sections/NN-*.tsx);
+// writing multiple Sections directly here is strictly forbidden. This lets multiple
+// agents each write one section file in parallel, while the main agent handles merging
+// and stability here. See references/section-build.md for details.
 //
-// width (narrow/regular/wide/full) + toc 在 Plan Checkpoint 确认，与主题解耦
-// （见 references/layout.md）。
+// width (narrow/regular/wide/full) + toc are confirmed at the Plan Checkpoint and are
+// decoupled from the theme (see references/layout.md).
 export function ArticleDoc() {
   return (
     <Article toc width="regular">
       <Hero
-        title="文章标题"
-        subtitle="副标题：一句话框定这篇要解决什么"
-        meta={[{ label: "日期", value: "2026-06-08" }]}
+        title="Article title"
+        subtitle="Subtitle: frame what this article solves in one sentence"
+        meta={[{ label: "Date", value: "2026-06-08" }]}
       />
-      <Lead>导语：用一两句话框定主题与读者要带走的判断。</Lead>
+      <Lead>Lead: frame the topic and the judgment the reader should take away in one or two sentences.</Lead>
 
       <SectionOpening />
-      {/* 在此按顺序加入更多 section 组件：<SectionContext /> <SectionMechanism /> … */}
+      {/* Add more section components here in order: <SectionContext /> <SectionMechanism /> ... */}
 
       {/*
         ─── Colophon ───
-        每篇 Beautiful Article 必须保留这一段，位置在 </Article> 之前、所有 Section /
-        Conclusion 之后。它是文章的"印记"，告诉读者文章是用什么工作流生成的。
+        Every Beautiful Article must keep this block, placed before </Article> and after
+        all Sections / the Conclusion. It is the article's "imprint", telling the reader
+        which workflow generated it.
 
-        约束：
-          • 不要删除。不要移到 Hero 旁边或浮动到角落。
-          • 文本格式固定：Made with beautiful-article（带链接到 github 仓库）· <主题> theme
-          • 主题名（下方 __THEME__ 占位）由 scaffold 写入；切换主题时同步更新这里和
-            main.tsx 的 <ThemeProvider theme="...">。
-          • 样式只能用 --ra-* token，跟随主题自适应；保持低对比、小字、居中。
+        Constraints:
+          • Do not delete it. Do not move it next to the Hero or float it into a corner.
+          • The text format is fixed: Made with beautiful-article (linked to the github repo) · <theme> theme
+          • The theme name (the __THEME__ placeholder below) is written by the scaffold;
+            when switching themes, update both this place and <ThemeProvider theme="...">
+            in main.tsx.
+          • Styling may use only --ra-* tokens, adapting to the theme; keep it low-contrast,
+            small-sized, and centered.
       */}
       <Raw title="">
         <footer

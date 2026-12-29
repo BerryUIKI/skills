@@ -1,50 +1,47 @@
-# 信息密度
+# Information density
 
-信息密度（信息保留比例）决定**正文与视觉块的配比、内容取舍的尺度、章节深度**。
+Information density (information retention ratio) decides the **body-to-visual-block ratio, the scale for content tradeoffs, and section depth**.
 
-**与文章类型的关系**：理论上两者独立，实践中绑定很紧 —— 每个文章类型都自带一个标配保留
-比例（见下表）。Plan Checkpoint 1 把"保留比例"打包进"文章类型"的语义化选项里收集，避免
-`longform + 20%` 这种伪组合（详见 `article-types.md` 顶部说明）。**只在用户明确精修**（如
-"longform 但只要 60%"）时作为非标配组合记入 `plan/plan.md` Brief 段。
+**Relationship with article type**: in theory the two are independent; in practice they are tightly bound — each article type carries a standard retention ratio (see table below). Plan Checkpoint 1 collects the "retention ratio" bundled into the semantic "article type" option, avoiding pseudo-combos like `longform + 20%` (see the note at the top of `article-types.md` for details). It is recorded in the Brief section of `plan/plan.md` as a non-standard combo **only when the user explicitly refines** (e.g., "longform but only 60%").
 
-默认值：**100% 信息保留**（跟随默认类型 `longform`）。
+Default: **100% information retention** (following the default type `longform`).
 
-## 信息密度等级
+## Information density levels
 
-| 信息保留 | 推荐文章类型 | 适合场景 | 表达特征 |
+| Retention | Recommended article type | Suited to | Expression character |
 |---|---|---|---|
-| 100% | longform | 完整归档、原文级深度阅读 | 长文为主，Raw 增强，完整章节和细节 |
-| 80-90% | tutorial / full-report / explainer / dialogue | 教学步骤 / 消化后的报告 / 概念解释 / 对话整理 | 删冗余但保留主要论证、步骤、对话 |
-| 60-70% | review / essay | 工程审阅 / 观点评论 | 留核心证据、论证、关键发现 |
-| ~50% | briefing | 给决策者看 | 留结论 + 关键证据 + 行动；视觉比例升高 |
-| 40% | visual-essay | 分享、传播、图文展示 | 视觉块占比最高，文字更短，强调节奏 |
-| **~25%（原文摘录）** | interactive-explainer | 玩懂一个概念（Raw 交互为主载体） | **特例：百分比含义不同** —— 不是"删 75%"，而是"成品里直接来自原文的句子 / 段落约占 25%"；其余 75% 是 AI 围绕核心知识点全新创作的引导文字 + 交互演示 + 自己试 + 验证理解 |
-| 20% | one-page teaser / 封面式表达 | 引导阅读、封面 | 只留核心观点和最有力量的材料（任何注册类型 + 20% 都属"非标配组合"，要在 plan.md 标注） |
+| 100% | longform | Full archival, source-level deep reading | Longform led, Raw enhancement, complete sections and details |
+| 80-90% | tutorial / full-report / explainer / dialogue | Teaching steps / digested report / concept explanation / compiled dialogue | Cut redundancy but keep the main argument, steps, dialogue |
+| 60-70% | review / essay | Engineering review / opinion commentary | Keep core evidence, argument, key findings |
+| ~50% | briefing | For decision makers | Keep conclusion + key evidence + actions; visual ratio rises |
+| 40% | visual-essay | Sharing, communication, image-and-text showcase | Highest visual-block share, shorter text, emphasis on rhythm |
+| **~25% (excerpt from source)** | interactive-explainer | Getting a concept by playing (Raw interaction as main carrier) | **Special case: the percentage means something different** — not "cut 75%", but "sentences / paragraphs taken directly from the source make up about 25% of the finished piece"; the remaining 75% is AI-newly-created guidance text + interactive demos + try-it-yourself + understanding verification around the core knowledge points |
+| 20% | one-page teaser / cover-style expression | Lead-in reading, cover | Keep only the core viewpoint and the most powerful material (any registered type + 20% is a "non-standard combo" and must be noted in plan.md) |
 
-## 信息密度与组件 / 视觉比例
+## Information density and component / visual ratio
 
-| 信息保留 | 正文比例 | Raw / 图片比例 | 组件策略 |
+| Retention | Body ratio | Raw / image ratio | Component strategy |
 |---|---|---|---|
-| 100% | 高 | 中低 | 长文优先，Raw 点亮关键概念 |
-| 80% | 中高 | 中 | 每节可有一个视觉增强 |
-| 60% | 中 | 中高 | 重点结构化，视觉辅助理解 |
-| 40% | 中低 | 高 | 图文节奏更强，但仍是文章 |
-| 20% | 低 | 高 | 接近视觉文章，不保留细节 |
+| 100% | High | Medium-low | Longform led, Raw illuminates key concepts |
+| 80% | Medium-high | Medium | One visual enhancement per section |
+| 60% | Medium | Medium-high | Key points structured, visuals aid understanding |
+| 40% | Medium-low | High | Stronger image-text rhythm, but still an article |
+| 20% | Low | High | Close to a visual essay; no details retained |
 
-## 三个维度的关系
+## Relationship of the three dimensions
 
 ```text
-文章类型 = 结构决策
-信息密度 = 内容保留决策   ← 与类型实际绑定（每类有标配比例），仅在用户精修时解耦
-主题     = 审美气质决策   ← 与前两者完全解耦
+Article type = structural decision
+Information density = content retention decision   ← practically bound to the type (each type has a standard ratio); decoupled only when the user refines
+Theme        = aesthetic character decision       ← fully decoupled from the previous two
 ```
 
-- 主题与类型 / 密度**完全解耦**：任意主题都能在任意类型 + 密度下成立（表现策略不同而已）。
-- 类型与密度**实践绑定**：见 SKILL.md Phase 3 的合并问题；只有"non-standard"组合时才显式解耦。
+- Theme is **fully decoupled** from type / density: any theme works under any type + density (the performance strategy differs only).
+- Type and density are **bound in practice**: see the combined question in SKILL.md Phase 3; explicit decoupling only for "non-standard" combos.
 
-## Plan Checkpoint 必问
+## Plan Checkpoint required questions
 
-1. 文章类型（含标配信息保留比例）—— 见 SKILL.md Phase 3，4 个必问题之一。
-2. 是否允许编辑删减、重组、改写语气？—— 默认允许，开场说明里明示。
-3. 哪些信息必须 100% 保留？—— 写进 Brief 段"必须保留的信息"列表。
-4. 哪些内容可以压缩或移除？—— 写进 Brief 段"可删减的信息"列表。
+1. Article type (with standard retention ratio) — see SKILL.md Phase 3; one of the 4 required questions.
+2. Is editing allowed to cut, reorganize, or rewrite tone? — allowed by default; stated in the opening note.
+3. Which information must be kept 100%? — write into the "must-keep information" list in the Brief section.
+4. Which content may be compressed or removed? — write into the "may-cut information" list in the Brief section.

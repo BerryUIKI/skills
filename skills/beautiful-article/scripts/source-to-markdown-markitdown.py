@@ -70,7 +70,7 @@ def main() -> None:
 
     src = args.input
     if not is_url(src) and not Path(src).exists():
-        print(f"✗ 文件不存在：{src}", file=sys.stderr)
+        print(f"✗ File not found: {src}", file=sys.stderr)
         raise SystemExit(1)
 
     MarkItDown = load_markitdown()
@@ -79,8 +79,8 @@ def main() -> None:
     try:
         markdown = result_text(converter.convert(src)).strip() + "\n"
     except Exception as exc:
-        print(f"✗ MarkItDown 转换失败：{exc}", file=sys.stderr)
-        print("  可改用 scripts/source-to-markdown.py 做轻量 fallback。", file=sys.stderr)
+        print(f"✗ MarkItDown conversion failed: {exc}", file=sys.stderr)
+        print("  Alternatively use scripts/source-to-markdown.py as the lightweight fallback.", file=sys.stderr)
         raise SystemExit(2)
 
     if args.output:
@@ -88,8 +88,8 @@ def main() -> None:
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(markdown, "utf-8")
         print(
-            f"✓ MarkItDown 写入 {out}（{len(markdown)} 字符）。"
-            "请继续清理噪音并补 extraction-notes.md。",
+            f"✓ MarkItDown wrote {out} ({len(markdown)} chars). "
+            "Continue cleaning noise and supplementing extraction-notes.md.",
             file=sys.stderr,
         )
     else:

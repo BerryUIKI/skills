@@ -36,73 +36,73 @@ Real long-form articles, each authored end-to-end by an AI agent running this sk
 <tr>
 <td width="50%" valign="top" align="center">
 <a href="https://mmh1.top/#/ai-article/tools">
-<img src="https://raw.githubusercontent.com/ConardLi/assets/main/imgs/article/tools.webp" alt="Agent Tools 设计的最佳实践" width="320">
-<br><b>Agent Tools 设计的最佳实践</b>
+<img src="https://raw.githubusercontent.com/ConardLi/assets/main/imgs/article/tools.webp" alt="Agent Tools: Best Practices in Design" width="320">
+<br><b>Agent Tools: Best Practices in Design</b>
 </a>
-<br><sub>Theme · Freddie · 长文 · 21 min</sub>
-<br><sup>Anthropic 工程团队关于 Tools 的五条原则，与一套评测驱动的方法。</sup>
+<br><sub>Theme · Freddie · Longform · 21 min</sub>
+<br><sup>Five principles on Tools from Anthropic's engineering team, plus an evaluation-driven approach.</sup>
 </td>
 <td width="50%" valign="top" align="center">
 <a href="https://mmh1.top/#/ai-article/skill">
-<img src="https://raw.githubusercontent.com/ConardLi/assets/main/imgs/article/skill.webp" alt="Agent Skill 是如何进化的？" width="320">
-<br><b>Agent Skill 是如何进化的？</b>
+<img src="https://raw.githubusercontent.com/ConardLi/assets/main/imgs/article/skill.webp" alt="How Agent Skills Evolve?" width="320">
+<br><b>How Agent Skills Evolve?</b>
 </a>
-<br><sub>Theme · Freddie · 解释文 · 8 min</sub>
-<br><sup>把 Skill 文档当成被训练的对象，而不是被复制粘贴的 prompt。</sup>
+<br><sub>Theme · Freddie · Explainer · 8 min</sub>
+<br><sup>Treat the Skill document as something trained, not a prompt to copy-paste.</sup>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top" align="center">
 <a href="https://mmh1.top/#/ai-article/harness">
-<img src="https://raw.githubusercontent.com/ConardLi/assets/main/imgs/article/harness.webp" alt="Agent Harness 的解剖图" width="320">
-<br><b>Agent Harness 的解剖图</b>
+<img src="https://raw.githubusercontent.com/ConardLi/assets/main/imgs/article/harness.webp" alt="Anatomy of an Agent Harness" width="320">
+<br><b>Anatomy of an Agent Harness</b>
 </a>
-<br><sub>Theme · Vignelli · 长文 · 12 min</sub>
-<br><sup>智能在模型里；让智能变得有用的，是它周围的那套系统。</sup>
+<br><sub>Theme · Vignelli · Longform · 12 min</sub>
+<br><sup>Intelligence lives in the model; what makes it useful is the system around it.</sup>
 </td>
 <td width="50%" valign="top" align="center">
 <a href="https://mmh1.top/#/ai-article/prompt-cache">
-<img src="https://raw.githubusercontent.com/ConardLi/assets/main/imgs/article/prompt-cache.webp" alt="提示词缓存对 Agent 有多重要？" width="320">
-<br><b>提示词缓存对 Agent 有多重要？</b>
+<img src="https://raw.githubusercontent.com/ConardLi/assets/main/imgs/article/prompt-cache.webp" alt="How Important Is Prompt Caching for Agents?" width="320">
+<br><b>How Important Is Prompt Caching for Agents?</b>
 </a>
-<br><sub>Theme · Bayer · 长文 · 15 min</sub>
-<br><sup>缓存命中率是 Agent 的 SLO，Claude Code 团队的反直觉经验。</sup>
+<br><sub>Theme · Bayer · Longform · 15 min</sub>
+<br><sup>Cache hit rate is an agent SLO: counterintuitive lessons from the Claude Code team.</sup>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top" align="center">
 <a href="https://mmh1.top/#/ai-article/context">
-<img src="https://raw.githubusercontent.com/ConardLi/assets/main/imgs/article/context.webp" alt="面向 Agent 的高效上下文工程" width="320">
-<br><b>面向 Agent 的高效上下文工程</b>
+<img src="https://raw.githubusercontent.com/ConardLi/assets/main/imgs/article/context.webp" alt="Efficient Context Engineering for Agents" width="320">
+<br><b>Efficient Context Engineering for Agents</b>
 </a>
-<br><sub>Theme · Tufte · 长文 · 16 min</sub>
-<br><sup>本文探讨如何高效地筛选与管理驱动 AI Agent 运转的上下文。</sup>
+<br><sub>Theme · Tufte · Longform · 16 min</sub>
+<br><sup>How to efficiently filter and manage the context that drives an AI agent.</sup>
 </td>
 <td width="50%" valign="top" align="center">
 <a href="https://mmh1.top/#/ai-article/transformer">
 <img src="https://raw.githubusercontent.com/ConardLi/assets/main/imgs/article/transformer.webp" alt="Attention Is All You Need" width="320">
 <br><b>Attention Is All You Need</b>
 </a>
-<br><sub>Theme · Tufte · 长文 · 30 min</sub>
-<br><sup>一篇重塑现代 AI 的论文，逐层拆给你看。</sup>
+<br><sub>Theme · Tufte · Longform · 30 min</sub>
+<br><sup>The paper that reshaped modern AI, dissected layer by layer.</sup>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top" align="center">
 <a href="https://mmh1.top/#/ai-article/agent-eval">
-<img src="https://raw.githubusercontent.com/ConardLi/assets/main/imgs/article/agent-eval.webp" alt="把 AI Agent 的评测讲清楚" width="320">
-<br><b>把 AI Agent 的评测讲清楚</b>
+<img src="https://raw.githubusercontent.com/ConardLi/assets/main/imgs/article/agent-eval.webp" alt="Evaluating AI Agents, Made Clear" width="320">
+<br><b>Evaluating AI Agents, Made Clear</b>
 </a>
-<br><sub>Theme · Tufte · 长文 · 25 min</sub>
-<br><sup>让 Agent 有用的那些能力，恰恰让它难以评测 — 来自 Anthropic 的指南。</sup>
+<br><sub>Theme · Tufte · Longform · 25 min</sub>
+<br><sup>The capabilities that make an agent useful are exactly what make it hard to evaluate — a guide from Anthropic.</sup>
 </td>
 <td width="50%" valign="top" align="center">
 <a href="https://mmh1.top/#/ai-article/agent-loop-codex">
-<img src="https://raw.githubusercontent.com/ConardLi/assets/main/imgs/article/agent-loop-codex.webp" alt="Codex 的 Agent Loop 是怎么做的？" width="320">
-<br><b>Codex 的 Agent Loop 是怎么做的？</b>
+<img src="https://raw.githubusercontent.com/ConardLi/assets/main/imgs/article/agent-loop-codex.webp" alt="How Does Codex's Agent Loop Work?" width="320">
+<br><b>How Does Codex's Agent Loop Work?</b>
 </a>
-<br><sub>Theme · Sottsass · 长文 · 18 min</sub>
-<br><sup>OpenAI 官方分享：在 Responses API 之上，一条对话是如何被反复"展开"的。</sup>
+<br><sub>Theme · Sottsass · Longform · 18 min</sub>
+<br><sup>From OpenAI: how a conversation is repeatedly unfolded on top of the Responses API.</sup>
 </td>
 </tr>
 </table>
@@ -122,94 +122,94 @@ Every theme ships with a long-form **specimen article** that lives the theme end
 <img src="https://raw.githubusercontent.com/ConardLi/assets/main/imgs/article/theam-tufte.webp" alt="Tufte · Data-Ink" width="260">
 <br><b>Tufte</b> · Data-Ink
 </a>
-<br><sub>咖啡因与睡眠 · 数据笔记</sub>
-<br><sup>Edward Tufte 数据墨水，证据优先，发丝级图表与最朴素的版式。</sup>
+<br><sub>Caffeine and Sleep · Data Notes</sub>
+<br><sup>Edward Tufte's data-ink: evidence first, hairline charts and the plainest layout.</sup>
 </td>
 <td width="33%" valign="top" align="center">
 <a href="https://rearticle.mmh1.top/#/gallery/movable-type">
-<img src="https://raw.githubusercontent.com/ConardLi/assets/main/imgs/article/theam-press.webp" alt="Press · 书卷" width="260">
-<br><b>Press</b> · 书卷
+<img src="https://raw.githubusercontent.com/ConardLi/assets/main/imgs/article/theam-press.webp" alt="Press · Bookish" width="260">
+<br><b>Press</b> · Bookish
 </a>
-<br><sub>活字之后 · 随笔</sub>
-<br><sup>Stripe Press 式书卷长读物：会落定的标题、氧化血红首字母、纯正文之美。</sup>
+<br><sub>After Movable Type · Essay</sub>
+<br><sup>Stripe Press-style long reads: settled titles, oxidized-red drop caps, the beauty of pure body text.</sup>
 </td>
 <td width="33%" valign="top" align="center">
 <a href="https://rearticle.mmh1.top/#/gallery/pool-exhaustion">
-<img src="https://raw.githubusercontent.com/ConardLi/assets/main/imgs/article/theam-shannon.webp" alt="Shannon · 工程暗色" width="260">
-<br><b>Shannon</b> · 工程暗色
+<img src="https://raw.githubusercontent.com/ConardLi/assets/main/imgs/article/theam-shannon.webp" alt="Shannon · Engineering Dark" width="260">
+<br><b>Shannon</b> · Engineering Dark
 </a>
-<br><sub>连接池耗尽 · 故障复盘</sub>
-<br><sup>贝尔实验室技术论文血统，暗底黄金信号、回压依赖、夜间作战气质。</sup>
+<br><sub>Connection Pool Exhaustion · Post-mortem</sub>
+<br><sup>Born of Bell Labs papers: dark ground with gold signals, back-pressure dependencies, an after-hours feel.</sup>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top" align="center">
 <a href="https://rearticle.mmh1.top/#/gallery/orbit-spec">
-<img src="https://raw.githubusercontent.com/ConardLi/assets/main/imgs/article/theam-vignelli.webp" alt="Vignelli · 瑞士" width="260">
-<br><b>Vignelli</b> · 瑞士网格
+<img src="https://raw.githubusercontent.com/ConardLi/assets/main/imgs/article/theam-vignelli.webp" alt="Vignelli · Swiss" width="260">
+<br><b>Vignelli</b> · Swiss Grid
 </a>
-<br><sub>Orbit 设计系统规格 · 规格</sub>
-<br><sup>Massimo Vignelli 网格至上、grotesque 字族、瑞士红只承载结构。</sup>
+<br><sub>Orbit Design System Spec · Spec</sub>
+<br><sup>Massimo Vignelli: grids first, grotesque families, Swiss red carrying structure only.</sup>
 </td>
 <td width="33%" valign="top" align="center">
 <a href="https://rearticle.mmh1.top/#/gallery/linear-attention">
-<img src="https://raw.githubusercontent.com/ConardLi/assets/main/imgs/article/knuth.png" alt="Knuth · 学术" width="260">
-<br><b>Knuth</b> · 学术
+<img src="https://raw.githubusercontent.com/ConardLi/assets/main/imgs/article/knuth.png" alt="Knuth · Academic" width="260">
+<br><b>Knuth</b> · Academic
 </a>
-<br><sub>线性化自注意力 · 预印本</sub>
-<br><sup>Donald Knuth / Computer Modern，编号小节、命题与证明、arXiv 草稿气质。</sup>
+<br><sub>Linearized Self-Attention · Preprint</sub>
+<br><sup>Donald Knuth / Computer Modern: numbered sections, propositions and proofs, an arXiv draft feel.</sup>
 </td>
 <td width="33%" valign="top" align="center">
 <a href="https://rearticle.mmh1.top/#/gallery/first-newsletter">
-<img src="https://raw.githubusercontent.com/ConardLi/assets/main/imgs/article/theam-freddie.webp" alt="Freddie · 暖黄" width="260">
-<br><b>Freddie</b> · 暖黄
+<img src="https://raw.githubusercontent.com/ConardLi/assets/main/imgs/article/theam-freddie.webp" alt="Freddie · Warm Yellow" width="260">
+<br><b>Freddie</b> · Warm Yellow
 </a>
-<br><sub>第一封 Newsletter · 上手指南</sub>
-<br><sup>Mailchimp Freddie 黑字荧光，亲和插画 + 不端着的产品上手语气。</sup>
+<br><sub>The First Newsletter · Onboarding Guide</sub>
+<br><sup>Mailchimp Freddie's black-on-neon, friendly illustration and an unpretentious onboarding voice.</sup>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top" align="center">
 <a href="https://rearticle.mmh1.top/#/gallery/slow-breathing">
-<img src="https://raw.githubusercontent.com/ConardLi/assets/main/imgs/article/theam-andy.webp" alt="Andy · 静谧" width="260">
-<br><b>Andy</b> · 静谧
+<img src="https://raw.githubusercontent.com/ConardLi/assets/main/imgs/article/theam-andy.webp" alt="Andy · Serene" width="260">
+<br><b>Andy</b> · Serene
 </a>
-<br><sub>把呼吸放慢 · 练习</sub>
-<br><sup>柔软圆润、呼吸-神经跷跷板，让人慢下来的练习气质。</sup>
+<br><sub>Slow the Breath · Exercise</sub>
+<br><sup>Soft and rounded, a breath-and-nervous-system seesaw, the mood of an exercise that slows you down.</sup>
 </td>
 <td width="33%" valign="top" align="center">
 <a href="https://rearticle.mmh1.top/#/gallery/front-page">
-<img src="https://raw.githubusercontent.com/ConardLi/assets/main/imgs/article/theam-bodoni.webp" alt="Bodoni · 报刊" width="260">
-<br><b>Bodoni</b> · 报刊
+<img src="https://raw.githubusercontent.com/ConardLi/assets/main/imgs/article/theam-bodoni.webp" alt="Bodoni · Newspaper" width="260">
+<br><b>Bodoni</b> · Newspaper
 </a>
-<br><sub>头版的消亡 · 特稿</sub>
-<br><sup>高对比 Didone 报刊气质，黑白大报、对折线之上的分量。</sup>
+<br><sub>The Death of the Front Page · Feature</sub>
+<br><sup>High-contrast Didone newspaper character: black-and-white broadsheet, weight above the fold.</sup>
 </td>
 <td width="33%" valign="top" align="center">
 <a href="https://rearticle.mmh1.top/#/gallery/geometry-of-meaning">
-<img src="https://raw.githubusercontent.com/ConardLi/assets/main/imgs/article/theam-bayer.webp" alt="Bayer · 包豪斯" width="260">
-<br><b>Bayer</b> · 包豪斯
+<img src="https://raw.githubusercontent.com/ConardLi/assets/main/imgs/article/theam-bayer.webp" alt="Bayer · Bauhaus" width="260">
+<br><b>Bayer</b> · Bauhaus
 </a>
-<br><sub>形、色、网格 · 教学</sub>
-<br><sup>Herbert Bayer 包豪斯三原色几何，形有性格、色有重量。</sup>
+<br><sub>Form, Color, Grid · Teaching</sub>
+<br><sup>Herbert Bayer's Bauhaus primary-color geometry: form has personality, color has weight.</sup>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top" align="center">
 <a href="https://rearticle.mmh1.top/#/gallery/rate-limiter-spec">
-<img src="https://raw.githubusercontent.com/ConardLi/assets/main/imgs/article/theam-fuller.webp" alt="Fuller · 蓝图" width="260">
-<br><b>Fuller</b> · 蓝图
+<img src="https://raw.githubusercontent.com/ConardLi/assets/main/imgs/article/theam-fuller.webp" alt="Fuller · Blueprint" width="260">
+<br><b>Fuller</b> · Blueprint
 </a>
-<br><sub>限流器设计规格 · 系统设计</sub>
-<br><sup>Buckminster Fuller 工程蓝图，方格纸拓扑、令牌桶模拟，可照着实现。</sup>
+<br><sub>Rate Limiter Design Spec · System Design</sub>
+<br><sup>Buckminster Fuller engineering blueprint: graph-paper topology, token-bucket simulation, implementable as written.</sup>
 </td>
 <td width="33%" valign="top" align="center">
 <a href="https://rearticle.mmh1.top/#/gallery/color-clash">
-<img src="https://raw.githubusercontent.com/ConardLi/assets/main/imgs/article/theam-sottsass.webp" alt="Sottsass · 孟菲斯" width="260">
-<br><b>Sottsass</b> · 孟菲斯
+<img src="https://raw.githubusercontent.com/ConardLi/assets/main/imgs/article/theam-sottsass.webp" alt="Sottsass · Memphis" width="260">
+<br><b>Sottsass</b> · Memphis
 </a>
-<br><sub>撞色不翻车 · 设计随笔</sub>
-<br><sup>Memphis 80s 撞色，黑描边、硬投影、轻微旋转的不正经语法。</sup>
+<br><sub>Clashing Colors Without a Crash · Design Essay</sub>
+<br><sup>1980s Memphis color clashing: black outlines, hard shadows, a slightly tilted, irreverent grammar.</sup>
 </td>
 <td width="33%" valign="top" align="center">
 &nbsp;

@@ -1,57 +1,78 @@
-# Theme Profile · sottsass（孟菲斯 / 80s 撞色）
+# Theme Profile · sottsass (Memphis / 80s Clashing Colors)
 
-> 这是给 **AI 写作时读** 的 authoring profile，不是 CSS。CSS token 由组件库
-> 运行时主题持有（`data-theme="sottsass"`）。本文件是"如何选择和使用这个主题"。
-> 详尽版本见组件库 canonical md：`src/theme/themes/sottsass/sottsass.md`（写代码 /
-> 公式 / 媒体 / Raw 前请读它）。
+> This is an authoring profile to be read **while writing with AI**, not CSS. The CSS
+> tokens are held by the component library's runtime theme (`data-theme="sottsass"`). This
+> file describes "how to choose and use this theme". The detailed version is in the
+> component library canonical md: `src/theme/themes/sottsass/sottsass.md` (read it before
+> writing code / formulas / media / Raw).
 
-- **runtime theme id**：`sottsass`（`<ThemeProvider theme="sottsass">`）
-- **气质**：后现代 / 孟菲斯（米兰 1981）。暖奶油纸、黑墨，故意撞色的孟菲斯粉彩
-  （艳粉 / 青绿 / 阳光黄 / 钴蓝）。识别度来自 80s 游戏感：无模糊硬投影、轻微旋转、
-  圆角彩色药丸、波浪下划线、几何彩屑。响亮欢快但仍可读。
+- **runtime theme id**: `sottsass` (`<ThemeProvider theme="sottsass">`)
+- **character**: Postmodern / Memphis (Milan 1981). Warm cream paper, black ink,
+  deliberately clashing Memphis pastels (hot pink / teal / sunny yellow / cobalt blue).
+  Recognizability comes from the 80s game feel: hard shadows with no blur, slight rotation,
+  rounded color pills, wavy underlines, geometric confetti. Loud and cheerful yet still
+  readable.
 
-## 适合 / 不适合的文章类型
+## Suitable / unsuitable article types
 
-- **适合**：好玩的科普 / 解释、设计 / 文化 / 潮流写作、发布与活动稿、轻松上手；
-  "个性大于精致"、敢撞色不端着的内容。
-- **不适合**：学术（`knuth`）、黑白大刊（`bodoni`）、冷调规格（`vignelli`）、
-  暗底工程（`shannon` / `fuller`）、严肃克制内容、安静治愈（`andy` 更柔）、幻灯片。
+- **Suitable**: playful popular-science / explanation, design / culture / trend writing,
+  launch and event copy, light onboarding; content where "personality beats polish", daring
+  clashing colors, not stuffy.
+- **Unsuitable**: academic (`knuth`), black-and-white broadsheet (`bodoni`), cool specs
+  (`vignelli`), dark engineering (`shannon` / `fuller`), serious restrained content, quiet
+  and soothing (`andy` is softer), slides.
 
-## 排版气质
+## Typographic character
 
-- 标题 / 标签用 Space Grotesk（顽皮几何），正文用 Hanken Grotesk（干净 grotesque）。
-- 正文 ~17px，行距 1.65；display 字重 700；强调不用斜体（协议级禁用），用色块 / 高亮。
-- **撞色是表达、钴蓝是结构**：链接 / 序号固定钴蓝（可读）；粉 / 青 / 黄只作大胆填充，绝不作小字。
+- Headings / labels use Space Grotesk (playful geometric), body text uses Hanken Grotesk
+  (clean grotesque).
+- Body ~17px, line-height 1.65; display weight 700; emphasis without italics (forbidden at
+  the protocol level), use color blocks / highlights instead.
+- **Clashing color is expression, cobalt blue is structure**: links / numbers fixed cobalt
+  blue (readable); pink / teal / yellow only as bold fill, never as small text.
 
-## Raw 风格
+## Raw style
 
-像一页孟菲斯海报式的图解。
+Like a Memphis-poster-style diagram page.
 
-- 约束的是**气质**（撞色块、无模糊硬投影、混合圆角、轻旋转、彩屑 / 波纹），不是**媒介**。
-- 典型：硬投影卡片、撞色几何图、彩屑 / 波纹装饰、旋转标签、明快的比例 / 步骤图。
-- 构图：黑描边 + 偏移硬投影 + 撞色 + 混合圆角；可轻微旋转。
-- 动效：带回弹的弹入 / 位移；避免无限霓虹循环。
+- What is constrained is the **character** (clashing blocks, no-blur hard shadows, mixed
+  rounded corners, light rotation, confetti / waves), not the **medium**.
+- Typical: hard-shadow cards, clashing geometric figures, confetti / wave decorations,
+  rotated labels, bright proportion / step diagrams.
+- Composition: black outline + offset hard shadow + clashing colors + mixed rounded corners;
+  may be slightly rotated.
+- Motion: bouncy entrance / displacement with rebound; avoid infinite neon loops.
 
-## 媒体（图片 / 视频 / 音频）风格
+## Media (image / video / audio) style
 
-- 适合：几何彩屑插画、撞色海报、波纹 / 水磨石纹理、硬投影拼贴、明快人物 / 静物。
-- 构图大胆撞色、可旋转 / 不对称、黑描边 + 硬投影；caption 简洁俏皮；必配 alt。
-- 色彩粉 / 青 / 黄 / 蓝撞色 + 黑白；不用柔光渐变与霓虹。
+- Suitable: geometric confetti illustrations, clashing posters, wave / terrazzo textures,
+  hard-shadow collages, bright portraits / still lifes.
+- Composition with bold clashing colors, rotatable / asymmetric, black outline + hard
+  shadow; concise playful captions; alt required.
+- Colors pink / teal / yellow / blue clashing + black and white; no soft-light gradients or
+  neon.
 
-## 代码 / 公式风格
+## Code / formula style
 
-- `CodeBlock` 像潮流杂志的代码卡片：暖浅 surface + 黑边 + 适度圆角，可有硬投影；不用暗终端。
-- Prism token：标签 / 函数走钴蓝，关键字走红玫 risk，字符串走青 success；撞色在边框 / 高亮，不在语法色彩虹。
-- `Formula` 可有圆角 surface 与一抹色，克制对齐。
+- `CodeBlock` like a code card in a trend magazine: warm light surface + black border +
+  moderate rounded corners, hard shadow allowed; no dark terminal.
+- Prism tokens: tags / functions use cobalt blue, keywords use hot magenta risk, strings
+  use teal success; clashing color lives in borders / highlights, not in a syntax rainbow.
+- `Formula` may have a rounded surface and a touch of color, restrained and aligned.
 
-## 禁止项
+## Prohibitions
 
-- 把粉 / 青 / 黄当正文 / 小字 / 链接色（可读结构固定钴蓝）。
-- 柔光模糊阴影（本主题用无模糊硬投影）、廉价渐变、霓虹。
-- "撞色 + 硬投影"用力过猛到读不下去（仍要保证正文从容可读）。用斜体强调（协议级禁用）。
+- Using pink / teal / yellow as body / small text / link color (readable structure fixed
+  cobalt blue).
+- Soft blurred shadows (this theme uses no-blur hard shadows), cheap gradients, neon.
+- "Clashing color + hard shadow" overdone to the point of being unreadable (body text must
+  stay calmly readable). Using italics for emphasis (forbidden at the protocol level).
 
-## 不同信息密度下的表现建议（建议，非限制）
+## Performance guidance at different information densities (suggestions, not constraints)
 
-- `100% 好玩 explainer`：撞色长文 + 旋转章节块 + 硬投影 callout + 彩屑点缀，正文为主体。
-- `60-80% 内容`：保留关键硬投影卡 + 撞色图解，波浪下划线点睛。
-- `40% briefing`：Raw 偏撞色比例 / 步骤图，文字更短，仍是孟菲斯形态。
+- `100% playful explainer`: clashing longform + rotated chapter blocks + hard-shadow
+  callouts + confetti accents, body as the main mass.
+- `60-80% content`: keep key hard-shadow cards + clashing diagrams, wavy underlines as
+  highlights.
+- `40% briefing`: Raw leans toward clashing proportion / step diagrams, shorter text, still a
+  Memphis form.

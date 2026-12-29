@@ -1,30 +1,22 @@
 # Article Type · tutorial
 
-教学、步骤、上手指南、安装配置、迁移手册。读者**跟着做**就能跑通的内容。
+Teaching, steps, onboarding guide, installation and configuration, migration handbook. Content readers can **follow along** and get working.
 
-- **推荐信息保留**：80-100%（**步骤不能丢**，否则跟不下来；可删的只有冗长背景、可选的深入
-  扩展、不影响跑通的"为什么"段落）。
-- **典型结构**：`Hero` → `Lead`（学完能做什么 / 前置条件 / 预计用时）→ 可选 `Summary`
-  （整体路径鸟瞰）→ `Section`：每个阶段一节，节内 = 目标 → 步骤（逐步）→ 示例 → 验收点 →
-  常见坑 → 可选 `Section`：练习 / 扩展 → `Conclusion`（总结 + 下一步学什么）。
-- **组件选择**：`CodeBlock` 给每一步代码（**保真，可复制运行**）；`ActionList` /
-  `Checkpoint` 列步骤与验收点；`Aside tone="warning"` 标坑 / 注意事项；`Detail` 折叠可选的
-  深入解释 / 替代方案；`Table` 列参数 / 选项 / 配置项；`Tabs` 给多平台 / 多语言并列示例。
-- **Raw 边界**：流程图、状态变化（before / after）、UI 步骤示意、命令前后对照用 Raw 自由层
-  （HTML 步骤布局 / 轻交互 / 按需 SVG）；让步骤可视、可对照。**不必为每步都加 Raw** ——
-  代码 + 截图能讲清楚的就不加。
-- **配图倾向**：`user-assets` 优先（**真实截图**每个关键步骤）；纯命令行类教程可用 `none`。
-- **主题倾向**：`vignelli`（中性规格 / 文档感）、`freddie`（活泼上手）、`fuller`（系统配置 /
-  RFC 风格）、`tufte`（密度高的技术教程）。
-- **自检**：
-  - 照着做能否**真的跑通**？没有跳步 / 没有"省略号 …"假装代码？
-  - 步骤是否完整有序？每步都有验收点（怎么知道这步成了）？
-  - 代码是否可**直接复制运行**？不缺 import / 不缺环境说明？
-  - 常见坑是否标注（版本不匹配 / 权限不够 / 平台差异）？
-  - 移动端代码块能横滚不溢出？
+- **Recommended retention**: 80-100% (**steps cannot be lost**, otherwise the reader cannot follow; only lengthy background, optional deep extensions, and "why" paragraphs that do not affect a working run-through may be cut).
+- **Typical structure**: `Hero` → `Lead` (what you can do after learning / prerequisites / estimated time) → optional `Summary` (bird's-eye view of the whole path) → `Section`: one stage per section; within a section = goal → steps (step by step) → example → acceptance point → common pitfalls → optional `Section`: exercise / extension → `Conclusion` (summary + what to learn next).
+- **Component choice**: `CodeBlock` gives the code for each step (**faithful, copy-runnable**); `ActionList` / `Checkpoint` list steps and acceptance points; `Aside tone="warning"` marks pitfalls / cautions; `Detail` folds optional deep explanations / alternatives; `Table` lists parameters / options / configuration items; `Tabs` gives multi-platform / multi-language side-by-side examples.
+- **Raw boundary**: flow charts, state changes (before / after), UI step diagrams, command before/after comparisons use the Raw free layer (HTML step layout / light interaction / SVG on demand), making steps visible and comparable. **Not every step needs a Raw** — skip it where code + screenshots explain things clearly.
+- **Image tendency**: `user-assets` first (**real screenshots** of every key step); pure command-line tutorials may use `none`.
+- **Theme tendency**: `vignelli` (neutral spec / documentation feel), `freddie` (lively onboarding), `fuller` (system configuration / RFC style), `tufte` (dense technical tutorial).
+- **Self-checks**:
+  - Following along, can it **really** get working? No skipped steps / no "ellipsis …" faking code?
+  - Are steps complete and ordered? Does each step have an acceptance point (how do you know this step worked)?
+  - Is the code **directly copy-runnable**? No missing imports / no missing environment notes?
+  - Are common pitfalls marked (version mismatch / insufficient permissions / platform differences)?
+  - Do code blocks scroll horizontally without overflow on mobile?
 
-> **何时不要用 tutorial**：
+> **When not to use tutorial**:
 >
-> - 源材料是讲机制不是讲操作 → `explainer`。
-> - 想让读者**玩懂**而不是**做出来** → `interactive-explainer`。
-> - 源材料是 API 文档 / 完整规格 → 用 `longform` + 强 TOC，tutorial 不适合做参考手册。
+> - Source material explains a mechanism, not an operation → `explainer`.
+> - Readers should **get it** rather than **build it** → `interactive-explainer`.
+> - Source material is API documentation / full spec → use `longform` + strong TOC; a tutorial is not suited to a reference manual.
