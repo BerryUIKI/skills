@@ -1,0 +1,13 @@
+{
+  "name": "siemens-nx",
+  "version": "0.1.0",
+  "category": "CAD / Siemens NX",
+  "description": "Inspect and automate Siemens Designcenter (formerly NX) with NX Open Python; diagnose assembly loading, synchronous modeling, STEP/JT export, and Teamcenter revisions.",
+  "homepage": "https://github.com/Major-AI-Skills/tree/master/skills/siemens-nx",
+  "compat": [
+    "claude-code",
+    "cursor",
+    "codex-cli",
+    "gemini-cli"
+  ]
+}
