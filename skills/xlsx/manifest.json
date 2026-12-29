@@ -1,0 +1,15 @@
+{
+  "name": "xlsx",
+  "version": "0.1.0",
+  "category": "Documents / Spreadsheets",
+  "description": "Open, read, edit, and create spreadsheets (.xlsx/.xlsm/.xltx/.csv/.tsv): formulas, formatting, charts, and cleaning messy tabular data.",
+  "homepage": "https://github.com/anthropics/skills/tree/main/skills/xlsx",
+  "compat": [
+    "claude-code",
+    "claude-ai",
+    "cursor",
+    "codex-cli",
+    "gemini-cli",
+    "opencode"
+  ]
+}
