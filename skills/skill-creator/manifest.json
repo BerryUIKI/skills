@@ -1,0 +1,15 @@
+{
+  "name": "skill-creator",
+  "version": "0.1.0",
+  "category": "Skill Authoring / Meta",
+  "description": "Create new skills, modify and improve existing ones, run evals, benchmark performance, and optimize skill descriptions for better triggering.",
+  "homepage": "https://github.com/anthropics/skills/tree/main/skills/skill-creator",
+  "compat": [
+    "claude-code",
+    "claude-ai",
+    "cursor",
+    "codex-cli",
+    "gemini-cli",
+    "opencode"
+  ]
+}

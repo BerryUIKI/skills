@@ -16,6 +16,7 @@ Skills/
     ├── gpt-image-2/
     ├── kb-retriever/
     ├── motion-showreel/
+    ├── skill-creator/
     ├── sound-studio/
     ├── web-design-engineer/
     └── web-video-presentation/
@@ -26,16 +27,20 @@ its root, so any agent that scans a skills directory can pick it up directly.
 
 ## What's inside
 
-| Skill | What it does |
-|---|---|
-| `gpt-image-2` | Image generation and editing with GPT Image 2 / OpenAI-compatible endpoints. Three runtime modes (local API, host-native delegation, prompt-only advisor) and 80+ structured prompt templates across 18 visual categories. |
-| `web-design-engineer` | Build or redesign polished browser-rendered artifacts with HTML/CSS/JS/React: pages, dashboards, prototypes, slide decks, animations, mockups, data visualizations. |
-| `web-video-presentation` | Turn an article or script into a click-driven 16:9 "video-like" web presentation, with optional voice-over audio. |
-| `motion-showreel` | Code-rendered motion graphics and text/UI animation videos (MP4 + editable source), up to 20 minutes. |
-| `figure-studio` | One structure file, three deliverables: interactive HTML, publication figures (SVG/PDF/PNG), and editable PPTX / draw.io / Excalidraw diagrams. |
-| `beautiful-article` | Turn source material (URL, PDF, DOCX, Markdown, text, screenshots) into a beautifully designed, offline-friendly single-file HTML article. |
-| `sound-studio` | Synthesize, source, mix and deliver audio: UI sounds, transitions, stingers, loops, short music beds; loudness targets for podcast/streaming. |
-| `kb-retriever` | Progressive retrieval and Q&A over a local knowledge-base directory (layered index, grep / pdfplumber / pandas). |
+| Skill | What it does | Source |
+|---|---|---|
+| `beautiful-article` | Turn source material (URL, PDF, DOCX, Markdown, text, screenshots) into a beautifully designed, offline-friendly single-file HTML article. | `garden-skills` |
+| `figure-studio` | One structure file, three deliverables: interactive HTML, publication figures (SVG/PDF/PNG), and editable PPTX / draw.io / Excalidraw diagrams. | `garden-skills` |
+| `gpt-image-2` | Image generation and editing with GPT Image 2 / OpenAI-compatible endpoints. Three runtime modes (local API, host-native delegation, prompt-only advisor) and 80+ structured prompt templates across 18 visual categories. | `garden-skills` |
+| `kb-retriever` | Progressive retrieval and Q&A over a local knowledge-base directory (layered index, grep / pdfplumber / pandas). | `garden-skills` |
+| `motion-showreel` | Code-rendered motion graphics and text/UI animation videos (MP4 + editable source), up to 20 minutes. | `garden-skills` |
+| `skill-creator` | Create new skills, modify and improve existing ones, run evals, benchmark performance, and optimize skill descriptions for better triggering. | `anthropics/skills` |
+| `sound-studio` | Synthesize, source, mix and deliver audio: UI sounds, transitions, stingers, loops, short music beds; loudness targets for podcast/streaming. | `garden-skills` |
+| `web-design-engineer` | Build or redesign polished browser-rendered artifacts with HTML/CSS/JS/React: pages, dashboards, prototypes, slide decks, animations, mockups, data visualizations. | `garden-skills` |
+| `web-video-presentation` | Turn an article or script into a click-driven 16:9 "video-like" web presentation, with optional voice-over audio. | `garden-skills` |
+
+Third-party imports keep their upstream license inside the skill folder: `anthropics/skills`
+skills ship their Apache-2.0 `LICENSE.txt`, and `Major-AI-Skills` skills ship the MIT `LICENSE`.
 
 ## How to use
 
