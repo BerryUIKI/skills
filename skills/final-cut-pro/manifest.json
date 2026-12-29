@@ -1,0 +1,13 @@
+{
+  "name": "final-cut-pro",
+  "version": "0.1.0",
+  "category": "Video / Final Cut Pro",
+  "description": "Author valid FCPXML for Final Cut Pro, manage Library render caches, and drive Apple Compressor CLI delivers.",
+  "homepage": "https://github.com/Major-AI-Skills/tree/master/skills/final-cut-pro",
+  "compat": [
+    "claude-code",
+    "cursor",
+    "codex-cli",
+    "gemini-cli"
+  ]
+}

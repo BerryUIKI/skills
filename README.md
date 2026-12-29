@@ -29,6 +29,7 @@ Skills/
     ├── docx/
     ├── figma/
     ├── figure-studio/
+    ├── final-cut-pro/
     ├── frontend-design/
     ├── fusion-360/
     ├── gpt-image-2/
@@ -80,6 +81,7 @@ its root, so any agent that scans a skills directory can pick it up directly.
 | `docx` | Create, read, edit, and manipulate Word documents (.docx) and templates (.dotx), including tracked changes, comments, and content extraction. | `anthropics/skills` |
 | `figma` | Build Figma plugins, export selected frames, audit components, and map variables to design tokens using the Plugin and REST APIs. | `Major-AI-Skills` |
 | `figure-studio` | One structure file, three deliverables: interactive HTML, publication figures (SVG/PDF/PNG), and editable PPTX / draw.io / Excalidraw diagrams. | `garden-skills` |
+| `final-cut-pro` | Author valid FCPXML for Final Cut Pro, manage Library render caches, and drive Apple Compressor CLI delivers. | `Major-AI-Skills` |
 | `frontend-design` | Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one: aesthetic direction, typography, and non-template choices. | `anthropics/skills` |
 | `fusion-360` | Automate Autodesk Fusion parametric models with the Python API, inspect timeline features, and prepare CAM workflows for review. | `Major-AI-Skills` |
 | `gpt-image-2` | Image generation and editing with GPT Image 2 / OpenAI-compatible endpoints. Three runtime modes (local API, host-native delegation, prompt-only advisor) and 80+ structured prompt templates across 18 visual categories. | `garden-skills` |
