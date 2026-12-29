@@ -1,0 +1,13 @@
+{
+  "name": "davinci-resolve",
+  "version": "0.1.0",
+  "category": "Video / DaVinci Resolve",
+  "description": "Automate DaVinci Resolve media and timelines with its scripting API, build Fusion workflows, and configure render jobs.",
+  "homepage": "https://github.com/Major-AI-Skills/tree/master/skills/davinci-resolve",
+  "compat": [
+    "claude-code",
+    "cursor",
+    "codex-cli",
+    "gemini-cli"
+  ]
+}

@@ -18,6 +18,7 @@ Skills/
     ├── brand-guidelines/
     ├── canvas-design/
     ├── claude-api/
+    ├── davinci-resolve/
     ├── discernment-nudge/
     ├── docx/
     ├── figma/
@@ -56,6 +57,7 @@ its root, so any agent that scans a skills directory can pick it up directly.
 | `brand-guidelines` | Apply Anthropic's official brand colors and typography to artifacts that need Anthropic's look and feel. | `anthropics/skills` |
 | `canvas-design` | Create original posters, static art, and visual designs as PNG or PDF documents using design philosophy. | `anthropics/skills` |
 | `claude-api` | Reference for the Claude API and Anthropic SDKs: model ids, pricing, parameters, streaming, tool use, MCP, agents, caching, token counting, and migration. | `anthropics/skills` |
+| `davinci-resolve` | Automate DaVinci Resolve media and timelines with its scripting API, build Fusion workflows, and configure render jobs. | `Major-AI-Skills` |
 | `discernment-nudge` | Appends two or three short follow-up questions after substantive answers so users can check key facts, probe assumptions, and notice missing context. | `anthropics/skills` |
 | `docx` | Create, read, edit, and manipulate Word documents (.docx) and templates (.dotx), including tracked changes, comments, and content extraction. | `anthropics/skills` |
 | `figma` | Build Figma plugins, export selected frames, audit components, and map variables to design tokens using the Plugin and REST APIs. | `Major-AI-Skills` |
