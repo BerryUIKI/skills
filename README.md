@@ -40,6 +40,7 @@ Skills/
     ├── motion-showreel/
     ├── pdf/
     ├── pptx/
+    ├── remotion/
     ├── rhino/
     ├── siemens-nx/
     ├── skill-creator/
@@ -92,6 +93,7 @@ its root, so any agent that scans a skills directory can pick it up directly.
 | `motion-showreel` | Code-rendered motion graphics and text/UI animation videos (MP4 + editable source), up to 20 minutes. | `garden-skills` |
 | `pdf` | Work with PDF files: extract text and tables, merge or split, rotate, watermark, fill forms, encrypt, extract images, and OCR scanned PDFs. | `anthropics/skills` |
 | `pptx` | Create, read, and edit PowerPoint presentations (.pptx/.potx): slide decks, templates, layouts, speaker notes, and comments. | `anthropics/skills` |
+| `remotion` | Build React videos with Remotion, edit frame-based timelines, validate render props, and troubleshoot Studio, CLI, server, or Lambda renders. | `Major-AI-Skills` |
 | `rhino` | Automate Rhino modeling through RhinoCommon, work with Grasshopper data trees, and configure Rhino.Compute workflows. | `Major-AI-Skills` |
 | `siemens-nx` | Inspect and automate Siemens Designcenter (formerly NX) with NX Open Python; diagnose assembly loading, synchronous modeling, STEP/JT export, and Teamcenter revisions. | `Major-AI-Skills` |
 | `skill-creator` | Create new skills, modify and improve existing ones, run evals, benchmark performance, and optimize skill descriptions for better triggering. | `anthropics/skills` |

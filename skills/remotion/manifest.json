@@ -1,0 +1,13 @@
+{
+  "name": "remotion",
+  "version": "0.1.0",
+  "category": "Video / Remotion",
+  "description": "Build React videos with Remotion, edit frame-based timelines, validate render props, and troubleshoot Studio, CLI, server, or Lambda renders.",
+  "homepage": "https://github.com/Major-AI-Skills/tree/master/skills/remotion",
+  "compat": [
+    "claude-code",
+    "cursor",
+    "codex-cli",
+    "gemini-cli"
+  ]
+}
